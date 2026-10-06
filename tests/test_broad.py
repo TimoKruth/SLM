@@ -57,6 +57,7 @@ def test_large_integer_comparison_and_false_sample_pass():
     assert score('for _ in range(int(input())): print(int(input()).bit_count())',task)['status']=='passed'
 
 
+@pytest.mark.local_data
 def test_frozen_suite_keeps_learning_control_out_of_development():
     path = Path('data/broad-checks-2026-09-07/suite.json')
     if not path.exists():

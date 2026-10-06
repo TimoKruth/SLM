@@ -14,15 +14,22 @@ def load_tasks(path):
         raw = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     else:
         value = json.loads(path.read_text())
-        raw = value['general'] if isinstance(value, dict) else value
+        raw = value.get('general') if isinstance(value, dict) else value
+    if not isinstance(raw, list) or not all(isinstance(row, dict) for row in raw):
+        raise ValueError('Suite must contain a list of task objects')
     tasks = []
     for row in raw:
         if 'original_id' in row:
+            if not all(key in row for key in ('source', 'prompt', 'answer')):
+                raise ValueError('Legacy task requires source, prompt and answer')
             kind = 'legacy_proxy'
             if row['source'] in {'apps', 'code_contests', 'mbpp', 'spider', 'wikisql', 'samsum', 'hellaswag', 'piqa'}:
                 kind = 'external'
             task = dict(id=str(row['original_id']), source=row['source'], prompt=row['prompt'],
                         kind=kind, reference=row['answer'], legacy=row)
+            for key in ('system', 'requires_tools', 'requires_images'):
+                if key in row:
+                    task[key] = row[key]
         else:
             task = dict(row)
         validate_task(task)
@@ -53,6 +60,11 @@ def validate_task(task):
         raise ValueError('Scored task requires a string reference')
     if task['kind'] == 'number' and number(task['reference']) is None:
         raise ValueError('Invalid numeric reference')
+    if task['kind'] == 'legacy_proxy':
+        row = task.get('legacy')
+        if not isinstance(row, dict) or any(row.get(k) != task[v] for k, v in
+                [('source', 'source'), ('prompt', 'prompt'), ('answer', 'reference')]):
+            raise ValueError('Legacy grader record must match the task source, prompt and reference')
 
 
 def prompt_for(task):
@@ -93,12 +105,11 @@ def input_text(task):
 def extract(text):
     """Unambiguous final line or a bare answer; no reference-dependent search."""
     text = text.strip()
-    found = re.findall(r'^[ \t]*Final answer:[ \t]*(.*?)[ \t]*$', text, re.M | re.I)
+    found = list(re.finditer(r'^[ \t]*Final answer:[ \t]*(.*?)[ \t]*$', text, re.M | re.I))
     if found:
-        values = [x.strip() for x in found]
-        if len(values) != 1 or not values[0] or text.splitlines()[-1].strip().casefold() != ('Final answer: '+values[0]).casefold():
+        if len(found) != 1 or not found[0].group(1).strip() or text[found[0].end():].strip():
             return None
-        return values[0]
+        return found[0].group(1).strip()
     # Bare single-line responses accepted; prose won't match by substring.
     return text if text and '\n' not in text else None
 

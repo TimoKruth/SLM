@@ -5,6 +5,7 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
+import pytest
 
 from slm.data import Sampler
 from slm.model import LanguageModel, ModelConfig, loss_fn
@@ -98,6 +99,7 @@ def test_squad_article_stays_in_one_partition():
     assert len({r['split'] for r in rows}) == 1
 
 
+@pytest.mark.local_data
 def test_real_data_has_no_group_or_prompt_overlap():
     root = Path(__file__).resolve().parents[1]
     groups, prompts = {'train': set(), 'dev': set()}, {'train': set(), 'dev': set()}

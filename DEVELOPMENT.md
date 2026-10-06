@@ -1,0 +1,71 @@
+# Development
+
+The model runtime uses Apple Silicon and Python 3.12. Install the locked project
+and test dependencies with `uv sync --locked --group dev`, then run:
+
+```sh
+.venv/bin/python -m pytest -q
+```
+
+Pytest selects the MLX CPU device before collecting tests. Numerical tests create
+tiny synthetic models in temporary directories. Backend lifecycle tests use
+mocks and short-lived Python subprocesses. They do not start a training campaign,
+load the saved 97M checkpoint, or start Ollama.
+
+Two corpus checks require private local files and are skipped by default. On the
+original workstation, include them with:
+
+```sh
+.venv/bin/python -m pytest -q --with-local-data
+```
+
+For a focused evaluation-runner change:
+
+```sh
+.venv/bin/python -m pytest -q tests/benchmark_eval
+```
+
+## Where changes belong
+
+- `benchmark_eval/`: current configurable evaluation preparation, task contracts,
+  backends, runner and read-only plan inspection.
+- `slm/chat.py`: local chat with completed checkpoints.
+- `training_dashboard/`: read-only display of campaign progress.
+- `tests/`: synthetic regression tests; raw benchmark records remain local.
+
+Read `AGENTS.md` before changing training, scoring, monitoring or data preparation.
+Historical plans pin hundreds of files by SHA256. Preserve those exact bytes;
+new behavior should use a separate module when a dependency is frozen. In
+particular, do not rewrite `pyproject.toml`, `run_slm.py`, numerical code or old
+scorers merely to modernize their formatting.
+
+## Prepared evaluation snapshots
+
+Preparation is CPU-only and does not authorize inference. Use a new output
+directory each time; changing a pinned dependency makes an existing snapshot
+stale. Inspect it with:
+
+```sh
+.venv/bin/python -m benchmark_eval.inspect \
+  --run runs/new-slm-evaluation --plan-sha256 EXPECTED_PLAN_HASH
+```
+
+The JSON output lists all mismatches or unreadable inputs. Exit code 0 means the
+checked inputs match and the run has no prior-start/STOP markers; 1 means a stale
+or used snapshot; 2 means the plan cannot be read or parsed. This does not check
+live power, resources, GPU ownership or model compatibility. Ollama blob hashing
+is optional here (`--verify-model-blobs`) and mandatory at actual start; the output
+explicitly counts unchecked blobs. SLM checkpoint bytes are ordinary pinned
+inputs and are always hashed.
+
+Only an explicitly approved start and whole-run budget permit evaluation through
+`benchmark_eval.launch`. Cancellation, power loss and deadlines stop owned
+processes, retain completed responses, and prohibit automatic retries or budget
+resets. In-flight cancelled answers are not graded. Generation's per-task timer
+ends when its response is accepted; grading, persistence and cleanup still count
+against the fixed whole-run deadline.
+
+Do not commit datasets, model weights, generated responses, local process logs or
+private benchmark content. Publish only curated aggregate evidence. Mocked tests
+and successful plan checks establish software behavior, not model quality or
+official benchmark comparability.

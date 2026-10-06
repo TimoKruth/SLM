@@ -36,3 +36,26 @@ To inspect the prepared command without model initialization:
 ```
 
 This project measures internal task proxies. They are not official benchmark scores, proof of external transfer, or deployment readiness. Dataset terms remain source-specific; preparation does not grant permission to redistribute dataset contents or trained artifacts.
+
+## Development
+
+Run the test suite on CPU, without loading campaign checkpoints or needing private datasets:
+
+```sh
+.venv/bin/python -m pytest -q
+```
+
+Use `--with-local-data` to include the two local corpus checks. Tiny synthetic
+models are used for numerical regression tests; no campaign is started.
+See [development guidance](DEVELOPMENT.md) for setup and frozen-input constraints.
+
+Inspect a prepared evaluation without starting inference or changing its files:
+
+```sh
+.venv/bin/python -m benchmark_eval.inspect --run runs/new-slm-evaluation
+```
+
+The check reports changed/missing inputs, prior-run markers and unchecked model
+blobs. Live power, memory and GPU admission still happen only at an explicitly
+authorized start. New plans and validation evidence are listed in
+[the October preparation index](plans/evaluation-maintenance-2026-10-06/README.md).

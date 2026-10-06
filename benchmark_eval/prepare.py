@@ -1,19 +1,24 @@
 """Prepare a new immutable evaluation plan without loading a model or starting inference."""
 import argparse
+from collections import Counter
 from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import re
 from .settings import Settings
 from .tasks import load_tasks, input_text
 
 ROOT = Path(__file__).resolve().parents[1]
+RUN_MARKERS = ('status.json', 'responses.jsonl', 'STOP', 'AUTHORIZATION.json')
 
 
-def sha(path):
+def sha(path, check=None):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
         for block in iter(lambda:f.read(8*1024**2), b''):
+            if check is not None:
+                check()
             h.update(block)
     return h.hexdigest()
 
@@ -40,6 +45,7 @@ def prepare(profile, suite, output, model_dir=None, checkpoint=None, metadata=No
     inputs[str(ROOT/'run_defaults.json')] = sha(ROOT/'run_defaults.json')
     plan = dict(version=1, created=datetime.now().astimezone().isoformat(), settings=settings.to_dict(),
                 suite=str(Path(suite).resolve()), inputs=inputs, tasks=len(tasks),
+                source_counts=dict(Counter(t['source'] for t in tasks)),
                 official_artificial_analysis_score=False, started=False,
                 note='Changed answer contracts; results are a new protocol, not comparable to historical scores.')
     if settings.backend == 'slm':
@@ -89,7 +95,7 @@ def prepare(profile, suite, output, model_dir=None, checkpoint=None, metadata=No
         blobs = {}
         for layer in [inventory['config'], *inventory['layers']]:
             digest = layer['digest']
-            if not digest.startswith('sha256:') or len(digest)!=71:
+            if not isinstance(digest, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', digest):
                 raise ValueError('Invalid model blob digest')
             blobs[str(home/'blobs'/digest.replace(':','-'))] = digest[7:]
         binary = Path(ollama_binary).resolve()

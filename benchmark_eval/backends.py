@@ -6,6 +6,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 import psutil
@@ -42,30 +43,59 @@ def stop_process(process, known_children=()):
     try:
         process.wait(timeout=2)
     except subprocess.TimeoutExpired:
-        os.killpg(process.pid, signal.SIGKILL)
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         process.wait(timeout=2)
+    _, alive = psutil.wait_procs(alive, timeout=2)
+    if alive:
+        raise RuntimeError('Owned backend descendants did not exit')
 
 
 class OwnedBackend:
+    def __init__(self, plan, run, lease):
+        self.plan, self.run = plan, run
+        self.options = lease.child_options()
+        self.process = None
+        self.children = {}
+        self._lock = threading.RLock()
+        self._closed = False
+
+    def spawn(self, command, **kwargs):
+        # Cancellation and process publication must be atomic. In particular,
+        # close() before start() must prevent a later unowned inference process.
+        with self._lock:
+            if self._closed:
+                raise RuntimeError('Backend was cancelled before startup')
+            if self.process is not None:
+                raise RuntimeError('Backend already started')
+            self.process = subprocess.Popen(command, start_new_session=True, **self.options, **kwargs)
+
     def observe(self):
-        if self.process is not None and self.process.poll() is None:
-            try:
-                self.children.update({p.pid:p for p in psutil.Process(self.process.pid).children(recursive=True)})
-            except psutil.NoSuchProcess:
-                pass
+        with self._lock:
+            if self.process is not None and self.process.poll() is None:
+                try:
+                    self.children.update({p.pid:p for p in psutil.Process(self.process.pid).children(recursive=True)})
+                except psutil.NoSuchProcess:
+                    pass
 
     def close(self):
-        self.observe()
-        stop_process(self.process, list(self.children.copy().values()))
+        with self._lock:
+            self._closed = True
+            self.observe()
+            stop_process(self.process, list(self.children.values()))
+            if self.process is not None:
+                for stream in (self.process.stdin, self.process.stdout):
+                    if stream is not None:
+                        stream.close()
+            self.children.clear()
 
 
 class Ollama(OwnedBackend):
     def __init__(self, plan, run, lease):
-        self.plan, self.run = plan, run
+        super().__init__(plan, run, lease)
         self.settings = Settings(**plan['settings'])
-        self.process = None
-        self.children = {}
-        self.options = lease.child_options()
         self.url = 'http://127.0.0.1:11440'
         self.residency_checked = False
 
@@ -83,8 +113,8 @@ class Ollama(OwnedBackend):
             OLLAMA_CONTEXT_LENGTH=str(self.settings.context_tokens), OLLAMA_NUM_PARALLEL='1',
             OLLAMA_MAX_LOADED_MODELS='1', OLLAMA_NO_CLOUD='1')
         with (self.run/'ollama.log').open('x') as log:
-            self.process = subprocess.Popen([self.plan['ollama_binary'],'serve'], stdin=subprocess.DEVNULL,
-                stdout=log, stderr=subprocess.STDOUT, start_new_session=True, **self.options)
+            self.spawn([self.plan['ollama_binary'],'serve'], stdin=subprocess.DEVNULL,
+                stdout=log, stderr=subprocess.STDOUT)
         until = time.monotonic()+60
         while time.monotonic()<until:
             if self.process.poll() is not None:
@@ -147,17 +177,10 @@ class Ollama(OwnedBackend):
 
 
 class SLM(OwnedBackend):
-    def __init__(self, plan, run, lease):
-        self.plan, self.run = plan, run
-        self.options = lease.child_options()
-        self.process = None
-        self.children = {}
-
     def start(self):
         with (self.run/'worker.log').open('x') as log:
-            self.process = subprocess.Popen([sys.executable,'-m','benchmark_eval.backends',str(self.run/'plan.json')],
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, bufsize=1,
-                start_new_session=True, **self.options)
+            self.spawn([sys.executable,'-m','benchmark_eval.backends',str(self.run/'plan.json')],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, bufsize=1)
 
     def generate(self, task):
         self.process.stdin.write(json.dumps(dict(prompt=input_text(task)))+'\n')

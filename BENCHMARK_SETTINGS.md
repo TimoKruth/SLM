@@ -108,6 +108,26 @@ Only after an explicitly approved run budget:
 
 Prepared plans are snapshots. A code/data/profile change invalidates their hashes and requires a new output directory. Existing/stopped run directories are never reused or silently resumed. Each completed response is flushed to local JSONL; reports retain partial work on interruption. `STOP`, signals, mains loss and absolute task/run deadlines terminate the owned backend process tree. Both monotonic and calendar deadlines protect the total budget. HTTP timeout alone is not relied upon to cancel inference. An interrupted in-flight response is not scored or retried. Ollama runs on a dedicated loopback port 11440 with a 30-minute keep-alive and is unloaded when the owned server exits. Other Ollama servers/workloads block admission; they are not killed. PowerWatch must already be fresh and remains active; an owned caffeinate process prevents idle sleep during the run.
 
+October maintenance adds read-only snapshot inspection:
+
+```sh
+.venv/bin/python -m benchmark_eval.inspect --run runs/new-qwen-evaluation
+```
+
+This reports changed/missing inputs and prior-start markers without loading a
+model or writing into the run. Add `--verify-model-blobs` for full Ollama weight
+hashing; unchecked blobs are explicitly listed by count. Runtime resource
+admission is separate. Updated preparation evidence is in
+[`plans/evaluation-maintenance-2026-10-06/`](plans/evaluation-maintenance-2026-10-06/README.md).
+
+Completed JSONL answers are now flushed and synchronized to disk before progress
+advances. New plans record selected tasks per source, so even unreached sources
+appear in partial reports. Cancellation is serialized with child creation;
+cleanup failures retain the original failure and do not skip other cleanup.
+Per-task generation timers are disarmed after accepting a complete response;
+grading, persistence and cleanup remain subject to the whole-run deadline. These
+are runner changes requiring fresh snapshots, not changes to historical scores.
+
 ## External text benchmark interface
 
 Import authorized dataset records into local `.jsonl` with `id`, `source`, `prompt`, `kind`, and (for local grading) `reference`. `system` may optionally supply system instructions (native role for Qwen, explicitly prepended text for the SLM). `kind` is `choice`, `number`, `text`, or `external`; choice records also supply `choices` and a letter reference. `tests/benchmark_eval/synthetic.jsonl` demonstrates all four. Do not publish real datasets or generated answers. Tool/image tasks are rejected explicitly.

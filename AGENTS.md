@@ -1,5 +1,25 @@
 # Current project instructions — 18 September 2026
 
+## Evaluation maintenance — 6 October 2026
+
+- General project improvement work hardened the isolated `benchmark_eval/` runner:
+  cancellation is serialized with backend startup, task deadlines use monotonic
+  and wall clocks, completed responses are synchronized before progress advances,
+  and cleanup/reporting failures preserve terminal state and the original error.
+  New plans retain per-source selected counts, including unreached sources.
+- Read-only snapshot check: `.venv/bin/python -m benchmark_eval.inspect --run ...`.
+  It reports stale inputs and prior-run markers; it does not authorize a start or
+  check live resources. Ollama blob hashing is optional for inspection and remains
+  mandatory at actual start.
+- Refreshed CPU-only development plans for all five SLM/Qwen profiles are indexed
+  in `plans/evaluation-maintenance-2026-10-06/`. All 1,269 tasks pass preparation.
+  Earlier plan snapshots are preserved but stale after the code changes. No
+  campaign inference, training, retry, extension or model adoption was started.
+  All 337 + 51 historical frozen input hashes were reverified unchanged.
+- Routine pytest runs now select CPU and skip two private corpus checks unless
+  `--with-local-data` is supplied. See `DEVELOPMENT.md`. Tiny synthetic numerical
+  tests and mocked backend tests are not model-quality evidence.
+
 ## Evaluation settings implementation — 21 September 2026
 
 - User subsequently answered “Yes” to distinct reasoning/non-reasoning Qwen references. Added `qwen36-reasoning.json` and `qwen38-reasoning.json`: thinking enabled, 65,536 context, 32,768 shared thinking/answer generation allowance, temperature 0.6, 7,200-second task cap. These are local experimental budgets, not verified model maxima. Existing non-reasoning profiles and the SLM are unchanged. Separate thinking text is never graded as the answer. CPU preparation only; evidence `plans/evaluation-settings-2026-09-21/reasoning-preparation.json`, 55 CPU tests passed. Whole-run budget and explicit start still required; no inference or training started.

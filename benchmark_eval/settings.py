@@ -26,7 +26,7 @@ class Settings:
                 raise ValueError(f'{name} must be a positive integer')
         if self.min_output_tokens > self.max_output_tokens:
             raise ValueError('Minimum output exceeds requested maximum')
-        if not math.isfinite(self.temperature) or not 0 <= self.temperature <= 2:
+        if type(self.temperature) not in (int, float) or not math.isfinite(self.temperature) or not 0 <= self.temperature <= 2:
             raise ValueError('Invalid temperature')
         if type(self.thinking) is not bool or type(self.seed) is not int:
             raise ValueError('Thinking must be boolean; seed must be integer')
@@ -34,7 +34,7 @@ class Settings:
             raise ValueError('Invalid context policy')
         if self.backend == 'slm' and (self.thinking or self.temperature != 0):
             raise ValueError('Current SLM backend supports greedy decoding without a thinking channel')
-        if self.backend == 'ollama' and not self.model:
+        if not isinstance(self.model, str) or (self.backend == 'ollama' and not self.model.strip()):
             raise ValueError('Ollama model tag required')
 
     @classmethod
