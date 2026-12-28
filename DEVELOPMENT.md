@@ -1,11 +1,19 @@
 # Development
 
-The model runtime uses Apple Silicon and Python 3.12. Install the locked project
-and test dependencies with `uv sync --locked --group dev`, then run:
+Use Apple Silicon macOS, uv, Make and Node.js 20 or newer. From a clean
+checkout, run the same checks as CI.
 
 ```sh
-.venv/bin/python -m pytest -q
+make setup
+make check
 ```
+
+The Python 3.12 environment comes from the original frozen lockfile. The
+read-only doctor walks the active dependency markers, checks installed
+versions, verifies both plan digests and remaps the 47 frozen project inputs
+to the checkout. Ruff runs via a pinned uvx environment. Its scope in
+`ruff.toml` excludes frozen code. Run `make lint` or `make test` individually
+to isolate failures. No Make target starts a real campaign.
 
 Pytest selects the MLX CPU device before collecting tests. Numerical tests create
 tiny synthetic models in temporary directories. Backend lifecycle tests use
@@ -19,6 +27,11 @@ original workstation, include them with:
 .venv/bin/python -m pytest -q --with-local-data
 ```
 
+For a full workstation check, `make check-local` also verifies the final
+checkpoint and both original campaigns, including the separate Qwen worktree
+and installed Ollama executable. An external software update can fail that
+historical check even when every test passes. See [operations](OPERATIONS.md).
+
 For a focused evaluation-runner change:
 
 ```sh
@@ -28,8 +41,8 @@ For a focused evaluation-runner change:
 ## Where changes belong
 
 - `benchmark_eval/`: current configurable evaluation preparation, task contracts,
-  backends, runner and read-only plan inspection.
-- `slm/chat.py`: local chat with completed checkpoints.
+  backends, monitored runner, aggregate reporting and read-only inspection and audit.
+- `slm/artifacts.py` and `slm/chat.py` validate local checkpoints and provide terminal chat.
 - `training_dashboard/`: read-only display of campaign progress.
 - `tests/`: synthetic regression tests; raw benchmark records remain local.
 
@@ -41,7 +54,7 @@ scorers merely to modernize their formatting.
 
 ## Prepared evaluation snapshots
 
-Preparation is CPU-only and does not authorize inference. Use a new output
+Version 2 plans are required for new evaluations. Preparation is CPU-only and does not authorize inference. Use a new output
 directory each time; changing a pinned dependency makes an existing snapshot
 stale. Inspect it with:
 
@@ -69,3 +82,7 @@ Do not commit datasets, model weights, generated responses, local process logs o
 private benchmark content. Publish only curated aggregate evidence. Mocked tests
 and successful plan checks establish software behavior, not model quality or
 official benchmark comparability.
+
+Use [the audit procedure](OPERATIONS.md#verify-completed-or-partial-evidence)
+to verify terminal results with the original plan digest. Tests use miniature
+checkpoints and a synthetic backend through the actual light monitoring hook.

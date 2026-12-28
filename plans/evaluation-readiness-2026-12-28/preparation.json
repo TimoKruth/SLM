@@ -1,0 +1,83 @@
+{
+  "inference_started": false,
+  "model_initialized": false,
+  "ollama_binary_sha256": "758fbe35a07d7fa57bbb78fb4305e3906ae754254392bd2a45bb6413177d387e",
+  "profiles": {
+    "qwen36": {
+      "model_blobs": 5,
+      "pinned_inputs": 58,
+      "plan_directory": "runs/eval-readiness-2026-12-28-qwen36-dev",
+      "plan_sha256": "adb2761fa2bf41fcc86299289da2e5334eae87e834b14ceed0a35cff37321d12",
+      "preflight": {
+        "output_reduced": 0,
+        "rejected": 0,
+        "supported": 1269,
+        "token_count_method": "conservative UTF-8 byte bound plus template and 4096-token reserve; checked against runtime counts"
+      },
+      "sources": 46,
+      "tasks": 1269
+    },
+    "qwen36-reasoning": {
+      "model_blobs": 5,
+      "pinned_inputs": 58,
+      "plan_directory": "runs/eval-readiness-2026-12-28-qwen36-reasoning-dev",
+      "plan_sha256": "cfb5df8c3330de0268d83043fdb9180f00270f35a601d51a49c94fc8cd036be6",
+      "preflight": {
+        "output_reduced": 0,
+        "rejected": 0,
+        "supported": 1269,
+        "token_count_method": "conservative UTF-8 byte bound plus template and 4096-token reserve; checked against runtime counts"
+      },
+      "sources": 46,
+      "tasks": 1269
+    },
+    "qwen38": {
+      "model_blobs": 5,
+      "pinned_inputs": 58,
+      "plan_directory": "runs/eval-readiness-2026-12-28-qwen38-dev",
+      "plan_sha256": "e82d9d31dc51cf2db69f2cab4397ba0d120084b2de0f85ec69bf924096e178c7",
+      "preflight": {
+        "output_reduced": 0,
+        "rejected": 0,
+        "supported": 1269,
+        "token_count_method": "conservative UTF-8 byte bound plus template and 4096-token reserve; checked against runtime counts"
+      },
+      "sources": 46,
+      "tasks": 1269
+    },
+    "qwen38-reasoning": {
+      "model_blobs": 5,
+      "pinned_inputs": 58,
+      "plan_directory": "runs/eval-readiness-2026-12-28-qwen38-reasoning-dev",
+      "plan_sha256": "2972a342364cc3438e916a1d1fc4b5e3d5b8096032062673f795ab406a768174",
+      "preflight": {
+        "output_reduced": 0,
+        "rejected": 0,
+        "supported": 1269,
+        "token_count_method": "conservative UTF-8 byte bound plus template and 4096-token reserve; checked against runtime counts"
+      },
+      "sources": 46,
+      "tasks": 1269
+    },
+    "slm97m": {
+      "model_blobs": 0,
+      "pinned_inputs": 59,
+      "plan_directory": "runs/eval-readiness-2026-12-28-slm97m-dev",
+      "plan_sha256": "68116dfce2f25bb42a96d981259b2f6649c0886b8422c1fe9e6e265d8dec7b16",
+      "preflight": {
+        "maximum_output_tokens": 1006,
+        "minimum_output_tokens": 247,
+        "output_reduced": 1269,
+        "rejected": 0,
+        "supported": 1269,
+        "token_count_method": "exact SLM tokenizer including contract/wrapper"
+      },
+      "sources": 46,
+      "tasks": 1269
+    }
+  },
+  "runtime_admission_checked": false,
+  "training_started": false,
+  "unique_ollama_blobs_verified": 10,
+  "version": 2
+}

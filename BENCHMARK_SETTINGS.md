@@ -2,6 +2,15 @@
 
 Prepared 21 September 2026. No training, model inference, external benchmark download, paid API call, or comparison restart was performed. Historical SLM/Qwen runs and frozen input files are unchanged.
 
+## Current operating procedure
+
+Use [version 2 plans](plans/evaluation-readiness-2026-12-28/README.md) for all
+new work. The previous preparation snapshots are historical. The installed
+Ollama executable differs from the September pin. The new plans bind that
+binary and the existing captured metadata. Compatibility still requires
+live admission. See [operations](OPERATIONS.md) for the read-only plan
+inspection, stop procedure and terminal evidence audit.
+
 ## Assessment
 
 Artificial Analysis is the requested provider. Its [published methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) was consulted on 21 September 2026. It specifies 16,384 output tokens for non-reasoning models, reduced for models with smaller limits; reasoning budgets are model-specific. It also uses explicit prompts, answer extraction and task-specific grading. Our old 256-token cap and conversational-output/strict-scorer mismatch prevented a useful broad capability comparison.

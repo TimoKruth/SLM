@@ -1,61 +1,66 @@
 # Benchmark-only SLM
 
-**New evaluation settings:** [Artificial Analysis readiness, current limits and commands](BENCHMARK_SETTINGS.md). Qwen can now be configured for 16,384 output tokens; the existing SLM remains bound by its trained 1,024-token context. Implementation and CPU preparation are complete; no new benchmark run has started.
+Train and evaluate a small causal language model from scratch on Apple Silicon.
+The research question is how much a **97.54M-parameter decoder** can learn from
+47 benchmark training sources across 13 capability families. The sampler gives
+each family equal sequence mass, then balances the sources within it.
 
-Chat with the trained model locally (Apple Silicon, existing project environment):
+The repository contains code, locked dependencies, plans and aggregate evidence.
+Datasets, weights, generated answers and process logs stay on the workstation.
+A clean checkout can run the synthetic CPU suite without those files.
 
-```sh
-.venv/bin/python -m slm.chat
-```
+## Start with a clean checkout
 
-Use `--device gpu` for faster inference or `--prompt 'Your question'` for a single
-answer. See [local chat instructions](CHAT.md) for checkpoint selection, JSON
-output, conversation controls, and Ollama format considerations.
-
-To open it through the project skill, ask **"Start the latest trained SLM for
-chat"** or invoke **`$start-latest-slm`**. The
-[skill](.agents/skills/start-latest-slm/SKILL.md) selects the latest completed
-training campaign from local records and opens an interactive Terminal window.
-
-The current trained model uses **47 benchmark sources across 13 capability families**. Training of the fresh 97.54M model ended at the user's request on **18 September 2026 at 20:20:23 Europe/Berlin**, with final chronological checkpoint `checkpoint-0215720`. Final evaluations completed at 20:27:53. See the [final report](reports/fresh47-2026-09-18/REPORT.md); local campaign `status.json` is authoritative.
-
-[Fresh training plan](FRESH_47_TRAINING.md) · [Source coverage](BENCHMARKS_47.md) · [Deprecated archives](archives/README.md)
-
-The model started from random initialization with a new 16,384-token tokenizer trained only on the training partition. It used no legacy checkpoint or optimizer state. The authorized training and continuation windows are recorded in [project instructions](AGENTS.md).
-
-All experiments and reports predating this restart are **deprecated**. Their scores are historical reference only. They are retained as verified ZIP archives; the unpacked reports, run artifacts and old worktrees have been retired. Git history is preserved. See [archive policy](SICHERUNG.md).
-
-Data, weights, generated responses and system process logs remain local and are excluded from Git. The new data version is `data/v7-benchmarks47-fresh-2026-09-16/`; the prepared campaign is `runs/fresh47-97m-2026-09-16/`.
-
-The repository uses Python 3.12 and the dependencies in `pyproject.toml` / `uv.lock`. CPU preparation is implemented in `fresh47/prepare.py`; `fresh47/campaign.py` supervises a separately authorized future run. Regular workloads use `run_slm.py` with [light monitoring](PERFORMANCE.md). [PowerWatch](RESOURCE_MONITORING.md) remains active independently.
-
-To inspect the prepared command without model initialization:
+Use Apple Silicon macOS with Git, Make, [uv](https://docs.astral.sh/uv/)
+and Node.js 20 or newer. Run from the repository root.
 
 ```sh
-.venv/bin/python -m fresh47.campaign --run runs/fresh47-97m-2026-09-16 --dry-run
+make setup
+make check
 ```
 
-This project measures internal task proxies. They are not official benchmark scores, proof of external transfer, or deployment readiness. Dataset terms remain source-specific; preparation does not grant permission to redistribute dataset contents or trained artifacts.
+Setup installs the locked Python 3.12 environment. The checks verify package
+versions, both historical plan digests and 47 frozen project files, run Ruff,
+exercise the CPU pipeline on small synthetic models and test the dashboard.
+The [macOS CI workflow](.github/workflows/validate.yml) runs the same commands.
+No campaign, Ollama server or download of research data is required.
 
-## Development
+## Work with local artifacts
 
-Run the test suite on CPU, without loading campaign checkpoints or needing private datasets:
+| Goal | Entry point |
+| --- | --- |
+| Verify the final checkpoint and tokenizer without loading MLX | `.venv/bin/python -m tools.doctor --model runs/fresh47-97m-2026-09-16` |
+| Chat on CPU with the configured model | [Local chat](CHAT.md) · `.venv/bin/python -m slm.chat` |
+| Inspect training history on loopback | [Training dashboard](TRAINING_DASHBOARD.md) |
+| Prepare a development evaluation | [Profiles, settings and commands](BENCHMARK_SETTINGS.md) |
+| Check a plan, stop a run or verify saved results | [Operations guide](OPERATIONS.md) |
+| Reproduce the local validation steps | [Development](DEVELOPMENT.md) |
 
-```sh
-.venv/bin/python -m pytest -q
-```
+The [December development plans](plans/evaluation-readiness-2026-12-28/README.md)
+use the version 2 evaluator. The local Ollama executable changed after September.
+The old comparison fails exact historical verification. The new plans record
+the installed binary, and runtime compatibility is still unverified.
+Preparation grants no start, retry, extension or model adoption.
 
-Use `--with-local-data` to include the two local corpus checks. Tiny synthetic
-models are used for numerical regression tests; no campaign is started.
-See [development guidance](DEVELOPMENT.md) for setup and frozen-input constraints.
+## Research baseline
 
-Inspect a prepared evaluation without starting inference or changing its files:
+Training ended at the user's request on 18 September 2026 after 215,720 updates
+and 394,558,006 prediction targets. The final chronological checkpoint was
+`checkpoint-0215720`. It used a new train-only tokenizer, a 1,024-token context
+and no prior model or optimizer state.
 
-```sh
-.venv/bin/python -m benchmark_eval.inspect --run runs/new-slm-evaluation
-```
+The final [confirmation report](reports/fresh47-2026-09-18/REPORT.md) records
+**300 correct among 1,064 scored items**. Another 203 of the 1,267 tasks lacked
+a correctness grade. Only 46 sources had a safely separated direct holdout.
+These internal proxies cannot establish official scores, external transfer or
+general assistant quality. The [stopped Qwen comparison](reports/qwen-partial-2026-09-18/REPORT.md)
+covers a partial subset under an earlier answer protocol.
 
-The check reports changed/missing inputs, prior-run markers and unchecked model
-blobs. Live power, memory and GPU admission still happen only at an explicitly
-authorized start. New plans and validation evidence are listed in
-[the October preparation index](plans/evaluation-maintenance-2026-10-06/README.md).
+[Training design](FRESH_47_TRAINING.md) · [Source coverage](BENCHMARKS_47.md) ·
+[Monitoring](PERFORMANCE.md) · [PowerWatch](RESOURCE_MONITORING.md) ·
+[Campaign decisions](AGENTS.md)
+
+All pre-restart results are deprecated and retained in [verified ZIP archives](archives/README.md).
+Follow the [archive policy](SICHERUNG.md). Code is licensed under
+[GPL-3.0-only](LICENSE). Dataset and model redistribution rights depend on
+their respective terms.

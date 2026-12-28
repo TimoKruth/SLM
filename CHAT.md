@@ -18,7 +18,16 @@ to choose a different campaign manually.
 ## Start from a terminal
 
 Run from this repository on the Apple Silicon Mac with the existing Python 3.12
-environment (`uv sync` if dependencies have not been installed):
+environment. Use `make setup` to install dependencies. Check the latest
+checkpoint, architecture, tensor byte ranges and tokenizer before starting chat.
+
+```sh
+.venv/bin/python -m tools.doctor --model runs/fresh47-97m-2026-09-16
+```
+
+For the baseline directory this also verifies the published weights digest
+and train-only tokenizer digest. Chat itself checks structure and uses strict
+weight loading. Start an interactive session with the following command.
 
 ```sh
 .venv/bin/python -m slm.chat
