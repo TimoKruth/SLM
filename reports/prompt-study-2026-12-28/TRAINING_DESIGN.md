@@ -1,9 +1,10 @@
 # Proposed training experiment
 
-**Decision pending.** Keep the current checkpoint as the baseline. First
-measure how the same weights respond to the three prompt styles under the
-[controlled protocol](PROTOCOL.md). Use a separate development experiment
-for training changes. This document proposes a design and grants no start.
+**Use the original training-style prompt as the baseline.** The
+[controlled comparison](REPORT.md) found 14/43 correct with that prompt
+and 7/43 with the shorter revision. Both produced repetitive math cutoffs.
+Keep the current checkpoint and use the revised prompt only as a secondary
+instruction-following test. This design grants no training start.
 
 ## What the training files support
 
@@ -44,7 +45,7 @@ fine-tuning stage. It does not resume the ended September campaign.
 | Arm | Single change from the preceding arm | Question |
 | --- | --- | --- |
 | A | Continue the original full-sequence objective and format | Does more exposure alone help? |
-| B | For a deterministic half of eligible math draws, pair the short prompt with the short target and EOS | Does concise supervision reduce repeated answers? |
+| B | For a deterministic half of eligible math draws, pair a short-answer instruction with a short target and EOS | Does concise supervision reduce repeated answers? |
 | C | Extend short instructions to non-math classification and option tasks with validated keys, preserving half of the original forms | Does instruction following transfer beyond math? |
 | D | Double the loss weight on the single terminal EOS in transformed examples, normalizing by total weight | Does explicit stopping supervision add value? |
 
@@ -70,7 +71,9 @@ fine-tuning stage. It does not resume the ended September campaign.
 
 Freeze the evaluation policy, a new hash-bound plan and the stopping rules
 before training. Use the same full development sample and compare each arm
-at its last scheduled update. Report the four math sources separately,
+at its last scheduled update. Score each checkpoint on the original prompts
+first and report revised prompts separately. Keep the primary prompt fixed
+even if a trained variant favors another format. Report the four math sources separately,
 including correct/scored, cap hits, repetition, empty or prematurely short
 answers and answer length. For instruction following report valid choices,
 format compliance, copied instructions and correctness separately. Include

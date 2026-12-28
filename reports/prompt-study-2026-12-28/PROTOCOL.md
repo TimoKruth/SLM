@@ -1,5 +1,8 @@
 # Controlled development prompt study
 
+The [completed comparison](REPORT.md) records the results and audit of the
+one authorized pass.
+
 The [design](design.json) binds a single SLM generation plan to the question
 set, renderer and grading code. It covers the 43 internally scored tasks from
 the December pilot, drawn from 38 sources in 11 families. Nine tasks needing
