@@ -1,5 +1,8 @@
 # Matched reference pilot preparation
 
+The [completed pilot report](../../reports/reference-pilot-2026-12-28/REPORT.md)
+records the results and audit for these plans.
+
 [Plan digests and settings](preparation.json) identify the local plans under
 `runs/dev-pilot-2026-12-28/ready/`. They use the final chronological SLM
 checkpoint, `qwen3.8:27b` and `qwen4:35b-a3b-q4_K_M`. Qwen 3.6 is excluded

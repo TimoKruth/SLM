@@ -1,0 +1,1955 @@
+{
+  "combined_limit_seconds": 3600,
+  "deadline": "2026-12-28T23:28:24.931194+01:00",
+  "elapsed_seconds": 1787.938,
+  "families": 13,
+  "finished": "2026-12-28T22:58:12.868901+01:00",
+  "matched": {
+    "qwen38_vs_qwen4": {
+      "both_correct": 20,
+      "both_incorrect": 15,
+      "both_scored": 43,
+      "first_only": 3,
+      "second_only": 5
+    },
+    "slm97m_vs_qwen38": {
+      "both_correct": 5,
+      "both_incorrect": 19,
+      "both_scored": 43,
+      "first_only": 1,
+      "second_only": 18
+    },
+    "slm97m_vs_qwen4": {
+      "both_correct": 4,
+      "both_incorrect": 16,
+      "both_scored": 43,
+      "first_only": 2,
+      "second_only": 21
+    }
+  },
+  "models": {
+    "qwen38": {
+      "available_memory_at_start_GiB": 37.38,
+      "budget_seconds": 1769,
+      "by_family": {
+        "commonsense_and_social": {
+          "attempted": 8,
+          "correct": 3,
+          "cutoffs": 1,
+          "format_errors": 0,
+          "scored": 6,
+          "selected": 8,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "dialogue": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "entailment": {
+          "attempted": 5,
+          "correct": 4,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 5,
+          "selected": 5,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "factual_knowledge": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "language_meaning": {
+          "attempted": 3,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 3,
+          "selected": 3,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "logical_reasoning": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 1,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mathematics": {
+          "attempted": 4,
+          "correct": 3,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 4,
+          "selected": 4,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "medical_knowledge": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 1,
+          "format_errors": 1,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multilingual_reading": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "programming_and_queries": {
+          "attempted": 5,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 5,
+          "unscored": 5,
+          "unsupported": 0
+        },
+        "reading_and_extraction": {
+          "attempted": 7,
+          "correct": 5,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 7,
+          "selected": 7,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "science_and_causality": {
+          "attempted": 8,
+          "correct": 4,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 8,
+          "selected": 8,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "summarization": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        }
+      },
+      "by_source": {
+        "anli": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "apps": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "aqua_rat": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "arc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "boolq": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cb": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "code_contests": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "commonsenseqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "copa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cosmos_qa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "dream": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "drop": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "go_emotions": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "gsm8k": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "hellaswag": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "logiqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 1,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "math": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mbpp": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "medqa": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 1,
+          "format_errors": 1,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mrpc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multinli": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multirc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "openbookqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "piqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "qasc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "qqp": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quarel": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quartz": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quoref": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "race": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "ropes": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "samsum": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "sciq": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "scitail": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "snli": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "social_i_qa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "spider": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "squad": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tabmwp": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "triviaqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tydiqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wic": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wikisql": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "winogrande": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wiqa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wsc": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        }
+      },
+      "correct": 23,
+      "cutoffs": 3,
+      "generated_native_tokens": 14967,
+      "grades": {
+        "correct": 23,
+        "format_error": 2,
+        "incorrect": 18,
+        "unscored_external_grader_required": 9
+      },
+      "journal_sha256": "ba5341e1b129ae7d784a72fc5930cb9e0325fa3f860de1ffd12a5efa46c4745c",
+      "median_task_seconds": 18.365,
+      "model_tag": "qwen3.8:27b",
+      "monitor_status": "completed",
+      "monitoring": "light",
+      "plan_sha256": "c836aeb2d3fbf3abf98421200bfa6214067ec37e59b321d03fd96579a7e65196",
+      "powerwatch": {
+        "count": 96,
+        "cpu_busy_mean_percent": 23.6,
+        "gaps_above_45s": 0,
+        "gpu_mean_percent": 78.3,
+        "power_sources": {
+          "AC Power": 96
+        },
+        "thermal_states": {
+          "normal": 96
+        }
+      },
+      "resident_context": 16384,
+      "resident_digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "scored": 43,
+      "start": "2026-12-28T22:28:41.004923+01:00",
+      "status": "completed",
+      "stop_reasons": {
+        "eos": 49,
+        "output_limit": 3
+      },
+      "terminal_heartbeat": "2026-12-28T22:52:42.333343+01:00",
+      "verified_responses": 52,
+      "wall_seconds": 1441.328
+    },
+    "qwen4": {
+      "available_memory_at_start_GiB": 35.35,
+      "budget_seconds": 2097,
+      "by_family": {
+        "commonsense_and_social": {
+          "attempted": 8,
+          "correct": 4,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 6,
+          "selected": 8,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "dialogue": {
+          "attempted": 2,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "entailment": {
+          "attempted": 5,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 5,
+          "selected": 5,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "factual_knowledge": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "language_meaning": {
+          "attempted": 3,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 3,
+          "selected": 3,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "logical_reasoning": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mathematics": {
+          "attempted": 4,
+          "correct": 4,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 4,
+          "selected": 4,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "medical_knowledge": {
+          "attempted": 2,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multilingual_reading": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "programming_and_queries": {
+          "attempted": 5,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 5,
+          "unscored": 5,
+          "unsupported": 0
+        },
+        "reading_and_extraction": {
+          "attempted": 7,
+          "correct": 5,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 7,
+          "selected": 7,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "science_and_causality": {
+          "attempted": 8,
+          "correct": 4,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 8,
+          "selected": 8,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "summarization": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        }
+      },
+      "by_source": {
+        "anli": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "apps": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "aqua_rat": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "arc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "boolq": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cb": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "code_contests": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "commonsenseqa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "copa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cosmos_qa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "dream": {
+          "attempted": 2,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "drop": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "go_emotions": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "gsm8k": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "hellaswag": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "logiqa": {
+          "attempted": 2,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "math": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mbpp": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "medqa": {
+          "attempted": 2,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mrpc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multinli": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multirc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "openbookqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "piqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "qasc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "qqp": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quarel": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quartz": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quoref": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "race": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "ropes": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "samsum": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "sciq": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "scitail": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "snli": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "social_i_qa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "spider": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "squad": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tabmwp": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "triviaqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tydiqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wic": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wikisql": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "winogrande": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wiqa": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wsc": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        }
+      },
+      "correct": 25,
+      "cutoffs": 0,
+      "generated_native_tokens": 8768,
+      "grades": {
+        "correct": 25,
+        "incorrect": 18,
+        "unscored_external_grader_required": 9
+      },
+      "journal_sha256": "f87cca02b5562a40ad32c963a6d32621f98ccf571ef3ac1f4deb3495ddb02849",
+      "median_task_seconds": 4.447,
+      "model_tag": "qwen4:35b-a3b-q4_K_M",
+      "monitor_status": "completed",
+      "monitoring": "light",
+      "plan_sha256": "63f1368f2ad300195d6fd1d0285ce15811ada45b138d0d20efc5b491612844a8",
+      "powerwatch": {
+        "count": 22,
+        "cpu_busy_mean_percent": 28.7,
+        "gaps_above_45s": 0,
+        "gpu_mean_percent": 85.9,
+        "power_sources": {
+          "AC Power": 22
+        },
+        "thermal_states": {
+          "normal": 22
+        }
+      },
+      "resident_context": 16384,
+      "resident_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "scored": 43,
+      "start": "2026-12-28T22:52:42.913440+01:00",
+      "status": "completed",
+      "stop_reasons": {
+        "eos": 52
+      },
+      "terminal_heartbeat": "2026-12-28T22:58:12.616745+01:00",
+      "verified_responses": 52,
+      "wall_seconds": 329.703
+    },
+    "slm97m": {
+      "available_memory_at_start_GiB": 37.29,
+      "budget_seconds": 300,
+      "by_family": {
+        "commonsense_and_social": {
+          "attempted": 8,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 6,
+          "selected": 8,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "dialogue": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "entailment": {
+          "attempted": 5,
+          "correct": 3,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 5,
+          "selected": 5,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "factual_knowledge": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "language_meaning": {
+          "attempted": 3,
+          "correct": 2,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 3,
+          "selected": 3,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "logical_reasoning": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mathematics": {
+          "attempted": 4,
+          "correct": 0,
+          "cutoffs": 2,
+          "format_errors": 1,
+          "scored": 4,
+          "selected": 4,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "medical_knowledge": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multilingual_reading": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "programming_and_queries": {
+          "attempted": 5,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 5,
+          "unscored": 5,
+          "unsupported": 0
+        },
+        "reading_and_extraction": {
+          "attempted": 7,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 7,
+          "selected": 7,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "science_and_causality": {
+          "attempted": 8,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 8,
+          "selected": 8,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "summarization": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        }
+      },
+      "by_source": {
+        "anli": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "apps": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "aqua_rat": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 1,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "arc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "boolq": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cb": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "code_contests": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "commonsenseqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "copa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "cosmos_qa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "dream": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "drop": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "go_emotions": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "gsm8k": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 1,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "hellaswag": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "logiqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "math": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mbpp": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "medqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "mrpc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multinli": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "multirc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "openbookqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "piqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "qasc": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "qqp": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quarel": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quartz": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "quoref": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "race": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "ropes": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "samsum": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 2,
+          "unscored": 2,
+          "unsupported": 0
+        },
+        "sciq": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "scitail": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "snli": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "social_i_qa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "spider": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "squad": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tabmwp": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "triviaqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "tydiqa": {
+          "attempted": 2,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 2,
+          "selected": 2,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wic": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wikisql": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 0,
+          "selected": 1,
+          "unscored": 1,
+          "unsupported": 0
+        },
+        "winogrande": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wiqa": {
+          "attempted": 1,
+          "correct": 0,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        },
+        "wsc": {
+          "attempted": 1,
+          "correct": 1,
+          "cutoffs": 0,
+          "format_errors": 0,
+          "scored": 1,
+          "selected": 1,
+          "unscored": 0,
+          "unsupported": 0
+        }
+      },
+      "correct": 6,
+      "cutoffs": 3,
+      "generated_native_tokens": 2863,
+      "grades": {
+        "correct": 6,
+        "format_error": 1,
+        "incorrect": 36,
+        "unscored_external_grader_required": 9
+      },
+      "journal_sha256": "73a3e5291a4f427dcf5019c66d67912660fbecee4f63b27c0697cb3d0a170c02",
+      "median_task_seconds": 0.053,
+      "monitor_status": "completed",
+      "monitoring": "light",
+      "plan_sha256": "2a9c8da639ab610c331e7f71c95bd45bf7547289e082b4f23ec72f2b2d883af6",
+      "powerwatch": {
+        "count": 1,
+        "cpu_busy_mean_percent": 45.8,
+        "gaps_above_45s": 0,
+        "gpu_mean_percent": 78.0,
+        "power_sources": {
+          "AC Power": 1
+        },
+        "thermal_states": {
+          "normal": 1
+        }
+      },
+      "scored": 43,
+      "start": "2026-12-28T22:28:25.111997+01:00",
+      "status": "completed",
+      "stop_reasons": {
+        "context_limit": 3,
+        "eos": 49
+      },
+      "terminal_heartbeat": "2026-12-28T22:28:40.266420+01:00",
+      "verified_responses": 52,
+      "wall_seconds": 15.154
+    }
+  },
+  "powerwatch": {
+    "count": 119,
+    "cpu_busy_mean_percent": 24.7,
+    "gaps_above_45s": 0,
+    "gpu_mean_percent": 79.7,
+    "power_sources": {
+      "AC Power": 119
+    },
+    "thermal_states": {
+      "normal": 119
+    }
+  },
+  "selected": 52,
+  "sources": 46,
+  "started": "2026-12-28T22:28:24.931194+01:00",
+  "suite_sha256": "b3f3f2571b03839a819924a78ba489f789bc8f1ed0ca6226f53e0e9e8866e4c9",
+  "through_last_terminal_seconds": 1787.686
+}

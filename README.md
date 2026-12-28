@@ -36,8 +36,10 @@ No campaign, Ollama server or download of research data is required.
 | Check a plan, stop a run or verify saved results | [Operations guide](OPERATIONS.md) |
 | Reproduce the local validation steps | [Development](DEVELOPMENT.md) |
 
-The [development pilot](plans/reference-pilot-2026-12-28/README.md) uses
-**Qwen 3.8 and Qwen 4** as local references against the existing SLM.
+The [development pilot report](reports/reference-pilot-2026-12-28/REPORT.md)
+compares the existing SLM with **Qwen 3.8 and Qwen 4** on the same 52 tasks
+across all 13 families. The internal grader scored 43 tasks per model.
+
 Qwen 3.6 stays in the historical record. The Ollama executable has changed
 since September, so exact historical verification still flags that binary.
 Use fresh plans with matching metadata. Preparation grants no start, retry,
