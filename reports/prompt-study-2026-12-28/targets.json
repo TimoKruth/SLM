@@ -1,0 +1,37 @@
+{
+  "by_source": {
+    "aqua_rat": {
+      "eligible": 63233,
+      "original_over_256": 1284,
+      "over_64": 0,
+      "over_context": 0,
+      "records": 92558,
+      "unresolved": 29325
+    },
+    "gsm8k": {
+      "eligible": 7016,
+      "original_over_256": 31,
+      "over_64": 0,
+      "over_context": 0,
+      "records": 7092,
+      "unresolved": 76
+    },
+    "math": {
+      "eligible": 5317,
+      "original_over_256": 1826,
+      "over_64": 0,
+      "over_context": 0,
+      "records": 6969,
+      "unresolved": 1652
+    },
+    "tabmwp": {
+      "eligible": 20655,
+      "original_over_256": 0,
+      "over_64": 0,
+      "over_context": 0,
+      "records": 20655,
+      "unresolved": 0
+    }
+  },
+  "training_plan_sha256": "6b963b91190e9c7b691b60304d5994b46d5465f27c2c4e00c49ab1e4139c8740"
+}

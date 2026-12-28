@@ -40,6 +40,10 @@ The [development pilot report](reports/reference-pilot-2026-12-28/REPORT.md)
 compares the existing SLM with **Qwen 3.8 and Qwen 4** on the same 52 tasks
 across all 13 families. The internal grader scored 43 tasks per model.
 
+The [controlled prompt study](reports/prompt-study-2026-12-28/PROTOCOL.md)
+defines a common answer policy. The [training design](reports/prompt-study-2026-12-28/TRAINING_DESIGN.md)
+uses a training-only audit to propose short-answer and stopping experiments.
+
 Qwen 3.6 stays in the historical record. The Ollama executable has changed
 since September, so exact historical verification still flags that binary.
 Use fresh plans with matching metadata. Preparation grants no start, retry,

@@ -133,3 +133,17 @@ def test_journal_digest(tmp_path):
     file.write_bytes(payload + b'\n')
     with pytest.raises(ValueError):
         journal(tmp_path, evidence)
+
+
+def test_training_target_filter_is_conservative():
+    from tools.inspect_math_targets import target
+
+    assert target(task('math', key=r'proof \boxed{9}')) == '9'
+    assert target(task('math', key=r'\boxed{1} or \boxed{2}')) is None
+    assert target(task('math', key=r'\boxed{\frac{1}{3}}')) is None
+    assert target(task('gsm8k', key='#### 3.25')) == '3.25'
+    assert target(task('gsm8k', key='#### 3 km')) is None
+    assert target(task('aqua_rat', 'Choose\nA)Blue\nB)Red', 'Answer: B)Red')) == 'Red'
+    assert target(task('aqua_rat', 'Choose\nA)Blue\nB)Red', 'Answer: B)Blue')) is None
+    assert target(task('tabmwp', key='4 kg')) == '4 kg'
+    assert target(task('tabmwp', key='4\n5')) is None
