@@ -1,0 +1,201 @@
+{
+  "checkpoint_sha256": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+  "checks": {
+    "both_below_256": 40,
+    "both_qwen_correct_among_instruction_overlap": 5,
+    "both_qwen_correct_among_other_miss": 10,
+    "both_qwen_correct_among_repetitive_cutoff": 1,
+    "correct_after_literal_prefix_removal": 1,
+    "explicit_final_line": 0,
+    "external_same_text": 8,
+    "external_total": 9,
+    "flips_below_256": 14,
+    "original_changed_by_pilot_grader": 0,
+    "original_correct_among_instruction_overlap": 0,
+    "original_correct_among_other_miss": 11,
+    "original_correct_among_repetitive_cutoff": 0,
+    "pilot_changed_by_original_grader": 0,
+    "same_text": 5
+  },
+  "development_journal_sha256": "d73aecaeca013d0534186bbb65328a6075d1453095db1c54572d8813489b0618",
+  "matched": {
+    "both_correct": 3,
+    "both_missed": 26,
+    "original_only": 11,
+    "pilot_only": 3
+  },
+  "original_development_by_family": {
+    "commonsense_and_social": {
+      "correct": 51,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 173
+    },
+    "dialogue": {
+      "correct": 8,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 32
+    },
+    "entailment": {
+      "correct": 83,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 138
+    },
+    "factual_knowledge": {
+      "correct": 0,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 32
+    },
+    "language_meaning": {
+      "correct": 63,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 96
+    },
+    "logical_reasoning": {
+      "correct": 1,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 32
+    },
+    "mathematics": {
+      "correct": 6,
+      "cutoffs": 57,
+      "repetitive_cutoffs": 57,
+      "scored": 128
+    },
+    "medical_knowledge": {
+      "correct": 8,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 32
+    },
+    "multilingual_reading": {
+      "correct": 5,
+      "cutoffs": 1,
+      "repetitive_cutoffs": 1,
+      "scored": 32
+    },
+    "reading_and_extraction": {
+      "correct": 47,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 168
+    },
+    "science_and_causality": {
+      "correct": 43,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 201
+    }
+  },
+  "original_math_by_source": {
+    "aqua_rat": {
+      "correct": 3,
+      "cutoffs": 20,
+      "repetitive_cutoffs": 20,
+      "scored": 32
+    },
+    "gsm8k": {
+      "correct": 0,
+      "cutoffs": 8,
+      "repetitive_cutoffs": 8,
+      "scored": 32
+    },
+    "math": {
+      "correct": 0,
+      "cutoffs": 29,
+      "repetitive_cutoffs": 29,
+      "scored": 32
+    },
+    "tabmwp": {
+      "correct": 3,
+      "cutoffs": 0,
+      "repetitive_cutoffs": 0,
+      "scored": 32
+    }
+  },
+  "pilot_misses_by_source": {
+    "instruction_overlap": {
+      "dream": 1,
+      "logiqa": 1,
+      "medqa": 1,
+      "quoref": 1,
+      "race": 1,
+      "sciq": 1,
+      "social_i_qa": 1,
+      "tabmwp": 1
+    },
+    "other_miss": {
+      "anli": 1,
+      "arc": 1,
+      "boolq": 1,
+      "commonsenseqa": 1,
+      "copa": 1,
+      "cosmos_qa": 1,
+      "dream": 1,
+      "drop": 1,
+      "go_emotions": 1,
+      "logiqa": 1,
+      "math": 1,
+      "medqa": 1,
+      "mrpc": 1,
+      "multirc": 1,
+      "openbookqa": 1,
+      "qasc": 1,
+      "quarel": 1,
+      "quartz": 1,
+      "ropes": 1,
+      "scitail": 1,
+      "squad": 1,
+      "triviaqa": 2,
+      "tydiqa": 2,
+      "winogrande": 1,
+      "wiqa": 1
+    },
+    "repetitive_cutoff": {
+      "aqua_rat": 1,
+      "gsm8k": 1
+    }
+  },
+  "pilot_sha256": "b3f3f2571b03839a819924a78ba489f789bc8f1ed0ca6226f53e0e9e8866e4c9",
+  "review_candidates_by_source": {
+    "qwen38": {
+      "equal_decimal": {
+        "gsm8k": 1
+      },
+      "letter_and_text": {
+        "dream": 1,
+        "qasc": 1
+      },
+      "letter_only": {
+        "arc": 1,
+        "commonsenseqa": 1,
+        "openbookqa": 1,
+        "quartz": 1,
+        "race": 1
+      },
+      "listed_alias": {
+        "triviaqa": 1
+      }
+    },
+    "qwen4": {
+      "letter_and_text": {
+        "qasc": 1
+      },
+      "letter_only": {
+        "arc": 1,
+        "openbookqa": 1,
+        "quartz": 1,
+        "race": 1
+      },
+      "listed_alias": {
+        "triviaqa": 1
+      }
+    },
+    "slm97m": {}
+  }
+}

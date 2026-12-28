@@ -1,5 +1,8 @@
 # Matched development pilot · 28 December 2026
 
+The [follow-up error analysis](DIAGNOSIS.md) examines prompt sensitivity,
+repetition and grading limitations using the saved responses.
+
 All three models answered the same 52 tasks in the same order. **Qwen 4**
 finished in 5 minutes 30 seconds with no cutoffs. It answered two more
 scored questions correctly than Qwen 3.8, which took 24 minutes 1 second.
