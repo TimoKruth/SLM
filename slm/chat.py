@@ -1,11 +1,12 @@
 """Local, read-only terminal chat with this project's MLX checkpoints."""
+
 import argparse
-from contextlib import nullcontext
 import json
 import math
-from pathlib import Path
 import sys
 import time
+from contextlib import nullcontext
+from pathlib import Path
 
 from .artifacts import SPECIAL_TOKENS, load_tokenizer, resolve_model, validate_weights
 
@@ -26,15 +27,21 @@ def prepare_prompt(tokenizer, prompt, history, context, maximum):
     if not 1 <= maximum < context:
         raise ValueError(f'--max-tokens must be between 1 and {context - 1}')
     current = f'<bos><question>\n{prompt}\n<answer>\n'
-    encode = lambda text: tokenizer.encode(text).ids
+
+    def encode(text):
+        return tokenizer.encode(text).ids
+
     ids = encode(current)
     if len(ids) + maximum > context:
-        raise ValueError(f'Message uses {len(ids)} tokens; at most {context - maximum} fit '
-                         f'with {maximum} answer tokens reserved. Shorten it or reduce --max-tokens.')
+        raise ValueError(
+            f'Message uses {len(ids)} tokens; at most {context - maximum} fit '
+            f'with {maximum} answer tokens reserved. Shorten it or reduce --max-tokens.'
+        )
     kept = list(history)
     while kept:
-        prefix = ''.join(f'<bos><question>\n{question}\n<answer>\n{answer}<eos>\n'
-                         for question, answer in kept)
+        prefix = ''.join(
+            f'<bos><question>\n{question}\n<answer>\n{answer}<eos>\n' for question, answer in kept
+        )
         candidate = encode(prefix + current)
         if len(candidate) + maximum <= context:
             ids = candidate
@@ -51,6 +58,7 @@ def generate(model, tokenizer, ids, maximum, max_seconds):
     queued after a stop token or deadline is discarded.
     """
     import mlx.core as mx
+
     from .inference import cached_forward
 
     if maximum < 1 or not ids or len(ids) + maximum > model.config.context:
@@ -84,14 +92,20 @@ def generate(model, tokenizer, ids, maximum, max_seconds):
         output.append(token)
     text = tokenizer.decode(output)
     seconds = time.monotonic() - started
-    return dict(text=text, prompt_tokens=len(ids), generated_tokens=len(output),
-                stop_reason=reason, seconds=seconds,
-                tokens_per_second=len(output) / seconds if seconds > 0 else None)
+    return dict(
+        text=text,
+        prompt_tokens=len(ids),
+        generated_tokens=len(output),
+        stop_reason=reason,
+        seconds=seconds,
+        tokens_per_second=len(output) / seconds if seconds > 0 else None,
+    )
 
 
 class Chat:
     def __init__(self, files, maximum=128, max_seconds=60, remember=True):
         import mlx.core as mx
+
         from .model import LanguageModel, ModelConfig
 
         if not math.isfinite(max_seconds) or max_seconds <= 0:
@@ -99,7 +113,7 @@ class Chat:
         validate_weights(files)
         self.tokenizer = load_tokenizer(files)
         if not 1 <= maximum < files.config['context']:
-            raise ValueError(f"--max-tokens must be between 1 and {files.config['context'] - 1}")
+            raise ValueError(f'--max-tokens must be between 1 and {files.config["context"] - 1}')
         self.model = LanguageModel(ModelConfig(**files.config))
         self.model.load_weights(str(files.weights), strict=True)
         self.model.eval()
@@ -108,8 +122,9 @@ class Chat:
         self.history = []
 
     def reply(self, prompt):
-        ids, kept, dropped = prepare_prompt(self.tokenizer, prompt, self.history,
-                                            self.model.config.context, self.maximum)
+        ids, kept, dropped = prepare_prompt(
+            self.tokenizer, prompt, self.history, self.model.config.context, self.maximum
+        )
         result = generate(self.model, self.tokenizer, ids, self.maximum, self.max_seconds)
         # No partial turn is stored if generation raises or the user interrupts it.
         self.history = kept + [(prompt, result['text'])] if self.remember else []
@@ -122,8 +137,11 @@ HELP = '/quit exits; /reset clears history; /multiline reads until /end; /help s
 def print_speed(result):
     speed = result['tokens_per_second']
     rate = f'{speed:.1f} tokens/s' if speed is not None else 'speed unavailable'
-    print(f"[{result['generated_tokens']} output tokens in {result['seconds']:.2f}s; "
-          f"{rate} including prompt processing.]", file=sys.stderr)
+    print(
+        f'[{result["generated_tokens"]} output tokens in {result["seconds"]:.2f}s; '
+        f'{rate} including prompt processing.]',
+        file=sys.stderr,
+    )
 
 
 def interactive(chat):
@@ -153,9 +171,12 @@ def interactive(chat):
             print('\nSLM> ' + (result['text'] or '[empty response]'))
             print_speed(result)
             if result['dropped_turns']:
-                print(f"[Dropped {result['dropped_turns']} oldest turn(s) to fit context.]", file=sys.stderr)
+                print(f'[Dropped {result["dropped_turns"]} oldest turn(s) to fit context.]', file=sys.stderr)
             if result['stop_reason'] != 'special_token':
-                print(f"[Answer stopped at {result['stop_reason']}; {result['generated_tokens']} tokens.]", file=sys.stderr)
+                print(
+                    f'[Answer stopped at {result["stop_reason"]}; {result["generated_tokens"]} tokens.]',
+                    file=sys.stderr,
+                )
         except EOFError:
             return
         except KeyboardInterrupt:
@@ -166,13 +187,18 @@ def interactive(chat):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', type=Path, default=DEFAULT_MODEL,
-                        help='Campaign or model directory containing config.json and tokenizer.json')
+    parser.add_argument(
+        '--model',
+        type=Path,
+        default=DEFAULT_MODEL,
+        help='Campaign or model directory containing config.json and tokenizer.json',
+    )
     parser.add_argument('--checkpoint', default='latest', help='latest or a checkpoint-… directory name')
     parser.add_argument('--device', choices=('cpu', 'gpu'), default='cpu')
     parser.add_argument('--max-tokens', type=int, default=128)
-    parser.add_argument('--max-seconds', type=float, default=60,
-                        help='Per-answer time budget, checked between decoding steps')
+    parser.add_argument(
+        '--max-seconds', type=float, default=60, help='Per-answer time budget, checked between decoding steps'
+    )
     parser.add_argument('--no-history', action='store_true', help='Answer each message independently')
     parser.add_argument('--prompt', help='Answer once and exit; use - to read the entire prompt from stdin')
     parser.add_argument('--json', action='store_true', help='Emit one JSON result (requires --prompt)')
@@ -187,11 +213,16 @@ def main(argv=None):
             validate_text(prompt)
         files = resolve_model(args.model, args.checkpoint)
         from slm_perf.gpu_lease import GPULease
+
         with GPULease() if args.device == 'gpu' else nullcontext():
             import mlx.core as mx
+
             mx.set_default_device(mx.cpu if args.device == 'cpu' else mx.gpu)
             chat = Chat(files, args.max_tokens, args.max_seconds, not args.no_history)
-            print(f'Loaded {files.weights} ({args.device}, {chat.model.config.context} token context).', file=sys.stderr)
+            print(
+                f'Loaded {files.weights} ({args.device}, {chat.model.config.context} token context).',
+                file=sys.stderr,
+            )
             if prompt is not None:
                 result = chat.reply(prompt)
                 result['checkpoint'] = str(files.weights)
@@ -199,7 +230,10 @@ def main(argv=None):
                 if not args.json:
                     print_speed(result)
             else:
-                print('Benchmark-trained model; conversation quality is experimental. History stays in memory.', file=sys.stderr)
+                print(
+                    'Benchmark-trained model; conversation quality is experimental. History stays in memory.',
+                    file=sys.stderr,
+                )
                 interactive(chat)
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print(f'Chat error: {exc}', file=sys.stderr)

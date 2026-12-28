@@ -1,9 +1,10 @@
 """Read-only validation of local inference artifacts, without importing MLX."""
-from dataclasses import dataclass
+
 import json
 import math
-from pathlib import Path
 import re
+from dataclasses import dataclass
+from pathlib import Path
 
 SPECIAL_TOKENS = ('<bos>', '<eos>', '<pad>', '<question>', '<answer>')
 
@@ -17,8 +18,12 @@ class ModelFiles:
 
     @property
     def inputs(self):
-        return (self.directory / 'config.json', self.tokenizer,
-                self.weights.parent / 'model_config.json', self.weights)
+        return (
+            self.directory / 'config.json',
+            self.tokenizer,
+            self.weights.parent / 'model_config.json',
+            self.weights,
+        )
 
 
 def _file(path):
@@ -51,9 +56,11 @@ def resolve_model(directory, checkpoint='latest'):
     tokenizer = _file(directory / 'tokenizer.json')
     if _object(folder / 'model_config.json') != config:
         raise ValueError('Checkpoint architecture does not match model/config.json')
-    if (set(config) != {'dim', 'layers', 'heads', 'hidden', 'context', 'vocab_size'}
-            or any(type(v) is not int or v <= 0 for v in config.values())
-            or config['dim'] % (2 * config['heads'])):
+    if (
+        set(config) != {'dim', 'layers', 'heads', 'hidden', 'context', 'vocab_size'}
+        or any(type(v) is not int or v <= 0 for v in config.values())
+        or config['dim'] % (2 * config['heads'])
+    ):
         raise ValueError('Invalid decoder architecture or rotary head dimensions')
     return ModelFiles(directory, weights, config, tokenizer)
 
@@ -74,8 +81,15 @@ def validate_weights(files):
     d, h = c['dim'], c['hidden']
     expected = {'embedding.weight': [c['vocab_size'], d], 'norm.weight': [d]}
     for i in range(c['layers']):
-        for name, shape in {'norm1': [d], 'norm2': [d], 'attn.qkv': [3*d, d],
-                            'attn.out': [d, d], 'up': [h, d], 'gate': [h, d], 'down': [d, h]}.items():
+        for name, shape in {
+            'norm1': [d],
+            'norm2': [d],
+            'attn.qkv': [3 * d, d],
+            'attn.out': [d, d],
+            'up': [h, d],
+            'gate': [h, d],
+            'down': [d, h],
+        }.items():
             expected[f'blocks.{i}.{name}.weight'] = shape
     ranges = []
     for key, shape in expected.items():
@@ -84,9 +98,13 @@ def validate_weights(files):
             raise ValueError(f'Checkpoint tensor missing or wrong shape: {key}')
         offsets = item.get('data_offsets')
         width = {'F32': 4, 'F16': 2, 'BF16': 2}.get(str(item.get('dtype')))
-        if (not width or not isinstance(offsets, list) or len(offsets) != 2
-                or any(type(x) is not int for x in offsets)
-                or offsets[1] - offsets[0] != width * math.prod(shape)):
+        if (
+            not width
+            or not isinstance(offsets, list)
+            or len(offsets) != 2
+            or any(type(x) is not int for x in offsets)
+            or offsets[1] - offsets[0] != width * math.prod(shape)
+        ):
             raise ValueError(f'Invalid tensor type or byte range: {key}')
         ranges.append(offsets)
     cursor = 0
@@ -101,6 +119,7 @@ def validate_weights(files):
 
 def load_tokenizer(files):
     from tokenizers import Tokenizer
+
     try:
         tokenizer = Tokenizer.from_file(str(files.tokenizer))
     except Exception as exc:

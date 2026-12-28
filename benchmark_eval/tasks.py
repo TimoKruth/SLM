@@ -1,4 +1,5 @@
 """Explicit answer contracts. References are never used to build prompts/extract answers."""
+
 import ast
 import json
 import re
@@ -23,10 +24,25 @@ def load_tasks(path):
             if not all(key in row for key in ('source', 'prompt', 'answer')):
                 raise ValueError('Legacy task requires source, prompt and answer')
             kind = 'legacy_proxy'
-            if row['source'] in {'apps', 'code_contests', 'mbpp', 'spider', 'wikisql', 'samsum', 'hellaswag', 'piqa'}:
+            if row['source'] in {
+                'apps',
+                'code_contests',
+                'mbpp',
+                'spider',
+                'wikisql',
+                'samsum',
+                'hellaswag',
+                'piqa',
+            }:
                 kind = 'external'
-            task = dict(id=str(row['original_id']), source=row['source'], prompt=row['prompt'],
-                        kind=kind, reference=row['answer'], legacy=row)
+            task = dict(
+                id=str(row['original_id']),
+                source=row['source'],
+                prompt=row['prompt'],
+                kind=kind,
+                reference=row['answer'],
+                legacy=row,
+            )
             for key in ('system', 'requires_tools', 'requires_images'):
                 if key in row:
                     task[key] = row[key]
@@ -52,9 +68,13 @@ def validate_task(task):
         raise ValueError('This runner is text-only; use the official tool/image harness')
     if task['kind'] == 'choice':
         choices = task.get('choices')
-        if not isinstance(choices, list) or not 2 <= len(choices) <= 26 or not all(isinstance(x, str) and x.strip() for x in choices):
+        if (
+            not isinstance(choices, list)
+            or not 2 <= len(choices) <= 26
+            or not all(isinstance(x, str) and x.strip() for x in choices)
+        ):
             raise ValueError('Choice tasks require 2–26 text choices')
-        if task.get('reference') not in [chr(65+i) for i in range(len(choices))]:
+        if task.get('reference') not in [chr(65 + i) for i in range(len(choices))]:
             raise ValueError('Choice reference must be a valid letter')
     elif task['kind'] != 'external' and not isinstance(task.get('reference'), str):
         raise ValueError('Scored task requires a string reference')
@@ -62,8 +82,10 @@ def validate_task(task):
         raise ValueError('Invalid numeric reference')
     if task['kind'] == 'legacy_proxy':
         row = task.get('legacy')
-        if not isinstance(row, dict) or any(row.get(k) != task[v] for k, v in
-                [('source', 'source'), ('prompt', 'prompt'), ('answer', 'reference')]):
+        if not isinstance(row, dict) or any(
+            row.get(k) != task[v]
+            for k, v in [('source', 'source'), ('prompt', 'prompt'), ('answer', 'reference')]
+        ):
             raise ValueError('Legacy grader record must match the task source, prompt and reference')
 
 
@@ -73,7 +95,7 @@ def prompt_for(task):
     if task['kind'] == 'external':
         return prompt  # Official instruction/code/agent graders have their own contracts.
     if task['kind'] == 'choice':
-        prompt += '\n\n' + '\n'.join(f'{chr(65+i)}. {v}' for i,v in enumerate(task['choices']))
+        prompt += '\n\n' + '\n'.join(f'{chr(65 + i)}. {v}' for i, v in enumerate(task['choices']))
         contract = 'the single option letter'
     elif task['kind'] == 'number':
         contract = 'the numeric result, without units'
@@ -92,14 +114,16 @@ def prompt_for(task):
             contract = 'the emotion labels separated by commas'
     else:
         contract = 'the short answer only'
-    return prompt + f'\n\nYou may explain your reasoning. End with exactly one line in this format:\n{MARKER} <{contract}>\nDo not put Markdown formatting around that final line.'
+    return (
+        prompt
+        + f'\n\nYou may explain your reasoning. End with exactly one line in this format:\n{MARKER} <{contract}>\nDo not put Markdown formatting around that final line.'
+    )
 
 
 def input_text(task):
     """Flatten system instructions for the SLM; Qwen receives native message roles."""
     prompt = prompt_for(task)
-    return ('System instructions:\n'+task['system']+'\n\n'+prompt) if task.get('system') else prompt
-
+    return ('System instructions:\n' + task['system'] + '\n\n' + prompt) if task.get('system') else prompt
 
 
 def extract(text):
@@ -107,7 +131,7 @@ def extract(text):
     text = text.strip()
     found = list(re.finditer(r'^[ \t]*Final answer:[ \t]*(.*?)[ \t]*$', text, re.M | re.I))
     if found:
-        if len(found) != 1 or not found[0].group(1).strip() or text[found[0].end():].strip():
+        if len(found) != 1 or not found[0].group(1).strip() or text[found[0].end() :].strip():
             return None
         return found[0].group(1).strip()
     # Bare single-line responses accepted; prose won't match by substring.
@@ -131,10 +155,10 @@ def number(text):
 
 
 def legacy_scorer():
-    path = Path(__file__).resolve().parents[1]/'slm/broad_eval.py'
+    path = Path(__file__).resolve().parents[1] / 'slm/broad_eval.py'
     tree = ast.parse(path.read_text())
     tree.body = [n for n in tree.body if not (isinstance(n, ast.ImportFrom) and n.module == 'train')]
-    scope = {'__name__':'slm.contract_scoring', '__package__':'slm'}
+    scope = {'__name__': 'slm.contract_scoring', '__package__': 'slm'}
     exec(compile(tree, str(path), 'exec'), scope)
     return scope['score_general']
 
@@ -146,7 +170,7 @@ def grade(task, text, legacy=None):
     if value is None:
         return dict(status='format_error', correct=False)
     if task['kind'] == 'choice':
-        if value not in [chr(65+i) for i in range(len(task['choices']))]:
+        if value not in [chr(65 + i) for i in range(len(task['choices']))]:
             return dict(status='format_error', correct=False)
         correct = value == task['reference']
     elif task['kind'] == 'number':
@@ -158,11 +182,11 @@ def grade(task, text, legacy=None):
         if legacy is None:
             legacy = legacy_scorer()
         if task['source'] == 'gsm8k':
-            value = '#### '+value
+            value = '#### ' + value
         elif task['source'] == 'math':
-            value = '\\boxed{'+value+'}'
+            value = '\\boxed{' + value + '}'
         elif task['source'] in {'aqua_rat', 'qasc'}:
-            value = 'Answer: '+value
+            value = 'Answer: ' + value
         metric = legacy(task['legacy'], value)
         if not metric.get('reference_parseable', True):
             return dict(status='unscored_invalid_reference', correct=None)

@@ -1,7 +1,8 @@
 """CPU-only validation of model, context, output and wall-clock budgets."""
-from dataclasses import dataclass, asdict
+
 import json
 import math
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
@@ -26,7 +27,11 @@ class Settings:
                 raise ValueError(f'{name} must be a positive integer')
         if self.min_output_tokens > self.max_output_tokens:
             raise ValueError('Minimum output exceeds requested maximum')
-        if type(self.temperature) not in (int, float) or not math.isfinite(self.temperature) or not 0 <= self.temperature <= 2:
+        if (
+            type(self.temperature) not in (int, float)
+            or not math.isfinite(self.temperature)
+            or not 0 <= self.temperature <= 2
+        ):
             raise ValueError('Invalid temperature')
         if type(self.thinking) is not bool or type(self.seed) is not int:
             raise ValueError('Thinking must be boolean; seed must be integer')
@@ -52,8 +57,11 @@ class Settings:
         supported = effective >= self.min_output_tokens
         if self.context_policy == 'require_full_output':
             supported = supported and effective == self.max_output_tokens
-        return dict(prompt_tokens=prompt_tokens, context_tokens=self.context_tokens,
-                    requested_output_tokens=self.max_output_tokens,
-                    effective_output_tokens=effective,
-                    output_reduced_by_context=effective < self.max_output_tokens,
-                    supported=supported)
+        return dict(
+            prompt_tokens=prompt_tokens,
+            context_tokens=self.context_tokens,
+            requested_output_tokens=self.max_output_tokens,
+            effective_output_tokens=effective,
+            output_reduced_by_context=effective < self.max_output_tokens,
+            supported=supported,
+        )

@@ -1,38 +1,39 @@
 """CPU regressions for cancellation, persistence and failure reporting."""
-from contextlib import nullcontext
+
 import json
-from pathlib import Path
 import signal
 import subprocess
 import sys
 import threading
 import time
+from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from benchmark_eval import runner
+from benchmark_eval import results, runner
 from benchmark_eval.backends import OwnedBackend
 from benchmark_eval.prepare import sha
-from benchmark_eval.settings import Settings
 
 
 @pytest.fixture
-def run_environment(tmp_path, monkeypatch):
-    suite = tmp_path / 'suite.json'
-    suite.write_text(json.dumps([dict(id='1', source='toy', kind='text', prompt='Say yes', reference='yes')]))
-    run = tmp_path / 'run'
-    run.mkdir()
-    plan = dict(settings=Settings(backend='slm', context_tokens=1024, task_seconds=1).to_dict(),
-                suite=str(suite), inputs={str(suite): sha(suite)}, tasks=1, source_counts={'toy': 1})
-    (run / 'plan.json').write_text(json.dumps(plan))
+def run_environment(make_plan, monkeypatch):
+    run, digest = make_plan([dict(id='1', source='toy', kind='text', prompt='Say yes', reference='yes')])
     events = []
 
     class Backend:
-        def __init__(self, *_): pass
-        def start(self): events.append('start')
-        def generate(self, _): return dict(text='yes', stop_reason='eos')
-        def close(self): events.append('close')
+        def __init__(self, *_):
+            pass
+
+        def start(self):
+            events.append('start')
+
+        def generate(self, _):
+            return dict(text='yes', stop_reason='eos')
+
+        def close(self):
+            events.append('close')
 
     caffeine = object()
     monkeypatch.setattr(runner, 'SLM', Backend)
@@ -41,19 +42,23 @@ def run_environment(tmp_path, monkeypatch):
     monkeypatch.setattr(runner.psutil, 'virtual_memory', lambda: SimpleNamespace(available=64 * 1024**3))
     monkeypatch.setattr(runner.subprocess, 'Popen', lambda *a, **kw: caffeine)
     monkeypatch.setattr(runner.subprocess, 'check_output', lambda *a, **kw: 'AC Power')
-    monkeypatch.setattr(runner, 'stop_process', lambda process: events.append('caffeine_closed') if process is caffeine else None)
-    return run, sha(run / 'plan.json'), Backend, events
+    monkeypatch.setattr(
+        runner,
+        'stop_process',
+        lambda process: events.append('caffeine_closed') if process is caffeine else None,
+    )
+    return run, digest, Backend, events
 
 
 def test_finished_generation_disarms_task_deadline_during_grading(run_environment, monkeypatch):
     run, digest, _, events = run_environment
-    original = runner.grade
+    original = results.grade
 
     def slow_grade(*args):
         time.sleep(1.1)  # Longer than generation's one-second cap.
         return original(*args)
 
-    monkeypatch.setattr(runner, 'grade', slow_grade)
+    monkeypatch.setattr(results, 'grade', slow_grade)
     runner.execute(run, digest, 20)
     assert json.loads((run / 'status.json').read_text())['status'] == 'completed'
     assert 'caffeine_closed' in events
@@ -63,8 +68,12 @@ def test_cleanup_failure_preserves_original_error_and_other_cleanup(run_environm
     run, digest, backend, events = run_environment
     signals = {sig: signal.getsignal(sig) for sig in (signal.SIGTERM, signal.SIGINT)}
 
-    def broken_generate(*_): raise ValueError('generation failed')
-    def broken_close(*_): raise RuntimeError('cleanup failed')
+    def broken_generate(*_):
+        raise ValueError('generation failed')
+
+    def broken_close(*_):
+        raise RuntimeError('cleanup failed')
+
     monkeypatch.setattr(backend, 'generate', broken_generate)
     monkeypatch.setattr(backend, 'close', broken_close)
     with pytest.raises(ValueError, match='generation failed'):
@@ -79,7 +88,10 @@ def test_cleanup_failure_preserves_original_error_and_other_cleanup(run_environm
 
 def test_reporting_failure_still_saves_terminal_state(run_environment, monkeypatch):
     run, digest, _, events = run_environment
-    def broken_report(*_): raise OSError('report disk failure')
+
+    def broken_report(*_):
+        raise OSError('report disk failure')
+
     monkeypatch.setattr(runner, 'report', broken_report)
     with pytest.raises(OSError, match='report disk failure'):
         runner.execute(run, digest, 20)
@@ -94,11 +106,16 @@ def test_partial_results_survive_second_task_failure(run_environment, monkeypatc
     tasks = json.loads(suite.read_text())
     tasks.append(dict(tasks[0], id='2', source='unreached'))
     suite.write_text(json.dumps(tasks))
-    plan.update(tasks=2, source_counts={'toy': 1, 'unreached': 1}, inputs={str(suite): sha(suite)})
+    from benchmark_eval.prepare import build_plan
+
+    plan, _ = build_plan(plan['profile'], suite, model_dir=plan['model_dir'], checkpoint=plan['checkpoint'])
     (run / 'plan.json').write_text(json.dumps(plan))
+
     def generate(self, task):
-        if task['id'] == '2': raise RuntimeError('second request failed')
+        if task['id'] == '2':
+            raise RuntimeError('second request failed')
         return dict(text='yes', stop_reason='eos')
+
     monkeypatch.setattr(backend, 'generate', generate)
     with pytest.raises(RuntimeError, match='second request failed'):
         runner.execute(run, sha(run / 'plan.json'), 20)
@@ -113,9 +130,11 @@ def test_task_wall_deadline_survives_a_stalled_monotonic_clock(run_environment, 
     run, digest, backend, _ = run_environment
     wall = [time.time()]
     monkeypatch.setattr(runner, 'time', SimpleNamespace(monotonic=time.monotonic, time=lambda: wall[0]))
+
     def generate(*_):
         wall[0] += 2  # One-second task exceeded, but whole-run cap has not.
         return dict(text='yes', stop_reason='eos')
+
     monkeypatch.setattr(backend, 'generate', generate)
     with pytest.raises(TimeoutError, match='budget exhausted'):
         runner.execute(run, digest, 20)
@@ -124,9 +143,11 @@ def test_task_wall_deadline_survives_a_stalled_monotonic_clock(run_environment, 
 
 def test_stop_during_generation_never_scores_the_inflight_answer(run_environment, monkeypatch):
     run, digest, backend, _ = run_environment
+
     def generate(*_):
         (run / 'STOP').write_text('User stop')
         return dict(text='yes', stop_reason='eos')
+
     monkeypatch.setattr(backend, 'generate', generate)
     with pytest.raises(RuntimeError, match='User stop'):
         runner.execute(run, digest, 20)
@@ -136,9 +157,14 @@ def test_stop_during_generation_never_scores_the_inflight_answer(run_environment
 
 def test_prior_start_marker_rechecked_after_lease_acquisition(run_environment, monkeypatch):
     run, digest, _, events = run_environment
+
     class Lease:
-        def __enter__(self): (run / 'AUTHORIZATION.json').write_text('{}')
-        def __exit__(self, *_): pass
+        def __enter__(self):
+            (run / 'AUTHORIZATION.json').write_text('{}')
+
+        def __exit__(self, *_):
+            pass
+
     monkeypatch.setattr(runner, 'GPULease', Lease)
     with pytest.raises(ValueError, match='Existing or stopped'):
         runner.execute(run, digest, 20)
@@ -147,7 +173,10 @@ def test_prior_start_marker_rechecked_after_lease_acquisition(run_environment, m
 
 def test_cleanup_failure_after_complete_answers_is_not_success(run_environment, monkeypatch):
     run, digest, backend, events = run_environment
-    def broken_close(*_): raise RuntimeError('cleanup failed')
+
+    def broken_close(*_):
+        raise RuntimeError('cleanup failed')
+
     monkeypatch.setattr(backend, 'close', broken_close)
     with pytest.raises(RuntimeError, match='cleanup failed'):
         runner.execute(run, digest, 20)
@@ -177,12 +206,16 @@ def test_cancel_during_spawn_reaps_published_child(tmp_path, monkeypatch):
     backend = OwnedBackend({}, tmp_path, SimpleNamespace(child_options=lambda: {}))
     creating, release = threading.Event(), threading.Event()
     real_popen = subprocess.Popen
+
     def slow_spawn(*args, **kwargs):
         creating.set()
         assert release.wait(3)
         return real_popen(*args, **kwargs)
+
     monkeypatch.setattr(subprocess, 'Popen', slow_spawn)
-    starter = threading.Thread(target=lambda: backend.spawn([sys.executable, '-c', 'import time; time.sleep(30)']))
+    starter = threading.Thread(
+        target=lambda: backend.spawn([sys.executable, '-c', 'import time; time.sleep(30)'])
+    )
     closer = threading.Thread(target=backend.close)
     try:
         starter.start()
@@ -203,9 +236,163 @@ def test_hash_verification_checks_cancellation_between_chunks(tmp_path):
     path = tmp_path / 'input'
     path.write_bytes(b'x' * 16 * 1024**2)
     calls = []
+
     def check():
         calls.append(True)
-        if len(calls) == 2: raise TimeoutError('cancelled hashing')
+        if len(calls) == 2:
+            raise TimeoutError('cancelled hashing')
+
     with pytest.raises(TimeoutError, match='cancelled hashing'):
         sha(path, check=check)
     assert len(calls) == 2
+
+
+def test_saved_evidence_replays_without_inference_and_detects_corruption(
+    run_environment, monkeypatch, capsys
+):
+    from benchmark_eval.audit import main
+
+    run, digest, backend, _ = run_environment
+    secret = 'long private model reasoning'
+    monkeypatch.setattr(backend, 'generate', lambda *_: dict(text='yes', thinking=secret, stop_reason='eos'))
+    runner.execute(run, digest, 20)
+    args = ['--run', str(run), '--plan-sha256', digest]
+    before = {p: p.read_bytes() for p in run.iterdir()}
+    assert main(args) == 0
+    assert secret not in capsys.readouterr().out
+    assert all(p.read_bytes() == value for p, value in before.items())
+    assert all((p.stat().st_mode & 0o077) == 0 for p in run.iterdir())
+    journal = run / 'responses.jsonl'
+    for old, new, error in [
+        (secret, 'changed', 'digest'),
+        ('"yes"', '"no"', 'Grade mismatch'),
+        ('"index": 0', '"index": 1', 'identity mismatch'),
+    ]:
+        journal.write_bytes(before[journal].replace(old.encode(), new.encode()))
+        assert main(args) == 2
+        assert error in capsys.readouterr().out
+    journal.write_bytes(before[journal][:-1])
+    assert main(args) == 2
+    assert 'truncated' in capsys.readouterr().out
+    journal.write_bytes(before[journal])
+    (run / 'REPORT.md').write_text('incorrect')
+    assert main(args) == 2
+    assert 'Report differs' in capsys.readouterr().out
+
+
+def test_auditable_pause_is_never_complete(run_environment, monkeypatch):
+    from benchmark_eval.audit import main
+
+    run, digest, backend, _ = run_environment
+
+    def fail(*_):
+        raise RuntimeError('No answer')
+
+    monkeypatch.setattr(backend, 'generate', fail)
+    with pytest.raises(RuntimeError, match='No answer'):
+        runner.execute(run, digest, 20)
+    assert main(['--run', str(run), '--plan-sha256', digest]) == 1
+
+
+@pytest.mark.parametrize('change', ['suite_pin', 'checkpoint_pin', 'settings', 'counts', 'preflight'])
+def test_omissions_are_refused_even_when_plan_hash_is_updated(run_environment, change):
+    from benchmark_eval.inspect import inspect_plan
+
+    run, _, _, events = run_environment
+    path = run / 'plan.json'
+    plan = json.loads(path.read_text())
+    if change.endswith('_pin'):
+        del plan['inputs'][plan[change.removesuffix('_pin')]]
+    elif change == 'settings':
+        plan['settings']['task_seconds'] += 10
+    elif change == 'counts':
+        plan['source_counts'] = {}
+    else:
+        plan['preflight']['supported'] += 1
+    path.write_text(json.dumps(plan))
+    assert not inspect_plan(run)['checked_inputs_valid']
+    with pytest.raises(ValueError, match='inconsistent'):
+        runner.execute(run, sha(path), 20)
+    assert 'start' not in events
+
+
+def test_replaced_plan_before_lease_is_never_executed(run_environment, monkeypatch):
+    run, digest, _, events = run_environment
+
+    def replace():
+        (run / 'plan.json').write_text('{}')
+
+    monkeypatch.setattr(runner, 'admission', replace)
+    with pytest.raises(ValueError, match='hash mismatch'):
+        runner.execute(run, digest, 20)
+    assert not events and not (run / 'status.json').exists()
+
+
+@pytest.mark.parametrize(
+    'name', ['REPORT.md', 'summary.json', 'RUN_CONDITIONS.json', 'worker.log', 'residency.json']
+)
+def test_residual_evidence_cannot_be_overwritten(run_environment, name):
+    run, digest, _, events = run_environment
+    (run / name).write_text('previous evidence')
+    with pytest.raises(ValueError, match='Existing or stopped'):
+        runner.execute(run, digest, 20)
+    assert (run / name).read_text() == 'previous evidence' and not events
+
+
+def test_failed_atomic_write_retains_last_status(tmp_path, monkeypatch):
+    from benchmark_eval import storage
+
+    path = tmp_path / 'status.json'
+    storage.write(path, {'completed_tasks': 1})
+
+    def fail(*_):
+        raise OSError('disk full')
+
+    monkeypatch.setattr(storage.os, 'replace', fail)
+    with pytest.raises(OSError, match='disk full'):
+        storage.write(path, {'completed_tasks': 2})
+    assert json.loads(path.read_text()) == {'completed_tasks': 1}
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_launcher_rejects_bad_requests_before_monitoring(run_environment):
+    from benchmark_eval.launch import main
+
+    run, digest, _, events = run_environment
+    for extra in [[], ['--sta'], ['--start', '--unexpected']]:
+        with pytest.raises(SystemExit) as exc:
+            main(['--run', str(run), '--plan-sha256', digest, '--budget-seconds', '10', *extra])
+        assert exc.value.code == 2
+    assert not events and not (run / 'performance').exists()
+
+
+def test_real_monitoring_path_stops_before_backend_on_stale_plan(make_plan, monkeypatch):
+    """Run the actual import hook with a synthetic plan and mocked macOS admission."""
+    import slm_perf.gpu_lease
+    from benchmark_eval import backends, launch
+    from slm_perf import __main__ as monitoring
+
+    run, digest = make_plan([dict(id='1', source='toy', kind='text', prompt='Say yes', reference='yes')])
+    plan = json.loads((run / 'plan.json').read_text())
+    Path(plan['profile']).write_text('{}')
+    monkeypatch.delitem(sys.modules, 'benchmark_eval.runner')
+    monkeypatch.setattr(monitoring, 'environment', lambda: {})
+    monkeypatch.setattr(monitoring, 'active_jobs', lambda: [])
+    monkeypatch.setattr(slm_perf.gpu_lease, 'GPULease', lambda: nullcontext(None))
+    monkeypatch.setattr(runner.psutil, 'process_iter', lambda *_: [])
+    monkeypatch.setattr(
+        runner.psutil, 'virtual_memory', lambda: SimpleNamespace(available=64 * 1024**3, total=64 * 1024**3)
+    )
+    monkeypatch.setattr(runner.subprocess, 'check_output', lambda *_args, **_kw: 'AC Power')
+    monkeypatch.setattr(backends.SLM, 'start', lambda *_: pytest.fail('must not start a worker'))
+    home = run.parent
+    monkeypatch.setattr(Path, 'home', lambda: home)
+    database = home / 'Library/Application Support/PowerWatch/data/powerwatch.sqlite3'
+    database.parent.mkdir(parents=True)
+    with runner.sqlite3.connect(database) as db:
+        db.execute('create table samples (ts real)')
+        db.execute('insert into samples values (?)', (time.time(),))
+    with pytest.raises(TypeError, match='context_tokens'):
+        launch.main(['--run', str(run), '--start', '--plan-sha256', digest, '--budget-seconds', '10'])
+    assert (run / 'STOP').exists() and not (run / 'responses.jsonl').exists()
+    assert any((run / 'performance').glob('*/*.json'))

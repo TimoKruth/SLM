@@ -1,12 +1,13 @@
 """Read-only integrity check for a clean checkout or the original campaign workstation."""
+
 import argparse
 import hashlib
-from importlib import metadata
 import json
-from pathlib import Path
 import platform
 import sys
 import tomllib
+from importlib import metadata
+from pathlib import Path
 
 from packaging.markers import Marker
 
@@ -39,7 +40,11 @@ def frozen_inputs(local, issues):
             file = Path(filename)
             if not local:
                 # The separate Qwen worktree and private corpus are absent in CI.
-                if original is None or not file.is_relative_to(original) or file.is_relative_to(original / 'data'):
+                if (
+                    original is None
+                    or not file.is_relative_to(original)
+                    or file.is_relative_to(original / 'data')
+                ):
                     continue
                 file = ROOT / file.relative_to(original)
             checked += 1
@@ -75,7 +80,7 @@ def verify_checkout():
         except metadata.PackageNotFoundError:
             actual = 'missing'
         if actual != package['version']:
-            issues.append(f"{name} expected {package['version']}, found {actual}")
+            issues.append(f'{name} expected {package["version"]}, found {actual}')
     if json.loads((ROOT / 'run_defaults.json').read_text()).get('monitoring') != 'light':
         issues.append('Expected light monitoring')
     return issues
@@ -83,8 +88,14 @@ def verify_checkout():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--local', action='store_true', help='Verify every original path, including private data and the Qwen worktree')
-    parser.add_argument('--model', type=Path, help='Also validate the latest numbered local checkpoint and tokenizer')
+    parser.add_argument(
+        '--local',
+        action='store_true',
+        help='Verify every original path, including private data and the Qwen worktree',
+    )
+    parser.add_argument(
+        '--model', type=Path, help='Also validate the latest numbered local checkpoint and tokenizer'
+    )
     args = parser.parse_args(argv)
     result = dict(local=args.local, runtime_admission_checked=False, inference_started=False)
     issues = []
@@ -93,16 +104,22 @@ def main(argv=None):
         result['frozen_inputs'] = frozen_inputs(args.local, issues)
         if args.model:
             files = resolve_model(args.model)
-            result['model'] = dict(checkpoint=files.weights.parent.name, parameters=validate_weights(files),
-                                   vocabulary=load_tokenizer(files).get_vocab_size(), context=files.config['context'],
-                                   weights_sha256=digest(files.weights))
+            result['model'] = dict(
+                checkpoint=files.weights.parent.name,
+                parameters=validate_weights(files),
+                vocabulary=load_tokenizer(files).get_vocab_size(),
+                context=files.config['context'],
+                weights_sha256=digest(files.weights),
+            )
             if files.directory == (ROOT / 'runs/fresh47-97m-2026-09-16/model').resolve():
                 baseline = json.loads((ROOT / 'reports/fresh47-2026-09-18/aggregate.json').read_text())
                 plan = json.loads((ROOT / 'plans/fresh47-2026-09-16/plan.json').read_text())
-                if (files.weights.parent.name != baseline['checkpoint']
-                        or result['model']['weights_sha256'] != baseline['checkpoint_sha256']
-                        or files.config != plan['model']
-                        or digest(files.tokenizer) != plan['inputs'][plan['data'] + '/tokenizer.json']):
+                if (
+                    files.weights.parent.name != baseline['checkpoint']
+                    or result['model']['weights_sha256'] != baseline['checkpoint_sha256']
+                    or files.config != plan['model']
+                    or digest(files.tokenizer) != plan['inputs'][plan['data'] + '/tokenizer.json']
+                ):
                     issues.append('Fresh47 checkpoint, architecture or tokenizer differs from the baseline')
     except (ValueError, KeyError, TypeError, OSError) as exc:
         issues.append(str(exc))

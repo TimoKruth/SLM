@@ -32,10 +32,19 @@ def test_altered_reference_plan_is_rejected_before_following_paths(tmp_path, mon
 
 def test_private_artifacts_are_excluded_from_git():
     import pytest
+
     if not (doctor.ROOT / '.git').exists():
         pytest.skip('Git metadata unavailable in source export')
-    paths = ['runs/test/status.json', 'data/test.json', 'model.safetensors', 'optimizer.npz',
-             'responses.jsonl', 'worker.log', 'powerwatch.sqlite3', '.env.local']
+    paths = [
+        'runs/test/status.json',
+        'data/test.json',
+        'model.safetensors',
+        'optimizer.npz',
+        'responses.jsonl',
+        'worker.log',
+        'powerwatch.sqlite3',
+        '.env.local',
+    ]
     ignored = subprocess.check_output(['git', 'check-ignore', '--no-index', *paths], text=True)
     assert set(ignored.splitlines()) == set(paths)
     tracked = subprocess.check_output(['git', 'ls-files', '-ci', '--exclude-standard'], text=True)
