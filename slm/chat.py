@@ -1,47 +1,16 @@
 """Local, read-only terminal chat with this project's MLX checkpoints."""
 import argparse
 from contextlib import nullcontext
-from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import sys
 import time
 
+from .artifacts import SPECIAL_TOKENS, load_tokenizer, resolve_model, validate_weights
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = ROOT / 'runs/fresh47-97m-2026-09-16/model'
-SPECIAL_TOKENS = ('<bos>', '<eos>', '<pad>', '<question>', '<answer>')
-
-
-@dataclass(frozen=True)
-class ModelFiles:
-    directory: Path
-    weights: Path
-    config: dict
-    tokenizer: Path
-
-
-def resolve_model(directory, checkpoint='latest'):
-    """Resolve once; never fall back to best weights or initialize an unsaved model."""
-    directory = Path(directory).expanduser().resolve()
-    if not (directory / 'config.json').is_file() and (directory / 'model/config.json').is_file():
-        directory /= 'model'
-    config = json.loads((directory / 'config.json').read_text())['model']
-    if checkpoint == 'latest':
-        checkpoint = json.loads((directory / 'latest.json').read_text())['checkpoint']
-    if not isinstance(checkpoint, str) or Path(checkpoint).name != checkpoint or not checkpoint.startswith('checkpoint-'):
-        raise ValueError('Checkpoint must be a checkpoint-… directory name inside the model directory')
-    folder = directory / checkpoint
-    if folder.resolve().parent != directory or folder.name.endswith(('.tmp', '.old')):
-        raise ValueError('Checkpoint must be a complete checkpoint inside the model directory')
-    weights = folder / 'model.safetensors'
-    tokenizer = directory / 'tokenizer.json'
-    for path in (weights, tokenizer, folder / 'model_config.json'):
-        if not path.is_file():
-            raise ValueError(f'Missing model file: {path}')
-    if json.loads((folder / 'model_config.json').read_text()) != config:
-        raise ValueError('Checkpoint architecture does not match model/config.json')
-    return ModelFiles(directory, weights, config, tokenizer)
 
 
 def validate_text(text):
@@ -86,7 +55,7 @@ def generate(model, tokenizer, ids, maximum, max_seconds):
 
     if maximum < 1 or not ids or len(ids) + maximum > model.config.context:
         raise ValueError('Invalid generation context budget')
-    if max_seconds <= 0:
+    if not math.isfinite(max_seconds) or max_seconds <= 0:
         raise ValueError('Generation time limit must be positive')
     stops = {tokenizer.token_to_id(token) for token in ('<bos>', '<eos>', '<pad>', '<question>')}
 
@@ -123,14 +92,12 @@ def generate(model, tokenizer, ids, maximum, max_seconds):
 class Chat:
     def __init__(self, files, maximum=128, max_seconds=60, remember=True):
         import mlx.core as mx
-        from tokenizers import Tokenizer
         from .model import LanguageModel, ModelConfig
 
-        self.tokenizer = Tokenizer.from_file(str(files.tokenizer))
-        if self.tokenizer.get_vocab_size() != files.config['vocab_size']:
-            raise ValueError('Tokenizer vocabulary size does not match the model')
-        if any(self.tokenizer.token_to_id(token) is None for token in SPECIAL_TOKENS):
-            raise ValueError('Tokenizer is missing required task control tokens')
+        if not math.isfinite(max_seconds) or max_seconds <= 0:
+            raise ValueError('Generation time limit must be finite and positive')
+        validate_weights(files)
+        self.tokenizer = load_tokenizer(files)
         if not 1 <= maximum < files.config['context']:
             raise ValueError(f"--max-tokens must be between 1 and {files.config['context'] - 1}")
         self.model = LanguageModel(ModelConfig(**files.config))
@@ -215,6 +182,9 @@ def main(argv=None):
     if not 0 < args.max_seconds < float('inf'):
         parser.error('--max-seconds must be finite and positive')
     try:
+        prompt = sys.stdin.read() if args.prompt == '-' else args.prompt
+        if prompt is not None:
+            validate_text(prompt)
         files = resolve_model(args.model, args.checkpoint)
         from slm_perf.gpu_lease import GPULease
         with GPULease() if args.device == 'gpu' else nullcontext():
@@ -222,8 +192,7 @@ def main(argv=None):
             mx.set_default_device(mx.cpu if args.device == 'cpu' else mx.gpu)
             chat = Chat(files, args.max_tokens, args.max_seconds, not args.no_history)
             print(f'Loaded {files.weights} ({args.device}, {chat.model.config.context} token context).', file=sys.stderr)
-            if args.prompt is not None:
-                prompt = sys.stdin.read() if args.prompt == '-' else args.prompt
+            if prompt is not None:
                 result = chat.reply(prompt)
                 result['checkpoint'] = str(files.weights)
                 print(json.dumps(result, ensure_ascii=False) if args.json else result['text'])

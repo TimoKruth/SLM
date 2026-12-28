@@ -183,3 +183,40 @@ def test_multiline_reset_and_eof(monkeypatch, capsys):
         raise EOFError
     monkeypatch.setattr('builtins.input', eof)
     interactive(chat)
+
+
+def test_artifact_inspection_checks_payload_without_model_load(saved_model):
+    from slm.artifacts import validate_weights
+    folder, _, _ = saved_model
+    files = resolve_model(folder)
+    assert validate_weights(files) > 0
+    files.weights.write_bytes(files.weights.read_bytes()[:-1])
+    with pytest.raises(ValueError, match='length'):
+        validate_weights(files)
+
+
+def test_refuse_redirected_weights_and_incomplete_metadata(saved_model):
+    folder, _, _ = saved_model
+    files = resolve_model(folder)
+    moved = files.weights.rename(folder / 'other')
+    files.weights.symlink_to(moved)
+    with pytest.raises(ValueError, match='symbolic link'):
+        resolve_model(folder)
+    (folder / 'latest.json').write_text('[]')
+    with pytest.raises(ValueError, match='JSON object'):
+        resolve_model(folder)
+
+
+def test_tokenizer_truncation_cannot_hide_overflow(saved_model):
+    from slm.artifacts import load_tokenizer
+    folder, tok, _ = saved_model
+    tok.enable_truncation(max_length=8)
+    tok.save(str(folder / 'tokenizer.json'))
+    with pytest.raises(ValueError, match='truncate'):
+        load_tokenizer(resolve_model(folder))
+
+
+def test_invalid_one_shot_prompt_rejected_before_model_access(monkeypatch, capsys):
+    monkeypatch.setattr('slm.chat.resolve_model', lambda *_: pytest.fail('must not load'))
+    assert main(['--prompt', '<question>']) == 1
+    assert 'control tokens' in capsys.readouterr().err

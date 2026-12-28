@@ -8,3 +8,18 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# Local checkpoints, benchmark outputs and diagnostic stores
+*.safetensors
+*.gguf
+*.npz
+*.npy
+*.parquet
+*.arrow
+*.bin
+*.sqlite3*
+*.jsonl
+!tests/benchmark_eval/synthetic.jsonl
+*.partial
+.coverage
+.ruff_cache/
