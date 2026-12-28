@@ -36,11 +36,12 @@ No campaign, Ollama server or download of research data is required.
 | Check a plan, stop a run or verify saved results | [Operations guide](OPERATIONS.md) |
 | Reproduce the local validation steps | [Development](DEVELOPMENT.md) |
 
-The [December development plans](plans/evaluation-readiness-2026-12-28/README.md)
-use the version 2 evaluator. The local Ollama executable changed after September.
-The old comparison fails exact historical verification. The new plans record
-the installed binary, and runtime compatibility is still unverified.
-Preparation grants no start, retry, extension or model adoption.
+The [development pilot](plans/reference-pilot-2026-12-28/README.md) uses
+**Qwen 3.8 and Qwen 4** as local references against the existing SLM.
+Qwen 3.6 stays in the historical record. The Ollama executable has changed
+since September, so exact historical verification still flags that binary.
+Use fresh plans with matching metadata. Preparation grants no start, retry,
+extension or model adoption.
 
 ## Research baseline
 

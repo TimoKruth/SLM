@@ -4,12 +4,38 @@ Prepared 21 September 2026. No training, model inference, external benchmark dow
 
 ## Current operating procedure
 
-Use [version 2 plans](plans/evaluation-readiness-2026-12-28/README.md) for all
-new work. The previous preparation snapshots are historical. The installed
-Ollama executable differs from the September pin. The new plans bind that
-binary and the existing captured metadata. Compatibility still requires
-live admission. See [operations](OPERATIONS.md) for the read-only plan
-inspection, stop procedure and terminal evidence audit.
+The current comparison uses the final Fresh47 checkpoint, `qwen3.8:27b` and
+`qwen4:35b-a3b-q4_K_M`. The Qwen 3.6 profiles remain available for historical
+reference. Earlier snapshots, including the first December readiness set,
+predate the Qwen 4 adapter and require fresh preparation. See [operations](OPERATIONS.md)
+for plan inspection, cancellation and auditing.
+
+### Matched development pilot
+
+The [pilot index](plans/reference-pilot-2026-12-28/README.md) records the
+preparation settings. To prepare another copy, capture local Ollama
+`/api/show` responses as `qwen38-metadata.json` and `qwen4-metadata.json`
+in a private metadata directory and choose a new output directory.
+
+```sh
+.venv/bin/python -m benchmark_eval.pilot \
+  --metadata-dir runs/dev-pilot-2026-12-28 \
+  --output runs/new-development-pilot
+```
+
+Preparation only reads the pinned development suite. It ranks task IDs
+deterministically within sources, takes one task per source and adds one
+more for each single-source family. The 52 tasks are interleaved by family.
+Each model gets the same ordered set. The 43 internally graded tasks and
+nine external-grader tasks provide a small diagnostic of coverage and answer
+formatting. One or two examples per source cannot establish a model ranking.
+
+Each pilot profile uses greedy decoding with thinking disabled, a 240-second
+task limit and at most 1,024 native output tokens. Qwen uses 16,384 context
+tokens to limit the memory footprint. The SLM uses only the space remaining
+in its trained 1,024-token context. These local pilot settings leave the
+standard profiles below unchanged. Every start requires a recorded plan
+digest, its own share of the approved total budget and fresh admission.
 
 ## Assessment
 
@@ -36,11 +62,19 @@ The current Artificial Analysis suite includes agent tasks, long documents, spec
 
 Profiles live in `benchmark_eval/profiles/`. They are configurable; prepare a new plan after editing a profile. There is no hidden 256-token generation cap in the new runner. No sliding-window truncation is used. Unsupported prompts are recorded explicitly and make generation coverage incomplete.
 
-The current local Qwen metadata declares a 262,144-token context. Preparation rejects larger values. The optional long-context profiles are configuration support, **not a memory/throughput validation on this Mac**; large context allocation may fail or be impractical. Standard profiles avoid allocating maximum context when short prompts do not need it. Neither local model is established here to support a one-million-token context. Runtime verifies the model tag/digest and metadata and checks token accounting.
+Local metadata declares 262,144 tokens for Qwen 3.8 and 1,048,576 for the
+installed Qwen 4 variant. These are metadata ceilings. Actual long-context
+performance and resource needs are unverified. Only the standard non-thinking
+profile is supplied for Qwen 4. Ollama reports the tag's GGUF family as
+`qwen4exp` and a parameter count of 56,376,690,560. Use the exact tag and
+manifest digest for identification. This runner validates the Qwen 4 renderer,
+parser, tokenizer and explicit support for disabling thinking. It verifies
+that the inner manifest reported by Ollama describes the exact layers of the
+outer local manifest and checks the content digest against the resident model.
 
 SLM admission counts its exact tokenizer tokens, including the answer-format instruction and model wrapper. On all **1,269 development tasks**, the current model has **247–1,006 output tokens available**, depending on prompt length; all pass the 64-token minimum. Thus some long questions still leave less than the historical 256-token cap. This is reported rather than hidden. Qwen's conservative prompt allowance admits all 1,269 tasks with the full 16,384-output reserve. Those are CPU preparation checks, not measured model performance.
 
-Qwen admission uses UTF-8 bytes plus the saved template/system byte lengths and a 4,096-token reserve as an upper allowance for the audited local `qwen35` family. It can conservatively reject a prompt that would actually fit. Runtime prompt counts must fit that allowance and leave the requested output reserve; any violation stops the run rather than publishing a score. Arbitrary model families require a dedicated tokenizer adapter. Native token budgets still do not imply equal text length or compute across models.
+Qwen admission uses UTF-8 bytes plus the saved template/system byte lengths and a 4,096-token reserve as an upper allowance for the supported local `qwen35` and `qwen4exp` byte-level tokenizers. It can conservatively reject a prompt that would actually fit. Runtime prompt counts must fit that allowance and leave the requested output reserve; any violation stops the run rather than publishing a score. Arbitrary model families require a dedicated tokenizer adapter. Native token budgets still do not imply equal text length or compute across models.
 
 The output and wall limits are independent. At the previously measured ~10.85 output tokens/s, using the entire 16,384-token allowance takes about **25 minutes per response**, excluding prefill. A full 1,267-task suite at that maximum would take roughly **531 generation hours per model**. This is a worst-output planning scenario, not a runtime prediction. Measure a small development pilot before approving a large run. The former 2h45 per-model restriction is not present in this new runner; the explicitly chosen whole-run budget still applies.
 
@@ -98,13 +132,13 @@ CPU-only Qwen preparation:
 
 ```sh
 .venv/bin/python -m benchmark_eval.prepare \
-  --profile benchmark_eval/profiles/qwen36.json \
+  --profile benchmark_eval/profiles/qwen38.json \
   --suite data/v7-benchmarks47-fresh-2026-09-16/dev-suite.json \
   --output runs/new-qwen-evaluation \
-  --metadata runs/qwen-reference-confirmation-2026-09-16/model-0-metadata.json
+  --metadata runs/dev-pilot-2026-12-28/qwen38-metadata.json
 ```
 
-For the other Qwen use `qwen38.json` and `model-1-metadata.json`. For future inventories, capture `/api/show` metadata from the intended local model and use its matching local manifest. Preparation never loads weights into a model. Full Ollama blob hashes are verified at actual start.
+For Qwen 4 use `qwen4.json` and `qwen4-metadata.json`. For future inventories, capture `/api/show` metadata from the intended local model and use its matching local manifest. Preparation never loads weights into a model. Full Ollama blob hashes are verified at actual start.
 
 Only after an explicitly approved run budget:
 

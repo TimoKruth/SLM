@@ -2,13 +2,13 @@
 
 import argparse
 import json
-import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from slm.artifacts import load_tokenizer, resolve_model, validate_weights
 
+from .ollama_inventory import inventory_digests, validate_metadata
 from .settings import Settings
 from .storage import sha, write, write_text
 from .tasks import input_text, load_tasks
@@ -97,8 +97,7 @@ def build_plan(
             raise ValueError('Requested context exceeds local model metadata')
         # Byte-fallback tokenizers: conservative input allowance, with template safety margin.
         # Unsupported models must get a dedicated exact-tokenizer adapter.
-        if meta.get('details', {}).get('family') != 'qwen35':
-            raise ValueError('Only the audited local qwen35 tokenizer/template family is supported')
+        validate_metadata(meta, settings)
         overhead = len(meta.get('template', '').encode()) + len(meta.get('system', '').encode()) + 4096
         allocations = [settings.allocation(len(input_text(t).encode()) + overhead) for t in tasks]
         home = Path(ollama_models or Path.home() / '.ollama/models').resolve()
@@ -110,20 +109,15 @@ def build_plan(
         if not manifest.is_relative_to(home):
             raise ValueError('Model path outside Ollama model directory')
         inventory = json.loads(manifest.read_text())
-        blobs = {}
-        for layer in [inventory['config'], *inventory['layers']]:
-            digest = layer['digest']
-            if not isinstance(digest, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', digest):
-                raise ValueError('Invalid model blob digest')
-            blobs[str(home / 'blobs' / digest.replace(':', '-'))] = digest[7:]
         binary = Path(ollama_binary).resolve()
         for path in [Path(metadata).resolve(), manifest, binary]:
             inputs[str(path)] = pin(path)
+        blobs, runtime_digest = inventory_digests(home, inventory, inputs[str(manifest)])
         plan.update(
             ollama_binary=str(binary),
             ollama_models=str(home),
             model_blobs=blobs,
-            model_manifest_sha256=inputs[str(manifest)],
+            model_manifest_sha256=runtime_digest,
             metadata=str(Path(metadata).resolve()),
             prompt_overhead_bound=overhead,
             preflight=dict(

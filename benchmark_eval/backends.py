@@ -13,6 +13,7 @@ from pathlib import Path
 
 import psutil
 
+from .ollama_inventory import check_runtime_metadata
 from .settings import Settings
 from .storage import read_plan, write
 from .tasks import input_text, prompt_for
@@ -103,6 +104,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def check_loopback_port(port):
+    # The preceding owned server may have closed connections in TIME_WAIT.
+    # Require an exclusive listener, never share the port with a live server.
+    with socket.socket() as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.bind(('127.0.0.1', port))
+        sock.listen(1)
+
+
 class Ollama(OwnedBackend):
     def __init__(self, plan, run, lease):
         super().__init__(plan, run, lease)
@@ -124,8 +134,7 @@ class Ollama(OwnedBackend):
             return json.load(response)
 
     def start(self):
-        with socket.socket() as sock:
-            sock.bind(('127.0.0.1', 11440))
+        check_loopback_port(11440)
         self.options['env'].update(
             OLLAMA_HOST='127.0.0.1:11440',
             OLLAMA_MODELS=self.plan['ollama_models'],
@@ -162,9 +171,7 @@ class Ollama(OwnedBackend):
             raise ValueError('Runtime model tag/digest mismatch')
         meta = self.api('show', dict(model=self.settings.model))
         old = json.loads(Path(self.plan['metadata']).read_text())
-        for key in ['model_info', 'template', 'system', 'parameters', 'capabilities']:
-            if meta.get(key) != old.get(key):
-                raise ValueError('Runtime metadata changed: ' + key)
+        check_runtime_metadata(old, meta)
 
     def generate(self, task):
         s = self.settings
