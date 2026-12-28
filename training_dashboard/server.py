@@ -168,6 +168,7 @@ def snapshot(run):
     families = {EVALUATION_SOURCE_FAMILY.get(source) for source in sources}
     trainer_updated = timestamp(trainer.get('updated_at', trainer.get('finished_at')))
     metrics = history(run / 'model/metrics.jsonl')
+    prepared = read_json(run / 'PREPARATION_CHECKS.json', {}).get('data', {}).get('suites', {})
     evaluations = []
     for name in ['final-dev', 'final-confirmation']:
         summary = read_json(run / 'evaluations' / name / 'summary.json')
@@ -176,6 +177,7 @@ def snapshot(run):
             summary
             and type(expected) is int
             and expected > 0
+            and prepared.get(name.removeprefix('final-'), {}).get('tasks') == expected
             and summary.get('evaluated_general') == expected
             and summary.get('answer_loss', {}).get('examples') == expected
             and not summary.get('deadline_reached')

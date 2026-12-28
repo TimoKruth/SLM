@@ -366,7 +366,8 @@ def test_launcher_rejects_bad_requests_before_monitoring(run_environment):
     assert not events and not (run / 'performance').exists()
 
 
-def test_real_monitoring_path_stops_before_backend_on_stale_plan(make_plan, monkeypatch):
+@pytest.mark.parametrize('stale', [True, False])
+def test_real_monitoring_path_with_synthetic_backend(make_plan, monkeypatch, stale):
     """Run the actual import hook with a synthetic plan and mocked macOS admission."""
     import slm_perf.gpu_lease
     from benchmark_eval import backends, launch
@@ -374,7 +375,8 @@ def test_real_monitoring_path_stops_before_backend_on_stale_plan(make_plan, monk
 
     run, digest = make_plan([dict(id='1', source='toy', kind='text', prompt='Say yes', reference='yes')])
     plan = json.loads((run / 'plan.json').read_text())
-    Path(plan['profile']).write_text('{}')
+    if stale:
+        Path(plan['profile']).write_text('{}')
     monkeypatch.delitem(sys.modules, 'benchmark_eval.runner')
     monkeypatch.setattr(monitoring, 'environment', lambda: {})
     monkeypatch.setattr(monitoring, 'active_jobs', lambda: [])
@@ -384,7 +386,21 @@ def test_real_monitoring_path_stops_before_backend_on_stale_plan(make_plan, monk
         runner.psutil, 'virtual_memory', lambda: SimpleNamespace(available=64 * 1024**3, total=64 * 1024**3)
     )
     monkeypatch.setattr(runner.subprocess, 'check_output', lambda *_args, **_kw: 'AC Power')
-    monkeypatch.setattr(backends.SLM, 'start', lambda *_: pytest.fail('must not start a worker'))
+
+    class Synthetic:
+        def __init__(self, *_):
+            pass
+
+        def start(self):
+            assert not stale
+
+        def generate(self, _):
+            return dict(text='yes', stop_reason='eos')
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(backends, 'SLM', Synthetic)
     home = run.parent
     monkeypatch.setattr(Path, 'home', lambda: home)
     database = home / 'Library/Application Support/PowerWatch/data/powerwatch.sqlite3'
@@ -392,7 +408,36 @@ def test_real_monitoring_path_stops_before_backend_on_stale_plan(make_plan, monk
     with runner.sqlite3.connect(database) as db:
         db.execute('create table samples (ts real)')
         db.execute('insert into samples values (?)', (time.time(),))
-    with pytest.raises(TypeError, match='context_tokens'):
-        launch.main(['--run', str(run), '--start', '--plan-sha256', digest, '--budget-seconds', '10'])
-    assert (run / 'STOP').exists() and not (run / 'responses.jsonl').exists()
+    args = ['--run', str(run), '--start', '--plan-sha256', digest, '--budget-seconds', '10']
+    if stale:
+        with pytest.raises(TypeError, match='context_tokens'):
+            launch.main(args)
+        assert (run / 'STOP').exists() and not (run / 'responses.jsonl').exists()
+    else:
+        from benchmark_eval.audit import audit
+
+        launch.main(args)
+        assert audit(run, digest)['verified_responses'] == 1
     assert any((run / 'performance').glob('*/*.json'))
+
+
+def test_worker_rejects_unsupervised_invocation_before_reading_model(tmp_path, monkeypatch):
+    from benchmark_eval.backends import slm_worker
+    from slm_perf.gpu_lease import FD_ENV
+
+    monkeypatch.delenv(FD_ENV, raising=False)
+    with pytest.raises(RuntimeError, match='supervised GPU lease'):
+        slm_worker(tmp_path, 'invalid')
+
+
+def test_mismatched_budget_cannot_be_audited_as_complete(run_environment):
+    from benchmark_eval.audit import audit
+
+    run, digest, _, _ = run_environment
+    runner.execute(run, digest, 20)
+    path = run / 'AUTHORIZATION.json'
+    auth = json.loads(path.read_text())
+    auth['budget_seconds'] = 300
+    path.write_text(json.dumps(auth))
+    with pytest.raises(ValueError, match='time window'):
+        audit(run, digest)

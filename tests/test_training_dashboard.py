@@ -62,6 +62,7 @@ def test_stale_heartbeat_never_claims_live_training(tmp_path, monkeypatch):
 
 
 def test_partial_evaluation_is_not_complete(tmp_path):
+    put(tmp_path / 'PREPARATION_CHECKS.json', {'data': {'suites': {'confirmation': {'tasks': 2}}}})
     put(tmp_path / 'model/config.json', dict(data=str(tmp_path / 'data')))
     put(
         tmp_path / 'evaluations/final-confirmation/summary.json',
@@ -160,3 +161,12 @@ def test_http_rejects_cross_origin_and_handles_malformed_snapshots(tmp_path):
         finally:
             server.shutdown()
             thread.join()
+
+
+def test_completed_subset_is_not_a_completed_suite(tmp_path):
+    put(tmp_path / 'PREPARATION_CHECKS.json', {'data': {'suites': {'dev': {'tasks': 20}}}})
+    put(
+        tmp_path / 'evaluations/final-dev/summary.json',
+        dict(selected_general=3, evaluated_general=3, answer_loss=dict(examples=3)),
+    )
+    assert not snapshot(tmp_path)['evaluations'][0]['completed']

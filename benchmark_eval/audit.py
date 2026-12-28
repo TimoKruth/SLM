@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 
 from .prepare import verify_plan
@@ -18,6 +19,21 @@ def audit(run, expected_hash):
     status = json.loads((run / 'status.json').read_bytes())
     if authorization['plan_sha256'] != digest or authorization['explicit_start'] is not True:
         raise ValueError('Recorded authorization does not match the plan')
+    budget = authorization['budget_seconds']
+    if (
+        type(budget) is not int
+        or not 0 < budget < 365 * 86400
+        or authorization['no_automatic_retry'] is not True
+        or authorization['authorized_at'] != status['started']
+        or authorization['deadline'] != status['deadline']
+        or abs(
+            datetime.fromisoformat(status['deadline']).timestamp()
+            - datetime.fromisoformat(status['started']).timestamp()
+            - budget
+        )
+        > 1
+    ):
+        raise ValueError('Recorded time window conflicts with authorization')
     if status['status'] not in {'completed', 'paused'} or status['phase'] != 'finished':
         raise ValueError('A terminal status is required')
     completed = status['status'] == 'completed'
@@ -49,6 +65,11 @@ def audit(run, expected_hash):
         raise ValueError('Task counts conflict with terminal state')
     summary = summarize(plan, rows, 'completed' if completed else 'incomplete', status.get('error'))
     summary.update(plan_sha256=digest, responses_sha256=journal.hexdigest())
+    if (
+        completed
+        and status.get('generation_coverage_complete') is not summary['generation_coverage_complete']
+    ):
+        raise ValueError('Coverage conflicts with terminal state')
     if json.loads((run / 'summary.json').read_bytes()) != summary:
         raise ValueError('Summary or response digest mismatch')
     if (run / 'REPORT.md').read_text() != markdown(summary):

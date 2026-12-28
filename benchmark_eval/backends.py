@@ -260,7 +260,27 @@ class SLM(OwnedBackend):
 
 
 def slm_worker(run, expected_hash):
-    plan, _ = read_plan(Path(run), expected_hash)
+    from slm_perf.gpu_lease import FD_ENV, GPULease
+
+    if FD_ENV not in os.environ:
+        raise RuntimeError('The SLM worker requires a supervised GPU lease')
+    run = Path(run)
+    plan, _ = read_plan(run, expected_hash)
+    auth = json.loads((run / 'AUTHORIZATION.json').read_bytes())
+    status = json.loads((run / 'status.json').read_bytes())
+    if (
+        auth.get('explicit_start') is not True
+        or auth.get('plan_sha256') != expected_hash
+        or status.get('status') != 'running'
+        or status.get('pid') != os.getppid()
+        or os.path.lexists(run / 'STOP')
+    ):
+        raise RuntimeError('Worker requires an active authorized parent')
+    with GPULease():
+        _generate_slm(plan)
+
+
+def _generate_slm(plan):
     s = Settings(**plan['settings'])
     # No MLX/device imports in preparation, scoring, or report code.
     import mlx.core as mx
