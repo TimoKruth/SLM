@@ -1,0 +1,1673 @@
+{
+  "base_sha256": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+  "development": {
+    "max_prompt": 753,
+    "scored": 1064,
+    "tasks": 1269,
+    "unscored": 205
+  },
+  "development_sha256": "d0bee631eff9497e0492294099710c215d37963656bcc25d5317d88a809c3a62",
+  "historical_inputs": 337,
+  "inputs": 75,
+  "plan_sha256": "7cb44d372ba899c987f171417b5ebee191d0d4d78bfd2252d625339e45f8fc1e",
+  "recipe": {
+    "arms": "ABCD",
+    "automatic_adoption": false,
+    "automatic_retry": false,
+    "batch_size": 2,
+    "context": 1024,
+    "lr": 3e-05,
+    "monitoring": "light",
+    "output": 256,
+    "prompts": [
+      "original",
+      "revised"
+    ],
+    "seed": 20261229,
+    "split": "dev",
+    "steps": 1000,
+    "task_seconds": 60,
+    "wall_seconds": 10800,
+    "warmup": 100
+  },
+  "training": {
+    "A": {
+      "anli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 234,
+        "sequences": 29,
+        "tokens": 27727
+      },
+      "apps": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 77,
+        "sequences": 41,
+        "tokens": 29669
+      },
+      "aqua_rat": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 207,
+        "sequences": 36,
+        "tokens": 33125
+      },
+      "arc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 228,
+        "sequences": 19,
+        "tokens": 18384
+      },
+      "boolq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 108,
+        "sequences": 19,
+        "tokens": 17664
+      },
+      "cb": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 301,
+        "sequences": 33,
+        "tokens": 31794
+      },
+      "code_contests": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 37,
+        "sequences": 29,
+        "tokens": 20633
+      },
+      "commonsenseqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 330,
+        "sequences": 19,
+        "tokens": 19027
+      },
+      "copa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 391,
+        "sequences": 24,
+        "tokens": 23889
+      },
+      "cosmos_qa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 59,
+        "sequences": 11,
+        "tokens": 10297
+      },
+      "dream": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 542,
+        "sequences": 124,
+        "tokens": 108593
+      },
+      "drop": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 60,
+        "sequences": 21,
+        "tokens": 17257
+      },
+      "go_emotions": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 121,
+        "sequences": 13,
+        "tokens": 12572
+      },
+      "gsm8k": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 280,
+        "sequences": 51,
+        "tokens": 47418
+      },
+      "hellaswag": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 128,
+        "sequences": 13,
+        "tokens": 12650
+      },
+      "hotpotqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 21,
+        "sequences": 20,
+        "tokens": 17267
+      },
+      "logiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 547,
+        "sequences": 156,
+        "tokens": 138785
+      },
+      "math": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 116,
+        "sequences": 37,
+        "tokens": 30114
+      },
+      "mbpp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 226,
+        "sequences": 28,
+        "tokens": 26780
+      },
+      "medqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 543,
+        "sequences": 154,
+        "tokens": 136090
+      },
+      "mrpc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 685,
+        "sequences": 59,
+        "tokens": 57830
+      },
+      "multinli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 486,
+        "sequences": 33,
+        "tokens": 32520
+      },
+      "multirc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 48,
+        "sequences": 23,
+        "tokens": 18418
+      },
+      "openbookqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 349,
+        "sequences": 20,
+        "tokens": 19941
+      },
+      "piqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 419,
+        "sequences": 23,
+        "tokens": 22828
+      },
+      "qasc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 210,
+        "sequences": 21,
+        "tokens": 20398
+      },
+      "qqp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 918,
+        "sequences": 55,
+        "tokens": 54759
+      },
+      "quarel": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 281,
+        "sequences": 19,
+        "tokens": 18814
+      },
+      "quartz": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 248,
+        "sequences": 19,
+        "tokens": 18717
+      },
+      "quoref": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 30,
+        "sequences": 19,
+        "tokens": 14399
+      },
+      "race": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 40,
+        "sequences": 23,
+        "tokens": 16825
+      },
+      "ropes": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 67,
+        "sequences": 19,
+        "tokens": 17239
+      },
+      "samsum": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 722,
+        "sequences": 160,
+        "tokens": 139689
+      },
+      "sciq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 112,
+        "sequences": 16,
+        "tokens": 14801
+      },
+      "scitail": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 308,
+        "sequences": 20,
+        "tokens": 19814
+      },
+      "snli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 607,
+        "sequences": 31,
+        "tokens": 30777
+      },
+      "social_i_qa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 243,
+        "sequences": 18,
+        "tokens": 17530
+      },
+      "spider": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 87,
+        "sequences": 32,
+        "tokens": 25388
+      },
+      "squad": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 73,
+        "sequences": 16,
+        "tokens": 14815
+      },
+      "tabmwp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 287,
+        "sequences": 36,
+        "tokens": 34660
+      },
+      "triviaqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 3174,
+        "sequences": 142,
+        "tokens": 141959
+      },
+      "tydiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 630,
+        "sequences": 169,
+        "tokens": 145600
+      },
+      "wic": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 851,
+        "sequences": 56,
+        "tokens": 55439
+      },
+      "wikisql": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 288,
+        "sequences": 32,
+        "tokens": 31034
+      },
+      "winogrande": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 317,
+        "sequences": 16,
+        "tokens": 15979
+      },
+      "wiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 172,
+        "sequences": 23,
+        "tokens": 21830
+      },
+      "wsc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 263,
+        "sequences": 23,
+        "tokens": 22794
+      }
+    },
+    "B": {
+      "anli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 234,
+        "sequences": 29,
+        "tokens": 27727
+      },
+      "apps": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 77,
+        "sequences": 41,
+        "tokens": 29669
+      },
+      "aqua_rat": {
+        "changed": 66,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 207,
+        "sequences": 36,
+        "tokens": 28343
+      },
+      "arc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 228,
+        "sequences": 19,
+        "tokens": 18384
+      },
+      "boolq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 108,
+        "sequences": 19,
+        "tokens": 17664
+      },
+      "cb": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 301,
+        "sequences": 33,
+        "tokens": 31794
+      },
+      "code_contests": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 37,
+        "sequences": 29,
+        "tokens": 20633
+      },
+      "commonsenseqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 330,
+        "sequences": 19,
+        "tokens": 19027
+      },
+      "copa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 391,
+        "sequences": 24,
+        "tokens": 23889
+      },
+      "cosmos_qa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 59,
+        "sequences": 11,
+        "tokens": 10297
+      },
+      "dream": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 542,
+        "sequences": 124,
+        "tokens": 108593
+      },
+      "drop": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 60,
+        "sequences": 21,
+        "tokens": 17257
+      },
+      "go_emotions": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 121,
+        "sequences": 13,
+        "tokens": 12572
+      },
+      "gsm8k": {
+        "changed": 138,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 280,
+        "sequences": 51,
+        "tokens": 35794
+      },
+      "hellaswag": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 128,
+        "sequences": 13,
+        "tokens": 12650
+      },
+      "hotpotqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 21,
+        "sequences": 20,
+        "tokens": 17267
+      },
+      "logiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 547,
+        "sequences": 156,
+        "tokens": 138785
+      },
+      "math": {
+        "changed": 45,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 116,
+        "sequences": 37,
+        "tokens": 23719
+      },
+      "mbpp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 226,
+        "sequences": 28,
+        "tokens": 26780
+      },
+      "medqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 543,
+        "sequences": 154,
+        "tokens": 136090
+      },
+      "mrpc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 685,
+        "sequences": 59,
+        "tokens": 57830
+      },
+      "multinli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 486,
+        "sequences": 33,
+        "tokens": 32520
+      },
+      "multirc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 48,
+        "sequences": 23,
+        "tokens": 18418
+      },
+      "openbookqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 349,
+        "sequences": 20,
+        "tokens": 19941
+      },
+      "piqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 419,
+        "sequences": 23,
+        "tokens": 22828
+      },
+      "qasc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 210,
+        "sequences": 21,
+        "tokens": 20398
+      },
+      "qqp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 918,
+        "sequences": 55,
+        "tokens": 54759
+      },
+      "quarel": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 281,
+        "sequences": 19,
+        "tokens": 18814
+      },
+      "quartz": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 248,
+        "sequences": 19,
+        "tokens": 18717
+      },
+      "quoref": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 30,
+        "sequences": 19,
+        "tokens": 14399
+      },
+      "race": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 40,
+        "sequences": 23,
+        "tokens": 16825
+      },
+      "ropes": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 67,
+        "sequences": 19,
+        "tokens": 17239
+      },
+      "samsum": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 722,
+        "sequences": 160,
+        "tokens": 139689
+      },
+      "sciq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 112,
+        "sequences": 16,
+        "tokens": 14801
+      },
+      "scitail": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 308,
+        "sequences": 20,
+        "tokens": 19814
+      },
+      "snli": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 607,
+        "sequences": 31,
+        "tokens": 30777
+      },
+      "social_i_qa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 243,
+        "sequences": 18,
+        "tokens": 17530
+      },
+      "spider": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 87,
+        "sequences": 32,
+        "tokens": 25388
+      },
+      "squad": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 73,
+        "sequences": 16,
+        "tokens": 14815
+      },
+      "tabmwp": {
+        "changed": 109,
+        "extra_eos": 0,
+        "packing_fallback": 35,
+        "records": 287,
+        "sequences": 36,
+        "tokens": 35641
+      },
+      "triviaqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 3174,
+        "sequences": 142,
+        "tokens": 141959
+      },
+      "tydiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 630,
+        "sequences": 169,
+        "tokens": 145600
+      },
+      "wic": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 851,
+        "sequences": 56,
+        "tokens": 55439
+      },
+      "wikisql": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 288,
+        "sequences": 32,
+        "tokens": 31034
+      },
+      "winogrande": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 317,
+        "sequences": 16,
+        "tokens": 15979
+      },
+      "wiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 172,
+        "sequences": 23,
+        "tokens": 21830
+      },
+      "wsc": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 263,
+        "sequences": 23,
+        "tokens": 22794
+      }
+    },
+    "C": {
+      "anli": {
+        "changed": 95,
+        "extra_eos": 0,
+        "packing_fallback": 22,
+        "records": 234,
+        "sequences": 29,
+        "tokens": 28582
+      },
+      "apps": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 77,
+        "sequences": 41,
+        "tokens": 29669
+      },
+      "aqua_rat": {
+        "changed": 66,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 207,
+        "sequences": 36,
+        "tokens": 28343
+      },
+      "arc": {
+        "changed": 78,
+        "extra_eos": 0,
+        "packing_fallback": 36,
+        "records": 228,
+        "sequences": 19,
+        "tokens": 19164
+      },
+      "boolq": {
+        "changed": 40,
+        "extra_eos": 0,
+        "packing_fallback": 14,
+        "records": 108,
+        "sequences": 19,
+        "tokens": 18024
+      },
+      "cb": {
+        "changed": 112,
+        "extra_eos": 0,
+        "packing_fallback": 39,
+        "records": 301,
+        "sequences": 33,
+        "tokens": 32802
+      },
+      "code_contests": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 37,
+        "sequences": 29,
+        "tokens": 20633
+      },
+      "commonsenseqa": {
+        "changed": 35,
+        "extra_eos": 0,
+        "packing_fallback": 128,
+        "records": 330,
+        "sequences": 19,
+        "tokens": 19377
+      },
+      "copa": {
+        "changed": 59,
+        "extra_eos": 0,
+        "packing_fallback": 137,
+        "records": 391,
+        "sequences": 24,
+        "tokens": 24479
+      },
+      "cosmos_qa": {
+        "changed": 23,
+        "extra_eos": 0,
+        "packing_fallback": 7,
+        "records": 59,
+        "sequences": 11,
+        "tokens": 10527
+      },
+      "dream": {
+        "changed": 224,
+        "extra_eos": 0,
+        "packing_fallback": 47,
+        "records": 542,
+        "sequences": 124,
+        "tokens": 110833
+      },
+      "drop": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 60,
+        "sequences": 21,
+        "tokens": 17257
+      },
+      "go_emotions": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 121,
+        "sequences": 13,
+        "tokens": 12572
+      },
+      "gsm8k": {
+        "changed": 138,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 280,
+        "sequences": 51,
+        "tokens": 35794
+      },
+      "hellaswag": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 128,
+        "sequences": 13,
+        "tokens": 12650
+      },
+      "hotpotqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 21,
+        "sequences": 20,
+        "tokens": 17267
+      },
+      "logiqa": {
+        "changed": 255,
+        "extra_eos": 0,
+        "packing_fallback": 15,
+        "records": 547,
+        "sequences": 156,
+        "tokens": 141333
+      },
+      "math": {
+        "changed": 45,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 116,
+        "sequences": 37,
+        "tokens": 23719
+      },
+      "mbpp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 226,
+        "sequences": 28,
+        "tokens": 26780
+      },
+      "medqa": {
+        "changed": 248,
+        "extra_eos": 0,
+        "packing_fallback": 23,
+        "records": 543,
+        "sequences": 154,
+        "tokens": 138564
+      },
+      "mrpc": {
+        "changed": 228,
+        "extra_eos": 0,
+        "packing_fallback": 115,
+        "records": 685,
+        "sequences": 59,
+        "tokens": 59882
+      },
+      "multinli": {
+        "changed": 115,
+        "extra_eos": 0,
+        "packing_fallback": 128,
+        "records": 486,
+        "sequences": 33,
+        "tokens": 33555
+      },
+      "multirc": {
+        "changed": 23,
+        "extra_eos": 0,
+        "packing_fallback": 1,
+        "records": 48,
+        "sequences": 23,
+        "tokens": 18625
+      },
+      "openbookqa": {
+        "changed": 47,
+        "extra_eos": 0,
+        "packing_fallback": 127,
+        "records": 349,
+        "sequences": 20,
+        "tokens": 20411
+      },
+      "piqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 419,
+        "sequences": 23,
+        "tokens": 22828
+      },
+      "qasc": {
+        "changed": 105,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 210,
+        "sequences": 21,
+        "tokens": 18677
+      },
+      "qqp": {
+        "changed": 143,
+        "extra_eos": 0,
+        "packing_fallback": 316,
+        "records": 918,
+        "sequences": 55,
+        "tokens": 56046
+      },
+      "quarel": {
+        "changed": 62,
+        "extra_eos": 0,
+        "packing_fallback": 79,
+        "records": 281,
+        "sequences": 19,
+        "tokens": 19372
+      },
+      "quartz": {
+        "changed": 56,
+        "extra_eos": 0,
+        "packing_fallback": 68,
+        "records": 248,
+        "sequences": 19,
+        "tokens": 19277
+      },
+      "quoref": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 30,
+        "sequences": 19,
+        "tokens": 14399
+      },
+      "race": {
+        "changed": 20,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 40,
+        "sequences": 23,
+        "tokens": 17025
+      },
+      "ropes": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 67,
+        "sequences": 19,
+        "tokens": 17239
+      },
+      "samsum": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 722,
+        "sequences": 160,
+        "tokens": 139689
+      },
+      "sciq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 112,
+        "sequences": 16,
+        "tokens": 14801
+      },
+      "scitail": {
+        "changed": 65,
+        "extra_eos": 0,
+        "packing_fallback": 89,
+        "records": 308,
+        "sequences": 20,
+        "tokens": 20399
+      },
+      "snli": {
+        "changed": 92,
+        "extra_eos": 0,
+        "packing_fallback": 212,
+        "records": 607,
+        "sequences": 31,
+        "tokens": 31605
+      },
+      "social_i_qa": {
+        "changed": 82,
+        "extra_eos": 0,
+        "packing_fallback": 40,
+        "records": 243,
+        "sequences": 18,
+        "tokens": 18350
+      },
+      "spider": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 87,
+        "sequences": 32,
+        "tokens": 25388
+      },
+      "squad": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 73,
+        "sequences": 16,
+        "tokens": 14815
+      },
+      "tabmwp": {
+        "changed": 109,
+        "extra_eos": 0,
+        "packing_fallback": 35,
+        "records": 287,
+        "sequences": 36,
+        "tokens": 35641
+      },
+      "triviaqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 3174,
+        "sequences": 142,
+        "tokens": 141959
+      },
+      "tydiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 630,
+        "sequences": 169,
+        "tokens": 145600
+      },
+      "wic": {
+        "changed": 184,
+        "extra_eos": 0,
+        "packing_fallback": 242,
+        "records": 851,
+        "sequences": 56,
+        "tokens": 57095
+      },
+      "wikisql": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 288,
+        "sequences": 32,
+        "tokens": 31034
+      },
+      "winogrande": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 317,
+        "sequences": 16,
+        "tokens": 15979
+      },
+      "wiqa": {
+        "changed": 74,
+        "extra_eos": 0,
+        "packing_fallback": 12,
+        "records": 172,
+        "sequences": 23,
+        "tokens": 22570
+      },
+      "wsc": {
+        "changed": 69,
+        "extra_eos": 0,
+        "packing_fallback": 63,
+        "records": 263,
+        "sequences": 23,
+        "tokens": 23415
+      }
+    },
+    "D": {
+      "anli": {
+        "changed": 95,
+        "extra_eos": 95,
+        "packing_fallback": 22,
+        "records": 234,
+        "sequences": 29,
+        "tokens": 28582
+      },
+      "apps": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 77,
+        "sequences": 41,
+        "tokens": 29669
+      },
+      "aqua_rat": {
+        "changed": 66,
+        "extra_eos": 66,
+        "packing_fallback": 0,
+        "records": 207,
+        "sequences": 36,
+        "tokens": 28343
+      },
+      "arc": {
+        "changed": 78,
+        "extra_eos": 78,
+        "packing_fallback": 36,
+        "records": 228,
+        "sequences": 19,
+        "tokens": 19164
+      },
+      "boolq": {
+        "changed": 40,
+        "extra_eos": 40,
+        "packing_fallback": 14,
+        "records": 108,
+        "sequences": 19,
+        "tokens": 18024
+      },
+      "cb": {
+        "changed": 112,
+        "extra_eos": 112,
+        "packing_fallback": 39,
+        "records": 301,
+        "sequences": 33,
+        "tokens": 32802
+      },
+      "code_contests": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 37,
+        "sequences": 29,
+        "tokens": 20633
+      },
+      "commonsenseqa": {
+        "changed": 35,
+        "extra_eos": 35,
+        "packing_fallback": 128,
+        "records": 330,
+        "sequences": 19,
+        "tokens": 19377
+      },
+      "copa": {
+        "changed": 59,
+        "extra_eos": 59,
+        "packing_fallback": 137,
+        "records": 391,
+        "sequences": 24,
+        "tokens": 24479
+      },
+      "cosmos_qa": {
+        "changed": 23,
+        "extra_eos": 23,
+        "packing_fallback": 7,
+        "records": 59,
+        "sequences": 11,
+        "tokens": 10527
+      },
+      "dream": {
+        "changed": 224,
+        "extra_eos": 224,
+        "packing_fallback": 47,
+        "records": 542,
+        "sequences": 124,
+        "tokens": 110833
+      },
+      "drop": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 60,
+        "sequences": 21,
+        "tokens": 17257
+      },
+      "go_emotions": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 121,
+        "sequences": 13,
+        "tokens": 12572
+      },
+      "gsm8k": {
+        "changed": 138,
+        "extra_eos": 138,
+        "packing_fallback": 0,
+        "records": 280,
+        "sequences": 51,
+        "tokens": 35794
+      },
+      "hellaswag": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 128,
+        "sequences": 13,
+        "tokens": 12650
+      },
+      "hotpotqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 21,
+        "sequences": 20,
+        "tokens": 17267
+      },
+      "logiqa": {
+        "changed": 255,
+        "extra_eos": 255,
+        "packing_fallback": 15,
+        "records": 547,
+        "sequences": 156,
+        "tokens": 141333
+      },
+      "math": {
+        "changed": 45,
+        "extra_eos": 45,
+        "packing_fallback": 0,
+        "records": 116,
+        "sequences": 37,
+        "tokens": 23719
+      },
+      "mbpp": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 226,
+        "sequences": 28,
+        "tokens": 26780
+      },
+      "medqa": {
+        "changed": 248,
+        "extra_eos": 248,
+        "packing_fallback": 23,
+        "records": 543,
+        "sequences": 154,
+        "tokens": 138564
+      },
+      "mrpc": {
+        "changed": 228,
+        "extra_eos": 228,
+        "packing_fallback": 115,
+        "records": 685,
+        "sequences": 59,
+        "tokens": 59882
+      },
+      "multinli": {
+        "changed": 115,
+        "extra_eos": 115,
+        "packing_fallback": 128,
+        "records": 486,
+        "sequences": 33,
+        "tokens": 33555
+      },
+      "multirc": {
+        "changed": 23,
+        "extra_eos": 23,
+        "packing_fallback": 1,
+        "records": 48,
+        "sequences": 23,
+        "tokens": 18625
+      },
+      "openbookqa": {
+        "changed": 47,
+        "extra_eos": 47,
+        "packing_fallback": 127,
+        "records": 349,
+        "sequences": 20,
+        "tokens": 20411
+      },
+      "piqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 419,
+        "sequences": 23,
+        "tokens": 22828
+      },
+      "qasc": {
+        "changed": 105,
+        "extra_eos": 105,
+        "packing_fallback": 0,
+        "records": 210,
+        "sequences": 21,
+        "tokens": 18677
+      },
+      "qqp": {
+        "changed": 143,
+        "extra_eos": 143,
+        "packing_fallback": 316,
+        "records": 918,
+        "sequences": 55,
+        "tokens": 56046
+      },
+      "quarel": {
+        "changed": 62,
+        "extra_eos": 62,
+        "packing_fallback": 79,
+        "records": 281,
+        "sequences": 19,
+        "tokens": 19372
+      },
+      "quartz": {
+        "changed": 56,
+        "extra_eos": 56,
+        "packing_fallback": 68,
+        "records": 248,
+        "sequences": 19,
+        "tokens": 19277
+      },
+      "quoref": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 30,
+        "sequences": 19,
+        "tokens": 14399
+      },
+      "race": {
+        "changed": 20,
+        "extra_eos": 20,
+        "packing_fallback": 0,
+        "records": 40,
+        "sequences": 23,
+        "tokens": 17025
+      },
+      "ropes": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 67,
+        "sequences": 19,
+        "tokens": 17239
+      },
+      "samsum": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 722,
+        "sequences": 160,
+        "tokens": 139689
+      },
+      "sciq": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 112,
+        "sequences": 16,
+        "tokens": 14801
+      },
+      "scitail": {
+        "changed": 65,
+        "extra_eos": 65,
+        "packing_fallback": 89,
+        "records": 308,
+        "sequences": 20,
+        "tokens": 20399
+      },
+      "snli": {
+        "changed": 92,
+        "extra_eos": 92,
+        "packing_fallback": 212,
+        "records": 607,
+        "sequences": 31,
+        "tokens": 31605
+      },
+      "social_i_qa": {
+        "changed": 82,
+        "extra_eos": 82,
+        "packing_fallback": 40,
+        "records": 243,
+        "sequences": 18,
+        "tokens": 18350
+      },
+      "spider": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 87,
+        "sequences": 32,
+        "tokens": 25388
+      },
+      "squad": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 73,
+        "sequences": 16,
+        "tokens": 14815
+      },
+      "tabmwp": {
+        "changed": 109,
+        "extra_eos": 109,
+        "packing_fallback": 35,
+        "records": 287,
+        "sequences": 36,
+        "tokens": 35641
+      },
+      "triviaqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 3174,
+        "sequences": 142,
+        "tokens": 141959
+      },
+      "tydiqa": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 630,
+        "sequences": 169,
+        "tokens": 145600
+      },
+      "wic": {
+        "changed": 184,
+        "extra_eos": 184,
+        "packing_fallback": 242,
+        "records": 851,
+        "sequences": 56,
+        "tokens": 57095
+      },
+      "wikisql": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 288,
+        "sequences": 32,
+        "tokens": 31034
+      },
+      "winogrande": {
+        "changed": 0,
+        "extra_eos": 0,
+        "packing_fallback": 0,
+        "records": 317,
+        "sequences": 16,
+        "tokens": 15979
+      },
+      "wiqa": {
+        "changed": 74,
+        "extra_eos": 74,
+        "packing_fallback": 12,
+        "records": 172,
+        "sequences": 23,
+        "tokens": 22570
+      },
+      "wsc": {
+        "changed": 69,
+        "extra_eos": 69,
+        "packing_fallback": 63,
+        "records": 263,
+        "sequences": 23,
+        "tokens": 23415
+      }
+    }
+  },
+  "validation": {
+    "anli": {
+      "candidates": 234,
+      "checked": 234
+    },
+    "aqua_rat": {
+      "candidates": 63233,
+      "checked": 92558,
+      "unresolved": 29325
+    },
+    "arc": {
+      "candidates": 223,
+      "checked": 223
+    },
+    "boolq": {
+      "candidates": 106,
+      "checked": 106
+    },
+    "cb": {
+      "candidates": 172,
+      "checked": 172
+    },
+    "commonsenseqa": {
+      "candidates": 321,
+      "checked": 325,
+      "unresolved": 4
+    },
+    "copa": {
+      "candidates": 237,
+      "checked": 237
+    },
+    "cosmos_qa": {
+      "candidates": 59,
+      "checked": 59
+    },
+    "dream": {
+      "candidates": 517,
+      "checked": 517
+    },
+    "gsm8k": {
+      "candidates": 7016,
+      "checked": 7092,
+      "unresolved": 76
+    },
+    "logiqa": {
+      "candidates": 532,
+      "checked": 540,
+      "over_limit": 5,
+      "unresolved": 3
+    },
+    "math": {
+      "candidates": 5317,
+      "checked": 6969,
+      "unresolved": 1652
+    },
+    "medqa": {
+      "candidates": 531,
+      "checked": 532,
+      "unresolved": 1
+    },
+    "mrpc": {
+      "candidates": 623,
+      "checked": 623
+    },
+    "multinli": {
+      "candidates": 486,
+      "checked": 486
+    },
+    "multirc": {
+      "candidates": 48,
+      "checked": 48
+    },
+    "openbookqa": {
+      "candidates": 336,
+      "checked": 337,
+      "unresolved": 1
+    },
+    "qasc": {
+      "candidates": 206,
+      "checked": 206
+    },
+    "qqp": {
+      "candidates": 918,
+      "checked": 918
+    },
+    "quarel": {
+      "candidates": 264,
+      "checked": 264
+    },
+    "quartz": {
+      "candidates": 237,
+      "checked": 237
+    },
+    "race": {
+      "candidates": 40,
+      "checked": 40
+    },
+    "scitail": {
+      "candidates": 307,
+      "checked": 307
+    },
+    "snli": {
+      "candidates": 607,
+      "checked": 607
+    },
+    "social_i_qa": {
+      "candidates": 242,
+      "checked": 242
+    },
+    "tabmwp": {
+      "candidates": 20655,
+      "checked": 20655
+    },
+    "wic": {
+      "candidates": 772,
+      "checked": 772
+    },
+    "wiqa": {
+      "candidates": 172,
+      "checked": 172
+    },
+    "wsc": {
+      "candidates": 201,
+      "checked": 201
+    }
+  }
+}
