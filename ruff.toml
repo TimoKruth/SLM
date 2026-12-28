@@ -6,7 +6,7 @@ include = ["benchmark_eval/*.py", "slm/artifacts.py", "slm/chat.py", "tools/doct
            "tests/test_chat.py", "tests/test_doctor.py", "tests/test_training_dashboard.py",
            "tools/diagnose_reference_pilot.py", "tests/test_diagnose_reference_pilot.py",
            "prompt_study/*.py", "tests/test_prompt_study.py", "tools/inspect_math_targets.py",
-           "screening/*.py", "tests/test_screening.py"]
+           "screening/*.py", "tests/test_screening.py", "tools/screen_report.py"]
 
 [lint]
 select = ["E4", "E7", "E9", "F", "I"]

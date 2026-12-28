@@ -102,3 +102,47 @@ def test_child_requires_lease(monkeypatch, tmp_path):
     monkeypatch.delenv(launch.FD_ENV, raising=False)
     with pytest.raises(ValueError, match='lease'):
         launch.child(tmp_path, 'A-train', 'bad')
+
+
+def test_guardrails_are_source_macro_and_inclusive_at_one_point():
+    from tools.screen_report import decision
+
+    def summary(correct, loops, large, small):
+        return dict(
+            by_family={'mathematics': dict(correct=correct, repetitive_cutoff=loops, scored=128)},
+            by_source={
+                'a': dict(correct=large, scored=100),
+                'b': dict(correct=small, scored=2),
+                'math': dict(correct=correct, scored=128),
+                'mbpp': dict(unscored=5),
+            },
+        )
+
+    a = summary(5, 10, 50, 1)
+    assert decision(a, summary(6, 9, 48, 1))['eligible_for_replication']
+    for case in (summary(6, 9, 47, 1), summary(5, 9, 50, 1), summary(6, 10, 50, 1), summary(6, 9, 90, 0)):
+        assert not decision(a, case)['eligible_for_replication']
+
+
+def test_matched_outcomes_reject_missing_or_shifted_items():
+    from tools.screen_report import pairs
+
+    assert pairs([0, 1, 1, None], [1, 1, 0, None]) == dict(
+        both_correct=1, control_only=1, candidate_only=1, both_missed=0, unscored=1
+    )
+    for invalid in ([0, 1], [1, 0, None, 1]):
+        with pytest.raises(ValueError):
+            pairs([0, 1, 1, None], invalid)
+
+
+def test_weight_audit_detects_nonfinite_tensor(saved_model):
+    from tools.screen_report import check_weights
+
+    root, _, _ = saved_model
+    path = root / 'checkpoint-0000007/model.safetensors'
+    check_weights(path)
+    with path.open('r+b') as handle:
+        handle.seek(-4, 2)
+        handle.write(np.float32(np.nan).tobytes())
+    with pytest.raises(ValueError, match='Nonfinite'):
+        check_weights(path)
