@@ -16,3 +16,12 @@ test('current-session time can begin at zero without changing original timestamp
   assert.equal(JSON.stringify(sessions),before);
   assert.equal(trainingElapsed([],10),0);
 });
+test('speed expires between polls, on disconnect and on stale heartbeat',()=>{
+  const {freshSpeed}=require('../training_dashboard/time_axis.js');
+  const snapshot = {live:true, speed:123, trainer_updated:50, heartbeat_age:5, generated_at:100};
+  assert.equal(freshSpeed(snapshot,100,false),123);
+  assert.equal(freshSpeed(snapshot,141,false),null);
+  assert.equal(freshSpeed(snapshot,100,true),null);
+  assert.equal(freshSpeed({...snapshot,heartbeat_age:89},102,false),null);
+  assert.equal(freshSpeed({...snapshot,trainer_updated:200},100,false),null);
+});

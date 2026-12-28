@@ -8,14 +8,18 @@ try {const saved=JSON.parse(localStorage.getItem('slm-dashboard-view')||'{}');ra
 function saveView(){try{localStorage.setItem('slm-dashboard-view',JSON.stringify({range,continuous:$('continuous').checked}));}catch{}}
 const valid = n => typeof n === 'number' && Number.isFinite(n);
 const compact = n => !valid(n) ? '—' : n >= 1e6 ? `${(n/1e6).toFixed(2)}M` : n >= 1e3 ? `${(n/1e3).toFixed(1)}k` : n.toFixed(0);
-const stamp = t => valid(t) ? `${date.format(new Date(t*1000))} CEST` : '—';
+const localDate = new Intl.DateTimeFormat('en-GB', {...date.resolvedOptions(), timeZoneName:'short'});
+const stamp = t => valid(t) ? localDate.format(new Date(t*1000)) : '—';
 const text = (id, value) => {$(id).textContent = value;};
 function remaining(t) {if(!valid(t))return '—'; const s=Math.max(0,Math.floor(t-Date.now()/1000)); return s ? `${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m` : 'Budget window ended';}
 function liveStatus() {
   if (!data) return;
   const age = valid(data.heartbeat_age) ? data.heartbeat_age + Math.max(0,Date.now()/1000-data.generated_at) : null;
   const stale = data.status === 'running' && (!data.supervisor_alive || age === null || age > 90);
-  const label = failed ? 'Connection lost' : stale ? 'Status needs checking' : data.status === 'running' ? (data.phase === 'evaluation' ? 'Evaluating' : data.phase === 'report' ? 'Writing report' : 'Training') : data.status === 'completed' ? 'Completed' : data.status === 'paused' ? 'Paused' : data.status;
+  const speed = freshSpeed(data, Date.now()/1000, failed);
+  text('speed',valid(speed)?nf.format(Math.round(speed)):'—');
+  text('speed-note',valid(speed)?'Training tokens / second':'No fresh training speed sample');
+  const label = failed ? 'Connection lost' : stale ? 'Status needs checking' : data.status === 'running' ? (data.phase === 'evaluation' ? 'Evaluating' : data.phase === 'report' ? 'Writing report' : data.phase === 'training' ? 'Training' : 'Running') : data.status === 'completed' ? 'Completed' : data.status === 'paused' ? 'Paused' : data.status;
   text('status', label);
   $('status').className = 'status'+(failed || stale || data.status==='paused' ? ' warning' : data.live ? ' live' : '');
   text('heartbeat', data.status==='running' && valid(age) ? `Controller heartbeat ${Math.floor(age)}s ago` : data.recoverable ? 'Showing saved checkpoint progress' : '');
@@ -25,8 +29,11 @@ function paint() {
   text('tokens',compact(data.tokens)); $('tokens').title=valid(data.tokens)?nf.format(data.tokens):'';
   text('steps',valid(data.steps)?nf.format(data.steps):'—');
   text('loss',valid(data.best_dev_loss)?data.best_dev_loss.toFixed(4):'—');
-  text('speed',valid(data.speed)?nf.format(Math.round(data.speed)):'—');
-  text('speed-note',valid(data.speed)?'Training tokens / second':'No fresh training speed sample');
+  text('model',valid(data.parameters)?`${(data.parameters/1e6).toFixed(2)}M parameters`:'Training record');
+  text('campaign', data.run);
+  text('coverage', [data.sources && `${data.sources} SOURCES`, data.families && `${data.families} FAMILIES`].filter(Boolean).join(' · '));
+  $('gaps').hidden=!data.history.incomplete_lines;
+  text('gaps',`Skipped ${data.history.incomplete_lines} incomplete or malformed telemetry records.`);
   text('tokens-note',data.recoverable?'Saved, recoverable training targets':'Cumulative prediction targets');
   text('until',stamp(data.training_until)); text('deadline',stamp(data.deadline));
   text('checkpoint',valid(data.checkpoint_step)?`Update ${nf.format(data.checkpoint_step)}`:'Not saved yet');
@@ -109,7 +116,7 @@ function drawAll(){
 }
 async function refresh(){
   if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Reading…';
-  try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw new Error('Snapshot unavailable');data=await response.json();failed=false;paint();}
+  try{const response=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)throw new Error('Snapshot unavailable');data=await response.json();failed=false;paint();}
   catch(error){failed=true;$('error').hidden=false;$('error').textContent='Could not refresh. The values below may be outdated. Check that the local dashboard server is running, then try again.';if(data)liveStatus();else text('status','Dashboard unavailable');}
   finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ Refresh';}
 }

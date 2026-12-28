@@ -25,11 +25,9 @@ jobs:
           test "$(uname -m)" = arm64
           python3 -m venv "$RUNNER_TEMP/uv"
           "$RUNNER_TEMP/uv/bin/python" -m pip install uv==0.5.13
-          "$RUNNER_TEMP/uv/bin/uv" sync --locked --group dev --python 3.12
+          echo "$RUNNER_TEMP/uv/bin" >> "$GITHUB_PATH"
+          PATH="$RUNNER_TEMP/uv/bin:$PATH" make setup
       - name: Check frozen sources, private artifact exclusions and CPU behavior
         run: |
-          .venv/bin/python -m tools.doctor
-          .venv/bin/python -m pytest -q --strict-markers
-          node --check training_dashboard/app.js
-          node --test tests/*.cjs
+          make check
           git diff --exit-code
