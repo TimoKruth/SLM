@@ -1,0 +1,50 @@
+{
+  "qwen38": {
+    "change_by_source": {
+      "arc": 1,
+      "commonsenseqa": 1,
+      "dream": 1,
+      "gsm8k": 1,
+      "openbookqa": 1,
+      "qasc": 1,
+      "quartz": 1,
+      "race": 1
+    },
+    "counts": {
+      "correct": 31,
+      "extractable": 41,
+      "marked": 41,
+      "published_correct": 23,
+      "scored": 43,
+      "valid_option": 15
+    }
+  },
+  "qwen4": {
+    "change_by_source": {
+      "arc": 1,
+      "openbookqa": 1,
+      "qasc": 1,
+      "quartz": 1,
+      "race": 1
+    },
+    "counts": {
+      "correct": 30,
+      "extractable": 43,
+      "marked": 43,
+      "published_correct": 25,
+      "scored": 43,
+      "valid_option": 17
+    }
+  },
+  "slm97m": {
+    "change_by_source": {},
+    "counts": {
+      "correct": 6,
+      "extractable": 42,
+      "marked": 0,
+      "published_correct": 6,
+      "scored": 43,
+      "valid_option": 0
+    }
+  }
+}

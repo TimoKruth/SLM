@@ -1,0 +1,38 @@
+{
+  "arms": [
+    "original",
+    "pilot",
+    "revised"
+  ],
+  "checkpoint_sha256": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+  "choice_tasks": 17,
+  "development_sha256": "d0bee631eff9497e0492294099710c215d37963656bcc25d5317d88a809c3a62",
+  "families": 11,
+  "inputs": 61,
+  "plan_sha256": "9372c81d47454b2cb871291b29e48bf8186fa3289591ef36a452d6ef00642418",
+  "policy_sha256": "d38ab2c092473395a49d870763d792b6c7ccff31340066499a554242c0bef4c4",
+  "preflight": {
+    "maximum_output_tokens": 256,
+    "minimum_output_tokens": 256,
+    "output_reduced": 0,
+    "rejected": 0,
+    "supported": 129,
+    "token_count_method": "exact SLM tokenizer including contract/wrapper"
+  },
+  "settings": {
+    "backend": "slm",
+    "context_policy": "require_full_output",
+    "context_tokens": 1024,
+    "max_output_tokens": 256,
+    "min_output_tokens": 64,
+    "model": "",
+    "seed": 20260921,
+    "task_seconds": 60,
+    "temperature": 0.0,
+    "thinking": false
+  },
+  "sources": 38,
+  "study_sha256": "c6c76b4d23fd134a381e3d8583ec5b58a590e3aabe7b61386023db20a7a3ac4b",
+  "suite_sha256": "cf97346fb283e4b42e8dcac89e53d551297c9fd8bd109d67765a95ff8a1892fc",
+  "tasks_per_arm": 43
+}
