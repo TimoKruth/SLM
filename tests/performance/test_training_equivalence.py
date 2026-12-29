@@ -12,9 +12,12 @@ from slm_perf.instrument import ROOT,transformed
 from slm_perf.runtime import Monitor
 
 
-@pytest.mark.parametrize('mode',['light','detail'])
-@pytest.mark.parametrize('token_schedule',[False,True])
-def test_monitored_training_and_resume_match_original_on_cpu(tmp_path,monkeypatch,mode,token_schedule):
+@pytest.mark.parametrize('mode,token_schedule,available_gib', [
+    ('light', False, 8), ('detail', False, 8),
+    ('light', True, 8), ('detail', True, 8),
+    ('light', False, 5),
+])
+def test_monitored_training_and_resume_match_original_on_cpu(tmp_path,monkeypatch,mode,token_schedule,available_gib):
     """Compare exact CPU weights, Adam state and sampler state with fixed wall-clock LR."""
     import slm.train as original
     previous=mx.default_device()
@@ -25,6 +28,10 @@ def test_monitored_training_and_resume_match_original_on_cpu(tmp_path,monkeypatc
             patch.setattr(mx,'set_memory_limit',lambda _:None)
             patch.setattr(mx,'set_cache_limit',lambda _:None)
             patch.setattr(mx,'device_info',lambda:{'device_name':'CPU test'})
+            # The tiny fixture needs deterministic admission on small CI machines.
+            # Exercise the real low-memory exit separately in the same comparison.
+            patch.setattr(original.psutil, 'virtual_memory',
+                          lambda: types.SimpleNamespace(available=available_gib * 1024**3))
             # Fix wall-clock LR scheduling to isolate instrumentation semantics.
             fixed=datetime(2026,9,7,tzinfo=timezone.utc)
             patch.setattr(original.time,'time',lambda:fixed.timestamp())
@@ -50,6 +57,9 @@ def test_monitored_training_and_resume_match_original_on_cpu(tmp_path,monkeypatc
                     if resume:argv.append('--resume')
                     patch.setattr(sys,'argv',argv)
                     mod.main()
+                    status = json.loads((run/'status.json').read_text())
+                    assert status['reason'] == ('low_system_memory' if available_gib < 6 else 'step_limit')
+                    assert status['step'] == (0 if available_gib < 6 else steps)
                 for suffix in ['model.safetensors','optimizer.npz','state.json']:
                     files=[]
                     for run in runs:
@@ -64,6 +74,6 @@ def test_monitored_training_and_resume_match_original_on_cpu(tmp_path,monkeypatc
             phases=monitor.result('completed')['phases']
             assert any('checkpoint' in key for key in phases)
             assert any('device.execute_and_wait' in key for key in phases)
-            assert monitor.steps==3
+            assert monitor.steps == (0 if available_gib < 6 else 3)
     finally:
         mx.set_default_device(previous)
