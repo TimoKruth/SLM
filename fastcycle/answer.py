@@ -7,13 +7,17 @@ import time
 from contextlib import nullcontext
 
 from benchmark_eval.storage import sha
-from screening.prepare import CHECKPOINT, CHECKPOINT_SHA256, MODEL, need
+from benchmark_eval.tasks import extract, prompt_for
+from screening.prepare import CHECKPOINT, CHECKPOINT_SHA256, DATA, MODEL, need, original_inputs, verify_inputs
 from slm.artifacts import resolve_model
 from slm.chat import Chat, validate_text
 from slm_perf.gpu_lease import GPULease
 
+from .adapter import predict, split_request
 from .admission import admission
 from .decoding import decode
+from .evidence import SOURCES, Evidence, records
+from .evidence import files as train_files
 from .select_worker import score_batch
 from .selection import choose
 
@@ -81,13 +85,62 @@ def answer(chat, rows, guard):
     return result
 
 
+def assisted_request(row):
+    prompt = row['prompt']
+    if split_request(prompt)[1] is not None:
+        need('choices' not in row, 'Do not add choices after a final-answer instruction')
+        return prompt
+    if 'choices' in row:
+        prompt += '\n' + '\n'.join(f'{chr(65 + i)}. {c}' for i, c in enumerate(row['choices']))
+    return prompt_for(dict(kind='text', prompt=prompt))
+
+
+def assisted_answers(chat, rows, guard, evidence):
+    results = []
+    for row in rows:
+        result = predict(chat.model, chat.tokenizer, assisted_request(row), evidence, guard)
+        results.append(
+            dict(
+                text=extract(result['answer']) or result['answer'],
+                method=result['method'],
+                assistance=result['assistance'],
+                native=result['native'],
+                answer=result['answer'],
+                seconds=result['seconds'],
+            )
+        )
+    return results
+
+
+def train_evidence(chat, tokenizer_path):
+    inputs = original_inputs()
+    paths = [str(p) for source in SOURCES for p in train_files(source)]
+    need(
+        all(p in inputs for p in paths) and sha(tokenizer_path) == inputs.get(str(DATA / 'tokenizer.json')),
+        'Training inputs or tokenizer changed',
+    )
+    verify_inputs({p: inputs[p] for p in paths})
+    return Evidence(*(records(chat.tokenizer, s) for s in SOURCES))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', choices=['cpu', 'gpu'], default='cpu')
-    parser.add_argument('--max-tokens', type=int, default=128)
+    parser.add_argument(
+        '--max-tokens', type=int, help='Greedy token cap (128 by default, fixed at 256 with --assist)'
+    )
+    parser.add_argument(
+        '--assist',
+        action='store_true',
+        help='Use the audited question adapter, local training index and calculation helpers',
+    )
     parser.add_argument('--seconds', type=int, default=60)
     args = parser.parse_args()
     try:
+        if args.assist:
+            need(args.max_tokens in (None, 256), 'Assisted mode uses a fixed 256-step ceiling')
+        if args.max_tokens is None:
+            args.max_tokens = 256 if args.assist else 128
         need(0 < args.seconds <= 600 and 0 < args.max_tokens < 1024, 'Invalid limits')
         data = sys.stdin.buffer.read(65537)
         need(len(data) <= 65536, 'Request exceeds 64 KiB')
@@ -112,7 +165,13 @@ def main():
 
             mx.set_default_device(mx.gpu if gpu else mx.cpu)
             chat = Chat(files, args.max_tokens, args.seconds, remember=False)
-            output = answer(chat, rows, guard)
+            if args.assist:
+                guard()
+                evidence = train_evidence(chat, files.tokenizer)
+                guard()
+                output = assisted_answers(chat, rows, guard, evidence)
+            else:
+                output = answer(chat, rows, guard)
             print(json.dumps(output, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, RuntimeError) as exc:
         parser.error(str(exc))

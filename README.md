@@ -11,6 +11,13 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest experiments
 
+The [assisted September SLM](reports/adapter-2026-12-29/REPORT.md)
+reached **20/43** on the December development pilot. The adapter alone
+scored 18. Two correct calculations supplied the difference. The weights
+are unchanged. Qwen 3.8 and Qwen 4 scored 23 and 25 on the same questions.
+The pilot informed development, so these results cannot establish general
+parity. [Try assisted answers locally](CHAT.md#assisted-answers).
+
 The [batched development run](reports/batched-2026-12-29/REPORT.md)
 completed 1,269 tasks in **95.6 seconds**. On the unchanged September
 model, ranking displayed choices improved the score from **307 to 363

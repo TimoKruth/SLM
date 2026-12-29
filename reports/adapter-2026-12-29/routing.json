@@ -1,0 +1,16 @@
+{
+  "other": {
+    "attempted": 1217,
+    "choice": 376,
+    "choice_correct": 113,
+    "correct": 367,
+    "scored": 1021
+  },
+  "pilot": {
+    "attempted": 52,
+    "choice": 17,
+    "choice_correct": 7,
+    "correct": 18,
+    "scored": 43
+  }
+}

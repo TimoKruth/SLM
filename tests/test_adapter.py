@@ -72,3 +72,52 @@ def test_tiny_adapter(saved_model):
     result = predict(model, tok, prompt, Evidence([], []), lambda: None)
     assert result['method'] == 'choice' and result['answer'] == result['native']
     assert result['answer'] in ('Final answer: yes', 'Final answer: world')
+
+
+def test_assisted_request():
+    from fastcycle.answer import assisted_request
+
+    raw = assisted_request(dict(prompt='Pick one', choices=['Blue', 'Red']))
+    assert split_request(raw)[0] == 'Pick one\nA. Blue\nB. Red'
+    assert assisted_request(dict(prompt=raw)) == raw
+    with pytest.raises(ValueError):
+        assisted_request(dict(prompt=raw, choices=['Right', 'Left']))
+
+
+def test_assistance_is_disclosed(saved_model):
+    from types import SimpleNamespace
+
+    from fastcycle.answer import assisted_answers
+
+    _, tok, model = saved_model
+    chat = SimpleNamespace(model=model, tokenizer=tok)
+    rows = [dict(prompt='Find the perimeter of triangle ABC. AB=5, BC=6, CA=7.')]
+    result = assisted_answers(chat, rows, lambda: None, Evidence([], []))[0]
+    assert result['text'] == '18' and result['assistance'] == 'geometry'
+    assert 'native' in result
+
+
+def test_unseen_numeric_variants():
+    """Randomized dimensions, vertex names, row counts and frequencies."""
+    import random
+    import string
+
+    rng = random.Random(6721)
+    for _ in range(100):
+        a, b, c, d = rng.sample(string.ascii_uppercase, 4)
+        m = rng.randint(3, 19)
+        n = rng.randrange(1, m)
+        width, delta, diagonal = 2 * m * n, m * m - n * n, m * m + n * n
+        height = rng.randint(1, 80)
+        q = (
+            f'Compute the perimeter of quadrilateral {a}{b}{c}{d}. '
+            f'{b}{a} = {height}, {c}{b}={width}, {d}{c}={height + delta}. '
+            f'{a}{b} ⊥ {c}{b}, {b}{c} ⊥ {d}{c}.'
+        )
+        assert perimeter(q) == str(2 * height + delta + width + diagonal)
+        entries = [rng.randint(0, 20) for _ in range(rng.randrange(3, 16))]
+        cutoff = rng.randrange(len(entries))
+        rows = '\n'.join(f'{i} | {v}' for i, v in enumerate(entries))
+        prefix = f'Sample\nTable:\nRating | Frequency\n{rows}\n\nQuestion: '
+        assert table(prefix + 'How many observations in total?') == str(sum(entries))
+        assert table(prefix + f'How many scored above {cutoff}?') == str(sum(entries[cutoff + 1 :]))

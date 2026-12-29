@@ -213,3 +213,19 @@ the selection and end-to-end passes with the following commands.
 The current cycle reader also flags a missing or stale scheduled snapshot
 after three minutes and records local swap-out activity when the raw
 PowerWatch counter increases. The counter units are unspecified.
+
+## Verify the assisted pilot
+
+These commands replay saved evidence without loading a model or starting
+inference. The first requires the four frozen training files for the local
+index, the original question suites, September weights and pilot journals.
+The second also uses the B development journal and F ranking scores.
+
+```sh
+.venv/bin/python -m fastcycle.campaign audit --study study_adapter --run runs/adapter-2026-12-29 --plan-sha256 39d514ea0e53dffd7ea0cca9c8e75f22ab838c24b8cc85bdc2c4286c8c712e0f | cmp - reports/adapter-2026-12-29/aggregate.json
+.venv/bin/python -m fastcycle.route_replay | cmp - reports/adapter-2026-12-29/routing.json
+```
+
+Use the [report](reports/adapter-2026-12-29/REPORT.md) to distinguish
+assisted system performance from neural predictions. The saved plan has
+already been used. Keep its inputs unchanged.

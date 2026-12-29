@@ -134,3 +134,27 @@ limit includes loading and is checked between operations. The tool does
 not interrupt an individual device operation. It stores no conversation.
 Use the monitored launchers for benchmark work. See the [development
 results](reports/batched-2026-12-29/REPORT.md) for limitations.
+
+## Assisted answers
+
+Use `--assist` to run the [20/43 development configuration](reports/adapter-2026-12-29/REPORT.md)
+on the original workstation. It requires the September weights, matching
+tokenizer and the private TriviaQA and TyDiQA training partitions. The
+index is rebuilt in memory once per command. Use a single input array for
+several independent questions. The original chat and unassisted batch
+commands retain their previous behavior.
+
+```sh
+printf '%s\n' '[{"prompt":"Data\nTable:\nScore | Frequency\n1 | 2\n3 | 4\n6 | 3\n\nQuestion: How many scored at least 3?"}]' | \
+  .venv/bin/python -m fastcycle.answer --assist --seconds 60
+```
+
+This example should return `7`. The output contains `native` for the
+adapter's model answer, `answer` for the assisted response and `assistance`
+for the method applied, or null. Per-question seconds exclude loading and
+index construction. Assisted questions run sequentially with a 256-step
+generation ceiling and the usual 1,024-token context check. Use
+`--device gpu` for the guarded GPU path. For plain questions the command
+adds a short-answer contract. It preserves a supplied pilot contract.
+The exact wording and layout matter. Check calculations and retrieval
+against the original source before relying on them.

@@ -1,0 +1,928 @@
+{
+  "available_gib": 23.8,
+  "finished": "2026-12-29T22:04:24.248+01:00",
+  "other": {
+    "by_family": {
+      "commonsense_and_social": {
+        "attempted": 167,
+        "changed": 0,
+        "correct": 61,
+        "native": 61,
+        "scored": 167
+      },
+      "dialogue": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 9,
+        "native": 9,
+        "scored": 30
+      },
+      "entailment": {
+        "attempted": 133,
+        "changed": 0,
+        "correct": 80,
+        "native": 80,
+        "scored": 133
+      },
+      "factual_knowledge": {
+        "attempted": 30,
+        "changed": 11,
+        "correct": 5,
+        "native": 0,
+        "scored": 30
+      },
+      "language_meaning": {
+        "attempted": 93,
+        "changed": 0,
+        "correct": 60,
+        "native": 60,
+        "scored": 93
+      },
+      "logical_reasoning": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 7,
+        "native": 7,
+        "scored": 30
+      },
+      "mathematics": {
+        "attempted": 124,
+        "changed": 7,
+        "correct": 23,
+        "native": 17,
+        "scored": 124
+      },
+      "medical_knowledge": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 8,
+        "native": 8,
+        "scored": 30
+      },
+      "multilingual_reading": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 4,
+        "native": 4,
+        "scored": 30
+      },
+      "reading_and_extraction": {
+        "attempted": 161,
+        "changed": 2,
+        "correct": 47,
+        "native": 47,
+        "scored": 161
+      },
+      "science_and_causality": {
+        "attempted": 193,
+        "changed": 0,
+        "correct": 50,
+        "native": 50,
+        "scored": 193
+      }
+    },
+    "by_method": {
+      "choice": {
+        "attempted": 376,
+        "changed": 0,
+        "correct": 103,
+        "native": 103,
+        "scored": 376
+      },
+      "greedy": {
+        "attempted": 624,
+        "changed": 0,
+        "correct": 238,
+        "native": 238,
+        "scored": 624
+      },
+      "retrieval": {
+        "attempted": 11,
+        "changed": 11,
+        "correct": 5,
+        "native": 0,
+        "scored": 11
+      },
+      "table": {
+        "attempted": 8,
+        "changed": 7,
+        "correct": 7,
+        "native": 1,
+        "scored": 8
+      },
+      "year": {
+        "attempted": 2,
+        "changed": 2,
+        "correct": 1,
+        "native": 1,
+        "scored": 2
+      }
+    },
+    "by_source": {
+      "anli": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 13,
+        "native": 13,
+        "scored": 31
+      },
+      "aqua_rat": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 14,
+        "native": 14,
+        "scored": 31
+      },
+      "arc": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 7,
+        "native": 7,
+        "scored": 31
+      },
+      "boolq": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 21,
+        "native": 21,
+        "scored": 31
+      },
+      "cb": {
+        "attempted": 9,
+        "changed": 0,
+        "correct": 6,
+        "native": 6,
+        "scored": 9
+      },
+      "commonsenseqa": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 5,
+        "native": 5,
+        "scored": 31
+      },
+      "copa": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 11,
+        "native": 11,
+        "scored": 31
+      },
+      "cosmos_qa": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 9,
+        "native": 9,
+        "scored": 31
+      },
+      "dream": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 9,
+        "native": 9,
+        "scored": 30
+      },
+      "drop": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 2,
+        "native": 2,
+        "scored": 31
+      },
+      "go_emotions": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 17,
+        "native": 17,
+        "scored": 31
+      },
+      "gsm8k": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 31
+      },
+      "logiqa": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 7,
+        "native": 7,
+        "scored": 30
+      },
+      "math": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 31
+      },
+      "medqa": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 8,
+        "native": 8,
+        "scored": 30
+      },
+      "mrpc": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 22,
+        "native": 22,
+        "scored": 31
+      },
+      "multinli": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 13,
+        "native": 13,
+        "scored": 31
+      },
+      "multirc": {
+        "attempted": 16,
+        "changed": 0,
+        "correct": 10,
+        "native": 10,
+        "scored": 16
+      },
+      "openbookqa": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 9,
+        "native": 9,
+        "scored": 31
+      },
+      "qasc": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 31
+      },
+      "qqp": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 23,
+        "native": 23,
+        "scored": 31
+      },
+      "quarel": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 19,
+        "native": 19,
+        "scored": 31
+      },
+      "quartz": {
+        "attempted": 3,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 3
+      },
+      "quoref": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 4,
+        "native": 4,
+        "scored": 31
+      },
+      "race": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 6,
+        "native": 6,
+        "scored": 31
+      },
+      "ropes": {
+        "attempted": 9,
+        "changed": 0,
+        "correct": 3,
+        "native": 3,
+        "scored": 9
+      },
+      "sciq": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 31
+      },
+      "scitail": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 26,
+        "native": 26,
+        "scored": 31
+      },
+      "snli": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 22,
+        "native": 22,
+        "scored": 31
+      },
+      "social_i_qa": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 15,
+        "native": 15,
+        "scored": 31
+      },
+      "squad": {
+        "attempted": 12,
+        "changed": 2,
+        "correct": 1,
+        "native": 1,
+        "scored": 12
+      },
+      "tabmwp": {
+        "attempted": 31,
+        "changed": 7,
+        "correct": 9,
+        "native": 3,
+        "scored": 31
+      },
+      "triviaqa": {
+        "attempted": 30,
+        "changed": 11,
+        "correct": 5,
+        "native": 0,
+        "scored": 30
+      },
+      "tydiqa": {
+        "attempted": 30,
+        "changed": 0,
+        "correct": 4,
+        "native": 4,
+        "scored": 30
+      },
+      "wic": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 15,
+        "native": 15,
+        "scored": 31
+      },
+      "winogrande": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 10,
+        "native": 10,
+        "scored": 31
+      },
+      "wiqa": {
+        "attempted": 4,
+        "changed": 0,
+        "correct": 2,
+        "native": 2,
+        "scored": 4
+      },
+      "wsc": {
+        "attempted": 12,
+        "changed": 0,
+        "correct": 5,
+        "native": 5,
+        "scored": 12
+      }
+    },
+    "median_ms": 22.003,
+    "paired": {
+      "both_correct": 342,
+      "both_missed": 666,
+      "candidate_only": 12,
+      "control_only": 1,
+      "unscored": 0
+    },
+    "totals": {
+      "attempted": 1021,
+      "changed": 20,
+      "correct": 354,
+      "native": 343,
+      "scored": 1021
+    }
+  },
+  "paired_vs": {
+    "qwen38": {
+      "both_correct": 12,
+      "both_missed": 12,
+      "candidate_only": 8,
+      "control_only": 11,
+      "unscored": 9
+    },
+    "qwen4": {
+      "both_correct": 11,
+      "both_missed": 9,
+      "candidate_only": 9,
+      "control_only": 14,
+      "unscored": 9
+    },
+    "slm97m": {
+      "both_correct": 3,
+      "both_missed": 20,
+      "candidate_only": 17,
+      "control_only": 3,
+      "unscored": 9
+    }
+  },
+  "performance": {
+    "index_seconds": 2.56131754204398,
+    "journal": "abf5c8c768b6566473b8219802d217c24c643c832b9bd38f619aa7af6d05bea9",
+    "pilot_seconds": 7.286815540981479,
+    "seconds": 86.91077308304375,
+    "weights": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6"
+  },
+  "phases": {
+    "adapter": 87.327
+  },
+  "pilot": {
+    "by_family": {
+      "commonsense_and_social": {
+        "attempted": 8,
+        "changed": 0,
+        "correct": 4,
+        "native": 4,
+        "scored": 6
+      },
+      "dialogue": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "entailment": {
+        "attempted": 5,
+        "changed": 0,
+        "correct": 3,
+        "native": 3,
+        "scored": 5
+      },
+      "factual_knowledge": {
+        "attempted": 2,
+        "changed": 1,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "language_meaning": {
+        "attempted": 3,
+        "changed": 0,
+        "correct": 3,
+        "native": 3,
+        "scored": 3
+      },
+      "logical_reasoning": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 2,
+        "native": 2,
+        "scored": 2
+      },
+      "mathematics": {
+        "attempted": 4,
+        "changed": 2,
+        "correct": 2,
+        "native": 0,
+        "scored": 4
+      },
+      "medical_knowledge": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "multilingual_reading": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 2
+      },
+      "programming_and_queries": {
+        "attempted": 5,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "reading_and_extraction": {
+        "attempted": 7,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 7
+      },
+      "science_and_causality": {
+        "attempted": 8,
+        "changed": 0,
+        "correct": 4,
+        "native": 4,
+        "scored": 8
+      },
+      "summarization": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      }
+    },
+    "by_method": {
+      "choice": {
+        "attempted": 17,
+        "changed": 0,
+        "correct": 7,
+        "native": 7,
+        "scored": 17
+      },
+      "geometry": {
+        "attempted": 1,
+        "changed": 1,
+        "correct": 1,
+        "native": 0,
+        "scored": 1
+      },
+      "greedy": {
+        "attempted": 31,
+        "changed": 0,
+        "correct": 10,
+        "native": 10,
+        "scored": 22
+      },
+      "retrieval": {
+        "attempted": 1,
+        "changed": 1,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "table": {
+        "attempted": 1,
+        "changed": 1,
+        "correct": 1,
+        "native": 0,
+        "scored": 1
+      },
+      "year": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      }
+    },
+    "by_source": {
+      "anli": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "apps": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "aqua_rat": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "arc": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "boolq": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "cb": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "code_contests": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "commonsenseqa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "copa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "cosmos_qa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "dream": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "drop": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "go_emotions": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "gsm8k": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "hellaswag": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "logiqa": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 2,
+        "native": 2,
+        "scored": 2
+      },
+      "math": {
+        "attempted": 1,
+        "changed": 1,
+        "correct": 1,
+        "native": 0,
+        "scored": 1
+      },
+      "mbpp": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "medqa": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "mrpc": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "multinli": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "multirc": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "openbookqa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "piqa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "qasc": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "qqp": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "quarel": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "quartz": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "quoref": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "race": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "ropes": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "samsum": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "sciq": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "scitail": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "snli": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "social_i_qa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "spider": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "squad": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "tabmwp": {
+        "attempted": 1,
+        "changed": 1,
+        "correct": 1,
+        "native": 0,
+        "scored": 1
+      },
+      "triviaqa": {
+        "attempted": 2,
+        "changed": 1,
+        "correct": 0,
+        "native": 0,
+        "scored": 2
+      },
+      "tydiqa": {
+        "attempted": 2,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 2
+      },
+      "wic": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "wikisql": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 0
+      },
+      "winogrande": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 1,
+        "native": 1,
+        "scored": 1
+      },
+      "wiqa": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      },
+      "wsc": {
+        "attempted": 1,
+        "changed": 0,
+        "correct": 0,
+        "native": 0,
+        "scored": 1
+      }
+    },
+    "median_ms": 29.543,
+    "paired": {
+      "both_correct": 18,
+      "both_missed": 23,
+      "candidate_only": 2,
+      "control_only": 0,
+      "unscored": 9
+    },
+    "totals": {
+      "attempted": 52,
+      "changed": 3,
+      "correct": 20,
+      "native": 18,
+      "scored": 43
+    }
+  },
+  "plan_sha256": "39d514ea0e53dffd7ea0cca9c8e75f22ab838c24b8cc85bdc2c4286c8c712e0f",
+  "powerwatch": {
+    "mains": 6,
+    "max_gap_seconds": 15.009,
+    "mean_cpu_percent": 66.67,
+    "mean_gpu_percent": 89.67,
+    "normal": 6,
+    "samples": 6
+  },
+  "seconds": 92.475,
+  "started": "2026-12-29T22:02:51.773+01:00",
+  "target_reached": true
+}
