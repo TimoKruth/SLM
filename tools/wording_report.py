@@ -167,6 +167,50 @@ def check_run(run, digest):
     )
 
 
+def outcome(row):
+    flags = row['metrics']
+    if flags['correct']:
+        return 'correct'
+    if flags['repetitive_cutoff']:
+        return 'repetitive_miss'
+    return 'short_miss' if flags['short_misses'] else 'other_miss'
+
+
+def transitions(journals):
+    """Describe changes on the same questions after verifying all scores."""
+    counts = defaultdict(Counter)
+    additions = []
+    gained = None
+    for style in HELD:
+        fixed, varied = journals[style]
+        here = set()
+        for a, b in zip(fixed, varied, strict=True):
+            key = (b['source'], b['id'])
+            need(key == (a['source'], a['id']), 'Mismatched journals')
+            counts[outcome(a)][outcome(b)] += 1
+            if b['metrics']['correct']:
+                here.add(key)
+        gained = here if gained is None else gained & here
+    for source, item in sorted(gained):
+        if all(
+            any(r['source'] == source and r['id'] == item and r['metrics']['correct'] for r in journals[s][0])
+            for s in HELD
+        ):
+            continue
+        detail = {}
+        for style in HELD:
+            rows = [r for r in journals[style][1] if r['source'] == source]
+            row = next(r for r in rows if r['id'] == item)
+            matches = [r for r in rows if r['text'].strip() == row['text'].strip()]
+            detail[style] = dict(
+                tokens=row['tokens'],
+                identical=len(matches),
+                incorrect=sum(not r['metrics']['correct'] for r in matches),
+            )
+        additions.append(dict(source=source, frequency=detail))
+    return dict(transitions=counts, new_joint_successes=additions)
+
+
 def audit(run, digest):
     evidence = check_run(run, digest)
     published = read(PUBLISHED)['arms']
@@ -177,6 +221,7 @@ def audit(run, digest):
     arms = {}
     outcomes = {}
     generated = 0
+    journals = defaultdict(list)
     for arm in DESIGN['arms']:
         previous = arm in DESIGN['controls']
         base = PRIOR if previous else run
@@ -203,6 +248,13 @@ def audit(run, digest):
                     metrics['journal_sha256'] == published[arm][style]['journal_sha256'],
                     'Control journal changed',
                 )
+            if style in HELD and arm in 'BE':
+                raw = (folder / (style + '.jsonl')).read_bytes()
+                need(
+                    hashlib.sha256(raw).hexdigest() == metrics['journal_sha256'],
+                    'Journal changed during analysis',
+                )
+                journals[style].append([json.loads(line) for line in raw.splitlines()])
             details[style] = metrics
             answers[style] = correct
         counts, answers['both'] = joint(math, answers)
@@ -216,6 +268,7 @@ def audit(run, digest):
     return dict(
         **evidence,
         new_generations=generated,
+        exploratory_E_vs_B=transitions(journals),
         arms=arms,
         paired_E_vs=comparisons,
         primary_vs_B=gate(arms['B'], arms['E']),

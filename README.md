@@ -11,11 +11,19 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest experiment
 
+The [instruction wording study](reports/wording-2026-12-29/REPORT.md)
+tested two new ways of asking for a short math answer. Varying the training
+instructions increased the number correct under both wordings from 3 to
+4 of 128. Very short wrong answers rose from 53 to 105 across 256
+responses. The default remains the September checkpoint.
+
+## Earlier experiments
+
 The [29 December training comparison](reports/screen-2026-12-29/REPORT.md)
 tested four variants across the full development suite. Short instructions
 helped when used consistently in training and evaluation. No variant
 improved math accuracy on the original prompts while reducing repetition.
-The default remains the September checkpoint. See the
+See the
 [protocol](reports/screen-2026-12-29/PROTOCOL.md) for reproduction and
 the [aggregate evidence](reports/screen-2026-12-29/aggregate.json) for
 source and family results.

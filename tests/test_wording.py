@@ -223,3 +223,24 @@ def test_repeated_wrong_counts_exclude_empty_and_correct(tmp_path):
     assert result['exploratory_concentration']['gsm8k'] == dict(
         distinct=4, largest_identical_group=2, repeated_wrong=2, largest_identical_wrong_group=2
     )
+
+
+def test_exploratory_transition_counts_do_not_expose_answers():
+    from tools.wording_report import transitions
+
+    def row(i, correct=False, loop=False):
+        return dict(
+            id=str(i),
+            source='gsm8k',
+            text='private',
+            tokens=1,
+            metrics=dict(correct=correct, repetitive_cutoff=loop, short_misses=not correct and not loop),
+        )
+
+    fixed = [row(0, loop=True), row(1, True), row(2)]
+    varied = [row(0), row(1, True), row(2, True)]
+    result = transitions({s: (fixed, varied) for s in design.HELD})
+    assert result['transitions']['repetitive_miss']['short_miss'] == 2
+    assert len(result['new_joint_successes']) == 1
+    assert result['new_joint_successes'][0]['frequency']['brief'] == dict(tokens=1, identical=3, incorrect=1)
+    assert 'private' not in str(result)
