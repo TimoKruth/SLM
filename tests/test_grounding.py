@@ -143,3 +143,13 @@ def test_audit_rejects_short_generation_or_drift(tmp_path):
     meta[name]['sha256'] = sha(p)
     with pytest.raises(ValueError, match='mismatch'):
         load(tmp_path, 'original', 'free', 1, meta)
+
+
+def test_joint_match_can_hide_a_preference_for_one_answer():
+    from tools.grounding_diagnostic import independent
+
+    row = dict(scores=[-1.0, -5.0, -1.0, -2.0], lengths=[1] * 4)
+    result = independent([dict(order=0)], [row])
+    assert result['correct'] == result['same_choice'] == result['joint_correct_despite_same_choice'] == 1
+    assert result['both'] == result['ties'] == 0
+    assert independent([dict(order=1)], [row])['joint_correct'] == 0

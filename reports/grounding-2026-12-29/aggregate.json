@@ -1,0 +1,660 @@
+{
+  "available_gib": 31.75,
+  "finished": "2026-12-29T23:26:12.586+01:00",
+  "journals": {
+    "contrastive-assignment": {
+      "count": 224,
+      "seconds": 16.07115866697859,
+      "sha256": "cf4260fe3ea54e00f2394752340874a01ecb68aa3c29d4120bc174548bfe0fc3"
+    },
+    "contrastive-breadth": {
+      "count": 1021,
+      "seconds": 135.87421550002182,
+      "sha256": "d0522dea2078afc5c9be8cfd227da3e4ee795a356a5649068e414522f2bea209"
+    },
+    "contrastive-free": {
+      "count": 448,
+      "seconds": 26.58335575001547,
+      "sha256": "f5b535cb5b86fe6d662c94012e25e9310d5e5cc8acf557f02c9510ea73a6b8c2"
+    },
+    "original-assignment": {
+      "count": 224,
+      "seconds": 17.92429075000109,
+      "sha256": "89c9b8bf1b2bff2e53fe2d76f9dff30d904e36426d10327732e1b47987d9cc88"
+    },
+    "original-free": {
+      "count": 448,
+      "seconds": 28.040993041999172,
+      "sha256": "70f5eca6d14bbc1bd35c3bc76dec4e3cb3a96be5aceb16bd50df6a81bdc08a47"
+    },
+    "supervised-assignment": {
+      "count": 224,
+      "seconds": 18.84756641596323,
+      "sha256": "44f6de99149a3432b70df0ff7b439b5d1d2ecba827698951be0c94c303b2e57d"
+    },
+    "supervised-breadth": {
+      "count": 1021,
+      "seconds": 129.24843554198742,
+      "sha256": "61b931db824ba9b42636dbe4e791db174a75a19d5786e601401f23690d000cfd"
+    },
+    "supervised-free": {
+      "count": 448,
+      "seconds": 38.5609732089797,
+      "sha256": "7bb040fc878c835d96f393f0f554886fcba0adf8f19e158273b53ea3d86bd6a3"
+    }
+  },
+  "meets_criteria": false,
+  "metrics": {
+    "contrastive": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 49,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 7,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 72,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 67,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 2,
+            "cutoffs": 53,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 6,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 3,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 46,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 33,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 286,
+        "tasks": 1021
+      },
+      "reading": {
+        "by_length": {
+          "over_256": {
+            "assignment": 116,
+            "both": 2,
+            "correct": 34,
+            "passages": 148,
+            "questions": 296
+          },
+          "within_256": {
+            "assignment": 67,
+            "both": 3,
+            "correct": 27,
+            "passages": 76,
+            "questions": 152
+          }
+        },
+        "by_source": {
+          "drop": {
+            "assignment": 86,
+            "both": 0,
+            "correct": 20,
+            "cutoffs": 0,
+            "other_answer": 6,
+            "passage_substring": 112,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 18,
+            "ties": 0
+          },
+          "quoref": {
+            "assignment": 16,
+            "both": 0,
+            "correct": 3,
+            "cutoffs": 0,
+            "other_answer": 2,
+            "passage_substring": 31,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 12,
+            "ties": 0
+          },
+          "tydiqa": {
+            "assignment": 81,
+            "both": 5,
+            "correct": 38,
+            "cutoffs": 1,
+            "other_answer": 10,
+            "passage_substring": 123,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 25,
+            "ties": 0
+          }
+        },
+        "median_first_token_ms": 26.574,
+        "total": {
+          "assignment": 183,
+          "both": 5,
+          "correct": 61,
+          "cutoffs": 1,
+          "other_answer": 18,
+          "passage_substring": 266,
+          "passages": 224,
+          "questions": 448,
+          "same_response": 55,
+          "ties": 0
+        }
+      }
+    },
+    "original": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 49,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 8,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 80,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 60,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 3,
+            "cutoffs": 55,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 8,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 4,
+            "cutoffs": 1,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 46,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 34,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 293,
+        "tasks": 1021
+      },
+      "reading": {
+        "by_length": {
+          "over_256": {
+            "assignment": 118,
+            "both": 1,
+            "correct": 39,
+            "passages": 148,
+            "questions": 296
+          },
+          "within_256": {
+            "assignment": 65,
+            "both": 1,
+            "correct": 24,
+            "passages": 76,
+            "questions": 152
+          }
+        },
+        "by_source": {
+          "drop": {
+            "assignment": 83,
+            "both": 0,
+            "correct": 17,
+            "cutoffs": 0,
+            "other_answer": 4,
+            "passage_substring": 108,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 18,
+            "ties": 0
+          },
+          "quoref": {
+            "assignment": 15,
+            "both": 0,
+            "correct": 7,
+            "cutoffs": 0,
+            "other_answer": 3,
+            "passage_substring": 32,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 11,
+            "ties": 0
+          },
+          "tydiqa": {
+            "assignment": 85,
+            "both": 2,
+            "correct": 39,
+            "cutoffs": 0,
+            "other_answer": 11,
+            "passage_substring": 120,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 25,
+            "ties": 0
+          }
+        },
+        "median_first_token_ms": 25.788,
+        "total": {
+          "assignment": 183,
+          "both": 2,
+          "correct": 63,
+          "cutoffs": 0,
+          "other_answer": 18,
+          "passage_substring": 260,
+          "passages": 224,
+          "questions": 448,
+          "same_response": 54,
+          "ties": 0
+        }
+      }
+    },
+    "supervised": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 51,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 7,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 72,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 2,
+            "cutoffs": 52,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 6,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 2,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 43,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 33,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 283,
+        "tasks": 1021
+      },
+      "reading": {
+        "by_length": {
+          "over_256": {
+            "assignment": 117,
+            "both": 2,
+            "correct": 37,
+            "passages": 148,
+            "questions": 296
+          },
+          "within_256": {
+            "assignment": 69,
+            "both": 3,
+            "correct": 29,
+            "passages": 76,
+            "questions": 152
+          }
+        },
+        "by_source": {
+          "drop": {
+            "assignment": 88,
+            "both": 0,
+            "correct": 19,
+            "cutoffs": 0,
+            "other_answer": 6,
+            "passage_substring": 118,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 16,
+            "ties": 0
+          },
+          "quoref": {
+            "assignment": 15,
+            "both": 0,
+            "correct": 3,
+            "cutoffs": 0,
+            "other_answer": 4,
+            "passage_substring": 33,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 13,
+            "ties": 0
+          },
+          "tydiqa": {
+            "assignment": 83,
+            "both": 5,
+            "correct": 44,
+            "cutoffs": 1,
+            "other_answer": 9,
+            "passage_substring": 132,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 24,
+            "ties": 0
+          }
+        },
+        "median_first_token_ms": 38.717,
+        "total": {
+          "assignment": 186,
+          "both": 5,
+          "correct": 66,
+          "cutoffs": 1,
+          "other_answer": 19,
+          "passage_substring": 283,
+          "passages": 224,
+          "questions": 448,
+          "same_response": 53,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "contrastive_vs_original": {
+      "assignment": {
+        "both_correct": 173,
+        "both_missed": 31,
+        "candidate_only": 10,
+        "control_only": 10,
+        "unscored": 0
+      },
+      "breadth": {
+        "both_correct": 232,
+        "both_missed": 674,
+        "candidate_only": 54,
+        "control_only": 61,
+        "unscored": 0
+      },
+      "free": {
+        "both_correct": 42,
+        "both_missed": 366,
+        "candidate_only": 19,
+        "control_only": 21,
+        "unscored": 0
+      },
+      "free_delta_pp_95pct": [
+        -3.125,
+        2.232
+      ]
+    },
+    "contrastive_vs_supervised": {
+      "assignment": {
+        "both_correct": 182,
+        "both_missed": 37,
+        "candidate_only": 1,
+        "control_only": 4,
+        "unscored": 0
+      },
+      "breadth": {
+        "both_correct": 278,
+        "both_missed": 730,
+        "candidate_only": 8,
+        "control_only": 5,
+        "unscored": 0
+      },
+      "free": {
+        "both_correct": 58,
+        "both_missed": 379,
+        "candidate_only": 3,
+        "control_only": 8,
+        "unscored": 0
+      },
+      "free_delta_pp_95pct": [
+        -2.679,
+        0.223
+      ]
+    },
+    "supervised_vs_original": {
+      "assignment": {
+        "both_correct": 173,
+        "both_missed": 28,
+        "candidate_only": 13,
+        "control_only": 10,
+        "unscored": 0
+      },
+      "breadth": {
+        "both_correct": 232,
+        "both_missed": 677,
+        "candidate_only": 51,
+        "control_only": 61,
+        "unscored": 0
+      },
+      "free": {
+        "both_correct": 45,
+        "both_missed": 364,
+        "candidate_only": 21,
+        "control_only": 18,
+        "unscored": 0
+      },
+      "free_delta_pp_95pct": [
+        -2.009,
+        3.348
+      ]
+    }
+  },
+  "phases": {
+    "grounding_eval": 412.07
+  },
+  "plan_sha256": "c296bd741d0b2561bf87fb27ed00c680cd6ac88bc9c7ca79b368ddaa4b418f28",
+  "powerwatch": {
+    "mains": 28,
+    "max_gap_seconds": 15.074,
+    "mean_cpu_percent": 50.53,
+    "mean_gpu_percent": 94.25,
+    "normal": 28,
+    "samples": 28
+  },
+  "seconds": 418.111,
+  "started": "2026-12-29T23:19:14.474+01:00",
+  "training": {
+    "arms": {
+      "contrastive": {
+        "journal": "d3ea0928d5198025cc2a0cbc5432c791f678d0df7a6c07d44885ae52132b0cfe",
+        "last": {
+          "coefficient": 0.25,
+          "elapsed": 254.15395862498553,
+          "loss": 1.9274392127990723,
+          "lr": 1e-05,
+          "norm": 28.130308151245117,
+          "step": 1000,
+          "targets": 83726,
+          "tokens": 1333015
+        },
+        "positions_per_second": 5244.91,
+        "weights": "0c563bf2551bbc23b7a8103d52bb595335422f859f8006d318f625d5b16d871f"
+      },
+      "supervised": {
+        "journal": "e11cf11444c35a603185f69192f6c84fd347e838e41ced5c013b09a9622db91a",
+        "last": {
+          "coefficient": 0.0,
+          "elapsed": 228.11624583398225,
+          "loss": 1.728584885597229,
+          "lr": 1e-05,
+          "norm": 26.52533721923828,
+          "step": 1000,
+          "targets": 83726,
+          "tokens": 1333015
+        },
+        "positions_per_second": 5843.58,
+        "weights": "a634907dc7a4d9b21159b30b23508b6ef8c83581a9384dc351bc8c6d50bfd8f1"
+      }
+    },
+    "available_gib": 35.86,
+    "coverage": {
+      "development_pairs": {
+        "drop": 100,
+        "quoref": 24,
+        "tydiqa": 100
+      },
+      "held_groups": 78474,
+      "nonpadding_positions": 1333015,
+      "positive_targets": 73341,
+      "replay": {
+        "anli": 52,
+        "apps": 68,
+        "aqua_rat": 81,
+        "arc": 33,
+        "boolq": 41,
+        "cb": 64,
+        "code_contests": 79,
+        "commonsenseqa": 37,
+        "copa": 33,
+        "cosmos_qa": 36,
+        "dream": 308,
+        "drop": 46,
+        "go_emotions": 40,
+        "gsm8k": 75,
+        "hellaswag": 34,
+        "hotpotqa": 33,
+        "logiqa": 325,
+        "math": 72,
+        "mbpp": 58,
+        "medqa": 309,
+        "mrpc": 110,
+        "multinli": 60,
+        "multirc": 52,
+        "openbookqa": 33,
+        "piqa": 35,
+        "qasc": 34,
+        "qqp": 108,
+        "quarel": 34,
+        "quartz": 37,
+        "quoref": 35,
+        "race": 40,
+        "ropes": 51,
+        "samsum": 300,
+        "sciq": 37,
+        "scitail": 55,
+        "snli": 67,
+        "social_i_qa": 35,
+        "spider": 54,
+        "squad": 41,
+        "tabmwp": 69,
+        "triviaqa": 306,
+        "tydiqa": 313,
+        "wic": 90,
+        "wikisql": 64,
+        "winogrande": 37,
+        "wiqa": 41,
+        "wsc": 38
+      },
+      "scored_positions": 83726,
+      "train_pairs": {
+        "drop": 250,
+        "ropes": 250,
+        "squad": 250,
+        "tydiqa": 250
+      },
+      "unique_positives": 5923,
+      "unique_training_groups": 4755
+    },
+    "finished": "2026-12-29T23:18:47.977+01:00",
+    "phases": {
+      "grounding": 483.801
+    },
+    "plan_sha256": "757a27e8a760e8d120c690404342c37e0f667fe2e28bb2663600833c4928727e",
+    "powerwatch": {
+      "mains": 33,
+      "max_gap_seconds": 15.021,
+      "mean_cpu_percent": 40.69,
+      "mean_gpu_percent": 95.33,
+      "normal": 33,
+      "samples": 33
+    },
+    "seconds": 488.203,
+    "started": "2026-12-29T23:10:39.775+01:00"
+  }
+}

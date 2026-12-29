@@ -160,6 +160,39 @@ reviewed commit in a separate clean checkout and its locked environment.
 Preserve existing run directories and inspect each plan against its matching
 code before drawing conclusions.
 
+## Matched evidence training
+
+The [grounding protocol](reports/grounding-2026-12-29/PROTOCOL.md) compares
+two continuations from September with identical minibatches. Each includes
+a pair of questions about one passage. Only the contrastive arm adds a loss
+for preferring the swapped answers. All runs use the stock decoder. The
+evaluation worker generates from prompts alone, then uses a separate scoring
+pass to compare two possible assignments of the supplied answers. Keep
+these metrics separate. The 224-passage diagnostic is development data.
+
+On the originating Mac the following commands replay recorded results.
+They require the private inputs and PowerWatch history. They never train,
+generate responses or load model tensors into a runtime.
+
+```sh
+.venv/bin/python -m fastcycle.campaign audit --study study_grounding \
+  --run runs/grounding-2026-12-29 \
+  --plan-sha256 757a27e8a760e8d120c690404342c37e0f667fe2e28bb2663600833c4928727e
+.venv/bin/python -m fastcycle.campaign audit --study study_grounding_eval \
+  --run runs/grounding-eval-2026-12-29 \
+  --plan-sha256 c296bd741d0b2561bf87fb27ed00c680cd6ac88bc9c7ca79b368ddaa4b418f28
+```
+
+For the separate exploratory comparison, run
+`.venv/bin/python -m tools.grounding_diagnostic`. It checks the full audit
+against the published aggregate before scoring the existing likelihoods
+without the one-use constraint.
+
+The second audit also checks the training evidence and replays all journal
+scores. Check the paired wins and losses and the free-answer interval
+before drawing conclusions. A better forced assignment score alone is
+insufficient evidence for adopting a checkpoint.
+
 ## Transfer study and evaluation boundaries
 
 The December pilot is retired. Its 52 items, including all 43 previously

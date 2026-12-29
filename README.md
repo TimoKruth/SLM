@@ -11,6 +11,15 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest experiment
 
+In the [matched evidence study](reports/grounding-2026-12-29/REPORT.md),
+the original SLM generated 63/448 exact answers. Supervised training
+reached 66 and contrastive training reached 61. The original model matched
+supplied answers to questions on 183/224 passages, yet generated both
+answers unaided on only 2/224. Both continuations lost ground on broader
+development. The September checkpoint remains the default.
+
+## Previous independent evaluation
+
 The [independent paired challenge](reports/transfer-2026-12-29/REPORT.md)
 found **no gain from the new training run**. The original SLM scored 57/520,
 the retrained checkpoint 56 and the assisted system 119. Local Qwen 3.8

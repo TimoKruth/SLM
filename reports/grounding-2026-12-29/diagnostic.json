@@ -1,0 +1,33 @@
+{
+  "alternatives_supplied": true,
+  "exploratory": true,
+  "models": {
+    "contrastive": {
+      "both": 80,
+      "correct": 299,
+      "joint_correct": 183,
+      "joint_correct_despite_same_choice": 103,
+      "questions": 448,
+      "same_choice": 139,
+      "ties": 0
+    },
+    "original": {
+      "both": 85,
+      "correct": 304,
+      "joint_correct": 183,
+      "joint_correct_despite_same_choice": 98,
+      "questions": 448,
+      "same_choice": 134,
+      "ties": 0
+    },
+    "supervised": {
+      "both": 75,
+      "correct": 295,
+      "joint_correct": 186,
+      "joint_correct_despite_same_choice": 111,
+      "questions": 448,
+      "same_choice": 145,
+      "ties": 0
+    }
+  }
+}
