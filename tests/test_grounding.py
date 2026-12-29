@@ -66,3 +66,80 @@ def test_select_distinct_evidence():
     assert list(candidates([a, b], tok, 128)) == [(a, b)]
     assert not list(candidates([a, row(4, 'Other?', 'One two')], tok, 128))
     assert not list(candidates([a, b, row(5, 'First?', 'three')], tok, 128))
+
+
+def test_joint_assignment_scores_both_orders_and_ties():
+    from fastcycle.study_grounding_eval import assignment
+
+    # Mean scores favor the diagonal, despite larger total losses for the
+    # longer alternatives. Changing the key must negate the same margin.
+    r = dict(scores=[-4.0, -2.0, -12.0, -1.0], lengths=[4, 1, 4, 1])
+    assert assignment(r, 0) == 3
+    assert assignment(r, 1) == -3
+    assert assignment(dict(r, scores=[-4.0, -2.0, -4.0, -2.0]), 0) == 0
+    with pytest.raises(ValueError):
+        assignment(dict(r, scores=[0.0, -2.0, np.nan, 1.0]), 0)
+
+
+def test_paired_generation_remains_separate_from_ranking(monkeypatch):
+    from fastcycle import study_grounding_eval as study
+
+    monkeypatch.setattr(study, 'score_inputs', lambda tok, item: [([1], [2])] * 4)
+    items = [
+        dict(
+            prompts=['Passage: red green\nQuestion: first?', 'Passage: red green\nQuestion: last?'],
+            options=['green', 'red'],
+        )
+    ]
+    keys = [dict(order=1, source='toy')]
+    ranks = [dict(scores=[-1.0, -1.0, -1.0, -1.0], lengths=[1] * 4)]
+    answers = [
+        dict(generated=' RED ', stop_reason='special_token', first_token_seconds=0.025),
+        dict(generated='green', stop_reason='token_limit', first_token_seconds=0.010),
+    ]
+    result, hits, matches = study.compare_passages(items, keys, answers, ranks, None)
+    assert hits == [1, 0] and matches == [0]
+    assert result['total']['cutoffs'] == result['total']['ties'] == 1
+    assert result['total']['both'] == 0
+    answers[1]['stop_reason'] = 'special_token'
+    result, hits, matches = study.compare_passages(items, keys, answers, ranks, None)
+    assert result['total']['both'] == 1 and matches == [0]
+    answers[1]['generated'] = 'red'
+    result, _, _ = study.compare_passages(items, keys, answers, ranks, None)
+    assert result['total']['same_response'] == result['total']['other_answer'] == 1
+
+
+def test_stratified_interval_preserves_pair_correlations():
+    from fastcycle.study_grounding_eval import interval
+
+    keys = [dict(source='a'), dict(source='b'), dict(source='b')]
+    assert interval(keys, [0, 0, 1, 0, 0, 1], [1, 1, 0, 1, 1, 0]) == [33.333, 33.333]
+    with pytest.raises(ValueError):
+        interval(keys, [0, 0], [1, 1])
+
+
+def test_audit_rejects_short_generation_or_drift(tmp_path):
+    import json
+
+    from benchmark_eval.storage import sha
+    from fastcycle.study_grounding_eval import load
+
+    name = 'original-free'
+    p = tmp_path / (name + '.jsonl')
+    row = dict(
+        index=0,
+        seconds=0.1,
+        generated_tokens=3,
+        token_budget=64,
+        stop_reason='special_token',
+        first_token_seconds=0.01,
+    )
+    p.write_text(json.dumps(row) + '\n')
+    meta = {name: dict(sha256=sha(p), count=1)}
+    assert load(tmp_path, 'original', 'free', 1, meta) == [row]
+    p.write_text(json.dumps(dict(row, token_budget=32)) + '\n')
+    with pytest.raises(ValueError, match='drift'):
+        load(tmp_path, 'original', 'free', 1, meta)
+    meta[name]['sha256'] = sha(p)
+    with pytest.raises(ValueError, match='mismatch'):
+        load(tmp_path, 'original', 'free', 1, meta)
