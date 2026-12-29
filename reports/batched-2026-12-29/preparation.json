@@ -1,0 +1,19 @@
+{
+  "coverage": {
+    "choices": 393,
+    "greedy": 876,
+    "max_prompt": 753
+  },
+  "inputs": 90,
+  "plan_sha256": "94910d74497c70f7f83838cec4ee1d87703f733fdb91d4047c4a0ef0bf0d18b1",
+  "recipe": {
+    "batch": 8,
+    "context": 1024,
+    "output": 256,
+    "parent": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+    "phases": [
+      "development"
+    ],
+    "seconds": 900
+  }
+}

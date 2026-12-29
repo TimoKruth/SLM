@@ -179,3 +179,14 @@ def test_left_padded_decoding(saved_model):
     ]
     with pytest.raises(ValueError):
         decode(model, prompts, 64, lambda: None)
+
+
+def test_batches_separate_sources_skip_ranked_and_cover_remainders(saved_model):
+    from fastcycle.batched import groups
+
+    _, tok, _ = saved_model
+    tasks = [dict(source='mrpc', prompt='hello ' * i) for i in range(10, 0, -1)]
+    tasks.append(dict(source='arc', prompt='pick\nA. Yes\nB. No', legacy={}))
+    tasks.append(dict(source='wic', prompt='hello'))
+    batches = list(groups(tasks, tok))
+    assert [[i for i, _ in batch] for batch in batches] == [[9, 8, 7, 6, 5, 4, 3, 2], [1, 0], [11]]
