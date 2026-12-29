@@ -1,0 +1,53 @@
+"""Numerical and routing tests for the shared decoder and discriminative heads."""
+
+from collections import Counter
+
+import numpy as np
+import pytest
+
+from fastcycle.study_joint import RECIPE, rate, schedule
+
+
+def test_stratified_schedule():
+    counts = RECIPE['updates']
+    ids = schedule(counts, RECIPE['seed'])
+    assert len(ids) == 27000
+    np.testing.assert_array_equal(ids, schedule(counts, RECIPE['seed']))
+    for block in ids.reshape(1000, -1):
+        assert Counter(block) == {0: 9, 1: 12, 2: 6}
+    assert 0 < rate(1) < rate(27000) < rate(500)
+    with pytest.raises(ValueError):
+        schedule({'task': 123}, 1)
+
+
+def test_one_optimizer_across_compiled_tasks():
+    import mlx.core as mx
+    import mlx.optimizers as optim
+
+    from fastcycle.joint_model import OBJECTIVES, JointModel
+    from fastcycle.joint_worker import arguments, make_step
+    from slm.model import ModelConfig
+
+    model = JointModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=2, hidden=24), 1)
+    ids = np.array([[1, 4, 7, 2, 8, 2, 0], [1, 4, 8, 2, 7, 9, 2]], dtype=np.uint16)
+    labels = {
+        'option': np.array([[0, 3, 5, -1], [1, 6, 3, -1]], dtype=np.int32),
+        'span': np.array([[2, 2, 3, -1, -1], [3, 3, 3, 4, 4]], dtype=np.int32),
+        'language': np.array([[0, 0, 1, 1, 0, 0, 0], [0, 0, 1, 1, 1, 0, 0]], dtype=np.uint16),
+    }
+    opt = optim.AdamW(learning_rate=1e-4, bias_correction=True)
+    opt.init(model.trainable_parameters())
+    steps = {k: make_step(model, opt, v) for k, v in OBJECTIVES.items()}
+    w = [np.array(h.weight) for h in (model.span, model.option, model.backbone.embedding)]
+    for i, task in enumerate(['span', 'language', 'option', 'span', 'option', 'language'], 1):
+        args = arguments(task, ids, labels[task])
+        loss, norm = steps[task](mx.array(1e-4), *map(mx.array, args))
+        mx.eval(model.parameters(), opt.state, loss, norm)
+        assert np.isfinite(loss.item()) and np.isfinite(norm.item()) and norm.item() > 0
+        assert opt.state['step'].item() == i
+    for before, h in zip(w, (model.span, model.option, model.backbone.embedding), strict=True):
+        assert np.max(np.abs(before - np.asarray(h.weight))) > 0
+    # The generation path must remain causal after discriminative updates.
+    x = mx.array([[1, 4, 7, 2], [1, 4, 8, 2]])
+    outputs = np.asarray(model.backbone(x))
+    np.testing.assert_allclose(outputs[0, :2], outputs[1, :2], atol=1e-5)
