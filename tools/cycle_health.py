@@ -1,0 +1,191 @@
+"""Read-only local throughput and liveness monitor. No model or training imports."""
+
+import argparse
+import importlib.util
+import json
+import math
+import os
+import re
+import sqlite3
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from statistics import median
+
+
+def reader(script):
+    spec = importlib.util.spec_from_file_location('campaign_status', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def power_mode():
+    try:
+        text = subprocess.check_output(['/usr/bin/pmset', '-g'], text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    match = re.search(r'^\s*powermode\s+(\d+)', text, re.MULTILINE)
+    return int(match[1]) if match else None
+
+
+def resources(now, database):
+    with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
+        db.execute('PRAGMA query_only=ON')
+        data = db.execute(
+            'SELECT ts,power_source,thermal_state,100-cpu_idle,gpu_device FROM samples WHERE ts>=? ORDER BY ts',
+            (now - 120,),
+        ).fetchall()
+    if not data or not -5 <= now - data[-1][0] <= 90:
+        return {}, ['missing_or_stale_powerwatch']
+    latest = data[-1]
+    result = dict(
+        age_seconds=round(now - latest[0], 1), power=latest[1], thermal=latest[2], samples=len(data)
+    )
+    alerts = []
+    if latest[1] != 'AC Power':
+        alerts.append('battery_power')
+    if latest[2] in ('serious', 'critical'):
+        alerts.append('thermal_pressure')
+    if any(b[0] - a[0] > 45 for a, b in zip(data, data[1:])):
+        alerts.append('sampling_gap')
+    for i, metric in [(3, 'cpu'), (4, 'gpu')]:
+        values = [r[i] for r in data if r[i] is not None]
+        if values:
+            result[metric + '_mean_percent'] = round(sum(values) / len(values), 2)
+    return result, alerts
+
+
+def rate(progress, history):
+    """Compare step rates only within a single phase of a single run."""
+    if not history:
+        return {}, []
+    last = history[-1]
+    delta = progress['elapsed'] - last['elapsed']
+    steps = progress['step'] - last['step']
+    if delta <= 0 or steps <= 0:
+        return {}, []
+    values = dict(
+        steps_per_second=round(steps / delta, 4),
+        tokens_per_second=round((progress['tokens'] - last['tokens']) / delta, 2),
+    )
+    if 'targets' in progress and 'targets' in last:
+        values['targets_per_second'] = round((progress['targets'] - last['targets']) / delta, 2)
+    reference = [h['steps_per_second'] for h in history if h.get('steps_per_second') and h['step'] >= 100]
+    alerts = []
+    if len(reference) >= 3:
+        typical = median(reference)
+        values['median_steps_per_second'] = typical
+        if steps / delta < 0.8 * typical:
+            alerts.append('step_rate_down_over_20_percent')
+    return values, alerts
+
+
+def snapshot(project, status, previous, now, database):
+    errors = []
+    run, choices = status.discover(project, errors, now)
+    result = dict(at=status.iso(now), active=False, warnings=[])
+    if run is None:
+        if choices:
+            result['warnings'].append('multiple_active_runs')
+    else:
+        state = status.summarize(run, now, errors)
+        result.update(run=run.name, status=state.get('status'), phase=state.get('phase'))
+        if state.get('status') in status.ACTIVE:
+            result.update(
+                active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
+            )
+            result['power_mode'] = power_mode()
+            if previous.get('active') and result['power_mode'] != previous.get('power_mode'):
+                result['warnings'].append('power_mode_changed')
+            progress = state.get('progress') or {}
+            if not isinstance(progress, dict):
+                progress = {}
+            progress = {
+                k: v
+                for k, v in progress.items()
+                if k in ('step', 'elapsed', 'tokens', 'targets', 'completed', 'total')
+                and type(v) in (float, int)
+                and 0 <= v < 1e20
+                and math.isfinite(v)
+            }
+            result['progress'] = progress
+            if all(k in progress for k in ('step', 'elapsed', 'tokens')):
+                same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))
+                history = previous.get('history', []) if same else []
+                if history and any(progress[k] < history[-1][k] for k in ('step', 'elapsed', 'tokens')):
+                    history = []
+                    result['warnings'].append('progress_regressed')
+                rates, warnings = rate(progress, history)
+                if not history or progress['step'] > history[-1]['step']:
+                    history = [*history, dict(**progress, **rates)][-120:]
+                result.update(history=history, rates=rates)
+                result['warnings'].extend(warnings)
+            elif 'completed' in progress and state['heartbeat_age_seconds'] is not None:
+                stamp = now - state['heartbeat_age_seconds']
+                result['sample_time'] = stamp
+                last = previous.get('progress', {})
+                if (
+                    previous.get('run') == result['run']
+                    and previous.get('phase') == result['phase']
+                    and previous.get('worker') == state['progress'].get('phase')
+                    and 'sample_time' in previous
+                    and 'completed' in last
+                ):
+                    delta = stamp - previous['sample_time']
+                    items = progress['completed'] - last['completed']
+                    if delta > 0 and items > 0:
+                        result['rates'] = dict(items_per_second=round(items / delta, 3))
+                result['worker'] = state['progress'].get('phase')
+            try:
+                conditions, warnings = resources(now, database)
+                result['system'] = conditions
+                result['warnings'].extend(warnings)
+            except (OSError, sqlite3.Error):
+                result['warnings'].append('powerwatch_unavailable')
+    if errors:
+        result['warnings'].append('unreadable_status')
+    # Keep a rolling trace across phase transitions without retaining any answers.
+    trace = previous.get('trace', [])
+    if result['active'] or result['warnings'] or previous.get('active'):
+        trace = [*trace, {k: v for k, v in result.items() if k != 'history'}][-120:]
+    result['trace'] = trace
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project', type=Path, required=True)
+    parser.add_argument('--reader', type=Path)
+    parser.add_argument('--save', action='store_true')
+    args = parser.parse_args()
+    root = args.project.resolve()
+    module = reader(args.reader or root / '.agents/skills/read-training-status/scripts/status.py')
+    output = root / 'runs/system-resources/cycle-health.json'
+    previous = module.read_json(output, []) or {}
+    if not isinstance(previous, dict):
+        previous = {}
+    db = Path.home() / 'Library/Application Support/PowerWatch/data/powerwatch.sqlite3'
+    result = snapshot(root, module, previous, time.time(), db)
+    if args.save:
+        output.parent.mkdir(exist_ok=True, parents=True)
+        fd, tmp = tempfile.mkstemp(dir=output.parent)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                json.dump(result, stream, allow_nan=False)
+            os.replace(tmp, output)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+    else:
+        result.pop('history', None)
+        result.pop('trace', None)
+        result['last_check'] = previous.get('at')
+        result['recent_alerts'] = [r for r in previous.get('trace', []) if r.get('warnings')][-3:]
+        if previous.get('run') == result.get('run') and previous.get('phase') == result.get('phase'):
+            result['last_sampled_rates'] = previous.get('rates', {})
+        print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == '__main__':
+    main()

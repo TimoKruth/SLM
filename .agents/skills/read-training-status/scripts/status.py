@@ -3,6 +3,7 @@
 import argparse
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -27,6 +28,8 @@ def read_json(path, errors):
 
 
 def timestamp(value):
+    if type(value) in (float, int) and 0 < value < 253402300799 and math.isfinite(value):
+        return float(value)
     try:
         parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
         return parsed.timestamp() if parsed.tzinfo else None
@@ -60,6 +63,29 @@ def process(pid):
         return {"pid": pid, "present": None}
 
 
+def live_state(run, data, errors):
+    """Use only the current phase's durable progress, never a previous worker's heartbeat."""
+    if data.get("status") not in ACTIVE or not (run / "authorization.json").exists():
+        return data
+    auth = read_json(run / "authorization.json", errors)
+    if not isinstance(auth, dict) or not auth.get("parent") or not timestamp(auth.get("deadline")) or auth.get("deadline") != data.get("deadline"):
+        return data
+    state = dict(data, pid=data.get("pid") or auth["parent"])
+    progress = read_json(run / "progress.json", errors)
+    if not isinstance(progress, dict):
+        return state
+    phase = str(data.get("phase", ""))
+    worker = str(progress.get("phase", ""))
+    current = phase == worker or (phase.endswith("-train") and worker == phase[:-6]) or (
+        phase.endswith("-evaluate") and worker.startswith(phase[:-9] + "-"))
+    stamp = timestamp(progress.get("heartbeat"))
+    if phase and current and stamp and stamp >= (timestamp(data.get("heartbeat")) or 0):
+        state["heartbeat"] = progress["heartbeat"]
+        state["progress"] = {k:progress[k] for k in ("phase", "completed", "total", "step", "tokens",
+            "targets", "elapsed", "loss") if k in progress}
+    return state
+
+
 def discover(project, errors, now):
     candidates = []
     for path in sorted((project / "runs").glob("*/status.json")):
@@ -69,6 +95,7 @@ def discover(project, errors, now):
         # Exclude standalone trial/system-status files from automatic campaign selection.
         if not any(k in data for k in ("stages", "phase", "finished_at", "started", "finished")):
             continue
+        data = live_state(path.parent, data, errors)
         stamp = next((timestamp(data.get(k)) for k in
                       ("heartbeat", "finished", "finished_at", "started")
                       if timestamp(data.get(k)) is not None), 0)
@@ -91,9 +118,10 @@ def summarize(run, now, errors):
     data = read_json(run / "status.json", errors)
     if not isinstance(data, dict):
         return {"run": str(run), "error": "missing_or_invalid_status"}
+    data = live_state(run, data, errors)
     result = {"run": str(run), "status": data.get("status"), "phase": data.get("phase"),
               "warnings": [], "status_age_seconds": age(run / "status.json", now)}
-    for key in ("started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
+    for key in ("progress", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
                 "total_budget_spent_seconds", "frozen_inputs_unchanged"):
         if key in data:
             result[key] = data[key]

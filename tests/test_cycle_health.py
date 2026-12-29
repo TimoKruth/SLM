@@ -1,0 +1,94 @@
+import json
+import os
+import sqlite3
+
+import pytest
+
+from tools import cycle_health as health
+from tools.install_cycle_health import ROOT
+
+status = health.reader(ROOT / '.agents/skills/read-training-status/scripts/status.py')
+
+
+@pytest.fixture
+def campaign(tmp_path):
+    run = tmp_path / 'runs/test'
+    run.mkdir(parents=True)
+    (run / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='F-train', deadline=2000, heartbeat=100))
+    )
+    (run / 'authorization.json').write_text(json.dumps(dict(parent=os.getpid(), deadline=2000)))
+    return run
+
+
+def test_worker_heartbeat(campaign):
+    for phase, heartbeat in [('F-train', None), ('F-train', 50), ('E-train', 990), ('F-train', 990)]:
+        row = dict(phase=phase, step=25)
+        if heartbeat:
+            row['heartbeat'] = heartbeat
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        state = status.summarize(campaign, 1000, [])
+        assert state['supervisor_process']['present']
+        assert state['budget_seconds_remaining_now'] == 1000
+        if phase == 'F-train' and heartbeat == 990:
+            assert state['progress']['step'] == 25
+            assert not state['warnings']
+        else:
+            assert 'stale_or_missing_liveness_timestamp' in state['warnings']
+    assert status.timestamp('1970-01-01T00:01:40Z') == 100
+    assert status.timestamp(True) is None
+    assert status.timestamp(float('nan')) is None
+
+
+def test_sample_trace_and_slowdown(campaign, tmp_path):
+    db = tmp_path / 'missing'
+    previous = {}
+    for i, elapsed in enumerate([20, 70, 120, 170, 270], 1):
+        row = dict(
+            phase='F-train',
+            heartbeat=900 + elapsed,
+            step=i * 100,
+            tokens=i * 400,
+            targets=i * 40,
+            elapsed=elapsed,
+        )
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        previous = health.snapshot(tmp_path, status, previous, 900 + elapsed, db)
+    assert 'step_rate_down_over_20_percent' in previous['warnings']
+    assert 'powerwatch_unavailable' in previous['warnings']
+    assert not db.exists()
+    assert previous['rates']['targets_per_second'] == 0.4
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='completed', phase='finished', heartbeat=1200))
+    )
+    last = health.snapshot(tmp_path, status, previous, 1201, db)
+    assert not last['active'] and len(last['trace']) == 6 and 'history' not in last
+
+
+def test_resources(tmp_path):
+    path = tmp_path / 'db'
+    with sqlite3.connect(path) as db:
+        db.execute('create table samples(ts,power_source,thermal_state,cpu_idle,gpu_device)')
+        db.executemany(
+            'insert into samples values (?,?,?,?,?)',
+            [(50, 'AC Power', 'normal', 80, 70), (115, 'Battery Power', 'serious', 60, None)],
+        )
+    result, warnings = health.resources(120, path)
+    assert result['cpu_mean_percent'] == 30 and result['gpu_mean_percent'] == 70
+    assert warnings == ['battery_power', 'thermal_pressure', 'sampling_gap']
+    assert health.resources(220, path)[1] == ['missing_or_stale_powerwatch']
+
+
+def test_evaluation_rates(campaign, tmp_path):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='F-evaluate', deadline=2000, heartbeat=900))
+    )
+    previous = {}
+    for i, phase in enumerate(['F-pilot', 'F-pilot', 'F-original']):
+        row = dict(phase=phase, completed=i * 10, total=50, heartbeat=1000 + i * 5)
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        previous = health.snapshot(tmp_path, status, previous, 1000 + i * 5, tmp_path / 'missing')
+        if i == 1:
+            assert previous['rates']['items_per_second'] == 2
+        else:
+            assert 'rates' not in previous

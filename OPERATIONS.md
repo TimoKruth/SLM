@@ -159,3 +159,45 @@ backups and weights outside Git. For software rollback, use the previous
 reviewed commit in a separate clean checkout and its locked environment.
 Preserve existing run directories and inspect each plan against its matching
 code before drawing conclusions.
+
+## Local cycle checks
+
+On the original Mac, the per-user LaunchAgent `com.local.slm.cycle-health`
+runs at login and roughly once a minute while logged in. It executes isolated
+copies of the standard-library readers. Reinstall after reader, checkout
+location or interpreter changes. The private rolling file
+`runs/system-resources/cycle-health.json` holds at most 120 active or transition
+samples and 120 training observations. No model loads, network requests,
+power changes, automatic starts, tuning or retries. Inspect locally with
+
+```sh
+.venv/bin/python tools/cycle_health.py --project .
+launchctl print gui/$(id -u)/com.local.slm.cycle-health
+```
+
+Check the last execution time and exit code first. Use
+`.venv/bin/python tools/install_cycle_health.py` to install or refresh,
+and append `--remove` to unload and remove the agent and its script copies.
+This leaves the private readings intact.
+
+For December training workers, rates use differences in synchronized
+progress counters. The reader starts a new baseline on a phase, run or
+power-mode change. After three previous rates ending at step 100 or
+later, it flags an interval more than 20% below their median. Check the
+workload mix, AC mode, system-wide GPU load and thermal state before
+attributing any change. Evaluation rates are items per second and can
+vary considerably with output length. The reader records warnings locally.
+It cannot catch every short phase. Use the per-run light monitor for those.
+Missing PowerWatch readings remain unknown. The campaign supervisor
+independently enforces admission, STOP, power and deadline rules.
+
+## Replay the monitored short experiments
+
+Run these read-only checks from the workstation. Each verifies the frozen
+inputs, authorization, deadlines, monitoring, evidence hashes and results.
+The files in `reports/` contain only aggregate evidence.
+
+```sh
+.venv/bin/python -m fastcycle.run audit --study recognition --run runs/recognition-2026-12-29 --plan-sha256 dccafb831e4ec561fa99f9623367bd8b80f8ee6b7ac2ff0cbe5d78edf5d39e01
+.venv/bin/python -m fastcycle.run audit --study alignment --run runs/alignment-2026-12-29 --plan-sha256 574ea1fc743c00cb88e801705cadcf906d5d7385f474b6b72c7b796ff5ca69d8
+```
