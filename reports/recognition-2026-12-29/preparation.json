@@ -1,0 +1,26 @@
+{
+  "coverage": {
+    "items": 512,
+    "same_token_count": 504,
+    "weights": {
+      "A": "76c3d13cd3e0cef004437fd1a513caccf0ec678783340440b169a245f63cb063",
+      "B": "1b18ba316c9107bba4e8a30a481c92b770c4eec23052d645ec082f58882455cc",
+      "E": "ef70994f4ae4bd616d6ca5743f1657ed9576fedcc1f471ebead2d6a263af116f",
+      "base": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6"
+    }
+  },
+  "inputs": 93,
+  "plan_sha256": "dccafb831e4ec561fa99f9623367bd8b80f8ee6b7ac2ff0cbe5d78edf5d39e01",
+  "recipe": {
+    "batch": 32,
+    "choices": 4,
+    "phases": [
+      "base",
+      "A",
+      "B",
+      "E"
+    ],
+    "seconds": 480,
+    "seed": 20261230
+  }
+}
