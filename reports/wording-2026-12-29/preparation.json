@@ -1,0 +1,79 @@
+{
+  "batches_sha256": "0f3c053cc4b6bf128306ec69712dc68d8e439ac08d80f2fcb15a0f27e27dc204",
+  "by_template": {
+    "aqua_rat": {
+      "0": 17,
+      "1": 17,
+      "2": 16,
+      "3": 16
+    },
+    "gsm8k": {
+      "0": 35,
+      "1": 35,
+      "2": 34,
+      "3": 34
+    },
+    "math": {
+      "0": 12,
+      "1": 11,
+      "2": 11,
+      "3": 11
+    },
+    "tabmwp": {
+      "0": 28,
+      "1": 27,
+      "2": 27,
+      "3": 27
+    }
+  },
+  "changed_token_positions": 990,
+  "inputs": 25,
+  "max_prompt": {
+    "brief": 601,
+    "original": 753,
+    "restricted": 604,
+    "revised": 600
+  },
+  "phases": [
+    "E-train",
+    "A-evaluate",
+    "B-evaluate",
+    "E-evaluate"
+  ],
+  "plan_sha256": "e06a6f8e7613ac16e94c6a39e55910bf74a4a805ef2600e46c4abe76ab809391",
+  "recipe": {
+    "arms": "ABE",
+    "automatic_adoption": false,
+    "automatic_retry": false,
+    "batch_size": 2,
+    "context": 1024,
+    "controls": "AB",
+    "held_out": {
+      "brief": "Please respond with just the {}.",
+      "restricted": "Your reply should contain the {} and nothing else."
+    },
+    "lr": 3e-05,
+    "monitoring": "light",
+    "output": 256,
+    "prior": "7cb44d372ba899c987f171417b5ebee191d0d4d78bfd2252d625339e45f8fc1e",
+    "prompts": [
+      "original",
+      "revised",
+      "brief",
+      "restricted"
+    ],
+    "seed": 20261229,
+    "split": "dev",
+    "steps": 1000,
+    "task_seconds": 60,
+    "train": "E",
+    "training_templates": [
+      "Give only the {}.",
+      "Show just the {}.",
+      "Write down only the {}.",
+      "Please return the {} only."
+    ],
+    "wall_seconds": 1800,
+    "warmup": 100
+  }
+}
