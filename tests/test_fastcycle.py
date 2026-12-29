@@ -113,3 +113,69 @@ def test_compiled_alignment_steps(saved_model, tmp_path, monkeypatch):
     align_worker.train(model, args, tmp_path, auth, monitor)
     assert monitor.steps == 2
     assert read(tmp_path / 'F/trained.json')['targets'] == 28
+
+
+def test_rank_padded_options_matches_single_examples(saved_model):
+    import mlx.core as mx
+    import mlx.nn as nn
+
+    from fastcycle.select_worker import score_batch
+
+    _, _, model = saved_model
+    model.eval()
+    examples = [([1, 4, 7], [6, 2]), ([1, 4, 7], [6, 4, 7, 8, 7, 5, 2]), ([1, 4, 7], [8, 2])]
+    for (p, t), observed in zip(examples, score_batch(model, examples), strict=True):
+        logits = nn.log_softmax(model(mx.array([p + t[:-1]])), axis=-1)
+        expected = sum(logits[0, len(p) - 1 + j, x].item() for j, x in enumerate(t))
+        np.testing.assert_allclose(observed, expected, atol=1e-5)
+
+
+def test_options_visible_without_key():
+    from fastcycle.selection import candidates, choose
+
+    task = dict(source='arc', prompt='Which?\n1. First\n2. Second\n3. Third\n4. Fourth', legacy={})
+    assert candidates(task) == ['First', 'Second', 'Third', 'Fourth']
+    task.update(reference='Fourth', legacy={'answer': 'Fourth'})
+    assert candidates(task) == ['First', 'Second', 'Third', 'Fourth']
+    assert choose([-2.0, -3.0], [2, 4], True) == 1
+    assert choose([-2.0, -3.0], [2, 4], False) == 0
+    assert choose([-2.0, -4.0], [2, 4], True) == 0
+    with pytest.raises(ValueError):
+        choose([1.0, -2.0], [2, 4], True)
+    with pytest.raises(ValueError):
+        candidates(dict(task, prompt='Ask\nA. Yes\nB. yes'))
+
+
+def test_single_phase_refuses_wrong_budget(tmp_path):
+    from fastcycle.launch import start
+
+    with pytest.raises(ValueError, match='budget'):
+        start(tmp_path, 'fake', 601)
+
+
+def test_left_padded_decoding(saved_model):
+    import mlx.core as mx
+
+    from fastcycle.decoding import decode
+    from slm.inference import cached_forward
+
+    _, _, model = saved_model
+    model.eval()
+    prompts = [[1, 4, 7], [1, 3, 7, 8, 7, 4, 8], [1, 4]]
+    expected = []
+    for prompt in prompts:
+        ids = prompt
+        cache = None
+        row = []
+        for _ in range(16):
+            logits, cache = cached_forward(model, mx.array([ids]), cache)
+            ids = [int(mx.argmax(logits[0, -1]).item())]
+            row.extend(ids)
+        expected.append(row)
+    assert decode(model, prompts, 16, lambda: None) == expected
+    stop = expected[0][0]
+    assert decode(model, prompts, 16, lambda: None, {stop}) == [
+        r[: r.index(stop)] if stop in r else r for r in expected
+    ]
+    with pytest.raises(ValueError):
+        decode(model, prompts, 64, lambda: None)
