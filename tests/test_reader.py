@@ -66,3 +66,33 @@ def test_masks_and_gradients(depth):
     assert math.isfinite(loss.item())
     assert all(np.isfinite(np.asarray(v)).all() for _, v in tree_flatten(grad))
     assert rate(300) > rate(1) > 0 and rate(9000) == pytest.approx(3e-6)
+
+
+def test_reader_route_never_overrides_boolean_or_choices():
+    from fastcycle.reader_inference import route
+
+    for header in ['Answer yes or no using the passage.', 'Choose the more plausible cause.']:
+        assert route(None, header + '\n\nPassage: Water.\n\nQuestion: Which?') is None
+    assert (
+        route(None, 'Answer the question using the passage.\n\nPassage: Water.\n\nQuestion: Why?\nA. a\nB. b')
+        is None
+    )
+
+
+def test_span_validation_rejects_replaced_text(tmp_path, monkeypatch):
+    import json
+
+    from benchmark_eval.storage import sha
+    from fastcycle import study_reader_eval as study
+
+    item = Passage('alpha beta', [1, 3, 7, 8], [(0, 5), (5, 10)])
+    monkeypatch.setattr(study, 'route', lambda tok, p: item)
+    path = tmp_path / 'arm.jsonl'
+
+    def read_prediction(value):
+        row = dict(index=0, start=3, end=3, generated=value, seconds=0.1)
+        path.write_text(json.dumps(row) + '\n')
+        return study.validated(tmp_path, 'arm', ['prompt'], dict(sha256=sha(path), count=1), None)
+
+    with pytest.raises(ValueError, match='Invalid extracted'):
+        read_prediction('alpha')
