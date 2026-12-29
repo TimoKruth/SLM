@@ -65,6 +65,10 @@ def process(pid):
 
 def live_state(run, data, errors):
     """Use only the current phase's durable progress, never a previous worker's heartbeat."""
+    if "completed_tasks" in data and "total_tasks" in data:
+        done, total = data["completed_tasks"], data["total_tasks"]
+        if type(done) is int and type(total) is int and 0 <= done <= total:
+            return dict(data, progress={"phase": run.name, "completed": done, "total": total})
     if data.get("status") not in ACTIVE or not (run / "authorization.json").exists():
         return data
     auth = read_json(run / "authorization.json", errors)
@@ -78,6 +82,8 @@ def live_state(run, data, errors):
     worker = str(progress.get("phase", ""))
     current = phase == worker or (phase.endswith("-train") and worker == phase[:-6]) or (
         phase.endswith("-evaluate") and worker.startswith(phase[:-9] + "-"))
+    if phase == "challenge":
+        current = worker in ("original", "assisted", "candidate", "diagnostic")
     stamp = timestamp(progress.get("heartbeat"))
     if phase and current and stamp and stamp >= (timestamp(data.get("heartbeat")) or 0):
         state["heartbeat"] = progress["heartbeat"]
@@ -88,7 +94,13 @@ def live_state(run, data, errors):
 
 def discover(project, errors, now):
     candidates = []
-    for path in sorted((project / "runs").glob("*/status.json")):
+    root = project / "runs"
+    paths = list(root.glob("*/status.json"))
+    # Only the two reference lanes have independent controllers under a
+    # challenge. Never recurse into checkpoint, worker or trial directories.
+    for name in ("qwen38", "qwen4"):
+        paths.extend(root.glob("challenge-*/" + name + "/status.json"))
+    for path in sorted(paths):
         data = read_json(path, errors)
         if not isinstance(data, dict) or "status" not in data:
             continue

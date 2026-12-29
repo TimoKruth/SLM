@@ -160,6 +160,34 @@ reviewed commit in a separate clean checkout and its locked environment.
 Preserve existing run directories and inspect each plan against its matching
 code before drawing conclusions.
 
+## Transfer study and evaluation boundaries
+
+The December pilot is retired. Its 52 items, including all 43 previously
+scored questions, are excluded by source and ID from the transfer study's
+development split. Use `fastcycle.study_exam.development()` for those 1,021
+scored nonpilot records. Restrict changes to training and development data.
+Do not recycle the September confirmation suite, the new challenge, its
+paired variants or a different seed of its generator as fresh evidence.
+For another independent claim, use new item families or independently
+authored tasks, commit the protocol before inference, freeze the endpoint,
+and keep the references separate until every blind journal is verified.
+
+On the originating workstation, these read-only commands reconstruct
+the train-only sample and replay the recorded comparison. They require
+the private artifacts. Neither command starts a model or writes new results.
+
+```sh
+.venv/bin/python -m fastcycle.exam_lineage
+.venv/bin/python -m fastcycle.exam_report
+```
+
+The report refuses incomplete journals, changed plans or mismatched keys.
+The workers read user prompts from the private request file. The answer key
+is in a separate private directory under the same user account. This is
+a workflow boundary, not a sandbox against malicious workers. Keep seeds,
+keys, weights, response journals and machine logs local. Protocols and
+aggregate evidence belong in [the transfer report directory](reports/transfer-2026-12-29/).
+
 ## Local cycle checks
 
 On the original Mac, the per-user LaunchAgent `com.local.slm.cycle-health`
@@ -186,7 +214,9 @@ power-mode change. After three previous rates ending at step 100 or
 later, it flags an interval more than 20% below their median. Check the
 workload mix, AC mode, system-wide GPU load and thermal state before
 attributing any change. Evaluation rates are items per second and can
-vary considerably with output length. The reader records warnings locally.
+vary considerably with output length. The reader also checks the two nested
+reference runs under `runs/challenge-*/` and tracks transfer step rates when
+no token counter is available. The reader records warnings locally.
 It cannot catch every short phase. Use the per-run light monitor for those.
 Missing PowerWatch readings remain unknown. The campaign supervisor
 independently enforces admission, STOP, power and deadline rules.

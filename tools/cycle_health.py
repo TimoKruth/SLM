@@ -75,8 +75,9 @@ def rate(progress, history):
         return {}, []
     values = dict(
         steps_per_second=round(steps / delta, 4),
-        tokens_per_second=round((progress['tokens'] - last['tokens']) / delta, 2),
     )
+    if 'tokens' in progress and 'tokens' in last:
+        values['tokens_per_second'] = round((progress['tokens'] - last['tokens']) / delta, 2)
     if 'targets' in progress and 'targets' in last:
         values['targets_per_second'] = round((progress['targets'] - last['targets']) / delta, 2)
     reference = [h['steps_per_second'] for h in history if h.get('steps_per_second') and h['step'] >= 100]
@@ -98,7 +99,9 @@ def snapshot(project, status, previous, now, database):
             result['warnings'].append('multiple_active_runs')
     else:
         state = status.summarize(run, now, errors)
-        result.update(run=run.name, status=state.get('status'), phase=state.get('phase'))
+        result.update(
+            run=str(run.relative_to(project / 'runs')), status=state.get('status'), phase=state.get('phase')
+        )
         if state.get('status') in status.ACTIVE:
             result.update(
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
@@ -123,10 +126,14 @@ def snapshot(project, status, previous, now, database):
                 and math.isfinite(v)
             }
             result['progress'] = progress
-            if all(k in progress for k in ('step', 'elapsed', 'tokens')):
+            if all(k in progress for k in ('step', 'elapsed')):
                 same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))
                 history = previous.get('history', []) if same else []
-                if history and any(progress[k] < history[-1][k] for k in ('step', 'elapsed', 'tokens')):
+                if history and any(
+                    progress[k] < history[-1][k]
+                    for k in ('step', 'elapsed', 'tokens', 'targets')
+                    if k in progress and k in history[-1]
+                ):
                     history = []
                     result['warnings'].append('progress_regressed')
                 rates, warnings = rate(progress, history)
@@ -142,6 +149,7 @@ def snapshot(project, status, previous, now, database):
                     previous.get('run') == result['run']
                     and previous.get('phase') == result['phase']
                     and previous.get('worker') == state['progress'].get('phase')
+                    and previous.get('power_mode') == result['power_mode']
                     and 'sample_time' in previous
                     and 'completed' in last
                 ):

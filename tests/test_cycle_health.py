@@ -93,3 +93,45 @@ def test_evaluation_rates(campaign, tmp_path):
             assert previous['rates']['items_per_second'] == 2
         else:
             assert 'rates' not in previous
+
+
+def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path):
+    root = tmp_path / 'runs'
+    ref = root / 'challenge-date/qwen38'
+    ref.mkdir(parents=True)
+    trial = root / 'test/trial'
+    trial.mkdir(parents=True)
+    for ts, done in [(905, 5), (910, 15)]:
+        row = dict(
+            status='running',
+            phase='evaluation',
+            pid=os.getpid(),
+            heartbeat=ts,
+            completed_tasks=done,
+            total_tasks=520,
+        )
+        for folder in (ref, trial):
+            (folder / 'status.json').write_text(json.dumps(row))
+        state = health.snapshot(tmp_path, status, {} if done == 5 else state, ts, tmp_path / 'missing')
+        assert state['active'] and state['run'] == 'challenge-date/qwen38'
+        assert state['progress'] == dict(completed=done, total=520)
+    assert state['rates']['items_per_second'] == 2
+
+
+def test_transfer_rate_without_token_counter():
+    assert health.rate(dict(step=250, elapsed=55), [dict(step=50, elapsed=15)]) == (
+        {'steps_per_second': 5},
+        [],
+    )
+
+
+def test_current_challenge_worker_only(campaign):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='challenge', heartbeat=100, deadline=2000))
+    )
+    for worker in ('original', 'assisted', 'candidate', 'diagnostic', 'unrelated'):
+        (campaign / 'progress.json').write_text(
+            json.dumps(dict(phase=worker, heartbeat=995, completed=20, total=520))
+        )
+        state = status.summarize(campaign, 1000, [])
+        assert ('progress' in state) == (worker != 'unrelated')
