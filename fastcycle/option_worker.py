@@ -14,6 +14,7 @@ from screening.prepare import need
 from screening.worker import progress, tick
 from tools.screen_report import read
 
+from .recovery import snapshot
 from .study_options import RECIPE, parent, rate
 
 
@@ -87,6 +88,9 @@ def fit(run, arm, depth, auth, monitor, data, start, offset):
                 out.flush()
                 os.fsync(out.fileno())
                 progress(run, 'options', **total)
+            if i % RECIPE['snapshot'] == 0 and i < RECIPE['updates']:
+                tick(run, auth)
+                snapshot(folder, model, opt, row, auth['plan_sha256'])
     tick(run, auth)
     path = folder / 'ranker.safetensors'
     model.save_weights(str(path))

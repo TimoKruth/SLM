@@ -87,3 +87,45 @@ def test_order_aggregation_uses_semantic_slots():
         select([[float('nan'), 0.0]], 2, 'likelihood')
     with pytest.raises(ValueError):
         select(scores, 3, 'mean')
+
+
+def test_process_scan_fails_closed(capsys):
+    from fastcycle.supervised import inspect_jobs
+
+    def broken():
+        raise SystemError('proc_cmdline failure') from PermissionError()
+
+    scans = iter([broken, lambda: [1234]])
+    assert inspect_jobs(lambda: next(scans)()) == [1234]
+    assert 'Rechecking' in capsys.readouterr().err
+    with pytest.raises(SystemError):
+        inspect_jobs(broken)
+
+    def other():
+        raise SystemError('unrelated')
+
+    with pytest.raises(SystemError, match='unrelated'):
+        inspect_jobs(other)
+
+
+def test_rolling_snapshot(tmp_path):
+    import mlx.core as mx
+    import mlx.nn as nn
+    import mlx.optimizers as optim
+
+    from benchmark_eval.storage import sha
+    from fastcycle.recovery import snapshot
+    from tools.screen_report import read
+
+    model = nn.Linear(3, 2)
+    opt = optim.AdamW(learning_rate=1e-4)
+    opt.init(model.trainable_parameters())
+    for step in (1, 2):
+        opt.update(model, {'weight': mx.ones_like(model.weight), 'bias': mx.ones_like(model.bias)})
+        snapshot(tmp_path, model, opt, dict(step=step), 'plan')
+    path = tmp_path / read(tmp_path / 'recovery.json')['folder']
+    state = read(path / 'state.json')
+    assert state['last']['step'] == 2 and state['optimizer'] == sha(path / 'optimizer.safetensors')
+    assert state['weights'] == sha(path / 'weights.safetensors')
+    assert not (tmp_path / 'recovery-0000001').exists()
+    assert mx.load(str(path / 'optimizer.safetensors'))['step'].item() == 2

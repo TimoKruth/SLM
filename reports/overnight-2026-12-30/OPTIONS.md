@@ -37,3 +37,9 @@ shuffled versus ordered with two-order averaging. Also report raw agreement
 under reversal, coverage and paired differences. Reuse the original journal
 outside supported formats. Keep this development diagnostic separate from
 any new panel and from the open-passage reader results.
+
+Before starting this study, the unused preparation was superseded to enable
+a rolling snapshot of both weights and AdamW state every 1,000 updates.
+An isolated macOS process-list permission race triggers one complete rescan
+of running jobs. An unsuccessful rescan stops the job. No failed training
+attempt is automatically restarted.
