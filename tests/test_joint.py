@@ -51,3 +51,29 @@ def test_one_optimizer_across_compiled_tasks():
     x = mx.array([[1, 4, 7, 2], [1, 4, 8, 2]])
     outputs = np.asarray(model.backbone(x))
     np.testing.assert_allclose(outputs[0, :2], outputs[1, :2], atol=1e-5)
+
+
+def test_joint_inference_validates_both_heads():
+    import time
+    from types import SimpleNamespace
+
+    from fastcycle.joint_inference import answer, validate
+    from fastcycle.joint_model import JointModel
+    from slm.model import ModelConfig
+
+    class Tok:
+        def encode(self, text):
+            return SimpleNamespace(
+                ids=[5 + (ord(c) % 10) for c in text], offsets=[(i, i + 1) for i in range(len(text))]
+            )
+
+    model = JointModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=2, hidden=24), 1)
+    for prompt, kind in [
+        ('Pick.\nA. three\nB. four', 'option'),
+        ('Answer the question using the passage.\n\nPassage: abc\n\nQuestion: Which?', 'span'),
+    ]:
+        row = answer(model, Tok(), prompt, 64, time.time() + 10)
+        assert row['method'] == kind
+        validate(Tok(), prompt, row, 64, True)
+        with pytest.raises(ValueError):
+            validate(Tok(), prompt, dict(row, generated='replaced'), 64, True)
