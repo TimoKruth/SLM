@@ -54,3 +54,62 @@ def test_no_budget_override_or_reuse(tmp_path):
     (tmp_path / 'STOP').touch()
     with pytest.raises(ValueError):
         run.start(recognition, tmp_path, 'bad', 480)
+
+
+def test_sparse_loss_and_gradient_match_dense(saved_model):
+    import mlx.core as mx
+    import mlx.nn as nn
+    from mlx.utils import tree_flatten
+
+    from fastcycle.align_worker import pack_targets, sparse_loss
+    from slm.model import loss_fn
+
+    _, _, model = saved_model
+    ids = np.array([[1, 4, 5, 7, 8, 2, 0], [1, 3, 4, 6, 2, 0, 0]], dtype=np.int32)
+    weights = np.array([[0, 0, 0, 1, 1, 1, 0], [0, 0, 0, 1, 1, 0, 0]], dtype=np.float32)
+    x = mx.array(ids[:, :-1])
+    dense, grad = nn.value_and_grad(model, loss_fn)(model, x, mx.array(ids[:, 1:]), mx.array(weights[:, 1:]))
+    sparse, g = nn.value_and_grad(model, sparse_loss)(model, x, *map(mx.array, pack_targets(ids, weights)))
+    np.testing.assert_allclose(sparse.item(), dense.item(), atol=1e-5)
+    for (a, ga), (b, gb) in zip(tree_flatten(grad), tree_flatten(g), strict=True):
+        assert a == b
+        np.testing.assert_allclose(np.array(ga), np.array(gb), atol=1e-5)
+    with pytest.raises(ValueError):
+        pack_targets(ids, weights * 0)
+
+
+def test_timed_decoder_matches_frozen_generator(saved_model):
+    import time
+
+    from fastcycle.align_worker import greedy_generate
+    from slm.inference import greedy_generate as baseline
+
+    _, tok, model = saved_model
+    for limit in (1, 9, 64):
+        result = greedy_generate(model, tok, 'hello', limit, time.time() + 5)
+        assert result.pop('first_token_seconds') >= 0
+        expected = baseline(model, tok, 'hello', limit)
+        assert expected.pop('cached')
+        assert result == expected
+
+
+def test_compiled_alignment_steps(saved_model, tmp_path, monkeypatch):
+    import os
+    import time
+
+    from fastcycle import align_worker
+    from slm_perf.runtime import Monitor
+    from tools.screen_report import read
+
+    folder, _, model = saved_model
+    args = SimpleNamespace(config={}, tokenizer=folder / 'tokenizer.json')
+    monitor = Monitor(tmp_path / 'trace')
+    monkeypatch.setattr(align_worker, 'UPDATES', 2)
+    monkeypatch.setattr(align_worker, 'checkpoint', lambda *a: folder / 'config.json')
+    data = np.ones((2, 4, 12), dtype=np.uint16)
+    data[1, :, :5] = 0
+    np.save(tmp_path / 'F.npy', data, allow_pickle=False)
+    auth = dict(parent=os.getppid(), deadline=time.time() + 30, end_monotonic=time.monotonic() + 30)
+    align_worker.train(model, args, tmp_path, auth, monitor)
+    assert monitor.steps == 2
+    assert read(tmp_path / 'F/trained.json')['targets'] == 28

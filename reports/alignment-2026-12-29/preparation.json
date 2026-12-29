@@ -1,0 +1,430 @@
+{
+  "coverage": {
+    "sources": {
+      "anli": {
+        "converted": 31,
+        "eligible": 234,
+        "fallback": 86,
+        "records": 234,
+        "sequences": 29,
+        "targets": 561,
+        "tokens": 29122
+      },
+      "apps": {
+        "records": 77,
+        "sequences": 41,
+        "targets": 6809,
+        "tokens": 29669
+      },
+      "aqua_rat": {
+        "converted": 64,
+        "eligible": 133,
+        "fallback": 3,
+        "records": 207,
+        "sequences": 36,
+        "targets": 11239,
+        "tokens": 31657
+      },
+      "arc": {
+        "converted": 15,
+        "eligible": 228,
+        "fallback": 99,
+        "records": 228,
+        "sequences": 19,
+        "targets": 1768,
+        "tokens": 19049
+      },
+      "boolq": {
+        "converted": 25,
+        "eligible": 108,
+        "fallback": 29,
+        "records": 108,
+        "sequences": 19,
+        "targets": 291,
+        "tokens": 18789
+      },
+      "cb": {
+        "converted": 27,
+        "eligible": 301,
+        "fallback": 124,
+        "records": 301,
+        "sequences": 33,
+        "targets": 683,
+        "tokens": 33009
+      },
+      "code_contests": {
+        "records": 37,
+        "sequences": 29,
+        "targets": 4264,
+        "tokens": 20633
+      },
+      "commonsenseqa": {
+        "converted": 3,
+        "eligible": 330,
+        "fallback": 162,
+        "records": 330,
+        "sequences": 19,
+        "targets": 1226,
+        "tokens": 19158
+      },
+      "copa": {
+        "converted": 4,
+        "eligible": 391,
+        "fallback": 192,
+        "records": 391,
+        "sequences": 24,
+        "targets": 3082,
+        "tokens": 24093
+      },
+      "cosmos_qa": {
+        "converted": 12,
+        "eligible": 59,
+        "fallback": 18,
+        "records": 59,
+        "sequences": 11,
+        "targets": 671,
+        "tokens": 10909
+      },
+      "dream": {
+        "converted": 137,
+        "eligible": 542,
+        "fallback": 134,
+        "records": 542,
+        "sequences": 124,
+        "targets": 4222,
+        "tokens": 115566
+      },
+      "drop": {
+        "converted": 26,
+        "eligible": 60,
+        "fallback": 4,
+        "records": 60,
+        "sequences": 21,
+        "targets": 299,
+        "tokens": 18418
+      },
+      "go_emotions": {
+        "converted": 11,
+        "eligible": 121,
+        "fallback": 50,
+        "records": 121,
+        "sequences": 13,
+        "targets": 350,
+        "tokens": 13077
+      },
+      "gsm8k": {
+        "converted": 138,
+        "eligible": 275,
+        "records": 280,
+        "sequences": 51,
+        "targets": 14973,
+        "tokens": 41588
+      },
+      "hellaswag": {
+        "records": 128,
+        "sequences": 13,
+        "targets": 4052,
+        "tokens": 12650
+      },
+      "hotpotqa": {
+        "converted": 10,
+        "eligible": 21,
+        "fallback": 1,
+        "records": 21,
+        "sequences": 20,
+        "targets": 125,
+        "tokens": 17712
+      },
+      "logiqa": {
+        "converted": 182,
+        "eligible": 546,
+        "fallback": 91,
+        "records": 547,
+        "sequences": 156,
+        "targets": 13187,
+        "tokens": 148014
+      },
+      "math": {
+        "converted": 45,
+        "eligible": 89,
+        "records": 116,
+        "sequences": 37,
+        "targets": 14769,
+        "tokens": 25699
+      },
+      "mbpp": {
+        "records": 226,
+        "sequences": 28,
+        "targets": 15543,
+        "tokens": 26780
+      },
+      "medqa": {
+        "converted": 179,
+        "eligible": 537,
+        "fallback": 90,
+        "records": 543,
+        "sequences": 154,
+        "targets": 5427,
+        "tokens": 145166
+      },
+      "mrpc": {
+        "converted": 29,
+        "eligible": 685,
+        "fallback": 314,
+        "records": 685,
+        "sequences": 59,
+        "targets": 1457,
+        "tokens": 59135
+      },
+      "multinli": {
+        "converted": 15,
+        "eligible": 486,
+        "fallback": 228,
+        "records": 486,
+        "sequences": 33,
+        "targets": 1017,
+        "tokens": 33195
+      },
+      "multirc": {
+        "converted": 20,
+        "eligible": 48,
+        "fallback": 4,
+        "records": 48,
+        "sequences": 23,
+        "targets": 156,
+        "tokens": 19318
+      },
+      "openbookqa": {
+        "converted": 3,
+        "eligible": 349,
+        "fallback": 172,
+        "records": 349,
+        "sequences": 20,
+        "targets": 1927,
+        "tokens": 20074
+      },
+      "piqa": {
+        "records": 419,
+        "sequences": 23,
+        "targets": 11550,
+        "tokens": 22828
+      },
+      "qasc": {
+        "converted": 35,
+        "eligible": 210,
+        "fallback": 70,
+        "records": 210,
+        "sequences": 21,
+        "targets": 5683,
+        "tokens": 21299
+      },
+      "qqp": {
+        "converted": 11,
+        "eligible": 918,
+        "fallback": 448,
+        "records": 918,
+        "sequences": 55,
+        "targets": 1869,
+        "tokens": 55254
+      },
+      "quarel": {
+        "converted": 7,
+        "eligible": 281,
+        "fallback": 134,
+        "records": 281,
+        "sequences": 19,
+        "targets": 583,
+        "tokens": 19129
+      },
+      "quartz": {
+        "converted": 8,
+        "eligible": 248,
+        "fallback": 116,
+        "records": 248,
+        "sequences": 19,
+        "targets": 851,
+        "tokens": 19071
+      },
+      "quoref": {
+        "converted": 13,
+        "eligible": 30,
+        "fallback": 2,
+        "records": 30,
+        "sequences": 19,
+        "targets": 150,
+        "tokens": 14976
+      },
+      "race": {
+        "converted": 19,
+        "eligible": 40,
+        "fallback": 1,
+        "records": 40,
+        "sequences": 23,
+        "targets": 403,
+        "tokens": 17672
+      },
+      "ropes": {
+        "converted": 16,
+        "eligible": 67,
+        "fallback": 18,
+        "records": 67,
+        "sequences": 19,
+        "targets": 265,
+        "tokens": 17951
+      },
+      "samsum": {
+        "records": 722,
+        "sequences": 160,
+        "targets": 19372,
+        "tokens": 139689
+      },
+      "sciq": {
+        "converted": 25,
+        "eligible": 112,
+        "fallback": 31,
+        "records": 112,
+        "sequences": 16,
+        "targets": 538,
+        "tokens": 15900
+      },
+      "scitail": {
+        "converted": 5,
+        "eligible": 308,
+        "fallback": 149,
+        "records": 308,
+        "sequences": 20,
+        "targets": 631,
+        "tokens": 20039
+      },
+      "snli": {
+        "converted": 7,
+        "eligible": 607,
+        "fallback": 297,
+        "records": 607,
+        "sequences": 31,
+        "targets": 1235,
+        "tokens": 31092
+      },
+      "social_i_qa": {
+        "converted": 10,
+        "eligible": 243,
+        "fallback": 112,
+        "records": 243,
+        "sequences": 18,
+        "targets": 1375,
+        "tokens": 18034
+      },
+      "spider": {
+        "records": 87,
+        "sequences": 32,
+        "targets": 2989,
+        "tokens": 25388
+      },
+      "squad": {
+        "converted": 19,
+        "eligible": 73,
+        "fallback": 18,
+        "records": 73,
+        "sequences": 16,
+        "targets": 511,
+        "tokens": 15661
+      },
+      "tabmwp": {
+        "converted": 30,
+        "eligible": 287,
+        "fallback": 114,
+        "records": 287,
+        "sequences": 36,
+        "targets": 1123,
+        "tokens": 36068
+      },
+      "triviaqa": {
+        "converted": 14,
+        "eligible": 3174,
+        "fallback": 1573,
+        "records": 3174,
+        "sequences": 142,
+        "targets": 17407,
+        "tokens": 142584
+      },
+      "tydiqa": {
+        "converted": 219,
+        "eligible": 630,
+        "fallback": 96,
+        "records": 630,
+        "sequences": 169,
+        "targets": 9786,
+        "tokens": 155411
+      },
+      "wic": {
+        "converted": 18,
+        "eligible": 851,
+        "fallback": 408,
+        "records": 851,
+        "sequences": 56,
+        "targets": 1756,
+        "tokens": 56249
+      },
+      "wikisql": {
+        "records": 288,
+        "sequences": 32,
+        "targets": 7208,
+        "tokens": 31034
+      },
+      "winogrande": {
+        "converted": 2,
+        "eligible": 317,
+        "fallback": 157,
+        "records": 317,
+        "sequences": 16,
+        "targets": 977,
+        "tokens": 16067
+      },
+      "wiqa": {
+        "converted": 23,
+        "eligible": 172,
+        "fallback": 63,
+        "records": 172,
+        "sequences": 23,
+        "targets": 468,
+        "tokens": 23003
+      },
+      "wsc": {
+        "converted": 6,
+        "eligible": 263,
+        "fallback": 126,
+        "records": 263,
+        "sequences": 23,
+        "targets": 544,
+        "tokens": 23064
+      }
+    },
+    "total": {
+      "converted": 1463,
+      "eligible": 14374,
+      "fallback": 5734,
+      "records": 16471,
+      "sequences": 2000,
+      "targets": 195372,
+      "tokens": 1869943
+    }
+  },
+  "inputs": 92,
+  "plan_sha256": "574ea1fc743c00cb88e801705cadcf906d5d7385f474b6b72c7b796ff5ca69d8",
+  "recipe": {
+    "batch_size": 2,
+    "context": 1024,
+    "lr": 3e-05,
+    "parent": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+    "phases": [
+      "F-train",
+      "pilot",
+      "original"
+    ],
+    "precision": "fp32",
+    "seconds": 2400,
+    "seed": 20261229,
+    "updates": 1000,
+    "warmup": 100
+  }
+}

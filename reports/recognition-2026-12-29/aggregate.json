@@ -1,0 +1,747 @@
+{
+  "arms": {
+    "A": {
+      "metrics": {
+        "adjusted/add": {
+          "both": 1,
+          "correct": 16,
+          "items": 128,
+          "operand": 69,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/divide": {
+          "both": 2,
+          "correct": 35,
+          "items": 128,
+          "operand": 36,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/equation": {
+          "both": 4,
+          "correct": 51,
+          "items": 256,
+          "operand": 102,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/multiply": {
+          "both": 3,
+          "correct": 29,
+          "items": 128,
+          "operand": 57,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/overall": {
+          "both": 7,
+          "correct": 97,
+          "items": 512,
+          "operand": 222,
+          "pairs": 256,
+          "ties": 0
+        },
+        "adjusted/story": {
+          "both": 3,
+          "correct": 46,
+          "items": 256,
+          "operand": 120,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/subtract": {
+          "both": 1,
+          "correct": 17,
+          "items": 128,
+          "operand": 60,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/add": {
+          "both": 1,
+          "correct": 16,
+          "items": 128,
+          "operand": 79,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/divide": {
+          "both": 6,
+          "correct": 41,
+          "items": 128,
+          "operand": 32,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/equation": {
+          "both": 7,
+          "correct": 62,
+          "items": 256,
+          "operand": 102,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/multiply": {
+          "both": 4,
+          "correct": 21,
+          "items": 128,
+          "operand": 82,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/overall": {
+          "both": 12,
+          "correct": 115,
+          "items": 512,
+          "operand": 234,
+          "pairs": 256,
+          "ties": 0
+        },
+        "conditional/story": {
+          "both": 5,
+          "correct": 53,
+          "items": 256,
+          "operand": 132,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/subtract": {
+          "both": 1,
+          "correct": 37,
+          "items": 128,
+          "operand": 41,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/add": {
+          "both": 0,
+          "correct": 24,
+          "items": 128,
+          "operand": 58,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/divide": {
+          "both": 2,
+          "correct": 30,
+          "items": 128,
+          "operand": 18,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/equation": {
+          "both": 5,
+          "correct": 59,
+          "items": 256,
+          "operand": 91,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/multiply": {
+          "both": 2,
+          "correct": 18,
+          "items": 128,
+          "operand": 80,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/overall": {
+          "both": 10,
+          "correct": 118,
+          "items": 512,
+          "operand": 182,
+          "pairs": 256,
+          "ties": 0
+        },
+        "no_question/story": {
+          "both": 5,
+          "correct": 59,
+          "items": 256,
+          "operand": 91,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/subtract": {
+          "both": 6,
+          "correct": 46,
+          "items": 128,
+          "operand": 26,
+          "pairs": 64,
+          "ties": 0
+        }
+      },
+      "probe_seconds": {},
+      "scored": 2164,
+      "seconds": 5.900655917008407,
+      "sha256": "dd58d22e1112839999743ffad1549f747f88c32bc736c0f3e86a725b0dfe2b2c",
+      "weights": "76c3d13cd3e0cef004437fd1a513caccf0ec678783340440b169a245f63cb063"
+    },
+    "B": {
+      "metrics": {
+        "adjusted/add": {
+          "both": 4,
+          "correct": 22,
+          "items": 128,
+          "operand": 49,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/divide": {
+          "both": 5,
+          "correct": 23,
+          "items": 128,
+          "operand": 93,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/equation": {
+          "both": 14,
+          "correct": 53,
+          "items": 256,
+          "operand": 140,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/multiply": {
+          "both": 19,
+          "correct": 63,
+          "items": 128,
+          "operand": 48,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/overall": {
+          "both": 28,
+          "correct": 111,
+          "items": 512,
+          "operand": 291,
+          "pairs": 256,
+          "ties": 0
+        },
+        "adjusted/story": {
+          "both": 14,
+          "correct": 58,
+          "items": 256,
+          "operand": 151,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/subtract": {
+          "both": 0,
+          "correct": 3,
+          "items": 128,
+          "operand": 101,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/add": {
+          "both": 0,
+          "correct": 1,
+          "items": 128,
+          "operand": 117,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/divide": {
+          "both": 5,
+          "correct": 36,
+          "items": 128,
+          "operand": 71,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/equation": {
+          "both": 5,
+          "correct": 26,
+          "items": 256,
+          "operand": 193,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/multiply": {
+          "both": 1,
+          "correct": 7,
+          "items": 128,
+          "operand": 120,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/overall": {
+          "both": 6,
+          "correct": 49,
+          "items": 512,
+          "operand": 404,
+          "pairs": 256,
+          "ties": 0
+        },
+        "conditional/story": {
+          "both": 1,
+          "correct": 23,
+          "items": 256,
+          "operand": 211,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/subtract": {
+          "both": 0,
+          "correct": 5,
+          "items": 128,
+          "operand": 96,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/add": {
+          "both": 4,
+          "correct": 14,
+          "items": 128,
+          "operand": 98,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/divide": {
+          "both": 10,
+          "correct": 40,
+          "items": 128,
+          "operand": 30,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/equation": {
+          "both": 9,
+          "correct": 48,
+          "items": 256,
+          "operand": 133,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/multiply": {
+          "both": 0,
+          "correct": 6,
+          "items": 128,
+          "operand": 116,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/overall": {
+          "both": 18,
+          "correct": 96,
+          "items": 512,
+          "operand": 266,
+          "pairs": 256,
+          "ties": 0
+        },
+        "no_question/story": {
+          "both": 9,
+          "correct": 48,
+          "items": 256,
+          "operand": 133,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/subtract": {
+          "both": 4,
+          "correct": 36,
+          "items": 128,
+          "operand": 22,
+          "pairs": 64,
+          "ties": 0
+        }
+      },
+      "probe_seconds": {},
+      "scored": 2164,
+      "seconds": 6.335129292041529,
+      "sha256": "39646538dbfb5d4264e388d23bf446d50d72de68c4f73e3f67637ed7a03534f0",
+      "weights": "1b18ba316c9107bba4e8a30a481c92b770c4eec23052d645ec082f58882455cc"
+    },
+    "E": {
+      "metrics": {
+        "adjusted/add": {
+          "both": 1,
+          "correct": 17,
+          "items": 128,
+          "operand": 64,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/divide": {
+          "both": 5,
+          "correct": 23,
+          "items": 128,
+          "operand": 96,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/equation": {
+          "both": 9,
+          "correct": 47,
+          "items": 256,
+          "operand": 153,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/multiply": {
+          "both": 13,
+          "correct": 51,
+          "items": 128,
+          "operand": 62,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/overall": {
+          "both": 19,
+          "correct": 94,
+          "items": 512,
+          "operand": 321,
+          "pairs": 256,
+          "ties": 0
+        },
+        "adjusted/story": {
+          "both": 10,
+          "correct": 47,
+          "items": 256,
+          "operand": 168,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/subtract": {
+          "both": 0,
+          "correct": 3,
+          "items": 128,
+          "operand": 99,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/add": {
+          "both": 0,
+          "correct": 1,
+          "items": 128,
+          "operand": 117,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/divide": {
+          "both": 5,
+          "correct": 37,
+          "items": 128,
+          "operand": 71,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/equation": {
+          "both": 5,
+          "correct": 26,
+          "items": 256,
+          "operand": 194,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/multiply": {
+          "both": 1,
+          "correct": 7,
+          "items": 128,
+          "operand": 120,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/overall": {
+          "both": 6,
+          "correct": 53,
+          "items": 512,
+          "operand": 400,
+          "pairs": 256,
+          "ties": 0
+        },
+        "conditional/story": {
+          "both": 1,
+          "correct": 27,
+          "items": 256,
+          "operand": 206,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/subtract": {
+          "both": 0,
+          "correct": 8,
+          "items": 128,
+          "operand": 92,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/add": {
+          "both": 2,
+          "correct": 12,
+          "items": 128,
+          "operand": 98,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/divide": {
+          "both": 10,
+          "correct": 44,
+          "items": 128,
+          "operand": 32,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/equation": {
+          "both": 8,
+          "correct": 48,
+          "items": 256,
+          "operand": 133,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/multiply": {
+          "both": 0,
+          "correct": 6,
+          "items": 128,
+          "operand": 114,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/overall": {
+          "both": 16,
+          "correct": 96,
+          "items": 512,
+          "operand": 266,
+          "pairs": 256,
+          "ties": 0
+        },
+        "no_question/story": {
+          "both": 8,
+          "correct": 48,
+          "items": 256,
+          "operand": 133,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/subtract": {
+          "both": 4,
+          "correct": 34,
+          "items": 128,
+          "operand": 22,
+          "pairs": 64,
+          "ties": 0
+        }
+      },
+      "probe_seconds": {},
+      "scored": 2164,
+      "seconds": 6.049901959020644,
+      "sha256": "36d1c827913f25b86eafcca602aa7c8ef22b946e5d6f197ab2d0390ebed9f666",
+      "weights": "ef70994f4ae4bd616d6ca5743f1657ed9576fedcc1f471ebead2d6a263af116f"
+    },
+    "base": {
+      "metrics": {
+        "adjusted/add": {
+          "both": 1,
+          "correct": 19,
+          "items": 128,
+          "operand": 61,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/divide": {
+          "both": 2,
+          "correct": 35,
+          "items": 128,
+          "operand": 42,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/equation": {
+          "both": 6,
+          "correct": 60,
+          "items": 256,
+          "operand": 84,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/multiply": {
+          "both": 1,
+          "correct": 22,
+          "items": 128,
+          "operand": 65,
+          "pairs": 64,
+          "ties": 0
+        },
+        "adjusted/overall": {
+          "both": 7,
+          "correct": 99,
+          "items": 512,
+          "operand": 213,
+          "pairs": 256,
+          "ties": 0
+        },
+        "adjusted/story": {
+          "both": 1,
+          "correct": 39,
+          "items": 256,
+          "operand": 129,
+          "pairs": 128,
+          "ties": 0
+        },
+        "adjusted/subtract": {
+          "both": 3,
+          "correct": 23,
+          "items": 128,
+          "operand": 45,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/add": {
+          "both": 1,
+          "correct": 19,
+          "items": 128,
+          "operand": 69,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/divide": {
+          "both": 4,
+          "correct": 35,
+          "items": 128,
+          "operand": 36,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/equation": {
+          "both": 4,
+          "correct": 60,
+          "items": 256,
+          "operand": 93,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/multiply": {
+          "both": 2,
+          "correct": 18,
+          "items": 128,
+          "operand": 92,
+          "pairs": 64,
+          "ties": 0
+        },
+        "conditional/overall": {
+          "both": 11,
+          "correct": 118,
+          "items": 512,
+          "operand": 224,
+          "pairs": 256,
+          "ties": 0
+        },
+        "conditional/story": {
+          "both": 7,
+          "correct": 58,
+          "items": 256,
+          "operand": 131,
+          "pairs": 128,
+          "ties": 0
+        },
+        "conditional/subtract": {
+          "both": 4,
+          "correct": 46,
+          "items": 128,
+          "operand": 27,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/add": {
+          "both": 2,
+          "correct": 26,
+          "items": 128,
+          "operand": 60,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/divide": {
+          "both": 4,
+          "correct": 30,
+          "items": 128,
+          "operand": 20,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/equation": {
+          "both": 7,
+          "correct": 63,
+          "items": 256,
+          "operand": 92,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/multiply": {
+          "both": 2,
+          "correct": 20,
+          "items": 128,
+          "operand": 82,
+          "pairs": 64,
+          "ties": 0
+        },
+        "no_question/overall": {
+          "both": 14,
+          "correct": 126,
+          "items": 512,
+          "operand": 184,
+          "pairs": 256,
+          "ties": 0
+        },
+        "no_question/story": {
+          "both": 7,
+          "correct": 63,
+          "items": 256,
+          "operand": 92,
+          "pairs": 128,
+          "ties": 0
+        },
+        "no_question/subtract": {
+          "both": 6,
+          "correct": 50,
+          "items": 128,
+          "operand": 22,
+          "pairs": 64,
+          "ties": 0
+        }
+      },
+      "probe_seconds": {
+        "1": [
+          0.37026737502310425,
+          0.3820901670260355,
+          0.36845066596288234
+        ],
+        "32": [
+          0.10825812502298504,
+          0.1036142089869827,
+          0.08910062501672655
+        ],
+        "8": [
+          0.11300387501250952,
+          0.15614691702648997,
+          0.11877795803593472
+        ]
+      },
+      "scored": 2164,
+      "seconds": 6.073562458041124,
+      "sha256": "c8a9222dff7531f16f5e94098bf8349fdcf81e23c988989be98ad38819f42f08",
+      "weights": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6"
+    }
+  },
+  "available_gib": 28.54,
+  "finished": "2026-12-29T21:22:02.489+01:00",
+  "phases": {
+    "A": 6.339,
+    "B": 6.788,
+    "E": 6.493,
+    "base": 8.612
+  },
+  "plan_sha256": "dccafb831e4ec561fa99f9623367bd8b80f8ee6b7ac2ff0cbe5d78edf5d39e01",
+  "powerwatch": {
+    "mains": 3,
+    "max_gap_seconds": 14.998,
+    "mean_cpu_percent": 42.31,
+    "mean_gpu_percent": 81.0,
+    "normal": 3,
+    "samples": 3
+  },
+  "seconds": 44.782,
+  "started": "2026-12-29T21:21:17.707+01:00"
+}
