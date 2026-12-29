@@ -9,7 +9,20 @@ The repository contains code, locked dependencies, plans and aggregate evidence.
 Datasets, weights, generated answers and process logs stay on the workstation.
 A clean checkout can run the synthetic CPU suite without those files.
 
-## Latest experiments
+## Latest experiment
+
+The [independent paired challenge](reports/transfer-2026-12-29/REPORT.md)
+found **no gain from the new training run**. The original SLM scored 57/520,
+the retrained checkpoint 56 and the assisted system 119. Local Qwen 3.8
+scored 508 and Qwen 4 scored 499. Only 16 of 260 pairs were fully correct
+with assistance, including 10 solved by table and year helpers. The September
+checkpoint remains the default.
+
+These are newly assembled synthetic short-answer tasks across all 13
+families. The panel and the older pilot are retired from model selection.
+[Evaluation boundaries and replay](OPERATIONS.md#transfer-study-and-evaluation-boundaries)
+
+## Earlier development results
 
 The [assisted September SLM](reports/adapter-2026-12-29/REPORT.md)
 reached **20/43** on the December development pilot. The adapter alone
