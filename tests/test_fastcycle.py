@@ -190,3 +190,28 @@ def test_batches_separate_sources_skip_ranked_and_cover_remainders(saved_model):
     tasks.append(dict(source='wic', prompt='hello'))
     batches = list(groups(tasks, tok))
     assert [[i for i, _ in batch] for batch in batches] == [[9, 8, 7, 6, 5, 4, 3, 2], [1, 0], [11]]
+
+
+def test_local_batch_validates_and_restores_order(saved_model):
+    import json
+
+    from fastcycle.answer import answer, parse
+
+    _, tok, model = saved_model
+    chat = SimpleNamespace(model=model, tokenizer=tok, maximum=4)
+    request = parse('[{"prompt":"hello"},{"prompt":"hello","choices":["yes","world"]},{"prompt":"world"}]')
+    rows = answer(chat, request, lambda: None)
+    assert [r['method'] for r in rows] == ['greedy', 'ranked', 'greedy']
+    assert rows[1]['text'] == request[1]['choices']['AB'.index(rows[1]['option'])]
+    assert rows[2] == answer(chat, request[2:], lambda: None)[0]
+    for bad in [
+        [],
+        [{'prompt': 'hello', 'answer': 'yes'}],
+        [{'prompt': '<question>'}],
+        [{'prompt': 'hello', 'choices': ['X', 'x']}],
+        [{'prompt': 'hello', 'choices': ['Y', '<eos>']}],
+    ]:
+        with pytest.raises(ValueError):
+            parse(json.dumps(bad))
+    with pytest.raises(ValueError, match='context'):
+        answer(chat, [dict(prompt='world ' * 75)], lambda: None)

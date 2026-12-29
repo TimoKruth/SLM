@@ -68,14 +68,15 @@ def test_sample_trace_and_slowdown(campaign, tmp_path):
 def test_resources(tmp_path):
     path = tmp_path / 'db'
     with sqlite3.connect(path) as db:
-        db.execute('create table samples(ts,power_source,thermal_state,cpu_idle,gpu_device)')
+        db.execute('create table samples(ts,power_source,thermal_state,cpu_idle,gpu_device,swapouts)')
         db.executemany(
-            'insert into samples values (?,?,?,?,?)',
-            [(50, 'AC Power', 'normal', 80, 70), (115, 'Battery Power', 'serious', 60, None)],
+            'insert into samples values (?,?,?,?,?,?)',
+            [(50, 'AC Power', 'normal', 80, 70, 5), (115, 'Battery Power', 'serious', 60, None, 9)],
         )
     result, warnings = health.resources(120, path)
     assert result['cpu_mean_percent'] == 30 and result['gpu_mean_percent'] == 70
-    assert warnings == ['battery_power', 'thermal_pressure', 'sampling_gap']
+    assert warnings == ['battery_power', 'thermal_pressure', 'sampling_gap', 'swapouts_observed']
+    assert result['swapouts_raw_delta'] == 4
     assert health.resources(220, path)[1] == ['missing_or_stale_powerwatch']
 
 

@@ -111,3 +111,26 @@ and tokenizer. It is not a ready-to-import Hugging Face/Ollama model directory.
 A reliable Ollama export would need architecture/tensor/tokenizer conversion
 and numerical parity checks. No such conversion is claimed here; direct loading
 retains the existing checkpoint and inference implementation.
+
+## Answer a small batch
+
+The optional batch command uses the verified September checkpoint. It
+ranks supplied choices by mean conditional log probability including EOS
+and generates other answers in a shared batch. Input is a JSON array on
+stdin with one to eight independent questions and at most 64 KiB total.
+Supply two to eight distinct single-line choices without labels. The
+command adds labels to the question. No answer key is accepted.
+
+```sh
+printf '%s\n' '[{"prompt":"Which is a color?","choices":["red","desk"]},{"prompt":"The sky is"}]' | \
+  .venv/bin/python -m fastcycle.answer --max-tokens 64 --seconds 60
+```
+
+Output is one JSON array in input order. Each answer identifies its method.
+`limited` means the free response used all reserved output tokens. A
+selected option can still be wrong. The default CPU path runs locally.
+Add `--device gpu` for the GPU lease and live resource checks. The time
+limit includes loading and is checked between operations. The tool does
+not interrupt an individual device operation. It stores no conversation.
+Use the monitored launchers for benchmark work. See the [development
+results](reports/batched-2026-12-29/REPORT.md) for limitations.

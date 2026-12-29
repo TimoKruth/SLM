@@ -9,7 +9,24 @@ The repository contains code, locked dependencies, plans and aggregate evidence.
 Datasets, weights, generated answers and process logs stay on the workstation.
 A clean checkout can run the synthetic CPU suite without those files.
 
-## Latest experiment
+## Latest experiments
+
+The [batched development run](reports/batched-2026-12-29/REPORT.md)
+completed 1,269 tasks in **95.6 seconds**. On the unchanged September
+model, ranking displayed choices improved the score from **307 to 363
+of 1,064** under the same grader. All 876 other answers matched the
+saved greedy text. [Try a local batch](CHAT.md#answer-a-small-batch)
+or [inspect the one-minute performance checks](OPERATIONS.md#local-cycle-checks).
+
+[Answer-only training](reports/alignment-2026-12-29/REPORT.md) failed its
+quality criteria. [Option ranking](reports/selection-2026-12-29/REPORT.md)
+raised that experimental model from 5 to 10 correct on the matched
+43-item pilot, still below Qwen 3.8 at 23 and Qwen 4 at 25. The
+[arithmetic recognition test](reports/recognition-2026-12-29/REPORT.md)
+also found little evidence for reliable calculation. These are development
+results. The default weights and chat behavior are unchanged.
+
+## Earlier experiments
 
 The [paired arithmetic diagnostic](reports/arithmetic-2026-12-29/REPORT.md)
 tested whether changing one quantity changed the answer correctly. None
@@ -21,8 +38,6 @@ checkpoint remains the default.
 [Protocol](reports/arithmetic-2026-12-29/PROTOCOL.md) ·
 [Aggregate evidence](reports/arithmetic-2026-12-29/aggregate.json) ·
 [Read-only audit](OPERATIONS.md#paired-arithmetic-diagnostic)
-
-## Earlier experiments
 
 The [instruction wording study](reports/wording-2026-12-29/REPORT.md)
 tested two new ways of asking for a short math answer. Varying the training

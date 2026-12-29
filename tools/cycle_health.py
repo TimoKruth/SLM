@@ -34,7 +34,7 @@ def resources(now, database):
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
         db.execute('PRAGMA query_only=ON')
         data = db.execute(
-            'SELECT ts,power_source,thermal_state,100-cpu_idle,gpu_device FROM samples WHERE ts>=? ORDER BY ts',
+            'SELECT ts,power_source,thermal_state,100-cpu_idle,gpu_device,swapouts FROM samples WHERE ts>=? ORDER BY ts',
             (now - 120,),
         ).fetchall()
     if not data or not -5 <= now - data[-1][0] <= 90:
@@ -50,6 +50,13 @@ def resources(now, database):
         alerts.append('thermal_pressure')
     if any(b[0] - a[0] > 45 for a, b in zip(data, data[1:])):
         alerts.append('sampling_gap')
+    swap = [r[5] for r in data]
+    if len(swap) >= 2 and None not in swap and all(b >= a for a, b in zip(swap, swap[1:])):
+        result['swapouts_raw_delta'] = swap[-1] - swap[0]
+        if result['swapouts_raw_delta'] > 0:
+            alerts.append('swapouts_observed')
+    else:
+        result['swapouts_raw_delta'] = None
     for i, metric in [(3, 'cpu'), (4, 'gpu')]:
         values = [r[i] for r in data if r[i] is not None]
         if values:
@@ -97,7 +104,12 @@ def snapshot(project, status, previous, now, database):
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
             )
             result['power_mode'] = power_mode()
-            if previous.get('active') and result['power_mode'] != previous.get('power_mode'):
+            if (
+                previous.get('active')
+                and previous.get('power_mode') is not None
+                and result['power_mode'] is not None
+                and result['power_mode'] != previous.get('power_mode')
+            ):
                 result['warnings'].append('power_mode_changed')
             progress = state.get('progress') or {}
             if not isinstance(progress, dict):
@@ -181,6 +193,9 @@ def main():
         result.pop('history', None)
         result.pop('trace', None)
         result['last_check'] = previous.get('at')
+        checked = module.timestamp(result['last_check'])
+        if checked is None or time.time() - checked > 180:
+            result['warnings'].append('missing_or_stale_scheduled_check')
         result['recent_alerts'] = [r for r in previous.get('trace', []) if r.get('warnings')][-3:]
         if previous.get('run') == result.get('run') and previous.get('phase') == result.get('phase'):
             result['last_sampled_rates'] = previous.get('rates', {})

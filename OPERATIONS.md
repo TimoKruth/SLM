@@ -201,3 +201,15 @@ The files in `reports/` contain only aggregate evidence.
 .venv/bin/python -m fastcycle.run audit --study recognition --run runs/recognition-2026-12-29 --plan-sha256 dccafb831e4ec561fa99f9623367bd8b80f8ee6b7ac2ff0cbe5d78edf5d39e01
 .venv/bin/python -m fastcycle.run audit --study alignment --run runs/alignment-2026-12-29 --plan-sha256 574ea1fc743c00cb88e801705cadcf906d5d7385f474b6b72c7b796ff5ca69d8
 ```
+
+The two subsequent experiments use separate frozen entry points. Replay
+the selection and end-to-end passes with the following commands.
+
+```sh
+.venv/bin/python -m fastcycle.launch audit --run runs/selection-2026-12-29 --plan-sha256 446f6fb952f06518c90701c4117b0ec95fcb6e94863d13417e4c3f19baa78ce8
+.venv/bin/python -m fastcycle.execute audit --study batched --run runs/batched-2026-12-29 --plan-sha256 94910d74497c70f7f83838cec4ee1d87703f733fdb91d4047c4a0ef0bf0d18b1
+```
+
+The current cycle reader also flags a missing or stale scheduled snapshot
+after three minutes and records local swap-out activity when the raw
+PowerWatch counter increases. The counter units are unspecified.
