@@ -74,3 +74,16 @@ def test_ranker_padding_and_gradient():
     np.testing.assert_allclose(logits[:1], np.asarray(model(ids[:1, :6], labels[:1, 1:])), atol=2e-5)
     loss, grad = nn.value_and_grad(model, loss_fn)(model, ids, labels)
     assert np.isfinite(loss.item()) and all(np.isfinite(np.asarray(v)).all() for _, v in tree_flatten(grad))
+
+
+def test_order_aggregation_uses_semantic_slots():
+    from fastcycle.option_inference import select
+
+    scores = [[1.0, 3.0], [4.0, 1.0]]
+    assert select(scores, 2, 'forward') == 1
+    assert select(scores, 2, 'reverse') == 0
+    assert select(scores, 2, 'mean') == 0
+    with pytest.raises(ValueError):
+        select([[float('nan'), 0.0]], 2, 'likelihood')
+    with pytest.raises(ValueError):
+        select(scores, 3, 'mean')
