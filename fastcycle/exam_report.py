@@ -108,6 +108,22 @@ def unlock(journals):
     return seal, keys
 
 
+def diagnostics(keys, records, hits):
+    """Describe response format and helper contributions without changing any score."""
+    valid = correct_choice = 0
+    method_hits = Counter()
+    for key, row, hit in zip(keys, records, hits, strict=True):
+        if hit:
+            method_hits[row['method']] += 1
+        if key['choices']:
+            valid += any(
+                grade(dict(key, value=option), row['text'], row['cutoff']) for option in key['choices']
+            )
+            correct_choice += hit
+    need(correct_choice <= valid, 'Correct answer rejected as invalid')
+    return dict(valid_choice_responses=valid, correct_by_method=method_hits)
+
+
 def compare(keys, journals):
     result = {}
     hits = {
@@ -122,6 +138,7 @@ def compare(keys, journals):
             by_format[label] = dict(correct=sum(h[i] for i in ix), total=len(ix))
         result[name] = dict(
             **metrics(keys, h),
+            **diagnostics(keys, records, h),
             by_format=by_format,
             cutoffs=sum(r['cutoff'] for r in records),
             methods=Counter(r['method'] for r in records),

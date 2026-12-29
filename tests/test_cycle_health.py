@@ -101,6 +101,7 @@ def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path):
     ref.mkdir(parents=True)
     trial = root / 'test/trial'
     trial.mkdir(parents=True)
+    state = {}
     for ts, done in [(905, 5), (910, 15)]:
         row = dict(
             status='running',
@@ -112,7 +113,7 @@ def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path):
         )
         for folder in (ref, trial):
             (folder / 'status.json').write_text(json.dumps(row))
-        state = health.snapshot(tmp_path, status, {} if done == 5 else state, ts, tmp_path / 'missing')
+        state = health.snapshot(tmp_path, status, state, ts, tmp_path / 'missing')
         assert state['active'] and state['run'] == 'challenge-date/qwen38'
         assert state['progress'] == dict(completed=done, total=520)
     assert state['rates']['items_per_second'] == 2

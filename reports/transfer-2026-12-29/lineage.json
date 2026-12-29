@@ -1,0 +1,11 @@
+{
+  "held_groups": 78474,
+  "held_prompt_answers": 172401,
+  "overlapping_groups": 0,
+  "overlapping_prompt_answers": 0,
+  "records": 8000,
+  "train_sha256": "83600e1c1c103163022d19221e9b807bda5eae82fee0fff1f6dae0c36e565b47",
+  "unique_groups": 7450,
+  "unique_prompt_answers": 7725,
+  "unique_rows": 7725
+}

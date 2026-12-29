@@ -140,3 +140,21 @@ def test_unauthorized_reference_budget(monkeypatch, tmp_path):
     monkeypatch.setattr(exam_reference, 'verify', lambda *args: (tmp_path, 'digest'))
     with pytest.raises(ValueError, match='Budget'):
         exam_reference.launch('qwen4', 'digest', 3601)
+
+
+def test_valid_choice_diagnostic_counts_wrong_and_invalid_separately():
+    key = dict(choices=['red', 'blue', 'pink', 'black'], value='pink')
+    rows = [dict(text=v, cutoff=False, method='greedy') for v in ['A', 'pink', 'A. pink', 'none']]
+    result = exam_report.diagnostics([key] * 4, rows, [False, True, False, False])
+    assert result == dict(valid_choice_responses=2, correct_by_method={'greedy': 1})
+
+
+def test_retired_pilot_excluded(monkeypatch):
+    items = [dict(id=str(i), source='demo', kind='text') for i in range(1073)]
+    monkeypatch.setattr(study_exam, 'load_tasks', lambda *_: items)
+    monkeypatch.setattr(study_exam, 'select', lambda tasks: tasks[::20][:52])
+    monkeypatch.setattr(study_exam, 'journal', lambda *_: items)
+    monkeypatch.setattr(study_exam, 'sha', lambda *_: study_exam.DEV_SHA256)
+    result = study_exam.development()
+    assert len(result) == 1021
+    assert {t['id'] for t, _ in result}.isdisjoint({t['id'] for t in items[::20][:52]})
