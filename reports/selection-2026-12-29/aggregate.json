@@ -1,0 +1,1101 @@
+{
+  "available_gib": 28.39,
+  "finished": "2026-12-29T21:38:57.584+01:00",
+  "original": {
+    "by_family": {
+      "commonsense_and_social": {
+        "attempted": 237,
+        "choices": 96,
+        "correct": 64,
+        "expected_uniform": 25.066666666666638,
+        "first": 28,
+        "greedy": 54,
+        "greedy_choices": 23,
+        "scored": 173,
+        "selected_choices": 33,
+        "sum_choices": 26
+      },
+      "dialogue": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 12,
+        "expected_uniform": 10.666666666666668,
+        "first": 7,
+        "greedy": 10,
+        "greedy_choices": 10,
+        "scored": 32,
+        "selected_choices": 12,
+        "sum_choices": 12
+      },
+      "entailment": {
+        "attempted": 138,
+        "correct": 88,
+        "greedy": 88,
+        "scored": 138
+      },
+      "factual_knowledge": {
+        "attempted": 32,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 32
+      },
+      "language_meaning": {
+        "attempted": 96,
+        "correct": 63,
+        "greedy": 63,
+        "scored": 96
+      },
+      "logical_reasoning": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 11,
+        "expected_uniform": 8.0,
+        "first": 13,
+        "greedy": 1,
+        "greedy_choices": 1,
+        "scored": 32,
+        "selected_choices": 11,
+        "sum_choices": 9
+      },
+      "mathematics": {
+        "attempted": 128,
+        "choices": 32,
+        "correct": 19,
+        "expected_uniform": 6.400000000000003,
+        "first": 6,
+        "greedy": 3,
+        "greedy_choices": 0,
+        "scored": 128,
+        "selected_choices": 16,
+        "sum_choices": 14
+      },
+      "medical_knowledge": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 9,
+        "expected_uniform": 8.0,
+        "first": 12,
+        "greedy": 5,
+        "greedy_choices": 5,
+        "scored": 32,
+        "selected_choices": 9,
+        "sum_choices": 8
+      },
+      "multilingual_reading": {
+        "attempted": 32,
+        "correct": 6,
+        "greedy": 6,
+        "scored": 32
+      },
+      "programming_and_queries": {
+        "attempted": 109,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "reading_and_extraction": {
+        "attempted": 168,
+        "choices": 32,
+        "correct": 46,
+        "expected_uniform": 8.0,
+        "first": 4,
+        "greedy": 42,
+        "greedy_choices": 1,
+        "scored": 168,
+        "selected_choices": 5,
+        "sum_choices": 5
+      },
+      "science_and_causality": {
+        "attempted": 201,
+        "choices": 137,
+        "correct": 59,
+        "expected_uniform": 39.66666666666668,
+        "first": 31,
+        "greedy": 39,
+        "greedy_choices": 18,
+        "scored": 201,
+        "selected_choices": 38,
+        "sum_choices": 36
+      },
+      "summarization": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      }
+    },
+    "by_source": {
+      "anli": {
+        "attempted": 32,
+        "correct": 7,
+        "greedy": 7,
+        "scored": 32
+      },
+      "apps": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "aqua_rat": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 16,
+        "expected_uniform": 6.400000000000003,
+        "first": 6,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 32,
+        "selected_choices": 16,
+        "sum_choices": 14
+      },
+      "arc": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 8,
+        "expected_uniform": 8.0,
+        "first": 10,
+        "greedy": 3,
+        "greedy_choices": 3,
+        "scored": 32,
+        "selected_choices": 8,
+        "sum_choices": 5
+      },
+      "boolq": {
+        "attempted": 32,
+        "correct": 21,
+        "greedy": 21,
+        "scored": 32
+      },
+      "cb": {
+        "attempted": 10,
+        "correct": 7,
+        "greedy": 7,
+        "scored": 10
+      },
+      "code_contests": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "commonsenseqa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 4,
+        "expected_uniform": 6.400000000000003,
+        "first": 5,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 32,
+        "selected_choices": 4,
+        "sum_choices": 4
+      },
+      "copa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 10,
+        "expected_uniform": 16.0,
+        "first": 12,
+        "greedy": 5,
+        "greedy_choices": 5,
+        "scored": 32,
+        "selected_choices": 10,
+        "sum_choices": 11
+      },
+      "cosmos_qa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 9,
+        "expected_uniform": 8.0,
+        "first": 13,
+        "greedy": 10,
+        "greedy_choices": 10,
+        "scored": 32,
+        "selected_choices": 9,
+        "sum_choices": 8
+      },
+      "dream": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 12,
+        "expected_uniform": 10.666666666666668,
+        "first": 7,
+        "greedy": 10,
+        "greedy_choices": 10,
+        "scored": 32,
+        "selected_choices": 12,
+        "sum_choices": 12
+      },
+      "drop": {
+        "attempted": 32,
+        "correct": 2,
+        "greedy": 2,
+        "scored": 32
+      },
+      "go_emotions": {
+        "attempted": 32,
+        "correct": 17,
+        "greedy": 17,
+        "scored": 32
+      },
+      "gsm8k": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 32
+      },
+      "hellaswag": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "logiqa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 11,
+        "expected_uniform": 8.0,
+        "first": 13,
+        "greedy": 1,
+        "greedy_choices": 1,
+        "scored": 32,
+        "selected_choices": 11,
+        "sum_choices": 9
+      },
+      "math": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 32
+      },
+      "mbpp": {
+        "attempted": 8,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "medqa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 9,
+        "expected_uniform": 8.0,
+        "first": 12,
+        "greedy": 5,
+        "greedy_choices": 5,
+        "scored": 32,
+        "selected_choices": 9,
+        "sum_choices": 8
+      },
+      "mrpc": {
+        "attempted": 32,
+        "correct": 24,
+        "greedy": 24,
+        "scored": 32
+      },
+      "multinli": {
+        "attempted": 32,
+        "correct": 26,
+        "greedy": 26,
+        "scored": 32
+      },
+      "multirc": {
+        "attempted": 17,
+        "correct": 11,
+        "greedy": 11,
+        "scored": 17
+      },
+      "openbookqa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 12,
+        "expected_uniform": 8.0,
+        "first": 5,
+        "greedy": 7,
+        "greedy_choices": 7,
+        "scored": 32,
+        "selected_choices": 12,
+        "sum_choices": 12
+      },
+      "piqa": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "qasc": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 4,
+        "expected_uniform": 4.0,
+        "first": 2,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 32,
+        "selected_choices": 4,
+        "sum_choices": 4
+      },
+      "qqp": {
+        "attempted": 32,
+        "correct": 21,
+        "greedy": 21,
+        "scored": 32
+      },
+      "quarel": {
+        "attempted": 32,
+        "correct": 18,
+        "greedy": 18,
+        "scored": 32
+      },
+      "quartz": {
+        "attempted": 4,
+        "choices": 4,
+        "correct": 2,
+        "expected_uniform": 2.0,
+        "first": 1,
+        "greedy": 1,
+        "greedy_choices": 1,
+        "scored": 4,
+        "selected_choices": 2,
+        "sum_choices": 2
+      },
+      "quoref": {
+        "attempted": 32,
+        "correct": 3,
+        "greedy": 3,
+        "scored": 32
+      },
+      "race": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 5,
+        "expected_uniform": 8.0,
+        "first": 4,
+        "greedy": 1,
+        "greedy_choices": 1,
+        "scored": 32,
+        "selected_choices": 5,
+        "sum_choices": 5
+      },
+      "ropes": {
+        "attempted": 10,
+        "correct": 3,
+        "greedy": 3,
+        "scored": 10
+      },
+      "samsum": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "sciq": {
+        "attempted": 32,
+        "correct": 3,
+        "greedy": 3,
+        "scored": 32
+      },
+      "scitail": {
+        "attempted": 32,
+        "correct": 28,
+        "greedy": 28,
+        "scored": 32
+      },
+      "snli": {
+        "attempted": 32,
+        "correct": 20,
+        "greedy": 20,
+        "scored": 32
+      },
+      "social_i_qa": {
+        "attempted": 32,
+        "choices": 32,
+        "correct": 20,
+        "expected_uniform": 10.666666666666668,
+        "first": 10,
+        "greedy": 13,
+        "greedy_choices": 13,
+        "scored": 32,
+        "selected_choices": 20,
+        "sum_choices": 14
+      },
+      "spider": {
+        "attempted": 5,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "squad": {
+        "attempted": 13,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 13
+      },
+      "tabmwp": {
+        "attempted": 32,
+        "correct": 3,
+        "greedy": 3,
+        "scored": 32
+      },
+      "triviaqa": {
+        "attempted": 32,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 32
+      },
+      "tydiqa": {
+        "attempted": 32,
+        "correct": 6,
+        "greedy": 6,
+        "scored": 32
+      },
+      "wic": {
+        "attempted": 32,
+        "correct": 18,
+        "greedy": 18,
+        "scored": 32
+      },
+      "wikisql": {
+        "attempted": 32,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "winogrande": {
+        "attempted": 32,
+        "correct": 9,
+        "greedy": 9,
+        "scored": 32
+      },
+      "wiqa": {
+        "attempted": 5,
+        "choices": 5,
+        "correct": 2,
+        "expected_uniform": 1.6666666666666665,
+        "first": 1,
+        "greedy": 2,
+        "greedy_choices": 2,
+        "scored": 5,
+        "selected_choices": 2,
+        "sum_choices": 2
+      },
+      "wsc": {
+        "attempted": 13,
+        "correct": 5,
+        "greedy": 5,
+        "scored": 13
+      }
+    },
+    "paired": {
+      "both_correct": 308,
+      "both_missed": 682,
+      "candidate_only": 70,
+      "control_only": 4,
+      "unscored": 205
+    },
+    "subsets": {
+      "other_items": {
+        "attempted": 1217,
+        "choices": 376,
+        "correct": 363,
+        "expected_uniform": 100.94166666666655,
+        "first": 96,
+        "greedy": 302,
+        "greedy_choices": 56,
+        "scored": 1021,
+        "selected_choices": 117,
+        "sum_choices": 105
+      },
+      "pilot_items": {
+        "attempted": 52,
+        "choices": 17,
+        "correct": 15,
+        "expected_uniform": 4.8583333333333325,
+        "first": 5,
+        "greedy": 10,
+        "greedy_choices": 2,
+        "scored": 43,
+        "selected_choices": 7,
+        "sum_choices": 5
+      }
+    },
+    "totals": {
+      "attempted": 1269,
+      "choices": 393,
+      "correct": 378,
+      "expected_uniform": 105.79999999999988,
+      "first": 101,
+      "greedy": 312,
+      "greedy_choices": 58,
+      "scored": 1064,
+      "selected_choices": 124,
+      "sum_choices": 110
+    }
+  },
+  "performance": {
+    "decode": {
+      "identical_rows": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "median_ratio": 3.8259746688282594,
+      "rows": 8,
+      "seconds": {
+        "batched": [
+          0.2566111250198446,
+          0.23758275003638119,
+          0.248612041992601
+        ],
+        "serial": [
+          0.9275265830219723,
+          0.951183375029359,
+          1.0855781250284053
+        ]
+      },
+      "steps": 32
+    },
+    "seconds": {
+      "original": 12.207468458043877,
+      "pilot": 0.5239596659666859
+    },
+    "sha256": "bfe25364cab3f0cde4c2804a47c8e4490d1da529096aaa15e6c62adf612537bb"
+  },
+  "phases": {
+    "rank": 18.115
+  },
+  "pilot": {
+    "by_family": {
+      "commonsense_and_social": {
+        "attempted": 8,
+        "choices": 3,
+        "correct": 3,
+        "expected_uniform": 0.7833333333333332,
+        "first": 0,
+        "greedy": 2,
+        "greedy_choices": 0,
+        "scored": 6,
+        "selected_choices": 1,
+        "sum_choices": 0
+      },
+      "dialogue": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 1,
+        "expected_uniform": 0.6666666666666666,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 1,
+        "sum_choices": 1
+      },
+      "entailment": {
+        "attempted": 5,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 5
+      },
+      "factual_knowledge": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 2
+      },
+      "language_meaning": {
+        "attempted": 3,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 3
+      },
+      "logical_reasoning": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 2,
+        "expected_uniform": 0.5,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 2,
+        "sum_choices": 0
+      },
+      "mathematics": {
+        "attempted": 4,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.2,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 4,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "medical_knowledge": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 0,
+        "expected_uniform": 0.5,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "multilingual_reading": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 2
+      },
+      "programming_and_queries": {
+        "attempted": 5,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "reading_and_extraction": {
+        "attempted": 7,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.25,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 7,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "science_and_causality": {
+        "attempted": 8,
+        "choices": 6,
+        "correct": 3,
+        "expected_uniform": 1.9583333333333333,
+        "first": 2,
+        "greedy": 2,
+        "greedy_choices": 1,
+        "scored": 8,
+        "selected_choices": 2,
+        "sum_choices": 2
+      },
+      "summarization": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      }
+    },
+    "by_source": {
+      "anli": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "apps": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "aqua_rat": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.2,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "arc": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.25,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "boolq": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "cb": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "code_contests": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "commonsenseqa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.2,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "copa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.5,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "cosmos_qa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.25,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "dream": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 1,
+        "expected_uniform": 0.6666666666666666,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 1,
+        "sum_choices": 1
+      },
+      "drop": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "go_emotions": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "gsm8k": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "hellaswag": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "logiqa": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 2,
+        "expected_uniform": 0.5,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 2,
+        "sum_choices": 0
+      },
+      "math": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "mbpp": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "medqa": {
+        "attempted": 2,
+        "choices": 2,
+        "correct": 0,
+        "expected_uniform": 0.5,
+        "first": 1,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 2,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "mrpc": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "multinli": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "multirc": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "openbookqa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 1,
+        "expected_uniform": 0.25,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 1,
+        "sum_choices": 1
+      },
+      "piqa": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "qasc": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.125,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "qqp": {
+        "attempted": 1,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 1
+      },
+      "quarel": {
+        "attempted": 1,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 1
+      },
+      "quartz": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 1,
+        "expected_uniform": 0.5,
+        "first": 0,
+        "greedy": 1,
+        "greedy_choices": 1,
+        "scored": 1,
+        "selected_choices": 1,
+        "sum_choices": 1
+      },
+      "quoref": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "race": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.25,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "ropes": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "samsum": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "sciq": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "scitail": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "snli": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "social_i_qa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 1,
+        "expected_uniform": 0.3333333333333333,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 1,
+        "sum_choices": 0
+      },
+      "spider": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "squad": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "tabmwp": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "triviaqa": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 2
+      },
+      "tydiqa": {
+        "attempted": 2,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 2
+      },
+      "wic": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 1
+      },
+      "wikisql": {
+        "attempted": 1,
+        "correct": 0,
+        "greedy": 0,
+        "scored": 0
+      },
+      "winogrande": {
+        "attempted": 1,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 1
+      },
+      "wiqa": {
+        "attempted": 1,
+        "choices": 1,
+        "correct": 0,
+        "expected_uniform": 0.3333333333333333,
+        "first": 0,
+        "greedy": 0,
+        "greedy_choices": 0,
+        "scored": 1,
+        "selected_choices": 0,
+        "sum_choices": 0
+      },
+      "wsc": {
+        "attempted": 1,
+        "correct": 1,
+        "greedy": 1,
+        "scored": 1
+      }
+    },
+    "paired": {
+      "both_correct": 5,
+      "both_missed": 33,
+      "candidate_only": 5,
+      "control_only": 0,
+      "unscored": 9
+    },
+    "subsets": {
+      "pilot_items": {
+        "attempted": 52,
+        "choices": 17,
+        "correct": 10,
+        "expected_uniform": 4.858333333333334,
+        "first": 5,
+        "greedy": 5,
+        "greedy_choices": 1,
+        "scored": 43,
+        "selected_choices": 6,
+        "sum_choices": 3
+      }
+    },
+    "totals": {
+      "attempted": 52,
+      "choices": 17,
+      "correct": 10,
+      "expected_uniform": 4.858333333333334,
+      "first": 5,
+      "greedy": 5,
+      "greedy_choices": 1,
+      "scored": 43,
+      "selected_choices": 6,
+      "sum_choices": 3
+    }
+  },
+  "plan_sha256": "446f6fb952f06518c90701c4117b0ec95fcb6e94863d13417e4c3f19baa78ce8",
+  "powerwatch": {
+    "mains": 2,
+    "max_gap_seconds": 14.993,
+    "mean_cpu_percent": 76.44,
+    "mean_gpu_percent": 79.5,
+    "normal": 2,
+    "samples": 2
+  },
+  "replication_eligible": true,
+  "seconds": 22.716,
+  "started": "2026-12-29T21:38:34.869+01:00"
+}

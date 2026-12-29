@@ -1,0 +1,22 @@
+{
+  "coverage": {
+    "original": {
+      "candidates": 1623,
+      "items": 393
+    },
+    "pilot": {
+      "candidates": 66,
+      "items": 17
+    },
+    "weights": "409656ba433241e95549b315f64e03b24aff3c765c31778527f8158f5b8180c9"
+  },
+  "inputs": 89,
+  "plan_sha256": "446f6fb952f06518c90701c4117b0ec95fcb6e94863d13417e4c3f19baa78ce8",
+  "recipe": {
+    "metric": "mean_log_probability_with_eos",
+    "phases": [
+      "rank"
+    ],
+    "seconds": 600
+  }
+}
