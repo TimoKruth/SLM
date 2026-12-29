@@ -1,4 +1,21 @@
-# Current project instructions — 18 September 2026
+# Current project instructions
+
+## Transfer evaluation — 29 December 2026
+
+- The December pilot is retired as an optimization target. Exclude all 52
+  pilot items from development comparisons. The 43 scored examples remain
+  historical evidence. Use the 1,021 scored nonpilot tasks returned by
+  `fastcycle.study_exam.development()` for development diagnostics.
+- The September confirmation and December synthetic challenge are spent.
+  Keep them out of training, prompt selection and checkpoint selection.
+  A new seed on the same templates does not restore independence.
+- For a new transfer claim, freeze training and inference policies, use a
+  fresh independent panel and withhold grading until all arms finish.
+  Preserve group boundaries and disclose any reuse of facts or formats.
+  Keep all challenge seeds, keys and per-item responses private.
+- See `reports/transfer-2026-12-29/` and the read-only replay instructions
+  in `OPERATIONS.md`. These studies confer no standing authorization to
+  load models, repeat inference, train, extend a budget or adopt weights.
 
 ## Evaluation maintenance — 6 October 2026
 

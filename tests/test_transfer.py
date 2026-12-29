@@ -158,3 +158,20 @@ def test_retired_pilot_excluded(monkeypatch):
     result = study_exam.development()
     assert len(result) == 1021
     assert {t['id'] for t, _ in result}.isdisjoint({t['id'] for t in items[::20][:52]})
+
+
+def test_metadata_correction_rejects_renderer_and_mode_changes():
+    from fastcycle.exam_inventory import validate_change
+
+    prior = dict(
+        thinking=dict(default='high', values=[False, 'low', 'medium', 'high', 'xhigh', 'max']),
+        renderer='qwen4',
+    )
+    current = dict(
+        thinking=dict(default='high', values=[False, 'off', 'low', 'high', 'xhigh']), renderer='qwen4'
+    )
+    validate_change(prior, current)
+    with pytest.raises(ValueError, match='renderer'):
+        validate_change(prior, dict(current, renderer='wrong'))
+    with pytest.raises(ValueError, match='modes'):
+        validate_change(prior, dict(current, thinking=dict(default='high', values=['high'])))

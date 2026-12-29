@@ -11,7 +11,7 @@ from benchmark_eval.storage import sha
 from screening.prepare import need
 from tools.screen_report import pairs, read, resources
 
-from . import study_exam, study_transfer
+from . import exam_inventory, study_exam, study_transfer
 from .challenge import generate
 from .exam_keys import EXAM, KEY, PROTOCOL, SUITE, grade, interval, metrics
 from .exam_reference import LIMIT, MODELS, verify
@@ -21,11 +21,32 @@ from .study_exam import ARMS, RECIPE, TRAIN, rows
 TRAIN_HASH = '1323f7dbf53efaf0559e5843ccbec645067e7a3a46e261c3991112ef748274c4'
 SLM_HASH = '4be001e38fcae304c3df50197d7c573092e39c57e3695f690ea8b32c91d35e6d'
 REFERENCE_HASH = '95716e395ac45666f07991a4fa1c07ea148e28f5c04c9ba8e88c4b739e8aa898'
+CORRECTED_HASH = '284ff588ceb1a34e6bc72dfff6b9db00b4a1a8b7d0c75a4a3c70a88c6b905737'
 SLM = ROOT / 'runs/exam-slm-2026-12-29'
 
 
 def reference(name):
-    folder, digest = verify(name, REFERENCE_HASH)
+    metadata = {}
+    if name == 'qwen4':
+        digest, outer_deadline = exam_inventory.verify_current(CORRECTED_HASH)
+        folder = exam_inventory.RUN
+        budget = exam_inventory.LIMIT
+        module = 'fastcycle.exam_inventory'
+        arguments = ['worker', '--digest', CORRECTED_HASH, '--budget-seconds', str(budget)]
+        prior = read(EXAM / name / 'summary.json')
+        metadata = dict(
+            closed_preflight=dict(
+                plan_sha256=prior['plan_sha256'],
+                error=prior['error'],
+                attempted=prior['attempted'],
+                deadline=read(EXAM / name / 'status.json')['deadline'],
+            )
+        )
+    else:
+        folder, digest = verify(name, REFERENCE_HASH)
+        budget = LIMIT
+        module = 'fastcycle.exam_reference'
+        arguments = ['worker', name, '--digest', REFERENCE_HASH, '--budget-seconds', str(budget)]
     result = reference_audit(folder, digest)
     need(result['generation_coverage_complete'] and result['status'] == 'completed', 'Reference incomplete')
     t = read(folder / 'performance/reference/timings.json')
@@ -33,9 +54,8 @@ def reference(name):
         t['mode'] == 'light'
         and t['status'] == 'completed'
         and not t['errors']
-        and t['metadata']['module'] == 'fastcycle.exam_reference'
-        and t['metadata']['arguments']
-        == ['worker', name, '--digest', REFERENCE_HASH, '--budget-seconds', str(LIMIT)],
+        and t['metadata']['module'] == module
+        and t['metadata']['arguments'] == arguments,
         'Monitoring mismatch',
     )
     status = read(folder / 'status.json')
@@ -43,7 +63,9 @@ def reference(name):
         datetime.fromisoformat(status[k]).timestamp() for k in ('started', 'heartbeat', 'deadline')
     )
     need(
-        start < end <= deadline and read(folder / 'AUTHORIZATION.json')['budget_seconds'] == LIMIT,
+        start < end <= deadline
+        and read(folder / 'AUTHORIZATION.json')['budget_seconds'] == budget
+        and (name != 'qwen4' or deadline <= outer_deadline),
         'Reference time window',
     )
     resident = read(folder / 'residency.json')['models']
@@ -78,6 +100,7 @@ def reference(name):
             )
         )
     return outputs, dict(
+        **metadata,
         plan_sha256=digest,
         model=MODELS[name],
         journal=sha(folder / 'responses.jsonl'),
