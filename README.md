@@ -9,6 +9,17 @@ The repository contains code, locked dependencies, plans and aggregate evidence.
 Datasets, weights, generated answers and process logs stay on the workstation.
 A clean checkout can run the synthetic CPU suite without those files.
 
+## Latest experiment
+
+The [29 December training comparison](reports/screen-2026-12-29/REPORT.md)
+tested four variants across the full development suite. Short instructions
+helped when used consistently in training and evaluation. No variant
+improved math accuracy on the original prompts while reducing repetition.
+The default remains the September checkpoint. See the
+[protocol](reports/screen-2026-12-29/PROTOCOL.md) for reproduction and
+the [aggregate evidence](reports/screen-2026-12-29/aggregate.json) for
+source and family results.
+
 ## Start with a clean checkout
 
 Use Apple Silicon macOS with Git, Make, [uv](https://docs.astral.sh/uv/)
@@ -43,7 +54,7 @@ across all 13 families. The internal grader scored 43 tasks per model.
 The [controlled prompt comparison](reports/prompt-study-2026-12-28/REPORT.md)
 found the most correct answers with the original training-style prompts.
 The [training design](reports/prompt-study-2026-12-28/TRAINING_DESIGN.md)
-uses a training-only audit to propose short-answer and stopping experiments.
+records the proposed interventions and decision criteria before the screen.
 
 Qwen 3.6 stays in the historical record. The Ollama executable has changed
 since September, so exact historical verification still flags that binary.
@@ -52,7 +63,7 @@ extension or model adoption.
 
 ## Research baseline
 
-Training ended at the user's request on 18 September 2026 after 215,720 updates
+The original training run ended on 18 September 2026 after 215,720 updates
 and 394,558,006 prediction targets. The final chronological checkpoint was
 `checkpoint-0215720`. It used a new train-only tokenizer, a 1,024-token context
 and no prior model or optimizer state.

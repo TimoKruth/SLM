@@ -5,6 +5,21 @@ its local artifacts private to that account. The dashboard and owned Ollama
 service use loopback without multi-user authentication. Do not expose them
 through a tunnel, reverse proxy or shared server.
 
+## December training screen
+
+The [matched experiment](reports/screen-2026-12-29/REPORT.md) is complete.
+Its [protocol](reports/screen-2026-12-29/PROTOCOL.md) includes the exact
+read-only audit command. The D checkpoint is the last file produced by the
+screen and has no priority over the other arms. All four checkpoints are
+evaluation-only. Keep local chat on the configured Fresh47 default.
+
+All 337 frozen Fresh47 inputs still match. The historical Qwen check
+continues to flag the local Ollama executable. An update after the
+December pilot also changed that pilot's executable digest. The
+[offline answer replay](reports/prompt-study-2026-12-28/PROTOCOL.md)
+checks published journals without loading Ollama. A new live comparison
+needs new metadata, plans and an explicitly budgeted start.
+
 ## Before a change
 
 1. Run `make setup` and `make check`. Fix failures before publishing.

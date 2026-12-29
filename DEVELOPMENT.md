@@ -45,6 +45,10 @@ For a focused evaluation-runner change:
 - `slm/artifacts.py` and `slm/chat.py` validate local checkpoints and provide terminal chat.
 - `training_dashboard/`: read-only display of campaign progress.
 - `tests/`: synthetic regression tests; raw benchmark records remain local.
+- `prompt_study/` and `screening/` implement the December protocols. The
+  completed studies pin these files. Keep those bytes unchanged for audits.
+  The read-only [screen audit](tools/screen_report.py) requires private
+  workstation artifacts. CPU tests use synthetic examples and tiny weights.
 
 Read `AGENTS.md` before changing training, scoring, monitoring or data preparation.
 Historical plans pin hundreds of files by SHA256. Preserve those exact bytes;
