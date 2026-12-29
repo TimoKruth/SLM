@@ -98,7 +98,7 @@ def discover(project, errors, now):
     paths = list(root.glob("*/status.json"))
     # Only the two reference lanes have independent controllers under a
     # challenge. Never recurse into checkpoint, worker or trial directories.
-    for name in ("qwen38", "qwen4"):
+    for name in ("qwen38", "qwen4", "qwen4-current"):
         paths.extend(root.glob("challenge-*/" + name + "/status.json"))
     for path in sorted(paths):
         data = read_json(path, errors)

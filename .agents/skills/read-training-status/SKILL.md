@@ -14,7 +14,7 @@ Im Stammverzeichnis dieses SLM-Projekts einmal ausführen, bevorzugt mit einem v
 Ohne Projektinterpreter funktioniert `/usr/bin/python3`; verfügbarer RAM bleibt ohne `psutil` gegebenenfalls unbekannt. Keine Abhängigkeiten installieren. `--resources` ergänzt eine kurze PowerWatch-Abfrage über den vorhandenen globalen Ressourcen-Skill; weglassen, wenn nur der Laufstatus relevant ist.
 
 - Ist das Kampagnenverzeichnis aus dem Gespräch bekannt, mit `--run /absoluter/pfad/zur/kampagne` direkt wählen. Das spart Suche und vermeidet Verwechslungen. Keinen historischen Pfad dauerhaft als „aktuell“ festlegen.
-- Ohne `--run` durchsucht das Skript `runs/*/status.json` sowie die beiden Referenzläufe unter `runs/challenge-*/{qwen38,qwen4}/status.json` im angegebenen Projekt. Bei mehreren plausibel aktiven Kampagnen gibt es Kandidaten zurück. Anhand des Gesprächs auswählen und direkt abfragen; keine zufällige Auswahl oder neue Starts.
+- Ohne `--run` durchsucht das Skript `runs/*/status.json` sowie die beiden Referenzläufe unter `runs/challenge-*/{qwen38,qwen4,qwen4-current}/status.json` im angegebenen Projekt. Bei mehreren plausibel aktiven Kampagnen gibt es Kandidaten zurück. Anhand des Gesprächs auswählen und direkt abfragen; keine zufällige Auswahl oder neue Starts.
 - Unterstützt die lokalen SLM-Kampagnen mit `status`, `phase`, `stages`, `plan.json` und optional `trials/*/status.json`, `quality.json`, `assessment.json`. Andere Formate als unbekannt behandeln und gezielt prüfen; keine Vollständigkeit vortäuschen. Keine Modellimporte, Checkpoint-Ladevorgänge oder rekursiven Logscans.
 
 ## Ergebnis beurteilen
