@@ -18,14 +18,14 @@ from .run import audit
 from .study_exam import BASE, development
 from .study_grounding_eval import breadth
 
-TRAIN = ROOT / 'runs/options-2026-12-30'
+TRAIN = ROOT / 'runs/options-guarded-2026-12-30'
 RECIPE = dict(
     seconds=900,
     phases=['options_eval'],
     arms=['likelihood', *training.RECIPE['arms']],
     depth=training.RECIPE['depth'],
     task_seconds=60,
-    training='44016dfea4e444136d2d3bb873ae248bc598adf152addc8dfe607b6cf5c7b292',
+    training='a1e61e1edbaeb2f5769352cc383f7ddc996103ee9c2507d328404ba0ca6ea65d',
 )
 
 
