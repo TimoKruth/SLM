@@ -1,0 +1,61 @@
+{
+  "exploratory": {
+    "A": {
+      "equation": {
+        "items": 256,
+        "matches_both": 0,
+        "matches_either": 0,
+        "numeric": 0
+      },
+      "story": {
+        "items": 256,
+        "matches_both": 0,
+        "matches_either": 0,
+        "numeric": 0
+      }
+    },
+    "B": {
+      "equation": {
+        "items": 256,
+        "matches_both": 1,
+        "matches_either": 37,
+        "numeric": 67
+      },
+      "story": {
+        "items": 256,
+        "matches_both": 7,
+        "matches_either": 198,
+        "numeric": 256
+      }
+    },
+    "E": {
+      "equation": {
+        "items": 256,
+        "matches_both": 0,
+        "matches_either": 29,
+        "numeric": 57
+      },
+      "story": {
+        "items": 256,
+        "matches_both": 7,
+        "matches_either": 205,
+        "numeric": 256
+      }
+    },
+    "base": {
+      "equation": {
+        "items": 256,
+        "matches_both": 0,
+        "matches_either": 0,
+        "numeric": 0
+      },
+      "story": {
+        "items": 256,
+        "matches_both": 0,
+        "matches_either": 0,
+        "numeric": 0
+      }
+    }
+  },
+  "plan_sha256": "04de96be60ae7cbc748f0b135e4bd90cd5d206fad1bec4593fb02d7507ad6144"
+}

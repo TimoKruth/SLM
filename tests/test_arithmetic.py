@@ -269,3 +269,27 @@ def test_synthetic_audit_and_tamper_detection(tmp_path, saved_model, monkeypatch
     path.write_text(path.read_text().replace('"text": "0"', '"text": "1"', 1))
     with pytest.raises(ValueError, match='digest mismatch'):
         campaign.audit(run, digest)
+
+
+def test_operand_matches_count_equal_inputs_once_and_exclude_cutoffs():
+    import hashlib
+    import json
+
+    from tools.arithmetic_operands import matches
+
+    rows = []
+    equal = 0
+    for key, op, pair in suite.problems():
+        for i, (x, y, _) in enumerate(pair):
+            equal += x == y
+            for style in suite.FORMATS:
+                row = response(str(x)) if style == 'story' else response(str(y), suite.LIMIT, 'output_limit')
+                rows.append(dict(id=f'{key}-{style}-{i}', source=op, **row))
+    data = b''.join(json.dumps(row).encode() + b'\n' for row in rows)
+    digest = hashlib.sha256(data).hexdigest()
+    result = matches(data, digest)
+    assert equal > 0
+    assert result['story'] == dict(items=256, numeric=256, matches_either=256, matches_both=equal)
+    assert result['equation'] == dict(items=256, numeric=0, matches_either=0, matches_both=0)
+    with pytest.raises(ValueError, match='Journal changed'):
+        matches(data + b'\n', digest)

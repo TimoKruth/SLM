@@ -11,19 +11,24 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest experiment
 
+The [paired arithmetic diagnostic](reports/arithmetic-2026-12-29/REPORT.md)
+tested whether changing one quantity changed the answer correctly. None
+of four checkpoints solved both questions in any of the 256 displayed
+pairs. The two short-answer variants returned numbers for all word
+problems but together answered just one correctly. The September
+checkpoint remains the default.
+
+[Protocol](reports/arithmetic-2026-12-29/PROTOCOL.md) ·
+[Aggregate evidence](reports/arithmetic-2026-12-29/aggregate.json) ·
+[Read-only audit](OPERATIONS.md#paired-arithmetic-diagnostic)
+
+## Earlier experiments
+
 The [instruction wording study](reports/wording-2026-12-29/REPORT.md)
 tested two new ways of asking for a short math answer. Varying the training
 instructions increased the number correct under both wordings from 3 to
 4 of 128. Very short wrong answers rose from 53 to 105 across 256
-responses. The default remains the September checkpoint.
-
-The [paired arithmetic diagnostic](reports/arithmetic-2026-12-29/PROTOCOL.md)
-tests whether changing a single quantity changes the answer correctly.
-The [preparation checks](reports/arithmetic-2026-12-29/preparation.json)
-cover 128 pairs presented as equations and as word problems.
-[Run and audit instructions](OPERATIONS.md#paired-arithmetic-diagnostic)
-
-## Earlier experiments
+responses.
 
 The [29 December training comparison](reports/screen-2026-12-29/REPORT.md)
 tested four variants across the full development suite. Short instructions

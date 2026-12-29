@@ -7,34 +7,18 @@ through a tunnel, reverse proxy or shared server.
 
 ## Paired arithmetic diagnostic
 
-The [protocol](reports/arithmetic-2026-12-29/PROTOCOL.md) tests whether the
-model changes its answer correctly after one quantity changes. On the
-original workstation, verify the unused plans without loading a model.
+The [paired study](reports/arithmetic-2026-12-29/REPORT.md) is complete.
+The [preparation record](reports/arithmetic-2026-12-29/preparation.json)
+binds the study protocol, four model plans and the two scoring controls.
+Keep the run directory and all frozen inputs intact. On the original
+workstation, reproduce the primary and exploratory results without
+loading models or changing Ollama.
 
 ```sh
 run=runs/arithmetic-2026-12-29
 digest=04de96be60ae7cbc748f0b135e4bd90cd5d206fad1bec4593fb02d7507ad6144
-.venv/bin/python -m arithmetic.campaign check --run "$run" --plan-sha256 "$digest"
-```
-
-The [preparation record](reports/arithmetic-2026-12-29/preparation.json)
-lists all four plan hashes and two arithmetic controls. These controls are
-scoring tests. They do not measure checkpoint performance.
-
-For an authorized one-shot start on mains power, with PowerWatch running,
-Ollama closed and the GPU free, use the same run and digest variables.
-
-```sh
-.venv/bin/python -m arithmetic.campaign start --run "$run" --plan-sha256 "$digest" --budget-seconds 600
-```
-
-The combined deadline includes all four phases. A STOP file at the top
-of the run interrupts the active child and closes the attempt. Each child
-also honors its own STOP. Never start a child separately. After successful
-completion, replay the journals with the following read-only command.
-
-```sh
 .venv/bin/python -m arithmetic.campaign audit --run "$run" --plan-sha256 "$digest"
+.venv/bin/python -m tools.arithmetic_operands --run "$run" --plan-sha256 "$digest"
 ```
 
 The generic runner preserves each prompt unchanged and records external
