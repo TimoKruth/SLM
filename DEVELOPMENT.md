@@ -20,8 +20,9 @@ tiny synthetic models in temporary directories. Backend lifecycle tests use
 mocks and short-lived Python subprocesses. They do not start a training campaign,
 load the saved 97M checkpoint, or start Ollama.
 
-Two corpus checks require private local files and are skipped by default. On the
-original workstation, include them with:
+Three checks require private local files, including the paired training batches
+from the December screen. They are skipped by default. Include them on the
+original workstation with the following command.
 
 ```sh
 .venv/bin/python -m pytest -q --with-local-data
@@ -45,10 +46,12 @@ For a focused evaluation-runner change:
 - `slm/artifacts.py` and `slm/chat.py` validate local checkpoints and provide terminal chat.
 - `training_dashboard/`: read-only display of campaign progress.
 - `tests/`: synthetic regression tests; raw benchmark records remain local.
-- `prompt_study/` and `screening/` implement the December protocols. The
-  completed studies pin these files. Keep those bytes unchanged for audits.
-  The read-only [screen audit](tools/screen_report.py) requires private
-  workstation artifacts. CPU tests use synthetic examples and tiny weights.
+- `prompt_study/`, `screening/` and `wording/` implement the December protocols.
+  The studies pin these directories, including their Python file inventories.
+  Keep them unchanged for audits. The [screen audit](tools/screen_report.py)
+  is itself a frozen input to the [wording study](reports/wording-2026-12-29/PROTOCOL.md).
+  Its [replay command](OPERATIONS.md#instruction-wording-study) requires the
+  original workstation artifacts.
 
 Read `AGENTS.md` before changing training, scoring, monitoring or data preparation.
 Historical plans pin hundreds of files by SHA256. Preserve those exact bytes;

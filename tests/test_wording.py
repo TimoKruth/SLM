@@ -118,3 +118,108 @@ def test_positions_and_masks():
     assert np.array_equal(varied[0] == tok.token_to_id('<answer>'), fixed[0] == tok.token_to_id('<answer>'))
     assert len(pairs) == 358
     assert coverage['changed_token_positions'] == 990
+
+
+def test_paired_question_endpoint():
+    from tools.wording_report import joint
+
+    data = dict(brief=[1, 0, 0, 1], restricted=[0, 0, 1, 1])
+    totals, outcomes = joint([problem()] * 4, data)
+    assert outcomes == [0, 0, 0, 1]
+    assert totals['correct_both'] == 1
+    assert totals['by_source']['gsm8k'] == dict(
+        questions=4, both=1, brief_only=1, restricted_only=1, neither=1
+    )
+    with pytest.raises(ValueError):
+        joint([problem()] * 3, data)
+
+
+def test_replication_requires_all_conditions():
+    from copy import deepcopy
+
+    from tools.wording_report import gate
+
+    fixed = dict(
+        original=dict(
+            by_source={'arc': dict(correct=40, scored=100)}, by_family={'mathematics': {'correct': 3}}
+        ),
+        joint=dict(questions=128, correct_both=4),
+        math={
+            style: dict(totals=dict(correct=8, short_misses=30, repetitive_cutoff=20))
+            for style in design.HELD
+        },
+    )
+    candidate = deepcopy(fixed)
+    candidate['joint']['correct_both'] = 5
+    candidate['original']['by_source']['arc']['correct'] = 39
+    assert gate(fixed, candidate)['eligible_for_replication']
+    for path, bad in [
+        (('joint', 'correct_both'), 4),
+        (('original', 'by_source', 'arc', 'correct'), 38),
+        (('original', 'by_family', 'mathematics', 'correct'), 2),
+        (('math', 'brief', 'totals', 'correct'), 7),
+        (('math', 'restricted', 'totals', 'short_misses'), 31),
+        (('math', 'restricted', 'totals', 'repetitive_cutoff'), 21),
+    ]:
+        broken = deepcopy(candidate)
+        target = broken
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = bad
+        assert not gate(fixed, broken)['eligible_for_replication']
+
+
+def test_journal_integrity(tmp_path):
+    import json
+
+    from benchmark_eval.storage import sha
+    from tools.wording_report import replay
+
+    task = problem()
+    row = dict(source=task['source'], id=task['id'], text='27', tokens=2, stop='special_token')
+    row['metrics'] = design.grade(task, 'brief', row, None)
+    path = tmp_path / 'brief.jsonl'
+
+    def persist():
+        path.write_text(json.dumps(row) + '\n')
+        write(tmp_path / 'brief.json', dict(journal=sha(path), seconds=0.1, completed=1))
+
+    persist()
+    report, correct = replay(tmp_path, 'brief', [task], None)
+    assert correct == [1] and report['totals']['correct'] == 1
+    assert 'text' not in report and 'id' not in report
+    assert report['exploratory_concentration']['gsm8k']['repeated_wrong'] == 0
+    path.write_text('{}\n')
+    with pytest.raises(ValueError, match='Journal'):
+        replay(tmp_path, 'brief', [task], None)
+    row['text'] = '26'
+    persist()
+    with pytest.raises(ValueError, match='Grading'):
+        replay(tmp_path, 'brief', [task], None)
+    row['id'] = 'other'
+    persist()
+    with pytest.raises(ValueError, match='Unpaired'):
+        replay(tmp_path, 'brief', [task], None)
+
+
+def test_repeated_wrong_counts_exclude_empty_and_correct(tmp_path):
+    import json
+
+    from benchmark_eval.storage import sha
+    from tools.wording_report import replay
+
+    rows = []
+    tasks = []
+    for i, text in enumerate(('27', '27', '26', ' 26 ', '25', '', '')):
+        task = dict(problem(), id=str(i))
+        tasks.append(task)
+        row = dict(source=task['source'], id=task['id'], text=text, tokens=2, stop='special_token')
+        row['metrics'] = design.grade(task, 'brief', row, None)
+        rows.append(row)
+    path = tmp_path / 'brief.jsonl'
+    path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    write(tmp_path / 'brief.json', dict(journal=sha(path), seconds=0.1, completed=len(tasks)))
+    result, _ = replay(tmp_path, 'brief', tasks, None)
+    assert result['exploratory_concentration']['gsm8k'] == dict(
+        distinct=4, largest_identical_group=2, repeated_wrong=2, largest_identical_wrong_group=2
+    )

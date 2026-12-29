@@ -5,6 +5,26 @@ its local artifacts private to that account. The dashboard and owned Ollama
 service use loopback without multi-user authentication. Do not expose them
 through a tunnel, reverse proxy or shared server.
 
+## Instruction wording study
+
+The [wording protocol](reports/wording-2026-12-29/PROTOCOL.md) reuses the A
+and B control checkpoints from the December screen. Keep both local run
+directories intact. On the original workstation, audit the completed run
+without training, inference or changes to Ollama.
+
+```sh
+.venv/bin/python -m tools.wording_report \
+  --run runs/wording-2026-12-29-final \
+  --plan-sha256 e06a6f8e7613ac16e94c6a39e55910bf74a4a805ef2600e46c4abe76ab809391
+```
+
+The [preparation record](reports/wording-2026-12-29/preparation.json)
+contains the independently recorded plan digest. The audit checks the
+frozen plans, phase metadata, measured window, checkpoint, all updates
+and answer journals. It emits aggregate JSON only. PowerWatch history is
+local and subject to retention. No replay of model generation is needed.
+A missing or stopped phase invalidates the comparison.
+
 ## December training screen
 
 The [matched experiment](reports/screen-2026-12-29/REPORT.md) is complete.
