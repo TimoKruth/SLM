@@ -1,0 +1,18 @@
+{
+  "coverage": {
+    "other": 1021,
+    "pilot": 52,
+    "requests_sha256": "7ab98b88f461fc5753d61af12e7c00df25c566de4705136bb9bfced8d1e179df"
+  },
+  "inputs": 103,
+  "plan_sha256": "39d514ea0e53dffd7ea0cca9c8e75f22ab838c24b8cc85bdc2c4286c8c712e0f",
+  "recipe": {
+    "phases": [
+      "adapter"
+    ],
+    "seconds": 900,
+    "target": 20,
+    "task_seconds": 240,
+    "weights": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6"
+  }
+}
