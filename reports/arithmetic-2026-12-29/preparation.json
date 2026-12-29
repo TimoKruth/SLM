@@ -1,0 +1,59 @@
+{
+  "budget_seconds": 600,
+  "code": {
+    "arithmetic/__init__.py": "6c44845c70e972b0679f5e4c0bada4c1fb58e46479b8f068b801622b91a5e44e",
+    "arithmetic/campaign.py": "573bda180463a50c549b866b9ff3891c66e72d540b1f1f429fe7eb99cfbc7d5a",
+    "arithmetic/suite.py": "24facc6c4e3126bb87519ba07105d1bcecefd41165ea030f1e9a7b5ba39553d6",
+    "prompt_study/study.py": "c6c76b4d23fd134a381e3d8583ec5b58a590e3aabe7b61386023db20a7a3ac4b",
+    "reports/arithmetic-2026-12-29/PROTOCOL.md": "2be56c43b89921a148975bd46a7e917ed6cf0a419e65eb829e5085636b5ee41d",
+    "reports/wording-2026-12-29/aggregate.json": "d00059741863fd811cbd0c3e7cb3fdc73533ae077e6e703d9cbc9caa5934d76e",
+    "screening/launch.py": "80e8d55284791681595f46c8647625c46e3063114c9fd5cd8c4d939257ba0876",
+    "screening/prepare.py": "72bd36bad880ab6f01ff321235d2f916e530777a150670c6643cf4d2d74539c3",
+    "tools/inspect_math_targets.py": "760cc87baba1457fe2e49f7f954bffab984ba4ce16fd43016bc1c12720a5b4aa",
+    "tools/screen_report.py": "433a73f72028d70fabfae110fc5451d8518b826e8c2128f6027f842dcf0db9ed"
+  },
+  "controls": {
+    "constant": {
+      "both": 0,
+      "correct": 22,
+      "items": 512,
+      "pairs": 256
+    },
+    "oracle": {
+      "both": 256,
+      "correct": 512,
+      "items": 512,
+      "pairs": 256
+    }
+  },
+  "exact_matches": 0,
+  "models": [
+    "base",
+    "A",
+    "B",
+    "E"
+  ],
+  "plan_sha256": "04de96be60ae7cbc748f0b135e4bd90cd5d206fad1bec4593fb02d7507ad6144",
+  "plans": {
+    "A": "33cb9a097d03821a97518f820e80a59c50ca8bef0e664fb972425d6420b5dcfd",
+    "B": "040ad47c16d8d6032d475047ef19e7f7678111a28e3e9f2432a7c197f5ffdf55",
+    "E": "8d2b9c3b74f92b3d1a5b88f57d03d38a76353653c9c96a3d27b68857573cd010",
+    "base": "ef616d093613556504ae5ddc8d08359206f2bb4af8e7c06864857d4cf4c6b3df"
+  },
+  "profile": {
+    "backend": "slm",
+    "context_policy": "require_full_output",
+    "context_tokens": 1024,
+    "max_output_tokens": 32,
+    "min_output_tokens": 32,
+    "model": "",
+    "seed": 20260921,
+    "task_seconds": 15,
+    "temperature": 0.0,
+    "thinking": false
+  },
+  "questions_per_model": 512,
+  "seed": 20261229,
+  "suite_sha256": "e4358564cc8923341deef5ae45ca8ee346cad12d277dbaf76fd0364f8f508bf6",
+  "training_questions_checked": 2343583
+}

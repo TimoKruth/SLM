@@ -5,6 +5,43 @@ its local artifacts private to that account. The dashboard and owned Ollama
 service use loopback without multi-user authentication. Do not expose them
 through a tunnel, reverse proxy or shared server.
 
+## Paired arithmetic diagnostic
+
+The [protocol](reports/arithmetic-2026-12-29/PROTOCOL.md) tests whether the
+model changes its answer correctly after one quantity changes. On the
+original workstation, verify the unused plans without loading a model.
+
+```sh
+run=runs/arithmetic-2026-12-29
+digest=04de96be60ae7cbc748f0b135e4bd90cd5d206fad1bec4593fb02d7507ad6144
+.venv/bin/python -m arithmetic.campaign check --run "$run" --plan-sha256 "$digest"
+```
+
+The [preparation record](reports/arithmetic-2026-12-29/preparation.json)
+lists all four plan hashes and two arithmetic controls. These controls are
+scoring tests. They do not measure checkpoint performance.
+
+For an authorized one-shot start on mains power, with PowerWatch running,
+Ollama closed and the GPU free, use the same run and digest variables.
+
+```sh
+.venv/bin/python -m arithmetic.campaign start --run "$run" --plan-sha256 "$digest" --budget-seconds 600
+```
+
+The combined deadline includes all four phases. A STOP file at the top
+of the run interrupts the active child and closes the attempt. Each child
+also honors its own STOP. Never start a child separately. After successful
+completion, replay the journals with the following read-only command.
+
+```sh
+.venv/bin/python -m arithmetic.campaign audit --run "$run" --plan-sha256 "$digest"
+```
+
+The generic runner preserves each prompt unchanged and records external
+grading. Only the paired audit computes scores. The audit checks the full
+suite, plans, model inputs, monitoring, deadlines, row order and journal
+digests before reporting aggregate results.
+
 ## Instruction wording study
 
 The [wording protocol](reports/wording-2026-12-29/PROTOCOL.md) reuses the A

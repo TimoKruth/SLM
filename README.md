@@ -17,6 +17,12 @@ instructions increased the number correct under both wordings from 3 to
 4 of 128. Very short wrong answers rose from 53 to 105 across 256
 responses. The default remains the September checkpoint.
 
+The [paired arithmetic diagnostic](reports/arithmetic-2026-12-29/PROTOCOL.md)
+tests whether changing a single quantity changes the answer correctly.
+The [preparation checks](reports/arithmetic-2026-12-29/preparation.json)
+cover 128 pairs presented as equations and as word problems.
+[Run and audit instructions](OPERATIONS.md#paired-arithmetic-diagnostic)
+
 ## Earlier experiments
 
 The [29 December training comparison](reports/screen-2026-12-29/REPORT.md)
