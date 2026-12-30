@@ -57,6 +57,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 21:50–22:01 | [Does spacing help when every training batch is identical across orders?](#acquisition) | recall | completed |
 | 2026-12-30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | planned |
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
+| 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
 
 ## fresh47
 
@@ -1037,3 +1038,23 @@ Shared accuracy was 316/587 on agreement versus 47/136 on disagreement. Narrow g
 Expose diagnostics as optional review information only. Runner-up switching failed to generalize even between weight averages. The gap is uncalibrated.
 
 [REPORT.md](reports/choice-audit-2026-12-30/REPORT.md) · [aggregate.json](reports/choice-audit-2026-12-30/aggregate.json) · [merge.json](reports/learning-2026-12-30/merge.json) · [choice_details.py](fastcycle/choice_details.py) · [CHAT.md](CHAT.md)
+
+## choice-concordance
+
+**Do score gaps still distinguish mistakes within the same source and option count?**
+
+2026-12-31 00:06–00:07 · diagnostic · completed · post-hoc
+
+**Method**
+
+Reconstruct all correct versus incorrect pairs from the 723 saved choice predictions per network. Compare the raw margin and order agreement, with half credit for ties.
+
+**Result**
+
+Shared margin concordance fell from 66.49% pooled to 58.50% on 4,653 within-source pairs. On four or more options the three networks ranged from 52.28% to 53.46%.
+
+**Decision and limits**
+
+Keep review information optional. Reused pairs are dependent and the margin is uncalibrated. Each source used a single option count.
+
+[PAIRS.md](reports/choice-audit-2026-12-30/PAIRS.md) · [pairs.json](reports/choice-audit-2026-12-30/pairs.json) · [aggregate.json](reports/choice-audit-2026-12-30/aggregate.json)

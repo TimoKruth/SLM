@@ -48,3 +48,39 @@ def test_published_counts_match_parent_and_reject_inconsistent_buckets():
     d['models']['shared']['gap']['wide']['hits'] -= 1
     with pytest.raises(ValueError, match='total'):
         check(d)
+
+
+def test_concordance_excludes_cross_source_and_uninformative_pairs():
+    from tools.choice_pairs import compare, report
+
+    def item(source, size, correct, gap, order='agree'):
+        return dict(source=source, n=size, correct=correct, margin=gap, order=order)
+
+    data = compare(
+        [
+            item('A', 2, True, 2),
+            item('A', 2, False, 2, 'disagree'),
+            item('A', 2, False, 1),
+            item('A', 4, True, 0),
+            item('B', 2, False, 10),
+        ]
+    )
+    assert data['pooled']['gap'] == [1, 1]
+    result = report(data['strata'])
+    assert result['questions'] == 3 and result['pairs'] == 2
+    assert result['gap']['pooled'] == result['agreement']['macro'] == 0.75
+    assert report(data['strata'][1:])['gap']['pooled'] is None
+
+
+def test_pair_evidence_reconciles_source_totals_and_order():
+    from tools import choice_pairs
+
+    saved = json.loads(choice_pairs.FILE.read_bytes())
+    choice_pairs.check(saved)
+    item = saved['models']['shared']['strata'][0]
+    item['gap'][0] = 100000
+    with pytest.raises(ValueError, match='Invalid pair'):
+        choice_pairs.check(saved)
+    item['hits'] += 1
+    with pytest.raises(ValueError, match='Source totals'):
+        choice_pairs.check(saved)

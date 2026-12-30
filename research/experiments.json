@@ -1011,5 +1011,22 @@
       "CHAT.md"
     ],
     "runs": []
+  },
+  {
+    "id": "choice-concordance",
+    "when": "2026-12-31 00:06–00:07",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Do score gaps still distinguish mistakes within the same source and option count?",
+    "method": "Reconstruct all correct versus incorrect pairs from the 723 saved choice predictions per network. Compare the raw margin and order agreement, with half credit for ties.",
+    "result": "Shared margin concordance fell from 66.49% pooled to 58.50% on 4,653 within-source pairs. On four or more options the three networks ranged from 52.28% to 53.46%.",
+    "decision": "Keep review information optional. Reused pairs are dependent and the margin is uncalibrated. Each source used a single option count.",
+    "evidence": [
+      "reports/choice-audit-2026-12-30/PAIRS.md",
+      "reports/choice-audit-2026-12-30/pairs.json",
+      "reports/choice-audit-2026-12-30/aggregate.json"
+    ],
+    "runs": []
   }
 ]

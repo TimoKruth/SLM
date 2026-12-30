@@ -259,3 +259,8 @@ This adds no extra model calls and leaves generated and passage answers
 alone. A small gap or disagreement can flag a question for review.
 Even a large gap can accompany a mistake. See the [development analysis](reports/choice-audit-2026-12-30/REPORT.md)
 for how often each pattern occurred and how the number of choices affects it.
+
+On questions with four or more options, comparing correct and incorrect
+answers within a source gave only [52–54% concordance](reports/choice-audit-2026-12-30/PAIRS.md)
+across three networks. A large margin is a weak reason to trust such
+an answer. The margin is in model score units, never a probability.

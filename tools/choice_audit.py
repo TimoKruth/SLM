@@ -34,7 +34,7 @@ def summarize(rows):
     }
 
 
-def replay():
+def private_records():
     import numpy as np
 
     from benchmark_eval.storage import sha
@@ -56,20 +56,21 @@ def replay():
             for answer in parsed.answers
         ]
         require(sum(marks) == 1, 'Ambiguous support')
-        metadata.append((parsed.kind, len(marks), marks.index(1)))
-    stats = {}
+        metadata.append((dev[i][0]['source'], parsed.kind, len(marks), marks.index(1)))
     for name in ('shared', 'raw', 'all'):
         path = ROOT / 'runs/merge-2026-12-30' / name / 'scores.npy'
         require(sha(path) == source['models'][name]['scores'], 'Changed scores')
         table = np.load(path, allow_pickle=False)
         records = []
-        for (kind, n, target), scores in zip(metadata, table, strict=True):
+        for (origin, kind, n, target), scores in zip(metadata, table, strict=True):
             info = describe(scores[:2, :n].tolist(), n)
             gap = bucket(info['margin'])
             order = 'agree' if info['order_agrees'] else 'disagree'
             records.append(
                 dict(
                     all='total',
+                    source=origin,
+                    margin=info['margin'],
                     category=kind,
                     size=str(n),
                     n=n,
@@ -81,7 +82,13 @@ def replay():
                     second=info['runner_up'] == target,
                 )
             )
-        stats[name] = summarize(records)
+        yield name, records
+
+
+def replay():
+    from benchmark_eval.storage import sha
+
+    stats = {name: summarize(records) for name, records in private_records()}
     return dict(parent=sha(PARENT), thresholds=list(THRESHOLDS), expectation_denominator=840, models=stats)
 
 
