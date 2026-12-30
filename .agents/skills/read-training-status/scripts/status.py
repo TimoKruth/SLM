@@ -135,7 +135,7 @@ def planned_updates(plan):
     count = recipe.get("updates")
     if plan.get("module") == "fastcycle.study_joint" and isinstance(count, dict):
         values = list(count.values())
-    elif plan.get("module") == "fastcycle.study_fallback":
+    elif plan.get("module") in ("fastcycle.study_fallback", "fastcycle.study_consistency"):
         values = [count]
     elif plan.get("module") in ("fastcycle.study_options", "fastcycle.study_reader"):
         arms = recipe.get("arms")

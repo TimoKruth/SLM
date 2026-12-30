@@ -129,3 +129,59 @@ def test_rolling_snapshot(tmp_path):
     assert state['weights'] == sha(path / 'weights.safetensors')
     assert not (tmp_path / 'recovery-0000001').exists()
     assert mx.load(str(path / 'optimizer.safetensors'))['step'].item() == 2
+
+
+def test_reversal_of_permuted_answers_preserves_target():
+    from fastcycle.consistency import reverse
+
+    encoded = Encoded([1, 3, 5, 4, 203], [[6, 2], [7, 9, 2], [8, 10, 11, 2]])
+    ids, ends = encoded.ordered([1, 2, 0])
+    seq, labels = reverse(np.array(ids + [0] * 5), np.array([2, *ends]))
+    expected, offsets = encoded.ordered([0, 2, 1])
+    assert seq == expected and labels == [2, *offsets]
+    with pytest.raises(ValueError):
+        reverse(np.array(ids[:-1] + [12]), np.array([2, *ends]))
+
+
+def test_consistency_value_matches_kl_and_ignores_padding():
+    import mlx.core as mx
+
+    from fastcycle.consistency import paired_loss
+
+    probs = np.array([[0.7, 0.3], [0.2, 0.8]])
+    expected = -np.log(probs[:, 1]).mean() + 0.25 * np.sum(
+        (probs[0] - probs[1]) * np.log(probs[0] / probs[1])
+    )
+    logits = mx.array(np.pad(np.log(probs), ((0, 0), (0, 1)), constant_values=-1e9).astype('float32'))
+    assert paired_loss(logits, mx.array([1, 1])).item() == pytest.approx(expected)
+    assert paired_loss(logits[::-1], mx.array([1, 1])).item() == pytest.approx(expected)
+
+
+def test_paired_gradient_is_limited_to_residual_weights():
+    import mlx.core as mx
+    import mlx.optimizers as optim
+    from mlx.utils import tree_flatten
+
+    from fastcycle.consistency import objective
+    from fastcycle.joint_model import JointModel
+    from fastcycle.joint_worker import make_step
+    from fastcycle.low_rank import attach
+    from slm.model import ModelConfig
+
+    model = JointModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=2, hidden=24), 1)
+    model.freeze()
+    attach(model.backbone, 1, 4)
+    model.train()
+    params = dict(tree_flatten(model.trainable_parameters()))
+    assert len(params) == 6 and all(k.endswith(('.left', '.right')) for k in params)
+    opt = optim.AdamW(learning_rate=1e-4, bias_correction=True)
+    opt.init(model.trainable_parameters())
+    step = make_step(model, opt, objective)
+    ids = mx.array([[1, 4, 7, 2, 8, 2, 0], [1, 4, 8, 2, 7, 2, 0]])
+    labels = mx.array([[0, 3, 5, -1], [0, 5, 3, -1]])
+    before = np.array(model.option.weight)
+    loss, norm = step(mx.array(1e-4), ids, labels)
+    mx.eval(model.trainable_parameters(), opt.state, loss, norm)
+    assert np.isfinite(loss.item()) and norm.item() > 0
+    np.testing.assert_array_equal(before, np.asarray(model.option.weight))
+    assert np.linalg.norm(np.asarray(model.backbone.blocks[-1].down.right)) > 0
