@@ -78,11 +78,12 @@ def action(row, *, starting=False, resting=False):
 class Pacer:
     """Check at synchronized work boundaries. Rest never resets either budget clock."""
 
-    def __init__(self, run, tick, end, read=sample, clock=time, period=10):
+    def __init__(self, run, tick, end, read=sample, clock=time, period=10, *, require_admission=False):
         self.tick, self.end, self.read, self.clock = tick, end, read, clock
         self.period = period
         self.next = 0
         self.resting = False
+        self.require_admission = require_admission
         self.path = run / 'battery.jsonl'
 
     def __call__(self):
@@ -95,6 +96,10 @@ class Pacer:
             if self.clock.monotonic() < self.next:
                 return
             row = self.read(self.clock.time())
+            if self.require_admission:
+                if action(row, starting=True) != 'run':
+                    raise ValueError('Power changed before first work')
+                self.require_admission = False
             state = action(row, resting=self.resting)
             self.resting = state == 'rest'
             delay = {'stop': 0, 'rest': self.period, 'pace': self.period * 0.4, 'run': 0}[state]
@@ -114,4 +119,6 @@ class Pacer:
                 self.clock.sleep(max(0, min(1, until - self.clock.monotonic())))
             if not self.resting:
                 self.tick()
+                if self.clock.time() >= self.end:
+                    raise ValueError('Absolute cutoff')
                 return

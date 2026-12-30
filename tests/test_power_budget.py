@@ -109,3 +109,25 @@ def test_recharge_requires_headroom_and_respects_absolute_cutoff(tmp_path):
     with pytest.raises(ValueError, match='Absolute cutoff'):
         Pacer(tmp_path, lambda: None, 303, lambda t: row | {'percent': 50}, clock)()
     assert clock.time() == 303
+
+
+def test_first_logged_sample_must_pass_admission(tmp_path):
+    row = fixture(tmp_path / 'db')
+    clock = Clock()
+    rows = iter([row | {'gpu_percent': 90}, row, row | {'gpu_percent': 99}])
+    guard = Pacer(tmp_path, lambda: None, 340, lambda t: next(rows), clock, require_admission=True)
+    with pytest.raises(ValueError, match='before first work'):
+        guard()
+    assert not (tmp_path / 'battery.jsonl').exists()
+    guard()
+    clock.sleep(10)
+    guard()
+    assert len((tmp_path / 'battery.jsonl').read_text().splitlines()) == 2
+
+
+def test_pacing_cannot_return_at_absolute_cutoff(tmp_path):
+    row = fixture(tmp_path / 'db', flow=-20)
+    clock = Clock()
+    with pytest.raises(ValueError, match='Absolute cutoff'):
+        Pacer(tmp_path, lambda: None, 304, lambda t: row, clock)()
+    assert clock.time() == 304

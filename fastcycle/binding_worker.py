@@ -24,7 +24,7 @@ from .cache_worker import suffix_loss
 from .joint_worker import make_step
 from .learning_worker import assess, train_events
 from .long_worker import model_for
-from .power_budget import Pacer, action, sample
+from .power_budget import Pacer
 from .recall_worker import adapter
 from .study_joint import parent
 from .study_recall import fact_dev
@@ -109,11 +109,8 @@ def main():
         'Wrong monitoring or budget',
     )
 
-    need(
-        auth['deadline'] <= study.END and action(sample(time.time()), starting=True) == 'run',
-        'Power or time changed',
-    )
-    guard = Pacer(run, lambda: tick(run, auth), study.END)
+    need(auth['deadline'] <= study.END, 'Time changed')
+    guard = Pacer(run, lambda: tick(run, auth), study.END, require_admission=True)
 
     guard()
     import mlx.core as mx
