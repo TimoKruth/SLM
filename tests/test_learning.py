@@ -112,3 +112,37 @@ def test_portable_evidence_detects_mismatched_history():
     data['metrics']['margin2']['by_route']['causal']['empty'] += 1
     with pytest.raises(ValueError, match='Mismatched historical control'):
         check(prior, data)
+
+
+def test_recall_spacing_holds_examples_and_updates_fixed():
+    from fastcycle import recall_data as r
+
+    for seed in r.SEEDS:
+        schedules = {k: list(r.schedule(k, seed)) for k in r.KINDS}
+        for batches0 in schedules.values():
+            assert len(batches0) == 960
+            assert Counter(j for ids, _ in batches0 for j in ids) == dict.fromkeys(range(240), 32)
+            assert all(len(set(ids)) == 8 for ids, _ in batches0)
+        assert [x for x, _ in schedules['spaced']] == [x for x, _ in schedules['varied']]
+        assert {k for _, k in schedules['varied']} == {0, 1, 2, 3}
+        for i, group in enumerate(r.group_ids(seed)):
+            assert set(group) == {j for ids, _ in schedules['blocked'][i * 160 : (i + 1) * 160] for j in ids}
+        assert len({j for ids, _ in schedules['spaced'][:30] for j in ids}) == 240
+    assert r.TEST not in r.HEADERS
+
+
+def test_recall_metrics_keep_changed_instruction_separate():
+    from fastcycle.study_recall import metrics
+
+    rows = [
+        dict(method='causal', stop_reason='complete', generated='Coffee', generated_tokens=1)
+        for i in range(576)
+    ]
+    rows[0].update(stop_reason='token_limit', generated_tokens=16)
+    rows[244]['generated'] = 'tea'
+    rows[-1]['generated'] = ''
+    score, hits = metrics(rows, ['coffee'] * 576, 30125101)
+    assert score['original'] == score['instruction'] == 239
+    assert score['omitted'] == 95
+    assert sum(score['groups']) == 239
+    assert hits[0] == hits[244] == hits[-1] == 0
