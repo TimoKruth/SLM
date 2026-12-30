@@ -171,3 +171,15 @@ now reports it as `empty`. All 157 development generation responses were
 nonempty in the original serial FP32 adapter run. The figures above are
 single local passes and come from reused development data.
 [Composition audit](composition.json).
+
+## Did the adapters transfer?
+
+The [separate blinded adapter check](ADAPTER-NOTES.md) used 816 new
+groups from the same internal pool. On its primary comparison, the
+short-answer adapter gained 15 and lost four on 496 generation items,
+raising accuracy from 11.7% to 13.9% (+2.22 points, paired 95% interval
++0.61 to +4.03). Output length stops fell from 83 to zero. The math
+subset alone remained inconclusive. The consistency adapter showed no
+clear improvement on 320 option questions. The earlier 464-question
+Qwen comparison and this targeted check use different populations.
+Both panels are now closed. [Reproduce the evidence](../../OPERATIONS.md#verify-the-overnight-reports-together).

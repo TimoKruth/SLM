@@ -8,7 +8,11 @@
   The aggregate audit can be reproduced without inference. See
   `reports/overnight-2026-12-30/REPORT.md` and `OPERATIONS.md`.
 - Only the FP32 shared model participated alongside September and Qwen
-  on that panel. Compact variants and later adapters are development-only.
+  on that panel. A second 816-group internal check of the short-answer
+  and option adapters is also spent. Exclude both panels and their groups
+  from all future tuning and testing. See
+  `reports/overnight-2026-12-30/ADAPTER-NOTES.md`. These targeted results
+  cannot be compared directly to the broader Qwen panel.
   No automatic adoption or restart. The September default is unchanged.
 
 ## Transfer evaluation — 29 December 2026

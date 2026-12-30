@@ -19,6 +19,13 @@ SLM with option scoring. Pure generation showed no clear improvement.
 Local Qwen 3.8 and Qwen 4 scored 327 and 297. The panel used familiar
 sources and is now retired. These are internal research results.
 
+On a [separate adapter check](reports/overnight-2026-12-30/ADAPTER-NOTES.md),
+short-answer training raised correct responses from 58 to 69 of 496
+additional generation questions. Length stops fell from 83 to zero.
+Math reasoning remains weak. The 8-bit short-answer package scored
+444/1,021 on ordinary development. This package was outside the Qwen
+comparison. [Verify the reports](OPERATIONS.md#verify-the-overnight-reports-together).
+
 The September checkpoint remains the default.
 [Try the shared model or its private 8-bit bundle](CHAT.md#experimental-shared-model).
 

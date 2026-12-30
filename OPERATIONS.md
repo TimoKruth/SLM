@@ -355,3 +355,21 @@ schedule, both answer orders and every changed development decision.
 ```sh
 .venv/bin/python -m fastcycle.supervised audit --study study_consistency --run runs/consistency-2026-12-30 --plan-sha256 87e8a8f75958994430e03e360b1e6a8c1926686652571b0559336b4afd1838ca | cmp - reports/overnight-2026-12-30/consistency.json
 ```
+
+## Verify the overnight reports together
+
+Run `.venv/bin/python -m tools.overnight_evidence` to cross-check published
+denominators, paired gains and losses, timing coverage and shared weights.
+This requires no private data. It checks consistency only. The same check
+runs during the CPU test suite.
+
+On the original Mac, add `--replay` to re-create all eleven aggregate files
+in memory and compare every byte with Git's working copy. This reads the
+original data, local journals and model files. It repeats no training or
+inference and writes no new evidence. Some audits take up to a minute.
+It exits on the first mismatch. For just the final two studies use
+
+```sh
+.venv/bin/python -m fastcycle.supervised audit --study study_composition --run runs/composition-2026-12-30 --plan-sha256 af4e2338dcb156e02abd4b11a7f57f3cc9fb9269a7e6ea8d4d85026827cc7629 | cmp - reports/overnight-2026-12-30/composition.json
+.venv/bin/python -m fastcycle.supervised audit --study study_blind --run runs/blind-2026-12-30 --plan-sha256 c4042d65447c02b6d57115d8fac7364236e04d2060af1fa07f95a3f68ff3cf5d | cmp - reports/overnight-2026-12-30/blind.json
+```
