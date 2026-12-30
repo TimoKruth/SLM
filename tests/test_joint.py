@@ -87,3 +87,24 @@ def test_replication_prompt_has_no_key_or_source():
     b = requests([dict(prompt=p, source='b', answer='two')])
     assert a == b == [dict(id='0', source='internal', kind='external', prompt=p + SUFFIX)]
     assert body_key(p) == body_key(p.replace('Which?', 'Why?'))
+
+
+def test_replication_key_requires_all_arms():
+    from fastcycle.replication_report import unlock
+    from fastcycle.study_replication import ARMS
+
+    outputs = {k: [None] for k in ARMS}
+    with pytest.raises(ValueError, match='Missing complete passes'):
+        unlock({'references': {'qwen4': {}}}, outputs, {'coverage': {'items': 1}})
+    outputs['direct'] = []
+    with pytest.raises(ValueError, match='Missing complete passes'):
+        unlock({'references': {}}, outputs, {'coverage': {'items': 1}})
+
+
+def test_replication_interval_resamples_inside_each_source():
+    from fastcycle.replication_report import interval
+
+    rows = [dict(source=s) for s in ('a', 'a', 'a', 'b')]
+    assert interval(rows, [0, 0, 0, 1], [1, 1, 1, 0]) == [50.0, 50.0]
+    with pytest.raises(ValueError):
+        interval(rows, [0], [1])
