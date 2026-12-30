@@ -1,0 +1,48 @@
+{
+  "available_gib": 37.78,
+  "finished": "2026-12-30T05:08:39.790+01:00",
+  "journals": {
+    "breadth": {
+      "count": 1021,
+      "sha256": "7c14e2e5282263d5d01e3656a1e2b850b306d7042102599c3258ae3effa640a1"
+    },
+    "free": {
+      "count": 448,
+      "sha256": "36033ceab9f66660f3624dc49dc11723f15bea586724ff8b687993c4aa01457f"
+    }
+  },
+  "phases": {
+    "joint_speed": 42.882
+  },
+  "plan_sha256": "531c314fa596a274613fab5e6a964c8eb8bf2a77653bf3cd8ba7762999690bae",
+  "powerwatch": {
+    "mains": 3,
+    "max_gap_seconds": 15.052,
+    "mean_cpu_percent": 32.15,
+    "mean_gpu_percent": 88.33,
+    "normal": 3,
+    "samples": 3
+  },
+  "seconds": 56.646,
+  "sections": {
+    "breadth": {
+      "batched_seconds": 33.2257,
+      "differences": {},
+      "items": 1021,
+      "items_per_second": 30.729,
+      "matches": 1021,
+      "observed_ratio": 1.628,
+      "prior_serial_seconds": 54.0914
+    },
+    "free": {
+      "batched_seconds": 9.1255,
+      "differences": {},
+      "items": 448,
+      "items_per_second": 49.093,
+      "matches": 448,
+      "observed_ratio": 0.789,
+      "prior_serial_seconds": 7.1971
+    }
+  },
+  "started": "2026-12-30T05:07:43.144+01:00"
+}

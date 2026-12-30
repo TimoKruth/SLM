@@ -5,23 +5,20 @@ import json
 import sys
 import time
 from contextlib import nullcontext
+from pathlib import Path
 
-from benchmark_eval.prepare import ROOT
-from benchmark_eval.storage import sha
 from screening.prepare import need
 from slm.artifacts import load_tokenizer
 from slm.chat import validate_text
 from slm_perf.gpu_lease import GPULease
-from tools.screen_report import read
 
 from .admission import admission
 from .answer import parse
+from .compact import MODES, restore
+from .joint_artifact import bundled, local
 from .joint_batch import batch
-from .study_joint import parent
-from .study_joint_eval import RECIPE, TRAIN, WEIGHTS
+from .study_joint_eval import RECIPE, TRAIN
 from .supervised import process_guard
-
-REPORT = ROOT / 'reports/overnight-2026-12-30/joint.json'
 
 
 def questions(data):
@@ -54,27 +51,11 @@ def questions(data):
     return result
 
 
-def checked_files():
-    report = read(REPORT)['training']
-    plan = read(TRAIN / 'plan.json')
-    files = parent()
-    need(
-        sha(TRAIN / 'plan.json') == RECIPE['training'] == report['plan_sha256']
-        and read(TRAIN / 'status.json')['status'] == 'completed'
-        and not (TRAIN / 'STOP').exists(),
-        'Training is not complete',
-    )
-    need(
-        sha(WEIGHTS) == report['training']['weights']
-        and sha(files.tokenizer) == plan['inputs'][str(files.tokenizer)],
-        'Joint artifacts changed',
-    )
-    return files
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', choices=['cpu', 'gpu'], default='cpu')
+    parser.add_argument('--precision', choices=MODES)
+    parser.add_argument('--bundle', type=Path)
     parser.add_argument('--seconds', type=int, default=60)
     args = parser.parse_args()
     try:
@@ -93,27 +74,29 @@ def main():
                 admission()
                 next_check = time.monotonic() + 2
             need(
-                time.monotonic() < deadline and time.time() < wall and not (TRAIN / 'STOP').exists(),
+                time.monotonic() < deadline
+                and time.time() < wall
+                and not ((args.bundle or TRAIN) / 'STOP').exists(),
                 'Stopped or out of time',
             )
 
         with process_guard(), GPULease() if gpu else nullcontext():
             guard()
-            files = checked_files()
+            if args.bundle:
+                files, mode = bundled(args.bundle, args.precision)
+            else:
+                mode = args.precision or 'fp32'
+                files = local(mode)
+            guard()
             import mlx.core as mx
 
             from slm.model import ModelConfig
-
-            from .joint_model import JointModel
 
             mx.set_default_device(mx.gpu if gpu else mx.cpu)
             if gpu:
                 mx.set_memory_limit(12 * 2**30)
                 mx.set_cache_limit(512 * 2**20)
-            model = JointModel(ModelConfig(**files.config), RECIPE['depth'])
-            model.load_weights(str(WEIGHTS))
-            model.eval()
-            mx.eval(model.parameters())
+            model = restore(ModelConfig(**files.config), RECIPE['depth'], mode, files.weights)
             outputs = batch(model, load_tokenizer(files), requests, guard)
             print(json.dumps(outputs, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, RuntimeError) as error:

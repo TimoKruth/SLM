@@ -246,3 +246,34 @@ def test_low_rank_changes_only_residuals(tmp_path):
     save(model, path)
     load(model, path)
     assert len(mx.load(str(path))) == 6
+
+
+def test_bundle_rejects_replaced_weights_and_wrong_precision(tmp_path, monkeypatch):
+    from benchmark_eval.storage import sha, write
+    from fastcycle import joint_artifact as a
+
+    model = tmp_path / 'model.safetensors'
+    tokenizer = tmp_path / 'tokenizer.json'
+    model.write_bytes(b'fake')
+    tokenizer.write_bytes(b'tok')
+    meta = dict(config=a.CONFIG, size=4, weights=sha(model), precision='int8', tokenizer=sha(tokenizer))
+    monkeypatch.setattr(a, 'manifest', lambda mode: meta)
+    monkeypatch.setattr(a, 'load_tokenizer', lambda files: None)
+    write(tmp_path / 'manifest.json', meta)
+    assert a.bundled(tmp_path)[1] == 'int8'
+    with pytest.raises(ValueError, match='precision'):
+        a.bundled(tmp_path, 'fp32')
+    model.write_bytes(b'edit')
+    with pytest.raises(ValueError, match='integrity'):
+        a.bundled(tmp_path)
+    model.unlink()
+    model.symlink_to(tokenizer)
+    with pytest.raises(ValueError, match='regular'):
+        a.bundled(tmp_path)
+
+
+def test_no_export_outside_private_runs(tmp_path):
+    from fastcycle.joint_artifact import export
+
+    with pytest.raises(ValueError, match='private'):
+        export('int8', tmp_path / 'outside')

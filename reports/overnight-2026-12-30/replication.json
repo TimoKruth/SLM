@@ -1,0 +1,1336 @@
+{
+  "coverage": {
+    "by_source": {
+      "anli": 16,
+      "aqua_rat": 16,
+      "arc": 16,
+      "boolq": 16,
+      "commonsenseqa": 16,
+      "cosmos_qa": 16,
+      "dream": 16,
+      "drop": 13,
+      "go_emotions": 16,
+      "gsm8k": 16,
+      "logiqa": 16,
+      "math": 16,
+      "medqa": 16,
+      "mrpc": 16,
+      "multinli": 16,
+      "openbookqa": 16,
+      "qasc": 16,
+      "qqp": 16,
+      "quarel": 12,
+      "quoref": 7,
+      "race": 16,
+      "sciq": 16,
+      "scitail": 16,
+      "snli": 16,
+      "social_i_qa": 16,
+      "tabmwp": 16,
+      "triviaqa": 16,
+      "tydiqa": 16,
+      "wic": 16,
+      "winogrande": 16
+    },
+    "items": 464,
+    "scanned": {
+      "confirmation": 85129,
+      "dev": 87272,
+      "train": 2343583
+    },
+    "sources": 30
+  },
+  "metrics": {
+    "direct": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 12,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 40,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 36,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 3,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 13,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 12,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 9,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 112,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 4,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 1,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 6,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 0,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 2,
+          "tasks": 16
+        }
+      },
+      "correct": 125,
+      "cutoffs": 24,
+      "median_answer_ms": 18.111,
+      "tasks": 464
+    },
+    "likelihood": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 21,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 38,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 35,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 8,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 12,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 23,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 9,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 136,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 7,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 2,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 8,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 0,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 5,
+          "tasks": 16
+        }
+      },
+      "correct": 152,
+      "cutoffs": 18,
+      "median_answer_ms": 16.343,
+      "tasks": 464
+    },
+    "original": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 15,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 38,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 35,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 4,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 11,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 16,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 9,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 112,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 7,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 2,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 8,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 0,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 1,
+          "tasks": 16
+        }
+      },
+      "correct": 128,
+      "cutoffs": 27,
+      "median_answer_ms": 17.807,
+      "tasks": 464
+    },
+    "qwen38": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 56,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 53,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 33,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 20,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 40,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 61,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 29,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 269,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 29,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 16,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 14,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 14,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 8,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 2,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 10,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 4,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 14,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 14,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 14,
+          "tasks": 16
+        }
+      },
+      "correct": 327,
+      "cutoffs": 10,
+      "median_answer_ms": 1452.769,
+      "tasks": 464
+    },
+    "qwen4": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 49,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 54,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 35,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 9,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 41,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 53,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 15,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 255,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 27,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 14,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 7,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 1,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 6,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 4,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 15,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 12,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 15,
+          "tasks": 16
+        }
+      },
+      "correct": 297,
+      "cutoffs": 8,
+      "median_answer_ms": 548.424,
+      "tasks": 464
+    },
+    "routed": {
+      "by_family": {
+        "commonsense_and_social": {
+          "correct": 29,
+          "tasks": 80
+        },
+        "dialogue": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "entailment": {
+          "correct": 39,
+          "tasks": 64
+        },
+        "factual_knowledge": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "language_meaning": {
+          "correct": 35,
+          "tasks": 48
+        },
+        "logical_reasoning": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "mathematics": {
+          "correct": 8,
+          "tasks": 64
+        },
+        "medical_knowledge": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "multilingual_reading": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "reading_and_extraction": {
+          "correct": 24,
+          "tasks": 52
+        },
+        "science_and_causality": {
+          "correct": 33,
+          "tasks": 76
+        }
+      },
+      "by_route": {
+        "causal": {
+          "correct": 9,
+          "tasks": 82
+        },
+        "option": {
+          "correct": 163,
+          "tasks": 332
+        },
+        "span": {
+          "correct": 25,
+          "tasks": 50
+        }
+      },
+      "by_source": {
+        "anli": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "aqua_rat": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "arc": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "boolq": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "commonsenseqa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "cosmos_qa": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "dream": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "drop": {
+          "correct": 4,
+          "tasks": 13
+        },
+        "go_emotions": {
+          "correct": 6,
+          "tasks": 16
+        },
+        "gsm8k": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "logiqa": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "math": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "medqa": {
+          "correct": 5,
+          "tasks": 16
+        },
+        "mrpc": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "multinli": {
+          "correct": 11,
+          "tasks": 16
+        },
+        "openbookqa": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "qasc": {
+          "correct": 4,
+          "tasks": 16
+        },
+        "qqp": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "quarel": {
+          "correct": 7,
+          "tasks": 12
+        },
+        "quoref": {
+          "correct": 3,
+          "tasks": 7
+        },
+        "race": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "sciq": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "scitail": {
+          "correct": 13,
+          "tasks": 16
+        },
+        "snli": {
+          "correct": 7,
+          "tasks": 16
+        },
+        "social_i_qa": {
+          "correct": 8,
+          "tasks": 16
+        },
+        "tabmwp": {
+          "correct": 3,
+          "tasks": 16
+        },
+        "triviaqa": {
+          "correct": 0,
+          "tasks": 16
+        },
+        "tydiqa": {
+          "correct": 10,
+          "tasks": 16
+        },
+        "wic": {
+          "correct": 9,
+          "tasks": 16
+        },
+        "winogrande": {
+          "correct": 9,
+          "tasks": 16
+        }
+      },
+      "correct": 197,
+      "cutoffs": 15,
+      "median_answer_ms": 10.228,
+      "tasks": 464
+    }
+  },
+  "paired": {
+    "direct_vs_original": {
+      "both_correct": 94,
+      "both_missed": 305,
+      "candidate_only": 31,
+      "control_only": 34,
+      "delta_pp_95pct": [
+        -3.879,
+        2.586
+      ],
+      "unscored": 0
+    },
+    "qwen38_vs_routed": {
+      "both_correct": 156,
+      "both_missed": 96,
+      "candidate_only": 171,
+      "control_only": 41,
+      "delta_pp_95pct": [
+        23.06,
+        33.19
+      ],
+      "unscored": 0
+    },
+    "qwen4_vs_routed": {
+      "both_correct": 154,
+      "both_missed": 124,
+      "candidate_only": 143,
+      "control_only": 43,
+      "delta_pp_95pct": [
+        16.595,
+        26.509
+      ],
+      "unscored": 0
+    },
+    "routed_vs_direct": {
+      "both_correct": 105,
+      "both_missed": 247,
+      "candidate_only": 92,
+      "control_only": 20,
+      "delta_pp_95pct": [
+        11.638,
+        19.397
+      ],
+      "unscored": 0
+    },
+    "routed_vs_likelihood": {
+      "both_correct": 100,
+      "both_missed": 215,
+      "candidate_only": 97,
+      "control_only": 52,
+      "delta_pp_95pct": [
+        4.741,
+        14.44
+      ],
+      "unscored": 0
+    },
+    "routed_vs_original": {
+      "both_correct": 93,
+      "both_missed": 232,
+      "candidate_only": 104,
+      "control_only": 35,
+      "delta_pp_95pct": [
+        10.345,
+        19.186
+      ],
+      "unscored": 0
+    }
+  },
+  "participants": "c249a5727f86d57b2b5a670439b10766f6397b789c7f1af3349721890b954e18",
+  "references": {
+    "qwen38": {
+      "finished": "2026-12-30T05:00:16.526750+01:00",
+      "journal": "e1c604a98fda3232b96bd54339328f08e26a492837df8a2ff319e553713df01a",
+      "model": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "plan": "c8b4af8a311715b99cf1e060478ec0182782e01816d3a0f54db29191070401bb",
+      "powerwatch": {
+        "mains": 72,
+        "max_gap_seconds": 15.129,
+        "mean_cpu_percent": 26.49,
+        "mean_gpu_percent": 93.68,
+        "normal": 72,
+        "samples": 72
+      },
+      "seconds": 1071.747,
+      "started": "2026-12-30T04:42:24.779352+01:00"
+    },
+    "qwen4": {
+      "finished": "2026-12-30T05:07:30.397876+01:00",
+      "journal": "2266d1ef61362e8b86893832c63e08c355c3bf4af9169f681ab9fdbd4a809bf9",
+      "model": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "plan": "3e517606cf352188add6093d6a05799d92e3bfbf34ff99aae9e9e1e698ced528",
+      "powerwatch": {
+        "mains": 28,
+        "max_gap_seconds": 15.045,
+        "mean_cpu_percent": 29.03,
+        "mean_gpu_percent": 92.25,
+        "normal": 28,
+        "samples": 28
+      },
+      "seconds": 419.613,
+      "started": "2026-12-30T05:00:30.784530+01:00"
+    }
+  },
+  "seal": "391029d56fcf676134a5f638a626943f66a277b1e621cf47f6769454835553ed",
+  "slm": {
+    "available_gib": 28.47,
+    "coverage": {
+      "items": 464,
+      "original": "00e4435ad8e3ed50a5a71951e76d6298f320ee6d76909b9d0b69b9c557eb3ba6",
+      "requests": "dd84c2dc6d7d0c48f58a9ab8389c607858c7ea5e7dfb4043e0d840cc091c15eb",
+      "weights": "3235473b59b23bb14e010455798c2ef6dfc55aef780cff679169a30bac61cfe1"
+    },
+    "finished": "2026-12-30T04:42:13.527+01:00",
+    "journals": {
+      "direct": {
+        "count": 464,
+        "sha256": "9eed31a454d38c0b474fcba29572bad6aa8427ac522d68bc075773ecc3321bce"
+      },
+      "likelihood": {
+        "count": 464,
+        "sha256": "4d03ac661c05cd62032db8d98aa9074c3d2550b019bfac7c9deb4bcd2e55d44d"
+      },
+      "original": {
+        "count": 464,
+        "sha256": "4ec8410d5270173f9a3af07cc35fc40d3ec2fc230b9b583a27ebd865c8db08b7"
+      },
+      "routed": {
+        "count": 464,
+        "sha256": "032c6d33ee9777ebb8af60e1c0fe91d6ab7ce9a004d3cd3fd4aab69dd372e5b1"
+      }
+    },
+    "methods": {
+      "direct": {
+        "causal": 464
+      },
+      "likelihood": {
+        "causal": 132,
+        "likelihood": 332
+      },
+      "original": {
+        "causal": 464
+      },
+      "routed": {
+        "causal": 82,
+        "option": 332,
+        "span": 50
+      }
+    },
+    "phases": {
+      "replication": 95.504
+    },
+    "plan_sha256": "0341064d5c412f568b59fc6cac4b4dca3068d2a53e51218db6c4d9e3b431a41c",
+    "powerwatch": {
+      "mains": 7,
+      "max_gap_seconds": 15.012,
+      "mean_cpu_percent": 32.87,
+      "mean_gpu_percent": 70.86,
+      "normal": 7,
+      "samples": 7
+    },
+    "seconds": 107.503,
+    "started": "2026-12-30T04:40:26.024+01:00"
+  }
+}
