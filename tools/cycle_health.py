@@ -46,6 +46,50 @@ def battery_status(now, database):
         return dict(admission='stop', reason='missing_or_invalid_battery_telemetry')
 
 
+def battery_window(now, database, minutes):
+    """Report observed charge extrema and sampling gaps, without filling missing periods."""
+    begin = now - minutes * 60
+    with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
+        db.execute('PRAGMA query_only=ON')
+        data = db.execute(
+            'SELECT ts, power_source, battery_percent, battery_flow_w FROM samples '
+            'WHERE ts BETWEEN ? AND ? ORDER BY ts',
+            (begin, now),
+        ).fetchall()
+    valid = [
+        (ts, ac, pct, watts)
+        for ts, ac, pct, watts in data
+        if ac in ('AC Power', 'Battery Power')
+        and isinstance(pct, (int, float))
+        and 0 <= pct <= 100
+        and isinstance(watts, (int, float))
+        and -300 <= watts <= 300
+    ]
+    times = [begin, *(row[0] for row in valid), now]
+    gaps = [b - a for a, b in zip(times, times[1:])]
+    result = dict(
+        minutes=minutes,
+        samples=len(valid),
+        invalid=len(data) - len(valid),
+        gaps_over_45s=sum(g > 45 for g in gaps),
+        largest_gap_seconds=round(max(gaps), 1),
+    )
+    if valid:
+        low = min(valid, key=lambda row: row[2])
+        result.update(
+            first_ts=valid[0][0],
+            last_ts=valid[-1][0],
+            first_percent=valid[0][2],
+            last_percent=valid[-1][2],
+            minimum_percent=low[2],
+            minimum_ts=low[0],
+            maximum_percent=max(row[2] for row in valid),
+            on_ac=sum(row[1] == 'AC Power' for row in valid),
+            draining_on_ac=sum(row[1] == 'AC Power' and row[3] < -5 for row in valid),
+        )
+    return result
+
+
 def resources(now, database):
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
         db.execute('PRAGMA query_only=ON')
@@ -219,8 +263,6 @@ def snapshot(project, status, previous, now, database):
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
             )
             result['power_mode'] = power_mode()
-            if result['battery'].get('draining_on_ac'):
-                result['warnings'].append('battery_draining_on_ac')
             if (
                 previous.get('active')
                 and previous.get('power_mode') is not None
@@ -304,6 +346,10 @@ def snapshot(project, status, previous, now, database):
                 result['warnings'].extend(warnings)
             except (OSError, sqlite3.Error):
                 result['warnings'].append('powerwatch_unavailable')
+    if result['battery'].get('draining_on_ac'):
+        result['warnings'].append('battery_draining_on_ac')
+    if result['battery'].get('reason'):
+        result['warnings'].append(result['battery']['reason'])
     if errors:
         result['warnings'].append('unreadable_status')
     # Keep a rolling trace across phase transitions without retaining any answers.
@@ -318,8 +364,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=Path, required=True)
     parser.add_argument('--reader', type=Path)
-    parser.add_argument('--save', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--save', action='store_true')
+    mode.add_argument('--battery-minutes', type=int, help='Show battery history for 1 to 1440 minutes')
     args = parser.parse_args()
+    if args.battery_minutes is not None and not 1 <= args.battery_minutes <= 1440:
+        parser.error('Expected 1 to 1440 minutes')
     root = args.project.resolve()
     module = reader(args.reader or root / '.agents/skills/read-training-status/scripts/status.py')
     output = root / 'runs/system-resources/cycle-health.json'
@@ -327,7 +377,17 @@ def main():
     if not isinstance(previous, dict):
         previous = {}
     db = Path.home() / 'Library/Application Support/PowerWatch/data/powerwatch.sqlite3'
-    result = snapshot(root, module, previous, time.time(), db)
+    now = time.time()
+    result = snapshot(root, module, previous, now, db)
+    if args.battery_minutes:
+        try:
+            window = battery_window(now, db, args.battery_minutes)
+            for key in ('first_ts', 'last_ts', 'minimum_ts'):
+                if key in window:
+                    window[key] = module.iso(window[key])
+            result['battery_window'] = window
+        except (OSError, sqlite3.Error):
+            result['warnings'].append('battery_history_unavailable')
     if args.save:
         output.parent.mkdir(exist_ok=True, parents=True)
         fd, tmp = tempfile.mkstemp(dir=output.parent)

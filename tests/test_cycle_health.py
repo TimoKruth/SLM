@@ -452,3 +452,48 @@ def test_acquisition_status_tracks_crossover_and_short_windows(campaign):
     assert window['fit_step'] == 300 and window['slowdown']
     assert sample(arm=ARMS[1], stage='probe', completed=8, total=768)['evaluation_tags']['arm'] == ARMS[1]
     assert sample(arm=ARMS[0], step=684)['training_tags']['arm'] == 'unknown'
+
+
+def test_idle_battery_warning_and_observed_history(tmp_path):
+    db = tmp_path / 'telemetry'
+    (tmp_path / 'runs').mkdir()
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            'create table samples(ts,power_source,thermal_state,battery_percent,battery_flow_w,gpu_device)'
+        )
+        conn.executemany(
+            'insert into samples values (?,?,?,?,?,?)',
+            [(i, 'AC Power', 'normal', 70 - i // 60, -10, 99) for i in range(0, 301, 15)],
+        )
+    result = health.snapshot(tmp_path, status, {}, 300, db)
+    assert not result['active'] and 'battery_draining_on_ac' in result['warnings']
+    assert result['trace'][-1]['battery']['percent'] == 65
+    with sqlite3.connect(db) as conn:
+        conn.execute('delete from samples where ts between 100 and 200')
+        conn.execute('update samples set battery_percent=null where ts=255')
+        conn.execute("update samples set power_source='Battery Power', battery_percent=45 where ts=270")
+        conn.execute('update samples set battery_flow_w=6 where ts=285')
+    window = health.battery_window(300, db, 5)
+    assert window == dict(
+        minutes=5,
+        samples=13,
+        invalid=1,
+        gaps_over_45s=1,
+        largest_gap_seconds=120,
+        first_ts=0,
+        last_ts=300,
+        first_percent=70,
+        last_percent=65,
+        minimum_percent=45,
+        minimum_ts=270,
+        maximum_percent=70,
+        on_ac=12,
+        draining_on_ac=11,
+    )
+    assert health.battery_window(600, db, 2) == dict(
+        minutes=2, samples=0, invalid=0, gaps_over_45s=1, largest_gap_seconds=120
+    )
+    assert (
+        'missing_or_invalid_battery_telemetry'
+        in health.snapshot(tmp_path, status, result, 600, db)['warnings']
+    )

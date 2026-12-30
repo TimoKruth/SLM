@@ -621,3 +621,20 @@ serious thermal pressure, it stops. Rest consumes the original budget.
 These checks supplement the supervisor's lease and resource checks.
 They neither change macOS settings nor pause other applications. Legacy
 workers keep their original, frozen behavior.
+
+The minute reader also flags battery drain on AC between experiments.
+To check the last eight hours, including periods when the project was
+idle, run the following read-only query.
+
+```sh
+.venv/bin/python tools/cycle_health.py --project . --battery-minutes 480
+```
+
+The optional window accepts 1–1,440 minutes. It reports the first, last
+and lowest observed charge with local timestamps, maximum charge, invalid
+sample count and gaps longer than 45 seconds including both boundaries.
+The window counts individual readings below −5 W on AC. The live warning
+uses the 90-second average. Counts are observations, not elapsed minutes.
+An empty window has no charge estimate. Readings cover the whole machine
+and cannot establish which process drew power. Only the normal minute
+check is saved, never the extended query.
