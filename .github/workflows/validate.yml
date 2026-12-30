@@ -13,6 +13,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check public results without MLX or private model artifacts
+        run: |
+          python3 -S -m tools.overnight_evidence
+          python3 -S -m tools.portable_evidence
+          git diff --exit-code
+
   cpu:
     runs-on: macos-15
     timeout-minutes: 20

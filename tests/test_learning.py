@@ -98,3 +98,17 @@ def test_batch_width_and_option_permutation_preserve_target(monkeypatch):
     assert ids[0, labels[0, 1 + labels[0, 0]] - 1] == 9
     assert labels[0, 0] == 1
     assert np.all(labels[0, 3:] == -1)
+
+
+def test_portable_evidence_detects_mismatched_history():
+    from tools.portable_evidence import ROOT, check
+
+    def load(study):
+        return json.loads((ROOT / 'reports' / f'{study}-2026-12-30' / 'aggregate.json').read_bytes())
+
+    prior = load('long197')
+    data = load('ablation')
+    check(prior, data)
+    data['metrics']['margin2']['by_route']['causal']['empty'] += 1
+    with pytest.raises(ValueError, match='Mismatched historical control'):
+        check(prior, data)
