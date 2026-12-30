@@ -108,3 +108,68 @@ def test_replication_interval_resamples_inside_each_source():
     assert interval(rows, [0, 0, 0, 1], [1, 1, 1, 0]) == [50.0, 50.0]
     with pytest.raises(ValueError):
         interval(rows, [0], [1])
+
+
+def test_joint_cli_rejects_mixed_and_control_inputs():
+    import json
+
+    from fastcycle.try_joint import questions
+
+    prompts = questions(
+        json.dumps(
+            [{'question': 'Where?', 'passage': 'Home.'}, {'prompt': 'Pick', 'choices': ['first', 'last']}]
+        )
+    )
+    assert prompts[0].endswith('Passage: Home.\n\nQuestion: Where?')
+    assert prompts[1] == 'Pick\nA. first\nB. last'
+    for row in [
+        {'passage': '<answer>', 'question': 'Where?'},
+        {'prompt': 'X', 'question': 'X'},
+        {'prompt': 'X', 'choices': ['A', 'a']},
+        {'passage': 'x', 'question': None},
+    ]:
+        with pytest.raises(ValueError):
+            questions(json.dumps([row]))
+
+
+def test_joint_batch_matches_serial_decisions():
+    import time
+    from types import SimpleNamespace
+
+    from fastcycle.joint_batch import batch, chunks
+    from fastcycle.joint_inference import answer
+    from fastcycle.joint_model import JointModel
+    from slm.model import ModelConfig
+
+    class Tok:
+        def encode(self, text):
+            return SimpleNamespace(
+                ids=[5 + ord(c) % 10 for c in text], offsets=[(i, i + 1) for i in range(len(text))]
+            )
+
+        def token_to_id(self, text):
+            return 0
+
+        def decode(self, ids):
+            return ' '.join(map(str, ids))
+
+    questions = [
+        'Pick.\nA. red\nB. blue',
+        'Answer the question using the passage.\n\nPassage: Water.\n\nQuestion: Which?',
+        'Reply',
+        'Pick the right option.\nA. one\nB. three\nC. two',
+        'Answer the question using the passage.\n\nPassage: Black tea.\n\nQuestion: What type?',
+        'Another question',
+    ]
+    tok = Tok()
+    model = JointModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=2, hidden=24), 1)
+    direct = [answer(model, tok, q, 8, time.time() + 10) for q in questions]
+    actual = batch(model, tok, questions, lambda: None, limit=8)
+    assert [(r['method'], r['text']) for r in actual] == [(r['method'], r['generated']) for r in direct]
+    assert [len(g) for g in chunks([(0, [1] * n) for n in (3, 1, 1, 2)], 8, 4)] == [2, 1, 1]
+    with pytest.raises(TimeoutError):
+
+        def stop():
+            raise TimeoutError
+
+        batch(model, tok, questions, stop)
