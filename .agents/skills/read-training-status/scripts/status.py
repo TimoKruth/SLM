@@ -89,7 +89,11 @@ ABLATION_ORDER = ("ce1", "slow1", "frozen1", "frozen2", "slow2", "ce2")
 
 LEARNING_ORDER = ("raw1", "clean1", "ordered1", "repeat1", "repeat2", "ordered2", "clean2", "raw2")
 RECALL_ORDER = ("blocked1", "spaced1", "varied1", "varied2", "spaced2", "blocked2")
+CACHE_ORDER = ("fixed1", "varied1", "direct1", "direct2", "varied2", "fixed2")
+FILTER_ORDER = ("filter1", "filter2")
 FIT_PLANS = {
+    "fastcycle.study_cache": (CACHE_ORDER, 960, "results.json"),
+    "fastcycle.study_filter": (FILTER_ORDER, 3200, "results.json"),
     "fastcycle.study_recall": (RECALL_ORDER, 960, "results.json"),
     "fastcycle.study_ablation": (ABLATION_ORDER, 1800, "training.json"),
     "fastcycle.study_learning": (LEARNING_ORDER, 3200, "results.json"),
@@ -98,19 +102,24 @@ FIT_PLANS = {
 
 def learning_progress(state, row):
     arm, step = row.get("arm"), row.get("step")
-    recall = state.get("phase") == "recall"
-    order, size = (RECALL_ORDER, 960) if recall else (LEARNING_ORDER, 3200)
+    phase = state["phase"]
+    order, size, _ = FIT_PLANS["fastcycle.study_" + phase]
     if "completed" not in row:
         valid = type(step) is int and 1 <= step <= size * len(order) and arm == order[(step - 1) // size]
         state["training_tags"] = {"arm": arm if valid else "unknown"}
         return
     stage = row.get("stage")
-    valid = ((stage == "difficulty" and arm in ("30125001", "30125002") and row.get("total") == 1600)
-             or (stage == "recall" and arm in (*LEARNING_ORDER, "start") and row.get("total") == 288)
-             or (stage == "development" and arm in LEARNING_ORDER and row.get("total") == 1021))
-    if recall:
-        valid = ((stage == "probe" and arm in (*order, "start") and row.get("total") == 576)
-                 or (stage == "development" and arm in order and row.get("total") == 30))
+    total = row.get("total")
+    if phase in ("cache", "recall"):
+        count = 1056 if phase == "cache" else 576
+        valid = ((stage == "probe" and arm in (*order, "start") and total == count)
+                 or (phase == "recall" and stage == "development" and arm in order and total == 30))
+    else:
+        valid = ((phase == "learning" and stage == "difficulty"
+                  and arm in ("30125001", "30125002") and total == 1600)
+                 or (stage == "recall" and total == 288
+                     and (arm in order or (phase == "learning" and arm == "start")))
+                 or (stage == "development" and arm in order and total == 1021))
     state["evaluation_tags"] = {"arm": arm if valid else "unknown", "stage": stage if valid else "unknown"}
 
 
@@ -161,8 +170,14 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall"):
+        elif phase in ("learning", "recall", "filter", "cache"):
             learning_progress(state, progress)
+        elif phase in ("merge", "evening") and "completed" in progress:
+            arms = ("shared", "raw", "all") if phase == "merge" else ("control", "candidate")
+            arm, stage = progress.get("arm"), progress.get("stage")
+            valid = arm in arms and stage in ("choices", "other")
+            state["evaluation_tags"] = {"arm": arm if valid else "unknown",
+                                        "stage": stage if valid else "unknown"}
         elif phase in ("long197", "ablation"):
             long_progress(state, progress)
         elif "completed" in progress:
@@ -297,7 +312,7 @@ def summarize(run, now, errors):
             records = read_json(journal, errors)
             if isinstance(records, dict) and order == LEARNING_ORDER:
                 records = records.get("fits")
-            elif isinstance(records, dict) and order == RECALL_ORDER:
+            elif isinstance(records, dict) and order in (RECALL_ORDER, CACHE_ORDER):
                 records = {k:v for k,v in records.items() if k != "start"} if "start" in records else None
         names = set(records) if isinstance(records, dict) else None
         if names is not None and names == set(order[:len(names)]):

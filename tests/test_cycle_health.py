@@ -330,3 +330,39 @@ def test_recall_excludes_parent_from_fit_counts(campaign):
         json.dumps(dict(phase='recall', heartbeat=900, arm='spaced1', stage='probe', completed=8, total=576))
     )
     assert status.summarize(campaign, 910, [])['evaluation_tags'] == dict(arm='spaced1', stage='probe')
+
+
+def test_cache_filter_and_selection_labels(campaign):
+    from fastcycle import study_cache, study_filter
+
+    def sample(phase, **row):
+        (campaign / 'status.json').write_text(
+            json.dumps(dict(status='running', phase=phase, deadline=2000, heartbeat=800))
+        )
+        (campaign / 'progress.json').write_text(json.dumps(dict(phase=phase, heartbeat=900, **row)))
+        return status.summarize(campaign, 910, [])
+
+    for phase, recipe, records, arm, step in (
+        ('cache', study_cache.RECIPE, ['start', 'fixed1'], 'varied1', 961),
+        ('filter', study_filter.RECIPE, ['filter1'], 'filter2', 3201),
+    ):
+        (campaign / 'plan.json').write_text(
+            json.dumps(dict(module='fastcycle.study_' + phase, recipe=recipe))
+        )
+        (campaign / 'results.json').write_text(json.dumps(dict.fromkeys(records, {})))
+        state = sample(phase, arm=arm, step=step)
+        assert state['training_counts'] == dict(planned=len(recipe['arms']), completed=1)
+        assert state['training_tags'] == dict(arm=arm)
+        assert sample(phase, arm=arm, step=step - 1)['training_tags']['arm'] == 'unknown'
+    for phase, arm, stage, total in (
+        ('cache', 'direct1', 'probe', 1056),
+        ('filter', 'filter1', 'development', 1021),
+        ('evening', 'candidate', 'choices', 250),
+        ('merge', 'shared', 'other', 298),
+    ):
+        assert sample(phase, arm=arm, stage=stage, completed=1, total=total)['evaluation_tags'] == dict(
+            arm=arm, stage=stage
+        )
+        assert sample(phase, arm=['private'], stage=stage, completed=1, total=total)[
+            'evaluation_tags'
+        ] == dict(arm='unknown', stage='unknown')
