@@ -177,17 +177,25 @@ def snapshot(project, status, previous, now, database):
                 stamp = now - state['heartbeat_age_seconds']
                 result['sample_time'] = stamp
                 last = previous.get('progress', {})
+                tags = state.get('evaluation_tags', {})
+                if tags:
+                    result['evaluation_tags'] = tags
                 if (
                     previous.get('run') == result['run']
                     and previous.get('phase') == result['phase']
                     and previous.get('worker') == state['progress'].get('phase')
                     and previous.get('power_mode') == result['power_mode']
+                    and previous.get('evaluation_tags', {}) == tags
+                    and 'unknown' not in tags.values()
+                    and progress.get('total') == last.get('total')
                     and 'sample_time' in previous
                     and 'completed' in last
                 ):
                     delta = stamp - previous['sample_time']
                     items = progress['completed'] - last['completed']
-                    if delta > 0 and items > 0:
+                    if items < 0:
+                        result['warnings'].append('progress_regressed')
+                    elif 0 < delta <= 180 and items > 0 and 0 <= state['heartbeat_age_seconds'] <= 180:
                         result['rates'] = dict(items_per_second=round(items / delta, 3))
                 result['worker'] = state['progress'].get('phase')
             try:

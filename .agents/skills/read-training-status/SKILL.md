@@ -14,7 +14,7 @@ Im Stammverzeichnis dieses SLM-Projekts einmal ausführen, bevorzugt mit einem v
 Ohne Projektinterpreter funktioniert `/usr/bin/python3`; verfügbarer RAM bleibt ohne `psutil` gegebenenfalls unbekannt. Keine Abhängigkeiten installieren. `--resources` ergänzt eine kurze PowerWatch-Abfrage über den vorhandenen globalen Ressourcen-Skill; weglassen, wenn nur der Laufstatus relevant ist.
 
 - Ist das Kampagnenverzeichnis aus dem Gespräch bekannt, mit `--run /absoluter/pfad/zur/kampagne` direkt wählen. Das spart Suche und vermeidet Verwechslungen. Keinen historischen Pfad dauerhaft als „aktuell“ festlegen.
-- Ohne `--run` durchsucht das Skript `runs/*/status.json` sowie die beiden Referenzläufe unter `runs/challenge-*/{qwen38,qwen4,qwen4-current}/status.json` im angegebenen Projekt. Bei mehreren plausibel aktiven Kampagnen gibt es Kandidaten zurück. Anhand des Gesprächs auswählen und direkt abfragen; keine zufällige Auswahl oder neue Starts.
+- Ohne `--run` durchsucht das Skript `runs/*/status.json` sowie die Referenzläufe unter `runs/{challenge,replication}-*/{qwen38,qwen4,qwen4-current}/status.json` im angegebenen Projekt. Bei mehreren plausibel aktiven Kampagnen gibt es Kandidaten zurück. Anhand des Gesprächs auswählen und direkt abfragen; keine zufällige Auswahl oder neue Starts.
 - Unterstützt die lokalen SLM-Kampagnen mit `status`, `phase`, `stages`, `plan.json` und optional `trials/*/status.json`, `quality.json`, `assessment.json`. Andere Formate als unbekannt behandeln und gezielt prüfen; keine Vollständigkeit vortäuschen. Keine Modellimporte, Checkpoint-Ladevorgänge oder rekursiven Logscans.
 
 ## Ergebnis beurteilen
@@ -24,6 +24,8 @@ Ohne Projektinterpreter funktioniert `/usr/bin/python3`; verfügbarer RAM bleibt
 Berichte Uhrzeit, abgeschlossene Trainings/Plananzahl, aktive Phase, zusätzliche Tokens, Zeitfortschritt und wesentliche neue Qualitätsergebnisse. Trainingsabschluss bedeutet nicht Abschluss sämtlicher Auswertungen. Ausgaben `stage_budget_end_estimate` sind Schätzungen anhand des Stufenbudgets; Checkpointreserve oder frühzeitiger Abschluss können das Ende vorziehen. Die Kampagnen-Deadline ist die harte Budgetgrenze, keine Fertigstellungsprognose. Fehlende Plananzahl oder ETA offenlassen.
 
 Für Qualitätsaussagen die vorhandenen Scores unverändert nennen und ihre Aggregation nicht als Anzahl richtig gelöster Aufgaben umdeuten. Interne Auswahlsuite und Gegenprüfung getrennt halten. Derselbe Endpunkt zwischen Varianten und Datenreihenfolgen ist vergleichbar; unterschiedliche Suiten nicht direkt gegeneinander rechnen. Batch-Trainingsloss ist kein evaluierter Antwortloss. Zusätzliche und kumulierte Tokens unterscheiden. Keine Signifikanz, externe Übertragung oder bestätigten Gewinner aus einem Zwischenstand behaupten.
+
+Die Minutenmessung trennt Auswertungsvarianten, Präzision, Reihenfolge und Teilmengen. Bei einem Wechsel oder unbekannten Kennzeichen entfällt die Rate. Die Trainingsprognose bezieht sich nur auf übrige Updates und enthält keine Auswertung oder Speicherung.
 
 Für Performancevergleiche `RUN_CONDITIONS.json`/`.md` und aktuelle Leistungseinstellung berücksichtigen. Die Ausgabe nennt die Bedingungsdateien und vorhandenen Paralleljobstatus. Veränderte Überlappung, Leistungseinstellungen und Datenmischung können den Durchsatz beeinflussen. System-GPU ist nicht einem einzelnen Job zuordenbar; Ressourcen-Skill enthält die Messgrenzen.
 

@@ -342,3 +342,9 @@ stops, on both timing passes in each schedule.
 ```sh
 .venv/bin/python -m fastcycle.supervised audit --study study_packed --run runs/packed-2026-12-30 --plan-sha256 d3ceb7653795c29372ae77a98095712dcdd17c4f6ca18913a956ca00449e5c92 | cmp - reports/overnight-2026-12-30/packed.json
 ```
+
+For inference the monitor compares rates only within the same worker,
+power mode, total item count, model configuration, section, precision
+and scheduling method. It drops rates on unknown tags, a backward count,
+a gap over three minutes or stale telemetry. Short passes can finish
+before two comparable samples exist. Use the audited journals for those.

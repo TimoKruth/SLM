@@ -164,3 +164,32 @@ def test_training_projection_only_for_supported_recipes():
     )
     assert health.projection(state, dict(step=100), history[:2]) is None
     assert health.projection(dict(state, heartbeat_age_seconds=200), dict(step=100), history) is None
+
+
+def test_rates_cannot_cross_evaluation_configurations(campaign, tmp_path):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='composition', deadline=2000, heartbeat=900))
+    )
+    state = {}
+
+    def sample(ts, done, **tags):
+        row = dict(phase='composition', completed=done, total=200, heartbeat=ts, **tags)
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        return health.snapshot(tmp_path, status, state, ts, tmp_path / 'missing')
+
+    state = sample(1000, 10, arm='fp32-short', section='breadth')
+    state = sample(1010, 20, arm='fp32-short', section='breadth')
+    assert state['rates'] == {'items_per_second': 1.0}
+    state = sample(1020, 30, arm='int8-short', section='breadth')
+    assert 'rates' not in state
+    state = sample(1030, 40, arm='int8-short', section='free')
+    assert 'rates' not in state
+    state = sample(1300, 50, arm='int8-short', section='free')
+    assert 'rates' not in state
+    state = sample(1310, 20, arm='int8-short', section='free')
+    assert 'progress_regressed' in state['warnings']
+    for ts in (1320, 1330):
+        state = sample(ts, ts - 1250, arm='private-string', section=['unexpected'])
+        assert 'private-string' not in json.dumps(state)
+        assert state['evaluation_tags'] == {'arm': 'unknown', 'section': 'unknown'}
+        assert 'rates' not in state

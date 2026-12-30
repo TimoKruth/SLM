@@ -11,6 +11,12 @@ import time
 
 ACTIVE = {"running", "starting", "evaluating", "training"}
 MAX_BYTES = 2_000_000
+EVALUATION_TAGS = {
+    "arm": {"fp32-base", "fp32-short", "fp32-both", "int8-short", "int8-both"},
+    "section": {"breadth", "free", "original", "likelihood", "direct", "routed", "ordered", "shuffled"},
+    "schedule": {"arrival", "grouped", "release"},
+    "precision": {"fp32", "fp16", "int8", "int4"},
+}
 
 
 def read_json(path, errors):
@@ -89,6 +95,14 @@ def live_state(run, data, errors):
         state["heartbeat"] = progress["heartbeat"]
         state["progress"] = {k:progress[k] for k in ("phase", "completed", "total", "step", "tokens",
             "targets", "elapsed", "loss") if k in progress}
+        if "completed" in progress:
+            tags = {}
+            for key, allowed in EVALUATION_TAGS.items():
+                if key in progress:
+                    value = progress[key]
+                    tags[key] = value if isinstance(value, str) and value in allowed else "unknown"
+            if tags:
+                state["evaluation_tags"] = tags
     return state
 
 
@@ -152,10 +166,12 @@ def summarize(run, now, errors):
     data = read_json(run / "status.json", errors)
     if not isinstance(data, dict):
         return {"run": str(run), "error": "missing_or_invalid_status"}
+    # Derive tags from the bounded worker fields only. Ignore raw status tags.
+    data.pop("evaluation_tags", None)
     data = live_state(run, data, errors)
     result = {"run": str(run), "status": data.get("status"), "phase": data.get("phase"),
               "warnings": [], "status_age_seconds": age(run / "status.json", now)}
-    for key in ("progress", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
+    for key in ("progress", "evaluation_tags", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
                 "total_budget_spent_seconds", "frozen_inputs_unchanged"):
         if key in data:
             result[key] = data[key]
