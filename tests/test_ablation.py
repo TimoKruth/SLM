@@ -111,3 +111,19 @@ def test_paired_decision_requires_matching_counts():
     row['choices']['control_only'] += 1
     with pytest.raises(ValueError, match='Incomplete pairs'):
         check_pair(row, scores, scores)
+
+
+def test_published_results_require_both_matched_schedules():
+    import json
+
+    from tools.ablation_evidence import check
+
+    data = json.loads((study.REPORTS / 'aggregate.json').read_bytes())
+    check(data)
+    data['promising']['slow'] = not data['promising']['slow']
+    with pytest.raises(ValueError, match='decision drift'):
+        check(data)
+    data['promising']['slow'] = not data['promising']['slow']
+    data['metrics']['frozen2']['training']['by_objective']['span']['examples'] += 1
+    with pytest.raises(ValueError, match='Schedule mismatch'):
+        check(data)

@@ -1,5 +1,15 @@
 # Current project instructions
 
+## Three training comparisons — 30 December 2026
+
+- The six 98M fits in `runs/ablation-2026-12-30/` are complete.
+  The two saved margin controls came from the previous 98M fits.
+  Freezing preserved the most accuracy, with no gain over the shared
+  start on either seed. The 1,021 questions remain development only.
+  No adoption, restart or extension. Keep the inputs and prior controls
+  intact for replay. See `reports/ablation-2026-12-30/REPORT.md` and
+  the verification commands in `OPERATIONS.md`.
+
 ## Longer 197M campaign — 30 December 2026
 
 - The four matched fits and five external evaluations are complete.

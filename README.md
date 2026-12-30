@@ -11,6 +11,16 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest results
 
+In [three matched 98M experiments](reports/ablation-2026-12-30/REPORT.md),
+freezing the embedding and first eight blocks preserved the most accuracy.
+The frozen fits scored **429 and 434 out of 1,021** on development versus
+416 and 419 for plain cross-entropy training of all layers. They used
+about 29% less peak MLX memory. Neither beat the shared start at 434.
+All overall difference intervals included zero. The default is unchanged.
+[Verify the comparisons](OPERATIONS.md#verify-the-three-training-comparisons).
+
+## Earlier depth comparison
+
 The [longer 197M campaign](reports/long197-2026-12-30/REPORT.md) found
 **no clear advantage from added depth** after 1,800 updates per model.
 On 768 external choice questions the 197M model gained one correct answer
