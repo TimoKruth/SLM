@@ -84,6 +84,21 @@ def depth_progress(state, row):
             state["evaluation_tags"] = {"arm": arm, "update": update}
 
 
+def long_progress(state, row):
+    """The long campaign resets its token counters for each fit."""
+    order = ("large1", "small1", "small2", "large2")
+    arm, step = row.get("arm"), row.get("step")
+    if "completed" not in row:
+        valid = type(step) is int and 1 <= step <= 7200 and arm == order[(step - 1) // 1800]
+        state["training_tags"] = {"arm": arm if valid else "unknown"}
+        return
+    update = row.get("update")
+    valid = type(update) is int and update in (0, 600, 1200, 1800)
+    valid = valid and (arm in order or (arm == "start" and update == 0))
+    state["evaluation_tags"] = {"arm": arm if valid else "unknown",
+                                "update": update if valid else "unknown"}
+
+
 def live_state(run, data, errors):
     """Use only the current phase's durable progress, never a previous worker's heartbeat."""
     if "completed_tasks" in data and "total_tasks" in data:
@@ -112,6 +127,8 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
+        elif phase == "long197":
+            long_progress(state, progress)
         elif "completed" in progress:
             tags = {}
             for key, allowed in EVALUATION_TAGS.items():

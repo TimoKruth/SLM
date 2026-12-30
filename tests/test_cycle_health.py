@@ -228,3 +228,28 @@ def test_depth_checks_reset_training_and_evaluation_rates(campaign, tmp_path):
     assert 'rates' not in state and 'private' not in json.dumps(state)
     state = sample(1050, arm=[], update=300, assessed=3000)
     assert not state['progress']
+
+
+def test_long_campaign_resets_per_arm(campaign, tmp_path):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='long197', deadline=2000, heartbeat=800))
+    )
+    state = {}
+
+    def sample(ts, arm, **fields):
+        row = dict(phase='long197', heartbeat=ts, arm=arm, **fields)
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        return health.snapshot(tmp_path, status, state, ts, tmp_path / 'missing')
+
+    state = sample(901, 'large1', step=1700, elapsed=10, tokens=1234)
+    state = sample(911, 'large1', step=1800, elapsed=20, tokens=2345)
+    assert state['rates']['steps_per_second'] == 10
+    state = sample(921, 'small1', step=1801, elapsed=21, tokens=8)
+    assert not state['rates'] and 'progress_regressed' not in state['warnings']
+    state = sample(931, 'small1', completed=8, total=128, update=600)
+    state = sample(941, 'small1', completed=72, total=128, update=1200)
+    assert 'rates' not in state
+    state = sample(951, 'start', completed=128, total=1536, update=0)
+    assert state['evaluation_tags'] == dict(arm='start', update=0)
+    state = sample(961, 'untrusted', completed=256, total=1536, update='test')
+    assert 'untrusted' not in json.dumps(state) and 'rates' not in state

@@ -39,3 +39,11 @@ und den Modellwechseln. 64 Fragen sind eine Zwischenprüfung, 1.021 die
 vollständige Entwicklungsauswertung. Die Zahl verarbeiteter Fragen ist
 keine Trefferzahl. Die 216 neuen Vergleichsgruppen bleiben nach dem
 einmaligen Vergleich von jeder weiteren Optimierung ausgeschlossen.
+
+Bei `long197` zählt der Schrittzähler über vier Läufe mit je 1.800
+Updates. Die Reihenfolge ist 197M, 98M, 98M, 197M. Token und Zielzahlen
+beginnen bei jedem Modell neu. Die Laufzeit im Trainingsfortschritt zählt
+nur Trainingsschritte. Zwischenprüfungen umfassen 128 Fragen, die
+Entwicklungsauswertung 1.021. Beim externen Vergleich sind 1.536
+Optionsreihenfolgen genau 768 Fragen. Niemals einen Zwischenstand als
+Trefferzahl interpretieren oder die externen Antworten vorzeitig bewerten.
