@@ -60,3 +60,9 @@ verteilt. `difficulty` bewertet Trainingsbatches für die Reihenfolge.
 `recall` umfasst 288 Trainingsdiagnosen, `development` 1.021 Fragen.
 Wiederholte Fakten und geänderte Instruktionen belegen keine Übertragung.
 Abgeschlossene Läufe stehen in `results.json` unter `fits`.
+
+Bei `recall` zählt der gemeinsame Zähler 5.760 Updates in sechs
+Adapterläufen. Der unveränderte Start ist keine Trainingsstufe.
+Die 576 Abrufe enthalten dieselben 240 Fakten in zwei Formulierungen
+sowie 96 ausgelassene Fragen. Nur 30 Entwicklungsfragen werden neu
+generiert. Andere Entwicklungsantworten bleiben unverändert.

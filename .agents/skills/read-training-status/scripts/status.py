@@ -88,7 +88,9 @@ ABLATION_ORDER = ("ce1", "slow1", "frozen1", "frozen2", "slow2", "ce2")
 
 
 LEARNING_ORDER = ("raw1", "clean1", "ordered1", "repeat1", "repeat2", "ordered2", "clean2", "raw2")
+RECALL_ORDER = ("blocked1", "spaced1", "varied1", "varied2", "spaced2", "blocked2")
 FIT_PLANS = {
+    "fastcycle.study_recall": (RECALL_ORDER, 960, "results.json"),
     "fastcycle.study_ablation": (ABLATION_ORDER, 1800, "training.json"),
     "fastcycle.study_learning": (LEARNING_ORDER, 3200, "results.json"),
 }
@@ -96,14 +98,19 @@ FIT_PLANS = {
 
 def learning_progress(state, row):
     arm, step = row.get("arm"), row.get("step")
+    recall = state.get("phase") == "recall"
+    order, size = (RECALL_ORDER, 960) if recall else (LEARNING_ORDER, 3200)
     if "completed" not in row:
-        valid = type(step) is int and 1 <= step <= 25600 and arm == LEARNING_ORDER[(step - 1) // 3200]
+        valid = type(step) is int and 1 <= step <= size * len(order) and arm == order[(step - 1) // size]
         state["training_tags"] = {"arm": arm if valid else "unknown"}
         return
     stage = row.get("stage")
     valid = ((stage == "difficulty" and arm in ("30125001", "30125002") and row.get("total") == 1600)
              or (stage == "recall" and arm in (*LEARNING_ORDER, "start") and row.get("total") == 288)
              or (stage == "development" and arm in LEARNING_ORDER and row.get("total") == 1021))
+    if recall:
+        valid = ((stage == "probe" and arm in (*order, "start") and row.get("total") == 576)
+                 or (stage == "development" and arm in order and row.get("total") == 30))
     state["evaluation_tags"] = {"arm": arm if valid else "unknown", "stage": stage if valid else "unknown"}
 
 
@@ -154,7 +161,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase == "learning":
+        elif phase in ("learning", "recall"):
             learning_progress(state, progress)
         elif phase in ("long197", "ablation"):
             long_progress(state, progress)
@@ -285,9 +292,13 @@ def summarize(run, now, errors):
     if updates and plan.get("module") in FIT_PLANS:
         order, _, journal_name = FIT_PLANS[plan["module"]]
         journal = run / journal_name
-        records = read_json(journal, errors) if journal.exists() else {}
-        if journal.exists() and journal_name == "results.json" and isinstance(records, dict):
-            records = records.get("fits")
+        records = {}
+        if journal.exists():
+            records = read_json(journal, errors)
+            if isinstance(records, dict) and order == LEARNING_ORDER:
+                records = records.get("fits")
+            elif isinstance(records, dict) and order == RECALL_ORDER:
+                records = {k:v for k,v in records.items() if k != "start"} if "start" in records else None
         names = set(records) if isinstance(records, dict) else None
         if names is not None and names == set(order[:len(names)]):
             result["training_counts"] = {"planned": len(order), "completed": len(names)}

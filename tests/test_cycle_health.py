@@ -308,3 +308,25 @@ def test_learning_labels_reset_on_training_and_recall(campaign):
         == 'unknown'
     )
     assert sample(arm=[], stage='private', completed=8, total=288)['evaluation_tags']['stage'] == 'unknown'
+
+
+def test_recall_excludes_parent_from_fit_counts(campaign):
+    from fastcycle.study_recall import RECIPE
+
+    plan = dict(module='fastcycle.study_recall', recipe=RECIPE)
+    (campaign / 'plan.json').write_text(json.dumps(plan))
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='recall', deadline=2000, heartbeat=800))
+    )
+    (campaign / 'results.json').write_text(json.dumps({'start': {}, 'blocked1': {}}))
+    (campaign / 'progress.json').write_text(
+        json.dumps(dict(phase='recall', heartbeat=900, arm='spaced1', step=961))
+    )
+    state = status.summarize(campaign, 910, [])
+    assert state['training_counts'] == dict(planned=6, completed=1)
+    assert state['training_tags'] == dict(arm='spaced1')
+    assert state['planned_updates'] == 5760
+    (campaign / 'progress.json').write_text(
+        json.dumps(dict(phase='recall', heartbeat=900, arm='spaced1', stage='probe', completed=8, total=576))
+    )
+    assert status.summarize(campaign, 910, [])['evaluation_tags'] == dict(arm='spaced1', stage='probe')
