@@ -30,6 +30,7 @@ jobs:
           python3 -S -m tools.recall_evidence
           python3 -S -m tools.evening_evidence
           python3 -S -m tools.acquisition_evidence
+          python3 -S -m tools.choice_audit
           git diff --exit-code
 
   cpu:

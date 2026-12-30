@@ -992,5 +992,24 @@
     "runs": [
       "binding-2026-12-30"
     ]
+  },
+  {
+    "id": "choice-review",
+    "when": "2026-12-30 22:39",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Can disagreement and score gaps identify choice answers worth reviewing?",
+    "method": "Regrade all possible rendered options on the same 723 nonpilot questions. Replay saved forward and reversed logits for the shared, Raw mean and all-fit mean models. Stratify by number of choices.",
+    "result": "Shared accuracy was 316/587 on agreement versus 47/136 on disagreement. Narrow gaps scored 93/252 and wide gaps 169/240, but 232 of 240 wide gaps were binary or three-way choices.",
+    "decision": "Expose diagnostics as optional review information only. Runner-up switching failed to generalize even between weight averages. The gap is uncalibrated.",
+    "evidence": [
+      "reports/choice-audit-2026-12-30/REPORT.md",
+      "reports/choice-audit-2026-12-30/aggregate.json",
+      "reports/learning-2026-12-30/merge.json",
+      "fastcycle/choice_details.py",
+      "CHAT.md"
+    ],
+    "runs": []
   }
 ]

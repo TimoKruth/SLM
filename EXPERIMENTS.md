@@ -56,6 +56,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 20:45 | [Would the identical-batch curriculum help on Raw queues?](#raw-curriculum) | development | unstarted |
 | 2026-12-30 21:50–22:01 | [Does spacing help when every training batch is identical across orders?](#acquisition) | recall | completed |
 | 2026-12-30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | planned |
+| 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 
 ## fresh47
 
@@ -1016,3 +1017,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_binding.py](fastcycle/study_binding.py) · [binding_data.py](fastcycle/binding_data.py) · [binding_worker.py](fastcycle/binding_worker.py) · [binding_launch.py](fastcycle/binding_launch.py) · [power_budget.py](fastcycle/power_budget.py)
+
+## choice-review
+
+**Can disagreement and score gaps identify choice answers worth reviewing?**
+
+2026-12-30 22:39 · diagnostic · completed · post-hoc
+
+**Method**
+
+Regrade all possible rendered options on the same 723 nonpilot questions. Replay saved forward and reversed logits for the shared, Raw mean and all-fit mean models. Stratify by number of choices.
+
+**Result**
+
+Shared accuracy was 316/587 on agreement versus 47/136 on disagreement. Narrow gaps scored 93/252 and wide gaps 169/240, but 232 of 240 wide gaps were binary or three-way choices.
+
+**Decision and limits**
+
+Expose diagnostics as optional review information only. Runner-up switching failed to generalize even between weight averages. The gap is uncalibrated.
+
+[REPORT.md](reports/choice-audit-2026-12-30/REPORT.md) · [aggregate.json](reports/choice-audit-2026-12-30/aggregate.json) · [merge.json](reports/learning-2026-12-30/merge.json) · [choice_details.py](fastcycle/choice_details.py) · [CHAT.md](CHAT.md)

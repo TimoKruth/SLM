@@ -14,6 +14,7 @@ from slm_perf.gpu_lease import GPULease
 
 from .admission import admission
 from .answer import parse
+from .choice_details import annotated
 from .compact import MODES, restore
 from .cpu_weights import expand
 from .joint_artifact import COMPACT, PROFILES, adapter_files, bundled, local, package, sources
@@ -103,6 +104,11 @@ def main():
     parser.add_argument(
         '--expand-cpu', action='store_true', help='Use more memory for dense CPU math on int8 or int4 files'
     )
+    parser.add_argument(
+        '--choice-details',
+        action='store_true',
+        help='Include zero-based selection, runner-up, margin and order agreement',
+    )
     parser.add_argument('--seconds', type=int, default=60)
     args = parser.parse_args()
     try:
@@ -160,7 +166,11 @@ def main():
             if extras:
                 model = compose(model, *extras)
             answer = packed if args.packed else batch
-            outputs = answer(model, tok, prompts, guard)
+            outputs = (
+                annotated(answer, model, tok, prompts, guard)
+                if args.choice_details
+                else answer(model, tok, prompts, guard)
+            )
             print(json.dumps([describe(row) for row in outputs], ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))

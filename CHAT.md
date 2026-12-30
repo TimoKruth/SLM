@@ -245,3 +245,17 @@ On this Mac the expanded 8-bit path peaked around 726 MiB in a small
 CPU smoke test, versus 288 MiB using compressed arithmetic. Memory and
 latency depend on the batch. Keep the ordinary path when memory is tight.
 [Measured costs and limitations](reports/overnight-2026-12-30/CPU.md)
+
+### Choice review
+
+Add `--choice-details` to `python -m fastcycle.try_joint` for option
+questions. The existing two scoring passes also return a `choice_details`
+object. Its `selected` and `runner_up` are zero-based indices in the
+original order. `margin` is the winning mean logit minus the next-highest
+mean logit. `order_agrees` says whether the forward and reversed lists
+yielded the same winner. Ties follow the original index order.
+
+This adds no extra model calls and leaves generated and passage answers
+alone. A small gap or disagreement can flag a question for review.
+Even a large gap can accompany a mistake. See the [development analysis](reports/choice-audit-2026-12-30/REPORT.md)
+for how often each pattern occurred and how the number of choices affects it.

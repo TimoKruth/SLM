@@ -1,0 +1,724 @@
+{
+  "expectation_denominator": 840,
+  "models": {
+    "all": {
+      "all": {
+        "total": {
+          "expected": 216251,
+          "hits": 366,
+          "items": 723,
+          "second": 213
+        }
+      },
+      "category": {
+        "blank": {
+          "expected": 13020,
+          "hits": 12,
+          "items": 31,
+          "second": 19
+        },
+        "boolean": {
+          "expected": 63840,
+          "hits": 103,
+          "items": 152,
+          "second": 49
+        },
+        "display": {
+          "expected": 84791,
+          "hits": 156,
+          "items": 376,
+          "second": 95
+        },
+        "entailment": {
+          "expected": 41580,
+          "hits": 81,
+          "items": 133,
+          "second": 33
+        },
+        "inline": {
+          "expected": 13020,
+          "hits": 14,
+          "items": 31,
+          "second": 17
+        }
+      },
+      "combination": {
+        "agree-medium": {
+          "expected": 59458,
+          "hits": 100,
+          "items": 217,
+          "second": 64
+        },
+        "agree-narrow": {
+          "expected": 25781,
+          "hits": 32,
+          "items": 100,
+          "second": 34
+        },
+        "agree-wide": {
+          "expected": 95543,
+          "hits": 179,
+          "items": 264,
+          "second": 67
+        },
+        "disagree-medium": {
+          "expected": 4354,
+          "hits": 6,
+          "items": 16,
+          "second": 6
+        },
+        "disagree-narrow": {
+          "expected": 30415,
+          "hits": 49,
+          "items": 124,
+          "second": 41
+        },
+        "disagree-wide": {
+          "expected": 700,
+          "hits": 0,
+          "items": 2,
+          "second": 1
+        }
+      },
+      "gap": {
+        "medium": {
+          "expected": 63812,
+          "hits": 106,
+          "items": 233,
+          "second": 70
+        },
+        "narrow": {
+          "expected": 56196,
+          "hits": 81,
+          "items": 224,
+          "second": 75
+        },
+        "wide": {
+          "expected": 96243,
+          "hits": 179,
+          "items": 266,
+          "second": 68
+        }
+      },
+      "order": {
+        "agree": {
+          "expected": 180782,
+          "hits": 311,
+          "items": 581,
+          "second": 165
+        },
+        "disagree": {
+          "expected": 35469,
+          "hits": 55,
+          "items": 142,
+          "second": 48
+        }
+      },
+      "size": {
+        "2": {
+          "expected": 117180,
+          "hits": 177,
+          "items": 279,
+          "second": 102
+        },
+        "3": {
+          "expected": 46760,
+          "hits": 83,
+          "items": 167,
+          "second": 54
+        },
+        "4": {
+          "expected": 38640,
+          "hits": 78,
+          "items": 184,
+          "second": 42
+        },
+        "5": {
+          "expected": 10416,
+          "hits": 16,
+          "items": 62,
+          "second": 13
+        },
+        "8": {
+          "expected": 3255,
+          "hits": 12,
+          "items": 31,
+          "second": 2
+        }
+      },
+      "size_gap": {
+        "2-medium": {
+          "expected": 24780,
+          "hits": 38,
+          "items": 59,
+          "second": 21
+        },
+        "2-narrow": {
+          "expected": 21420,
+          "hits": 21,
+          "items": 51,
+          "second": 30
+        },
+        "2-wide": {
+          "expected": 70980,
+          "hits": 118,
+          "items": 169,
+          "second": 51
+        },
+        "3-medium": {
+          "expected": 17360,
+          "hits": 24,
+          "items": 62,
+          "second": 27
+        },
+        "3-narrow": {
+          "expected": 8400,
+          "hits": 11,
+          "items": 30,
+          "second": 13
+        },
+        "3-wide": {
+          "expected": 21000,
+          "hits": 48,
+          "items": 75,
+          "second": 14
+        },
+        "4-medium": {
+          "expected": 17430,
+          "hits": 37,
+          "items": 83,
+          "second": 16
+        },
+        "4-narrow": {
+          "expected": 17430,
+          "hits": 31,
+          "items": 83,
+          "second": 23
+        },
+        "4-wide": {
+          "expected": 3780,
+          "hits": 10,
+          "items": 18,
+          "second": 3
+        },
+        "5-medium": {
+          "expected": 3192,
+          "hits": 3,
+          "items": 19,
+          "second": 6
+        },
+        "5-narrow": {
+          "expected": 7056,
+          "hits": 12,
+          "items": 42,
+          "second": 7
+        },
+        "5-wide": {
+          "expected": 168,
+          "hits": 1,
+          "items": 1,
+          "second": 0
+        },
+        "8-medium": {
+          "expected": 1050,
+          "hits": 4,
+          "items": 10,
+          "second": 0
+        },
+        "8-narrow": {
+          "expected": 1890,
+          "hits": 6,
+          "items": 18,
+          "second": 2
+        },
+        "8-wide": {
+          "expected": 315,
+          "hits": 2,
+          "items": 3,
+          "second": 0
+        }
+      }
+    },
+    "raw": {
+      "all": {
+        "total": {
+          "expected": 216251,
+          "hits": 368,
+          "items": 723,
+          "second": 210
+        }
+      },
+      "category": {
+        "blank": {
+          "expected": 13020,
+          "hits": 12,
+          "items": 31,
+          "second": 19
+        },
+        "boolean": {
+          "expected": 63840,
+          "hits": 106,
+          "items": 152,
+          "second": 46
+        },
+        "display": {
+          "expected": 84791,
+          "hits": 150,
+          "items": 376,
+          "second": 99
+        },
+        "entailment": {
+          "expected": 41580,
+          "hits": 83,
+          "items": 133,
+          "second": 32
+        },
+        "inline": {
+          "expected": 13020,
+          "hits": 17,
+          "items": 31,
+          "second": 14
+        }
+      },
+      "combination": {
+        "agree-medium": {
+          "expected": 56406,
+          "hits": 84,
+          "items": 211,
+          "second": 69
+        },
+        "agree-narrow": {
+          "expected": 24101,
+          "hits": 34,
+          "items": 92,
+          "second": 35
+        },
+        "agree-wide": {
+          "expected": 102333,
+          "hits": 198,
+          "items": 286,
+          "second": 66
+        },
+        "disagree-medium": {
+          "expected": 7014,
+          "hits": 10,
+          "items": 27,
+          "second": 7
+        },
+        "disagree-narrow": {
+          "expected": 25557,
+          "hits": 41,
+          "items": 105,
+          "second": 32
+        },
+        "disagree-wide": {
+          "expected": 840,
+          "hits": 1,
+          "items": 2,
+          "second": 1
+        }
+      },
+      "gap": {
+        "medium": {
+          "expected": 63420,
+          "hits": 94,
+          "items": 238,
+          "second": 76
+        },
+        "narrow": {
+          "expected": 49658,
+          "hits": 75,
+          "items": 197,
+          "second": 67
+        },
+        "wide": {
+          "expected": 103173,
+          "hits": 199,
+          "items": 288,
+          "second": 67
+        }
+      },
+      "order": {
+        "agree": {
+          "expected": 182840,
+          "hits": 316,
+          "items": 589,
+          "second": 170
+        },
+        "disagree": {
+          "expected": 33411,
+          "hits": 52,
+          "items": 134,
+          "second": 40
+        }
+      },
+      "size": {
+        "2": {
+          "expected": 117180,
+          "hits": 185,
+          "items": 279,
+          "second": 94
+        },
+        "3": {
+          "expected": 46760,
+          "hits": 82,
+          "items": 167,
+          "second": 57
+        },
+        "4": {
+          "expected": 38640,
+          "hits": 74,
+          "items": 184,
+          "second": 45
+        },
+        "5": {
+          "expected": 10416,
+          "hits": 15,
+          "items": 62,
+          "second": 12
+        },
+        "8": {
+          "expected": 3255,
+          "hits": 12,
+          "items": 31,
+          "second": 2
+        }
+      },
+      "size_gap": {
+        "2-medium": {
+          "expected": 22680,
+          "hits": 34,
+          "items": 54,
+          "second": 20
+        },
+        "2-narrow": {
+          "expected": 19740,
+          "hits": 22,
+          "items": 47,
+          "second": 25
+        },
+        "2-wide": {
+          "expected": 74760,
+          "hits": 129,
+          "items": 178,
+          "second": 49
+        },
+        "3-medium": {
+          "expected": 17640,
+          "hits": 19,
+          "items": 63,
+          "second": 32
+        },
+        "3-narrow": {
+          "expected": 6440,
+          "hits": 10,
+          "items": 23,
+          "second": 10
+        },
+        "3-wide": {
+          "expected": 22680,
+          "hits": 53,
+          "items": 81,
+          "second": 15
+        },
+        "4-medium": {
+          "expected": 17640,
+          "hits": 33,
+          "items": 84,
+          "second": 19
+        },
+        "4-narrow": {
+          "expected": 15750,
+          "hits": 27,
+          "items": 75,
+          "second": 23
+        },
+        "4-wide": {
+          "expected": 5250,
+          "hits": 14,
+          "items": 25,
+          "second": 3
+        },
+        "5-medium": {
+          "expected": 4200,
+          "hits": 4,
+          "items": 25,
+          "second": 5
+        },
+        "5-narrow": {
+          "expected": 6048,
+          "hits": 10,
+          "items": 36,
+          "second": 7
+        },
+        "5-wide": {
+          "expected": 168,
+          "hits": 1,
+          "items": 1,
+          "second": 0
+        },
+        "8-medium": {
+          "expected": 1260,
+          "hits": 4,
+          "items": 12,
+          "second": 0
+        },
+        "8-narrow": {
+          "expected": 1680,
+          "hits": 6,
+          "items": 16,
+          "second": 2
+        },
+        "8-wide": {
+          "expected": 315,
+          "hits": 2,
+          "items": 3,
+          "second": 0
+        }
+      }
+    },
+    "shared": {
+      "all": {
+        "total": {
+          "expected": 216251,
+          "hits": 363,
+          "items": 723,
+          "second": 212
+        }
+      },
+      "category": {
+        "blank": {
+          "expected": 13020,
+          "hits": 11,
+          "items": 31,
+          "second": 20
+        },
+        "boolean": {
+          "expected": 63840,
+          "hits": 103,
+          "items": 152,
+          "second": 49
+        },
+        "display": {
+          "expected": 84791,
+          "hits": 156,
+          "items": 376,
+          "second": 93
+        },
+        "entailment": {
+          "expected": 41580,
+          "hits": 78,
+          "items": 133,
+          "second": 34
+        },
+        "inline": {
+          "expected": 13020,
+          "hits": 15,
+          "items": 31,
+          "second": 16
+        }
+      },
+      "combination": {
+        "agree-medium": {
+          "expected": 61348,
+          "hits": 95,
+          "items": 216,
+          "second": 70
+        },
+        "agree-narrow": {
+          "expected": 31927,
+          "hits": 53,
+          "items": 133,
+          "second": 36
+        },
+        "agree-wide": {
+          "expected": 87731,
+          "hits": 168,
+          "items": 238,
+          "second": 53
+        },
+        "disagree-medium": {
+          "expected": 4326,
+          "hits": 6,
+          "items": 15,
+          "second": 5
+        },
+        "disagree-narrow": {
+          "expected": 30079,
+          "hits": 40,
+          "items": 119,
+          "second": 47
+        },
+        "disagree-wide": {
+          "expected": 840,
+          "hits": 1,
+          "items": 2,
+          "second": 1
+        }
+      },
+      "gap": {
+        "medium": {
+          "expected": 65674,
+          "hits": 101,
+          "items": 231,
+          "second": 75
+        },
+        "narrow": {
+          "expected": 62006,
+          "hits": 93,
+          "items": 252,
+          "second": 83
+        },
+        "wide": {
+          "expected": 88571,
+          "hits": 169,
+          "items": 240,
+          "second": 54
+        }
+      },
+      "order": {
+        "agree": {
+          "expected": 181006,
+          "hits": 316,
+          "items": 587,
+          "second": 159
+        },
+        "disagree": {
+          "expected": 35245,
+          "hits": 47,
+          "items": 136,
+          "second": 53
+        }
+      },
+      "size": {
+        "2": {
+          "expected": 117180,
+          "hits": 179,
+          "items": 279,
+          "second": 100
+        },
+        "3": {
+          "expected": 46760,
+          "hits": 80,
+          "items": 167,
+          "second": 54
+        },
+        "4": {
+          "expected": 38640,
+          "hits": 76,
+          "items": 184,
+          "second": 46
+        },
+        "5": {
+          "expected": 10416,
+          "hits": 17,
+          "items": 62,
+          "second": 10
+        },
+        "8": {
+          "expected": 3255,
+          "hits": 11,
+          "items": 31,
+          "second": 2
+        }
+      },
+      "size_gap": {
+        "2-medium": {
+          "expected": 30240,
+          "hits": 40,
+          "items": 72,
+          "second": 32
+        },
+        "2-narrow": {
+          "expected": 20580,
+          "hits": 21,
+          "items": 49,
+          "second": 28
+        },
+        "2-wide": {
+          "expected": 66360,
+          "hits": 118,
+          "items": 158,
+          "second": 40
+        },
+        "3-medium": {
+          "expected": 15400,
+          "hits": 18,
+          "items": 55,
+          "second": 26
+        },
+        "3-narrow": {
+          "expected": 10640,
+          "hits": 15,
+          "items": 38,
+          "second": 16
+        },
+        "3-wide": {
+          "expected": 20720,
+          "hits": 47,
+          "items": 74,
+          "second": 12
+        },
+        "4-medium": {
+          "expected": 15960,
+          "hits": 35,
+          "items": 76,
+          "second": 14
+        },
+        "4-narrow": {
+          "expected": 21630,
+          "hits": 39,
+          "items": 103,
+          "second": 30
+        },
+        "4-wide": {
+          "expected": 1050,
+          "hits": 2,
+          "items": 5,
+          "second": 2
+        },
+        "5-medium": {
+          "expected": 3024,
+          "hits": 5,
+          "items": 18,
+          "second": 3
+        },
+        "5-narrow": {
+          "expected": 7056,
+          "hits": 10,
+          "items": 42,
+          "second": 7
+        },
+        "5-wide": {
+          "expected": 336,
+          "hits": 2,
+          "items": 2,
+          "second": 0
+        },
+        "8-medium": {
+          "expected": 1050,
+          "hits": 3,
+          "items": 10,
+          "second": 0
+        },
+        "8-narrow": {
+          "expected": 2100,
+          "hits": 8,
+          "items": 20,
+          "second": 2
+        },
+        "8-wide": {
+          "expected": 105,
+          "hits": 0,
+          "items": 1,
+          "second": 0
+        }
+      }
+    }
+  },
+  "parent": "e0517f54db1f027b65876cc760b78d5731ab00ea9c9f03c6a9883d3c089f3ef6",
+  "thresholds": [
+    0.25,
+    1.0
+  ]
+}
