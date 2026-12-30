@@ -183,3 +183,10 @@ subset alone remained inconclusive. The consistency adapter showed no
 clear improvement on 320 option questions. The earlier 464-question
 Qwen comparison and this targeted check use different populations.
 Both panels are now closed. [Reproduce the evidence](../../OPERATIONS.md#verify-the-overnight-reports-together).
+
+## CPU and GPU interface checks
+
+On a small synthetic workload the 8-bit file was faster on CPU when
+expanded at load time. The tradeoff was a higher peak resident memory
+footprint, up to 726 MiB here. This is an optional local setting.
+[Device checks, empty answers and memory measurements](CPU.md).

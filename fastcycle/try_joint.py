@@ -15,6 +15,7 @@ from slm_perf.gpu_lease import GPULease
 from .admission import admission
 from .answer import parse
 from .compact import MODES, restore
+from .cpu_weights import expand
 from .joint_artifact import COMPACT, PROFILES, adapter_files, bundled, local, package, sources
 from .joint_batch import batch
 from .joint_inference import method
@@ -99,6 +100,9 @@ def main():
         '--adapters', choices=PROFILES, help='Select private residuals. Bundles declare their own profile.'
     )
     parser.add_argument('--packed', action='store_true', help='Group up to 128 inputs for offline throughput')
+    parser.add_argument(
+        '--expand-cpu', action='store_true', help='Use more memory for dense CPU math on int8 or int4 files'
+    )
     parser.add_argument('--seconds', type=int, default=60)
     args = parser.parse_args()
     try:
@@ -113,6 +117,7 @@ def main():
         if not args.bundle and mode != 'fp32':
             roots.append(COMPACT)
         gpu = args.device == 'gpu'
+        need(not (gpu and args.expand_cpu), 'Expansion is CPU only')
         deadline = time.monotonic() + args.seconds
         wall = time.time() + args.seconds
         next_check = 0
@@ -137,6 +142,7 @@ def main():
                 package(mode, profile)
                 files = local(mode)
                 extras = adapter_files(profile)
+            need(not args.expand_cpu or mode in ('int4', 'int8'), 'Expansion requires a quantized model')
             tok = load_tokenizer(files)
             prompts = verify_routes(tok, requests)
             guard()
@@ -149,6 +155,8 @@ def main():
                 mx.set_memory_limit(12 * 2**30)
                 mx.set_cache_limit(512 * 2**20)
             model = restore(ModelConfig(**files.config), RECIPE['depth'], mode, files.weights)
+            if args.expand_cpu:
+                expand(model, guard)
             if extras:
                 model = compose(model, *extras)
             answer = packed if args.packed else batch

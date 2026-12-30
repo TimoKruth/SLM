@@ -465,3 +465,44 @@ def test_compact_adapter_package_verify_stop_and_tamper(tmp_path, monkeypatch):
     (bundle / 'short.safetensors').write_bytes(b'damaged')
     with pytest.raises(ValueError, match='integrity'):
         a.bundled(bundle)
+
+
+@pytest.mark.parametrize('mode', ['int4', 'int8'])
+def test_cpu_expansion_uses_dequantized_tied_weights_for_all_routes(mode):
+    import mlx.core as mx
+    import mlx.nn as nn
+
+    from fastcycle.compact import convert
+    from fastcycle.cpu_weights import expand
+    from fastcycle.joint_model import JointModel
+    from slm.model import ModelConfig
+
+    model = convert(JointModel(ModelConfig(vocab_size=64, dim=64, heads=2, layers=2, hidden=128), 1), mode)
+    ids = mx.array([[1, 4, 7, 2, 8, 2, 0]])
+
+    def answers():
+        return [
+            np.array(x)
+            for x in (
+                model.backbone(ids),
+                model.rank(ids, mx.array([[3, 5, -1]])),
+                model.read(ids, mx.array([2])),
+            )
+        ]
+
+    before = answers()
+    old = model.backbone.embedding
+
+    def stop():
+        raise TimeoutError
+
+    with pytest.raises(TimeoutError):
+        expand(model, stop)
+    assert model.backbone.embedding is old
+    expand(model, lambda: None)
+    assert isinstance(model.backbone.embedding, nn.Embedding)
+    np.testing.assert_array_equal(np.array(old(ids)), np.array(model.backbone.embedding(ids)))
+    for a, b in zip(before, answers(), strict=True):
+        np.testing.assert_allclose(a, b, rtol=1e-4, atol=2e-5)
+    with pytest.raises(ValueError, match='fully quantized'):
+        expand(model, lambda: None)

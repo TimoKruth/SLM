@@ -229,3 +229,19 @@ flag for ordinary generation. Include the same flag at export to package
 the extra 2.85 MB privately. A bundle declares its own adapter profile
 and rejects conflicting flags or an altered adapter. The September chat
 command is unchanged.
+
+### Faster CPU inference from a small file
+
+On CPU, add `--expand-cpu` when memory permits. It unpacks the verified
+8-bit or 4-bit weights once into FP32 memory, retaining the quantization
+error. The file stays compact. No model or cache is written to disk.
+
+```sh
+printf '%s\n' '[{"passage":"A blue boat arrived at noon.","question":"When did the boat arrive?"}]' |
+  .venv/bin/python -m fastcycle.try_joint --bundle runs/my-int8-copy --expand-cpu --seconds 60
+```
+
+On this Mac the expanded 8-bit path peaked around 726 MiB in a small
+CPU smoke test, versus 288 MiB using compressed arithmetic. Memory and
+latency depend on the batch. Keep the ordinary path when memory is tight.
+[Measured costs and limitations](reports/overnight-2026-12-30/CPU.md)
