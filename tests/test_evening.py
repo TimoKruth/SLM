@@ -98,3 +98,12 @@ def test_panel_respects_held_groups_prompts_passages_and_quota():
     rows, info = draw(pool, {'seen'}, {'text'}, {'hidden'}, 42, lambda r: True, 3)
     assert [r['group'] for r in rows] == ['a']
     assert info['shortfall'] == {'x': 2}
+
+
+def test_both_journals_are_required_before_opening_panel(tmp_path, monkeypatch):
+    from fastcycle import study_evening as study
+
+    monkeypatch.setattr(study, 'policies', lambda: {'control': 'shared-dual', 'candidate': 'raw-dual'})
+    monkeypatch.setattr(study, 'partition', lambda *_: ([0], [1], ['choose'], ['free']))
+    with pytest.raises(ValueError, match='Incomplete passes'):
+        study.check_journals(tmp_path, ['choose', 'free'], None, {'control': {}})
