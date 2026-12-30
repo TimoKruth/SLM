@@ -1,5 +1,18 @@
 # Current project instructions
 
+## Six-phase comparison — 30 December 2026
+
+- The additional 216-group panel is reserved for its one locked comparison
+  and retired thereafter. Keep all groups, normalized prompts and known
+  passage bodies from all three December replication panels out of future
+  selection, training and tests. For exclusions, use question strings from
+  `runs/slm-gap-2026-12-30/requests.json` with the fixed suffix removed.
+  Never reuse the keys or predictions for that purpose.
+- Keep the 12/26/48-layer experiments development-only. No adoption,
+  extension, replay of inference or automatic restart. Preserve the frozen
+  programs and all private inputs. See `reports/gap-2026-12-30/PROTOCOL.md`
+  and the read-only verification commands in `OPERATIONS.md`.
+
 ## Internal replication — 30 December 2026
 
 - The six-arm, 464-question internal replication is complete and spent.

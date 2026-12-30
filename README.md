@@ -11,6 +11,21 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest results
 
+The [six-phase comparison](reports/gap-2026-12-30/REPORT.md) evaluated
+**216 new groups from 27 sources**. The shared model answered 96 correctly,
+the short-answer system 98, and the separately assisted system 102.
+Qwen 4 answered 145 correctly and Qwen 3.8 answered 155. The short-answer
+system eliminated five length stops. Its accuracy gain remains uncertain.
+Choice questions account for 50 of its 57 missing answers versus Qwen 3.8.
+
+On development, a [197M continuation](reports/gap-2026-12-30/DEPTH.md)
+reached 443/1,021 on each seed. The 352M continuation lost accuracy.
+Neither larger model participated in the Qwen comparison. The panel is
+retired and the default remains unchanged.
+[Verify the evidence](OPERATIONS.md#verify-the-six-phase-comparison).
+
+## Earlier internal comparisons
+
 The [overnight study](reports/overnight-2026-12-30/REPORT.md) trained one
 shared model to generate answers, choose among visible options and extract
 passage spans. On **464 additional question groups**, the routed SLM

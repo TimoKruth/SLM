@@ -373,3 +373,34 @@ It exits on the first mismatch. For just the final two studies use
 .venv/bin/python -m fastcycle.supervised audit --study study_composition --run runs/composition-2026-12-30 --plan-sha256 af4e2338dcb156e02abd4b11a7f57f3cc9fb9269a7e6ea8d4d85026827cc7629 | cmp - reports/overnight-2026-12-30/composition.json
 .venv/bin/python -m fastcycle.supervised audit --study study_blind --run runs/blind-2026-12-30 --plan-sha256 c4042d65447c02b6d57115d8fac7364236e04d2060af1fa07f95a3f68ff3cf5d | cmp - reports/overnight-2026-12-30/blind.json
 ```
+
+## Verify the six-phase comparison
+
+The public [study reports](reports/gap-2026-12-30/REPORT.md) contain only
+aggregates and fingerprints. Check the selection rule, paired wins and
+losses, training exposure, size comparisons, source breakdowns and panel
+coverage with the standard environment.
+
+```sh
+.venv/bin/python -m tools.gap_evidence
+```
+
+On the original Mac, use the following read-only check for the four
+saved reports. It hashes the original local inputs, checks the unmodified
+journals, reconstructs the draw and recomputes the scores. Keep the
+original PowerWatch samples available. No model is loaded and no prompts
+are submitted to Ollama.
+
+```sh
+.venv/bin/python -m tools.gap_evidence --replay
+```
+
+The depth study alternated 100-update training blocks with evaluations.
+The monitor only compares observations within the same block, size and
+seed. A 64-question probe and a 1,021-question evaluation have distinct
+counters. An empty rate on a transition is expected. Check the separate
+worker progress file and the process when a scheduled sample is delayed.
+
+The comparison used a single sealed draw. Its 216 groups are retired.
+Use the request strings only for future exclusions. Do not copy prompts,
+private draws, raw responses, weights or logs to the public repository.

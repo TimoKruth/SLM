@@ -116,3 +116,39 @@ def test_paired_reporting_counts_cutoffs_even_with_correct_text():
     assert data['metrics']['primary']['correct'] == 1
     assert data['paired']['primary_vs_base']['candidate_only'] == 1
     assert data['paired']['qwen38_vs_primary']['control_only'] == 1
+
+
+def test_public_development_evidence_detects_changes():
+    import json
+
+    from tools.gap_evidence import REPORTS, check_choices, check_depth, check_diagnostic
+
+    def load(name):
+        return json.loads((REPORTS / (name + '.json')).read_bytes())
+
+    choices, depth, diagnostic = map(load, ('candidates', 'depth', 'diagnostic'))
+    check_choices(choices)
+    check_depth(depth)
+    check_diagnostic(diagnostic, depth)
+    choices['selected'] = 'curriculum_gate'
+    with pytest.raises(ValueError, match='option policy'):
+        check_choices(choices)
+    next(iter(depth['results'].values()))['parameters'] += 1
+    with pytest.raises(ValueError, match='model size'):
+        check_depth(depth)
+    next(iter(diagnostic['checks'].values()))['also_correct'] = 999
+    with pytest.raises(ValueError, match='trace totals'):
+        check_diagnostic(diagnostic, depth)
+
+
+def test_public_comparison_requires_every_paired_contrast():
+    import json
+
+    from tools.gap_evidence import REPORTS, check_panel
+
+    choices = json.loads((REPORTS / 'candidates.json').read_bytes())
+    panel = json.loads((REPORTS / 'panel.json').read_bytes())
+    check_panel(panel, choices)
+    panel['paired'].pop('primary_vs_base')
+    with pytest.raises(ValueError, match='Missing comparison'):
+        check_panel(panel, choices)
