@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime
+from pathlib import Path
 
 from .overnight_evidence import ROOT, check_groups, check_pairs, require
 
@@ -161,7 +162,7 @@ def replay(raw):
     from fastcycle.study_learning import RECIPE
 
     with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as tmp:
-        folder = type(RUN)(tmp) / 'rebuilt'
+        folder = Path(tmp) / 'rebuilt'
         source.build(folder)
         require(
             sha(folder / 'manifest.json') == RECIPE['manifest'],

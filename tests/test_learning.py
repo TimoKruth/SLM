@@ -146,3 +146,17 @@ def test_recall_metrics_keep_changed_instruction_separate():
     assert score['omitted'] == 95
     assert sum(score['groups']) == 239
     assert hits[0] == hits[244] == hits[-1] == 0
+
+
+def test_published_learning_report_rejects_mismatched_comparisons():
+    from tools.learning_evidence import REPORTS, check
+
+    result = json.loads((REPORTS / 'aggregate.json').read_bytes())
+    check(result)
+    result['recall']['raw2']['omitted'] = 97
+    with pytest.raises(ValueError, match='recall'):
+        check(result)
+    result['recall']['raw2']['omitted'] = 2
+    result['training']['ordered1']['trainable'] += 1
+    with pytest.raises(ValueError, match='Endpoint'):
+        check(result)
