@@ -292,3 +292,27 @@ The second also uses the B development journal and F ranking scores.
 Use the [report](reports/adapter-2026-12-29/REPORT.md) to distinguish
 assisted system performance from neural predictions. The saved plan has
 already been used. Keep its inputs unchanged.
+
+## Overnight training and reference checks
+
+The minute reader also follows the two reference lanes under
+`runs/replication-*/`. For supported option, reader and joint training
+plans it reports remaining updates and an estimate of the seconds left
+after those updates. This uses the median of up to five recent sampling
+intervals. At least three positive rates and a fresh heartbeat are required.
+A projection of less than one minute of spare time triggers
+`training_deadline_at_risk`. Estimates omit final serialization, verification
+and subsequent evaluations. They never alter resource policies or deadlines.
+
+The guarded supervisor performs one new complete scan when a macOS
+`proc_cmdline` permission race interrupts the process listing. Persistent
+failures still stop the campaign. The latest rolling snapshot of weights
+and optimizer state is private recovery material. Its availability does
+not authorize continuation, evaluation or substitution for an endpoint.
+
+To replay the completed option study on the original workstation, use
+the read-only audit. It checks both arms and their paired inputs.
+
+```sh
+.venv/bin/python -m fastcycle.supervised audit --study study_options_eval --run runs/options-eval-2026-12-30 --plan-sha256 474b120103b7f5bb33894c7a2e7f4c26d66c3b7ce2dcef6ea5dd2812eee37689 | cmp - reports/overnight-2026-12-30/options.json
+```

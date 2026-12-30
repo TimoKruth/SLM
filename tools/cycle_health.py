@@ -90,6 +90,33 @@ def rate(progress, history):
     return values, alerts
 
 
+def projection(state, progress, history):
+    """Estimate time for updates only. Never change deadlines or launch work."""
+    total = state.get('planned_updates')
+    steps = progress.get('step')
+    remaining = state.get('budget_seconds_remaining_now')
+    age = state.get('heartbeat_age_seconds')
+    if not (
+        type(total) is int
+        and type(steps) is int
+        and 0 < steps < total
+        and type(remaining) is int
+        and age is not None
+        and 0 <= age <= 180
+    ):
+        return None
+    recent = [r['steps_per_second'] for r in history[-5:] if r.get('steps_per_second', 0) > 0]
+    if len(recent) < 3:
+        return None
+    seconds = math.ceil((total - steps) / median(recent))
+    return dict(
+        planned_updates=total,
+        remaining_updates=total - steps,
+        estimated_update_seconds=seconds,
+        estimated_spare_seconds=remaining - seconds,
+    )
+
+
 def snapshot(project, status, previous, now, database):
     errors = []
     run, choices = status.discover(project, errors, now)
@@ -141,6 +168,11 @@ def snapshot(project, status, previous, now, database):
                     history = [*history, dict(**progress, **rates)][-120:]
                 result.update(history=history, rates=rates)
                 result['warnings'].extend(warnings)
+                estimate = projection(state, progress, history)
+                if estimate:
+                    result['projection'] = estimate
+                    if estimate['estimated_spare_seconds'] < 60:
+                        result['warnings'].append('training_deadline_at_risk')
             elif 'completed' in progress and state['heartbeat_age_seconds'] is not None:
                 stamp = now - state['heartbeat_age_seconds']
                 result['sample_time'] = stamp

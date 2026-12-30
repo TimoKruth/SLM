@@ -95,9 +95,10 @@ def test_evaluation_rates(campaign, tmp_path):
             assert 'rates' not in previous
 
 
-def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path):
+@pytest.mark.parametrize('prefix', ['challenge-date', 'replication-date'])
+def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path, prefix):
     root = tmp_path / 'runs'
-    ref = root / 'challenge-date/qwen38'
+    ref = root / f'{prefix}/qwen38'
     ref.mkdir(parents=True)
     trial = root / 'test/trial'
     trial.mkdir(parents=True)
@@ -114,7 +115,7 @@ def test_nested_reference_is_visible_without_selecting_trial_dirs(tmp_path):
         for folder in (ref, trial):
             (folder / 'status.json').write_text(json.dumps(row))
         state = health.snapshot(tmp_path, status, state, ts, tmp_path / 'missing')
-        assert state['active'] and state['run'] == 'challenge-date/qwen38'
+        assert state['active'] and state['run'] == f'{prefix}/qwen38'
         assert state['progress'] == dict(completed=done, total=520)
     assert state['rates']['items_per_second'] == 2
 
@@ -136,3 +137,28 @@ def test_current_challenge_worker_only(campaign):
         )
         state = status.summarize(campaign, 1000, [])
         assert ('progress' in state) == (worker != 'unrelated')
+
+
+def test_training_projection_only_for_supported_recipes():
+    assert (
+        status.planned_updates(
+            dict(module='fastcycle.study_options', recipe=dict(updates=10, arms=['x', 'y']))
+        )
+        == 20
+    )
+    assert (
+        status.planned_updates(dict(module='fastcycle.study_joint', recipe=dict(updates={'a': 3, 'b': 4})))
+        == 7
+    )
+    for updates in ({}, {'bad': False}, {'bad': -3}):
+        assert (
+            status.planned_updates(dict(module='fastcycle.study_joint', recipe=dict(updates=updates))) is None
+        )
+    assert status.planned_updates(dict(module='other', recipe=dict(updates=10, arms=['x']))) is None
+    state = dict(planned_updates=1000, budget_seconds_remaining_now=320, heartbeat_age_seconds=5)
+    history = [dict(steps_per_second=n) for n in (10, 3, 2, 3, 3, 4)]
+    assert health.projection(state, dict(step=100), history) == dict(
+        planned_updates=1000, remaining_updates=900, estimated_update_seconds=300, estimated_spare_seconds=20
+    )
+    assert health.projection(state, dict(step=100), history[:2]) is None
+    assert health.projection(dict(state, heartbeat_age_seconds=200), dict(step=100), history) is None

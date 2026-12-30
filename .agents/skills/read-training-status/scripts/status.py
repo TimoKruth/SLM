@@ -96,10 +96,11 @@ def discover(project, errors, now):
     candidates = []
     root = project / "runs"
     paths = list(root.glob("*/status.json"))
-    # Only the two reference lanes have independent controllers under a
-    # challenge. Never recurse into checkpoint, worker or trial directories.
-    for name in ("qwen38", "qwen4", "qwen4-current"):
-        paths.extend(root.glob("challenge-*/" + name + "/status.json"))
+    # Only known reference lanes have independent controllers. Never recurse
+    # into checkpoint, worker or trial directories.
+    for prefix in ("challenge-*", "replication-*"):
+        for name in ("qwen38", "qwen4", "qwen4-current"):
+            paths.extend(root.glob(prefix + "/" + name + "/status.json"))
     for path in sorted(paths):
         data = read_json(path, errors)
         if not isinstance(data, dict) or "status" not in data:
@@ -124,6 +125,25 @@ def discover(project, errors, now):
         return None, plausible
     latest = max(candidates, key=lambda c: c["timestamp"], default=None)
     return (Path(latest["run"]) if latest else None), candidates
+
+
+def planned_updates(plan):
+    """Only these single-phase protocols expose cumulative steps in progress.json."""
+    if not isinstance(plan, dict) or not isinstance(plan.get("recipe"), dict):
+        return None
+    recipe = plan["recipe"]
+    count = recipe.get("updates")
+    if plan.get("module") == "fastcycle.study_joint" and isinstance(count, dict):
+        values = list(count.values())
+    elif plan.get("module") in ("fastcycle.study_options", "fastcycle.study_reader"):
+        arms = recipe.get("arms")
+        if not isinstance(arms, (list, dict)) or not 1 <= len(arms) <= 16:
+            return None
+        values = [count] * len(arms)
+    else:
+        return None
+    if values and all(type(n) is int and 0 < n <= 10**9 for n in values):
+        return sum(values)
 
 
 def summarize(run, now, errors):
@@ -158,6 +178,9 @@ def summarize(run, now, errors):
     if (run / "STOP").exists():
         result["warnings"].append("STOP_file_present")
     plan = read_json(run / "plan.json", errors)
+    updates = planned_updates(plan)
+    if updates is not None:
+        result["planned_updates"] = updates
     jobs = plan.get("jobs", []) if isinstance(plan, dict) else []
     jobs = jobs if isinstance(jobs, list) else []
     job_names = [j if isinstance(j, str) else j.get("name") for j in jobs if isinstance(j, (str, dict))]
