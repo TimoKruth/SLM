@@ -183,3 +183,32 @@ def test_equivalence_includes_limit_and_method():
     assert compare(serial, batch)
     for change in [dict(limited=True), dict(method='span'), dict(text='abcd'), dict(tokens=2)]:
         assert not compare(serial, dict(batch, **change))
+
+
+@pytest.mark.parametrize('mode', ['fp16', 'int8', 'int4'])
+def test_compact_round_trip_all_heads(tmp_path, mode):
+    import mlx.core as mx
+
+    from fastcycle.compact import convert, restore
+    from fastcycle.joint_model import JointModel
+    from slm.model import ModelConfig
+
+    config = ModelConfig(vocab_size=64, dim=64, heads=2, layers=2, hidden=128)
+    model = convert(JointModel(config, 1), mode)
+    path = tmp_path / 'model.safetensors'
+    model.save_weights(str(path))
+    loaded = restore(config, 1, mode, path)
+    from fastcycle.decoding import decode
+
+    assert [len(row) for row in decode(loaded.backbone, [[1, 4, 8], [1, 4, 9, 10]], 5, lambda: None)] == [
+        5,
+        5,
+    ]
+    x = mx.array([[1, 4, 8, 2, 7, 2, 0]])
+
+    def answers(m):
+        return [m.backbone(x), m.read(x, mx.array([2])), m.rank(x, mx.array([[3, 5, -1]]))]
+
+    for expected, actual in zip(answers(model), answers(loaded), strict=True):
+        assert np.isfinite(np.asarray(actual)).all()
+        np.testing.assert_array_equal(np.asarray(expected), np.asarray(actual))
