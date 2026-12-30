@@ -11,6 +11,15 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest results
 
+[Controlled factual practice](reports/acquisition-2026-12-30/REPORT.md)
+tested the same 192 questions with and without training on their answers.
+With both the instruction and question rephrased, spaced practice scored
+**15–17/192** across two seeds and two wording conditions. Clustered
+practice scored **8–14/192** with the same batches. The paired intervals
+included zero in two of four comparisons. All adapters scored **0/30**
+on separate factual development questions. The default stays unchanged.
+[Verify the results](OPERATIONS.md#verify-factual-acquisition-and-controlled-sampling).
+
 On [997 additional internal questions](reports/learning-2026-12-30/PANEL.md)
 the selected 98M model scored **399 versus 396** for the shared start.
 The paired 95% interval includes zero. It eliminated 23 length stops and

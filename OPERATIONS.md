@@ -576,3 +576,27 @@ either input. Those checks remain separate.
 .venv/bin/python -m tools.check_batch_order \
   --reference "$REFERENCE_NPZ" --candidate "$CANDIDATE_NPZ" --seed 30125001
 ```
+
+## Verify factual acquisition and controlled sampling
+
+The [acquisition protocol](reports/acquisition-2026-12-30/PROTOCOL.md)
+compares spaced and clustered presentations of identical batches. The
+minute reader resets its throughput history for each 384-step fit. After
+step 250 it compares the latest 50 updates with three earlier windows of
+50 updates each. Brief fits may finish between samples.
+
+```sh
+python3 -S -m tools.acquisition_evidence
+.venv/bin/python -m tools.acquisition_evidence --replay
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py \
+  --project . --run "$PWD/runs/acquisition-2026-12-30" --resources
+```
+
+The first command checks the published totals, exposure counts, paired
+comparisons and timing without private data. Replay requires the original
+workstation. It reselects the cohort, checks the frozen inputs, endpoint
+hashes and journals, and reconstructs training batches from the recorded
+row IDs and frames. It compares token and mask bytes with multiplicity
+inside every matched 96-step window and checks the held-out token
+prefixes. It also recomputes the exploratory counts. Neither command
+starts a model. Keep the private cohort and all fit folders intact.

@@ -1,0 +1,366 @@
+{
+  "plain-cluster": {
+    "folds": {
+      "a1": {
+        "expected_if_shuffled": 1.4167,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 48,
+          "taught": 34
+        },
+        "same_type": {
+          "author": 5,
+          "composer": 0,
+          "country": 4,
+          "director": 4,
+          "year": 19
+        },
+        "taught": 4
+      },
+      "a2": {
+        "expected_if_shuffled": 2.0833,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 68,
+          "taught": 53
+        },
+        "same_type": {
+          "author": 8,
+          "composer": 0,
+          "country": 8,
+          "director": 10,
+          "year": 20
+        },
+        "taught": 6
+      },
+      "b1": {
+        "expected_if_shuffled": 1.875,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 62,
+          "taught": 44
+        },
+        "same_type": {
+          "author": 17,
+          "composer": 0,
+          "country": 8,
+          "director": 0,
+          "year": 16
+        },
+        "taught": 5
+      },
+      "b2": {
+        "expected_if_shuffled": 1.625,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 45,
+          "taught": 34
+        },
+        "same_type": {
+          "author": 15,
+          "composer": 0,
+          "country": 10,
+          "director": 0,
+          "year": 9
+        },
+        "taught": 8
+      }
+    },
+    "seed_overlap": {
+      "both_correct": 9,
+      "both_missed": 178,
+      "candidate_only": 5,
+      "control_only": 0,
+      "unscored": 0
+    },
+    "without_mentions": {
+      "1": {
+        "both_correct": 0,
+        "both_missed": 177,
+        "candidate_only": 9,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "2": {
+        "both_correct": 0,
+        "both_missed": 172,
+        "candidate_only": 14,
+        "control_only": 0,
+        "unscored": 0
+      }
+    }
+  },
+  "plain-spaced": {
+    "folds": {
+      "a1": {
+        "expected_if_shuffled": 1.9583,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 59,
+          "taught": 48
+        },
+        "same_type": {
+          "author": 8,
+          "composer": 0,
+          "country": 8,
+          "director": 5,
+          "year": 22
+        },
+        "taught": 8
+      },
+      "a2": {
+        "expected_if_shuffled": 2.0625,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 61,
+          "taught": 53
+        },
+        "same_type": {
+          "author": 6,
+          "composer": 0,
+          "country": 9,
+          "director": 8,
+          "year": 22
+        },
+        "taught": 10
+      },
+      "b1": {
+        "expected_if_shuffled": 2.0,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 54,
+          "taught": 42
+        },
+        "same_type": {
+          "author": 14,
+          "composer": 0,
+          "country": 8,
+          "director": 0,
+          "year": 22
+        },
+        "taught": 7
+      },
+      "b2": {
+        "expected_if_shuffled": 2.2292,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 65,
+          "taught": 51
+        },
+        "same_type": {
+          "author": 18,
+          "composer": 0,
+          "country": 9,
+          "director": 0,
+          "year": 22
+        },
+        "taught": 7
+      }
+    },
+    "seed_overlap": {
+      "both_correct": 15,
+      "both_missed": 175,
+      "candidate_only": 2,
+      "control_only": 0,
+      "unscored": 0
+    },
+    "without_mentions": {
+      "1": {
+        "both_correct": 0,
+        "both_missed": 171,
+        "candidate_only": 15,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "2": {
+        "both_correct": 0,
+        "both_missed": 169,
+        "candidate_only": 17,
+        "control_only": 0,
+        "unscored": 0
+      }
+    }
+  },
+  "rewrite-cluster": {
+    "folds": {
+      "a1": {
+        "expected_if_shuffled": 1.2292,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 30,
+          "taught": 25
+        },
+        "same_type": {
+          "author": 2,
+          "composer": 0,
+          "country": 5,
+          "director": 0,
+          "year": 20
+        },
+        "taught": 2
+      },
+      "a2": {
+        "expected_if_shuffled": 1.8542,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 60,
+          "taught": 44
+        },
+        "same_type": {
+          "author": 2,
+          "composer": 0,
+          "country": 9,
+          "director": 9,
+          "year": 20
+        },
+        "taught": 6
+      },
+      "b1": {
+        "expected_if_shuffled": 1.75,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 47,
+          "taught": 37
+        },
+        "same_type": {
+          "author": 10,
+          "composer": 0,
+          "country": 8,
+          "director": 0,
+          "year": 20
+        },
+        "taught": 6
+      },
+      "b2": {
+        "expected_if_shuffled": 1.9167,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 61,
+          "taught": 52
+        },
+        "same_type": {
+          "author": 19,
+          "composer": 0,
+          "country": 10,
+          "director": 0,
+          "year": 12
+        },
+        "taught": 6
+      }
+    },
+    "seed_overlap": {
+      "both_correct": 7,
+      "both_missed": 179,
+      "candidate_only": 5,
+      "control_only": 1,
+      "unscored": 0
+    },
+    "without_mentions": {
+      "1": {
+        "both_correct": 0,
+        "both_missed": 178,
+        "candidate_only": 8,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "2": {
+        "both_correct": 0,
+        "both_missed": 174,
+        "candidate_only": 12,
+        "control_only": 0,
+        "unscored": 0
+      }
+    }
+  },
+  "rewrite-spaced": {
+    "folds": {
+      "a1": {
+        "expected_if_shuffled": 1.9167,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 56,
+          "taught": 51
+        },
+        "same_type": {
+          "author": 4,
+          "composer": 0,
+          "country": 8,
+          "director": 8,
+          "year": 22
+        },
+        "taught": 9
+      },
+      "a2": {
+        "expected_if_shuffled": 2.1875,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 64,
+          "taught": 56
+        },
+        "same_type": {
+          "author": 3,
+          "composer": 0,
+          "country": 9,
+          "director": 15,
+          "year": 21
+        },
+        "taught": 11
+      },
+      "b1": {
+        "expected_if_shuffled": 1.9167,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 55,
+          "taught": 43
+        },
+        "same_type": {
+          "author": 11,
+          "composer": 0,
+          "country": 8,
+          "director": 0,
+          "year": 23
+        },
+        "taught": 7
+      },
+      "b2": {
+        "expected_if_shuffled": 2.1875,
+        "omitted": 0,
+        "other_answer": {
+          "omitted": 64,
+          "taught": 52
+        },
+        "same_type": {
+          "author": 17,
+          "composer": 0,
+          "country": 9,
+          "director": 0,
+          "year": 22
+        },
+        "taught": 6
+      }
+    },
+    "seed_overlap": {
+      "both_correct": 15,
+      "both_missed": 174,
+      "candidate_only": 2,
+      "control_only": 1,
+      "unscored": 0
+    },
+    "without_mentions": {
+      "1": {
+        "both_correct": 0,
+        "both_missed": 170,
+        "candidate_only": 16,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "2": {
+        "both_correct": 0,
+        "both_missed": 169,
+        "candidate_only": 17,
+        "control_only": 0,
+        "unscored": 0
+      }
+    }
+  }
+}

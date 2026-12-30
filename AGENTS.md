@@ -1,5 +1,18 @@
 # Current project instructions
 
+## Factual acquisition — 30 December 2026
+
+- The campaign in `runs/acquisition-2026-12-30/` finished at 22:01 CET.
+  Preserve the 234 frozen inputs and all 16 adapters. Keep the 192
+  original-training questions in `runs/acquisition-input-2026-12-30/facts.json`
+  out of future independent evaluations. Both halves are spent. Treat
+  held-out formulations as recall probes only.
+- Spacing improved the observed counts in all four comparisons. None
+  of the adapters solved any of the 30 separate factual development
+  questions. Keep the September default. No restart, extension, Qwen
+  run or adoption. See `reports/acquisition-2026-12-30/REPORT.md` and
+  the replay instructions in `OPERATIONS.md`.
+
 ## Learning and internal evaluation — 30 December 2026
 
 - The additional 997-group comparison is complete and retired. Exclude all

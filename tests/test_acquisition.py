@@ -1,9 +1,11 @@
+import json
 from collections import Counter
 
 import pytest
 
 from fastcycle import acquisition_data as data
 from fastcycle import study_acquisition as study
+from tools import acquisition_evidence as evidence
 
 
 def test_spacing_holds_whole_batches_and_multiplicity_fixed():
@@ -64,3 +66,72 @@ def test_two_seeds_with_opposite_order():
     assert study.TOTAL == 6144
     assert study.rate(24) == pytest.approx(0.0003)
     assert study.rate(data.STEPS) == pytest.approx(0.00003)
+
+
+def load_report(name='aggregate'):
+    return json.loads((evidence.REPORTS / f'{name}.json').read_bytes())
+
+
+def test_public_evidence_requires_the_full_design():
+    report = load_report()
+    evidence.check(report)
+    report['metrics'].pop('rewrite-spaced-a1')
+    with pytest.raises(ValueError, match='Missing fit'):
+        evidence.check(report)
+
+
+def test_controlled_sampling_checks_exposure_and_pairs():
+    report = load_report()
+    row = report['metrics']['plain-spaced-a1']['training']
+    row['tokens'] += 1
+    with pytest.raises(ValueError, match='exposure'):
+        evidence.check(report)
+    row['tokens'] -= 1
+    report['paired']['plain-spaced1_vs_omitted']['baseline'] += 1
+    with pytest.raises(ValueError, match='paired estimate'):
+        evidence.check(report)
+
+
+def test_diagnostics_cannot_add_cases_or_move_successes():
+    report = load_report()
+    extra = load_report('diagnostic')
+    evidence.check_diagnostic(report, extra)
+    item = extra['plain-spaced']
+    item['folds']['a1']['omitted'] += 1
+    with pytest.raises(ValueError, match='Inconsistent diagnostic'):
+        evidence.check_diagnostic(report, extra)
+    item['folds']['a1']['omitted'] -= 1
+    item['without_mentions']['1']['both_missed'] -= 1
+    item['without_mentions']['1']['both_correct'] += 1
+    with pytest.raises(ValueError, match='sensitivity subset'):
+        evidence.check_diagnostic(report, extra)
+
+
+def test_incidental_mentions_require_whole_words_in_the_opposite_half():
+    rows = [dict(questions=['piece about a toy'] * 2, answer='nothing') for _ in range(192)]
+    rows[0]['answer'] = 'Toy'
+    rows[1]['answer'] = 'pie'
+    rows[2]['answer'] = 'song'
+    rows[3]['questions'] = ['song'] * 2
+    assert evidence.incidental(rows) == {0}
+
+
+def test_shuffle_mean_conditions_on_categories_and_matched_predictions():
+    assert evidence.shuffle_mean(evidence.HALF) == 5
+    assert evidence.shuffle_mean(dict.fromkeys(evidence.HALF, 0) | {'composer': 4, 'year': 6}) == 0.75
+    extra = load_report('diagnostic')
+    extra['plain-cluster']['folds']['b1']['expected_if_shuffled'] += 1
+    with pytest.raises(ValueError, match='shuffle expectation'):
+        evidence.check_diagnostic(load_report(), extra)
+
+
+def test_parent_and_distinct_adapters_are_required():
+    report = load_report()
+    report['scores']['start']['joint'] += 1
+    with pytest.raises(ValueError, match='Parent control'):
+        evidence.check(report)
+    report = load_report()
+    fits = report['training']
+    fits['plain-cluster-a1']['weights'] = fits['plain-cluster-b1']['weights']
+    with pytest.raises(ValueError, match='Fit hash'):
+        evidence.check(report)
