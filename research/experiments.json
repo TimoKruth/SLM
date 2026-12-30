@@ -970,5 +970,22 @@
     "runs": [
       "acquisition-2026-12-30"
     ]
+  },
+  {
+    "id": "answer-binding",
+    "when": "2026-12-30",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Can contrast at branching answer tokens reduce confusion between taught facts?",
+    "method": "Cross uniform and same-type batches with ordinary versus prefix discrimination loss. Match per-round exposure on two seeds and both complementary halves of the prior 192 training facts. Compare greedy generation only.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/binding-2026-12-30/PROTOCOL.md"
+    ],
+    "runs": [
+      "binding-2026-12-30"
+    ]
   }
 ]

@@ -55,6 +55,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 20:30–20:45 | [Did filtering or interleaving account for the Clean regression?](#filter-only) | development | completed |
 | 2026-12-30 20:45 | [Would the identical-batch curriculum help on Raw queues?](#raw-curriculum) | development | unstarted |
 | 2026-12-30 21:50–22:01 | [Does spacing help when every training batch is identical across orders?](#acquisition) | recall | completed |
+| 2026-12-30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | planned |
 
 ## fresh47
 
@@ -995,3 +996,23 @@ With both prompt changes, plain spaced scored 15 and 17 versus clustered 9 and 1
 Keep the default. Each score combines complementary adapters. In plain spaced seed two, 104 of 175 misses repeated another taught answer. Test association errors separately from recall. No measured improvement on new questions.
 
 [PROTOCOL.md](reports/acquisition-2026-12-30/PROTOCOL.md) · [REPORT.md](reports/acquisition-2026-12-30/REPORT.md) · [aggregate.json](reports/acquisition-2026-12-30/aggregate.json) · [diagnostic.json](reports/acquisition-2026-12-30/diagnostic.json) · [study_acquisition.py](fastcycle/study_acquisition.py)
+
+## answer-binding
+
+**Can contrast at branching answer tokens reduce confusion between taught facts?**
+
+2026-12-30 · recall · planned · prospective
+
+**Method**
+
+Cross uniform and same-type batches with ordinary versus prefix discrimination loss. Match per-round exposure on two seeds and both complementary halves of the prior 192 training facts. Compare greedy generation only.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md)
