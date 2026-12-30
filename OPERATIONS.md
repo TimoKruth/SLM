@@ -241,6 +241,16 @@ Check the last execution time and exit code first. Use
 and append `--remove` to unload and remove the agent and its script copies.
 This leaves the private readings intact.
 
+For supported multi-fit studies, the minute reader can also use up to
+256 KiB from the current fit's local step journal. Starting at fit step
+500 it compares the last 100 updates with the median rate of the three
+preceding non-overlapping 100-update windows. These durations use the
+worker's own timing scope. A slowdown above 20% raises an advisory
+warning. Short or malformed histories yield no window. The reader saves
+only rates, fit step and warning status from the journal. Last sampled
+rates expire after 180 seconds and require a matching power mode, fit
+and evaluation stage.
+
 For December training workers, rates use differences in synchronized
 progress counters. The reader starts a new baseline on a phase, run or
 power-mode change. After three previous rates ending at step 100 or

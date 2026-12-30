@@ -366,3 +366,44 @@ def test_cache_filter_and_selection_labels(campaign):
         assert sample(phase, arm=['private'], stage=stage, completed=1, total=total)[
             'evaluation_tags'
         ] == dict(arm='unknown', stage='unknown')
+
+
+def test_short_fit_windows_are_bounded_and_do_not_mix_arms(campaign):
+    folder = campaign / 'direct2'
+    folder.mkdir()
+    path = folder / 'steps.jsonl'
+    state = dict(
+        phase='cache', training_tags=dict(arm='direct2'), progress=dict(step=3380), heartbeat_age_seconds=1
+    )
+
+    def sample():
+        return health.update_windows(campaign, state, status.FIT_PLANS)
+
+    def journal():
+        return ''.join(
+            json.dumps(dict(step=i, seconds=i + max(0, i - 400), private='x' * 256)) + '\n'
+            for i in range(1, 502)
+        )
+
+    path.write_text('broken prefix' * 22000 + '\n' + journal() + '{"partial":')
+    assert sample() == dict(fit_step=500, steps_per_second=0.5, prior_median=1.0, slowdown=True)
+    path.write_text(journal().replace('"step": 320', '"step": 321'))
+    assert sample() is None
+    path.write_text(journal().replace('"seconds": 300', '"seconds": NaN'))
+    assert sample() is None
+    path.write_text(journal())
+    state['training_tags']['arm'] = 'fixed1'
+    assert sample() is None
+    state['training_tags']['arm'] = 'direct2'
+    state['heartbeat_age_seconds'] = 181
+    assert sample() is None
+
+
+def test_last_rate_requires_same_stage_and_fit():
+    state = dict(active=True, run='a', phase='cache', training_tags={'arm': 'fixed1'})
+    assert health.matching_sample(state, state)
+    assert not health.matching_sample(state, dict(state, training_tags={'arm': 'fixed2'}))
+    assert not health.matching_sample(state, dict(state, active=False))
+    unknown = dict(state, training_tags={'arm': 'unknown'})
+    assert not health.matching_sample(unknown, unknown)
+    assert not health.matching_sample(state, dict(state, evaluation_tags={'arm': 'fixed1'}))

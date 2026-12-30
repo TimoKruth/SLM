@@ -90,6 +90,74 @@ def rate(progress, history):
     return values, alerts
 
 
+def update_windows(run, state, plans):
+    """Measure four adjacent blocks even on a fit shorter than four clock samples."""
+    spec = plans.get('fastcycle.study_' + str(state.get('phase')))
+    arm = state.get('training_tags', {}).get('arm')
+    step = state.get('progress', {}).get('step')
+    age = state.get('heartbeat_age_seconds')
+    if not spec or arm not in spec[0] or type(step) is not int or age is None or not 0 <= age <= 180:
+        return None
+    local = step - spec[0].index(arm) * spec[1]
+    if not 500 <= local <= spec[1]:
+        return None
+    path = run / arm / 'steps.jsonl'
+    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+        return None
+    try:
+        # Never scan the journal, retain row content or follow a label from a log.
+        with path.open('rb') as f:
+            start = max(0, f.seek(0, os.SEEK_END) - 262144)
+            f.seek(start)
+            lines = f.read(262144).split(b'\n')[int(start > 0) : -1]
+        seconds = []
+        for line in reversed(lines):
+            row = json.loads(line)
+            if type(row.get('step')) is not int:
+                return None
+            if row['step'] > local:
+                continue
+            t = row['seconds']
+            if (
+                row['step'] != local - len(seconds)
+                or type(t) not in (int, float)
+                or not 0 < t <= 1e9
+                or (seconds and t >= seconds[-1])
+            ):
+                return None
+            seconds.append(t)
+            if len(seconds) == 401:
+                break
+        if len(seconds) < 401:
+            return None
+        rates = [100 / (seconds[i] - seconds[i + 100]) for i in range(0, 400, 100)]
+        if not all(0 < r < 1e9 for r in rates):
+            return None
+        typical = median(rates[1:])
+        return dict(
+            fit_step=local,
+            steps_per_second=round(rates[0], 4),
+            prior_median=round(typical, 4),
+            slowdown=rates[0] < 0.8 * typical,
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
+        return None
+
+
+def matching_sample(current, previous):
+    if not current.get('active') or not previous.get('active'):
+        return False
+    if any(
+        current.get(k) != previous.get(k)
+        for k in ('run', 'phase', 'worker', 'power_mode', 'training_tags', 'evaluation_tags')
+    ):
+        return False
+    for key in ('training_tags', 'evaluation_tags'):
+        if 'unknown' in current.get(key, {}).values():
+            return False
+    return current.get('progress', {}).get('total') == previous.get('progress', {}).get('total')
+
+
 def projection(state, progress, history):
     """Estimate time for updates only. Never change deadlines or launch work."""
     total = state.get('planned_updates')
@@ -172,6 +240,11 @@ def snapshot(project, status, previous, now, database):
                     history = [*history, dict(**progress, **rates)][-120:]
                 result.update(history=history, rates=rates)
                 result['warnings'].extend(warnings)
+                window = update_windows(run, state, getattr(status, 'FIT_PLANS', {}))
+                if window:
+                    result['update_window'] = window
+                    if window['slowdown']:
+                        result['warnings'].append('last_100_updates_down_over_20_percent')
                 estimate = projection(state, progress, history)
                 if estimate:
                     result['projection'] = estimate
@@ -249,7 +322,7 @@ def main():
         if checked is None or time.time() - checked > 180:
             result['warnings'].append('missing_or_stale_scheduled_check')
         result['recent_alerts'] = [r for r in previous.get('trace', []) if r.get('warnings')][-3:]
-        if previous.get('run') == result.get('run') and previous.get('phase') == result.get('phase'):
+        if checked is not None and 0 <= time.time() - checked <= 180 and matching_sample(result, previous):
             result['last_sampled_rates'] = previous.get('rates', {})
         print(json.dumps(result, indent=2, allow_nan=False))
 
