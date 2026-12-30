@@ -1,6 +1,7 @@
 """Verify or privately export a portable local experiment without loading MLX."""
 
 import argparse
+import json
 import os
 import shutil
 from pathlib import Path
@@ -144,15 +145,33 @@ def export(mode, destination, profile='none'):
     bundled(destination, mode, profile)
 
 
+def verify(directory, mode=None, profile=None):
+    files, actual, extras = bundled(directory, mode, profile)
+    paths = [files.weights, files.tokenizer, directory / 'manifest.json', *(p for p, _ in extras)]
+    return dict(
+        verified=True,
+        precision=actual,
+        adapters=[p.stem for p, _ in extras],
+        bytes=sum(p.stat().st_size for p in paths),
+        inference_started=False,
+    )
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--precision', choices=MODES, required=True)
-    parser.add_argument('--adapters', choices=PROFILES, default='none')
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--precision', choices=MODES)
+    parser.add_argument('--adapters', choices=PROFILES)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument('--output', type=Path, help='Create a new private bundle under runs')
+    action.add_argument('--verify', type=Path, help='Check a bundle without loading the model')
     args = parser.parse_args()
     try:
-        export(args.precision, args.output, args.adapters)
+        if args.verify:
+            print(json.dumps(verify(args.verify, args.precision, args.adapters)))
+            return
+        need(args.precision, 'Export requires --precision')
+        export(args.precision, args.output, args.adapters or 'none')
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(args.output.resolve())

@@ -201,13 +201,16 @@ manifest. Keep the directory private and outside version control.
 
 ```sh
 .venv/bin/python -m fastcycle.joint_artifact --precision int8 --output runs/my-int8-copy
+.venv/bin/python -m fastcycle.joint_artifact --verify runs/my-int8-copy
 printf '%s\n' '[{"prompt":"Which is a colour?","choices":["blue","boat"]}]' |
   .venv/bin/python -m fastcycle.try_joint --bundle runs/my-int8-copy --seconds 60
 ```
 
 Use the absolute bundle path when calling from a different checkout.
 The loader checks the manifest, exact weight bytes and tokenizer hash
-against the audited evidence. A `STOP` file in the bundle directory
+against the audited evidence. The read-only `--verify` command performs
+the same checks and reports the total bytes in the required files without
+starting inference. A `STOP` file in the bundle directory
 prevents inference. Time limits apply after input is read.
 
 ### Optional offline batching and short answers

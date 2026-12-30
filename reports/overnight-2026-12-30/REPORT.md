@@ -147,3 +147,27 @@ overall. Reversal disagreements rose from 136 to 143. Entailment gained
 four answers but displayed choices lost six and yes/no lost five.
 [Aggregate evidence](consistency.json). The adapter remains a research
 control. All follow-ups leave the September checkpoint unchanged.
+
+## End-to-end adapter deployment
+
+Four [combinations](COMPOSITION.md) answered all 1,469 development
+questions after loading the saved weights. The two FP32 deployments
+exactly matched the corresponding separate serial paths. The 8-bit
+short-answer variant differed from FP32 short on 19 broad items, including
+12 generated answers. No adapter changed a passage prediction.
+
+| Deployment | Broad / 1,021 | Passage / 448 | Broad time | Passage time |
+| --- | ---: | ---: | ---: | ---: |
+| FP32 and short answers | 440 | 145 | 15.25 s | 9.51 s |
+| 8-bit and short answers | 444 | 145 | 16.90 s | 11.28 s |
+| FP32 and both adapters | 433 | 145 | 15.85 s | 9.01 s |
+| 8-bit and both adapters | 434 | 145 | 18.45 s | 11.63 s |
+
+The short-answer adapter changed 104 of the broad outputs at each
+precision. Its 8-bit deployment answered six more questions than the
+unadapted 8-bit model. Generation can end immediately on an unfamiliar
+prompt. A separate local smoke test observed this case and the command
+now reports it as `empty`. All 157 development generation responses were
+nonempty in the original serial FP32 adapter run. The figures above are
+single local passes and come from reused development data.
+[Composition audit](composition.json).

@@ -445,6 +445,13 @@ def test_compact_adapter_package_verify_stop_and_tamper(tmp_path, monkeypatch):
         'short.safetensors',
     }
     assert a.bundled(bundle)[2] == [(bundle / 'short.safetensors', sha(path))]
+    assert a.verify(bundle) == dict(
+        verified=True,
+        precision='int8',
+        adapters=['short'],
+        bytes=sum(p.stat().st_size for p in bundle.iterdir()),
+        inference_started=False,
+    )
     with pytest.raises(FileExistsError):
         a.export('int8', bundle, 'short')
     with pytest.raises(ValueError, match='adapter mismatch'):

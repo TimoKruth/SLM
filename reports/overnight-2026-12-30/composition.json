@@ -1,0 +1,598 @@
+{
+  "available_gib": 34.36,
+  "coverage": {
+    "adapters": {
+      "choice": "6a3c702a4288c11e126cd2c759cd8a1f8082da269b3c1e79661a7649ee33caee",
+      "short": "0106e3312fc19a3b36d38a5d31f56e330bd6ac4e4ce806aa4f2d9caed5df05b1"
+    },
+    "items": {
+      "breadth": 1021,
+      "free": 448
+    },
+    "modes": {
+      "fp32": "3235473b59b23bb14e010455798c2ef6dfc55aef780cff679169a30bac61cfe1",
+      "int8": "85a9ee80be0726b06f745eaf83e928295239d1da78500fee8243d625f20b089e"
+    }
+  },
+  "finished": "2026-12-30T05:43:36.218+01:00",
+  "journals": {
+    "fp32-both": {
+      "breadth": {
+        "count": 1021,
+        "sha256": "b91d49c01297822223a4b5cb87ea7b5546c03e263c50646fce19d8a20ab7c439"
+      },
+      "free": {
+        "count": 448,
+        "sha256": "eabb40826ad5c1defb7e9255c55b1668956737e9f8050e8ae6d498098d6f7e7c"
+      },
+      "peak_mib": 2361.41
+    },
+    "fp32-short": {
+      "breadth": {
+        "count": 1021,
+        "sha256": "0c40aaedba41b451ab5653ea623086de4be9e5fe877710a8c4a7bf702b5913f0"
+      },
+      "free": {
+        "count": 448,
+        "sha256": "399f8a9243dea51058809840fd5c920c0fdbbe1e5cfe547d9e065d236a2677f4"
+      },
+      "peak_mib": 2359.6
+    },
+    "int8-both": {
+      "breadth": {
+        "count": 1021,
+        "sha256": "274e345cbebcb4898c7ee84b56ae9e324ee179fe47fa001532f3b9471cf31f2f"
+      },
+      "free": {
+        "count": 448,
+        "sha256": "f1e4445dbf1a8f77ec1d222e5a6816e8a9ed8af8232549a12047c203f29ddaa5"
+      },
+      "peak_mib": 2142.35
+    },
+    "int8-short": {
+      "breadth": {
+        "count": 1021,
+        "sha256": "a330af12ad0e2763271a3669bec979de7454e58a11973478e1b78310fad3e41f"
+      },
+      "free": {
+        "count": 448,
+        "sha256": "3d772fb9b2dcd8ece3e399b246d5ec1683f2c1226d9e5cb733a0380946a1dae8"
+      },
+      "peak_mib": 2140.54
+    }
+  },
+  "metrics": {
+    "fp32-both": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 67,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 82,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 59,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 20,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 10,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 83,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 433,
+        "tasks": 1021
+      },
+      "broad_seconds": 15.8471,
+      "changed_vs_same_precision": {
+        "causal": 104,
+        "option": 56
+      },
+      "changed_vs_serial_fp32": {},
+      "paired_vs_base": {
+        "both_correct": 409,
+        "both_missed": 563,
+        "candidate_only": 24,
+        "control_only": 25,
+        "unscored": 0
+      },
+      "paired_vs_fp32": {
+        "both_correct": 409,
+        "both_missed": 563,
+        "candidate_only": 24,
+        "control_only": 25,
+        "unscored": 0
+      },
+      "passage_seconds": 9.0123,
+      "reading": {
+        "both": 23,
+        "by_length": {
+          "over_256": {
+            "both": 13,
+            "correct": 87,
+            "passages": 148,
+            "questions": 296,
+            "same_response": 25
+          },
+          "within_256": {
+            "both": 10,
+            "correct": 58,
+            "passages": 76,
+            "questions": 152,
+            "same_response": 18
+          }
+        },
+        "by_source": {
+          "drop": {
+            "both": 1,
+            "correct": 41,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 17
+          },
+          "quoref": {
+            "both": 0,
+            "correct": 8,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 5
+          },
+          "tydiqa": {
+            "both": 22,
+            "correct": 96,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 21
+          }
+        },
+        "correct": 145,
+        "tasks": 448
+      }
+    },
+    "fp32-short": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 70,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 78,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 62,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 21,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 85,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 440,
+        "tasks": 1021
+      },
+      "broad_seconds": 15.2528,
+      "changed_vs_same_precision": {
+        "causal": 104
+      },
+      "changed_vs_serial_fp32": {},
+      "paired_vs_base": {
+        "both_correct": 434,
+        "both_missed": 581,
+        "candidate_only": 6,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "paired_vs_fp32": {
+        "both_correct": 434,
+        "both_missed": 581,
+        "candidate_only": 6,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "passage_seconds": 9.5081,
+      "reading": {
+        "both": 23,
+        "by_length": {
+          "over_256": {
+            "both": 13,
+            "correct": 87,
+            "passages": 148,
+            "questions": 296,
+            "same_response": 25
+          },
+          "within_256": {
+            "both": 10,
+            "correct": 58,
+            "passages": 76,
+            "questions": 152,
+            "same_response": 18
+          }
+        },
+        "by_source": {
+          "drop": {
+            "both": 1,
+            "correct": 41,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 17
+          },
+          "quoref": {
+            "both": 0,
+            "correct": 8,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 5
+          },
+          "tydiqa": {
+            "both": 22,
+            "correct": 96,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 21
+          }
+        },
+        "correct": 145,
+        "tasks": 448
+      }
+    },
+    "int8-both": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 82,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 61,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 20,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 10,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 83,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 434,
+        "tasks": 1021
+      },
+      "broad_seconds": 18.4523,
+      "changed_vs_same_precision": {
+        "causal": 104,
+        "option": 61
+      },
+      "changed_vs_serial_fp32": {
+        "causal": 12,
+        "option": 5,
+        "span": 1
+      },
+      "paired_vs_base": {
+        "both_correct": 410,
+        "both_missed": 559,
+        "candidate_only": 24,
+        "control_only": 28,
+        "unscored": 0
+      },
+      "paired_vs_fp32": {
+        "both_correct": 409,
+        "both_missed": 562,
+        "candidate_only": 25,
+        "control_only": 25,
+        "unscored": 0
+      },
+      "passage_seconds": 11.6309,
+      "reading": {
+        "both": 23,
+        "by_length": {
+          "over_256": {
+            "both": 13,
+            "correct": 87,
+            "passages": 148,
+            "questions": 296,
+            "same_response": 25
+          },
+          "within_256": {
+            "both": 10,
+            "correct": 58,
+            "passages": 76,
+            "questions": 152,
+            "same_response": 18
+          }
+        },
+        "by_source": {
+          "drop": {
+            "both": 1,
+            "correct": 41,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 17
+          },
+          "quoref": {
+            "both": 0,
+            "correct": 8,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 5
+          },
+          "tydiqa": {
+            "both": 22,
+            "correct": 96,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 21
+          }
+        },
+        "correct": 145,
+        "tasks": 448
+      }
+    },
+    "int8-short": {
+      "breadth": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 70,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 79,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 62,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 21,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 87,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 444,
+        "tasks": 1021
+      },
+      "broad_seconds": 16.9027,
+      "changed_vs_same_precision": {
+        "causal": 104
+      },
+      "changed_vs_serial_fp32": {
+        "causal": 12,
+        "option": 6,
+        "span": 1
+      },
+      "paired_vs_base": {
+        "both_correct": 438,
+        "both_missed": 577,
+        "candidate_only": 6,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "paired_vs_fp32": {
+        "both_correct": 434,
+        "both_missed": 577,
+        "candidate_only": 10,
+        "control_only": 0,
+        "unscored": 0
+      },
+      "passage_seconds": 11.2775,
+      "reading": {
+        "both": 23,
+        "by_length": {
+          "over_256": {
+            "both": 13,
+            "correct": 87,
+            "passages": 148,
+            "questions": 296,
+            "same_response": 25
+          },
+          "within_256": {
+            "both": 10,
+            "correct": 58,
+            "passages": 76,
+            "questions": 152,
+            "same_response": 18
+          }
+        },
+        "by_source": {
+          "drop": {
+            "both": 1,
+            "correct": 41,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 17
+          },
+          "quoref": {
+            "both": 0,
+            "correct": 8,
+            "passages": 24,
+            "questions": 48,
+            "same_response": 5
+          },
+          "tydiqa": {
+            "both": 22,
+            "correct": 96,
+            "passages": 100,
+            "questions": 200,
+            "same_response": 21
+          }
+        },
+        "correct": 145,
+        "tasks": 448
+      }
+    }
+  },
+  "phases": {
+    "composition": 109.465
+  },
+  "plan_sha256": "af4e2338dcb156e02abd4b11a7f57f3cc9fb9269a7e6ea8d4d85026827cc7629",
+  "powerwatch": {
+    "mains": 8,
+    "max_gap_seconds": 15.096,
+    "mean_cpu_percent": 51.58,
+    "mean_gpu_percent": 84.62,
+    "normal": 8,
+    "samples": 8
+  },
+  "seconds": 123.283,
+  "started": "2026-12-30T05:41:32.935+01:00"
+}
