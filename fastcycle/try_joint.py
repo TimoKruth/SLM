@@ -84,6 +84,12 @@ def verify_routes(tok, requests):
     return [q for q, _ in requests]
 
 
+def describe(row):
+    """Keep the original text, including an abstention or an incomplete reply."""
+    status = 'limited' if row['limited'] else 'answered' if row['text'].strip() else 'empty'
+    return dict(row, status=status)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', choices=['cpu', 'gpu'], default='cpu')
@@ -147,7 +153,7 @@ def main():
                 model = compose(model, *extras)
             answer = packed if args.packed else batch
             outputs = answer(model, tok, prompts, guard)
-            print(json.dumps(outputs, ensure_ascii=False, allow_nan=False))
+            print(json.dumps([describe(row) for row in outputs], ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))
 

@@ -165,7 +165,10 @@ Run this from the checkout on the training Mac. It reads a JSON array
 from standard input and writes a JSON array in request order. The model
 returns a span from a supplied passage, the selected choice text, or
 a generated answer. Check the returned `method`, `tokens` and `limited`
-fields. Free text can also match a supported template.
+fields. The `status` field reports `answered`, `empty` or `limited`.
+An empty answer means generation stopped without usable text. A limited
+answer may be incomplete. Both are returned as generated. Even an
+`answered` result can be wrong. Free text can also match a supported template.
 
 ```sh
 .venv/bin/python -m fastcycle.try_joint --precision int8 --seconds 60 <<'JSON'

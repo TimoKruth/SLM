@@ -8,6 +8,18 @@ import pytest
 from fastcycle.study_joint import RECIPE, rate, schedule
 
 
+@pytest.mark.parametrize(
+    'text,limited,status',
+    [('', False, 'empty'), ('  ', False, 'empty'), ('x', True, 'limited'), ('x', False, 'answered')],
+)
+def test_joint_cli_reports_empty_and_incomplete_without_changing_text(text, limited, status):
+    from fastcycle.try_joint import describe
+
+    raw = dict(text=text, limited=limited)
+    assert describe(raw) == dict(raw, status=status)
+    assert 'status' not in raw
+
+
 def test_stratified_schedule():
     counts = RECIPE['updates']
     ids = schedule(counts, RECIPE['seed'])
