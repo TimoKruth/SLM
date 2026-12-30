@@ -160,3 +160,24 @@ def test_published_learning_report_rejects_mismatched_comparisons():
     result['training']['ordered1']['trainable'] += 1
     with pytest.raises(ValueError, match='Endpoint'):
         check(result)
+
+
+def test_raw_curriculum_is_a_permutation_with_frozen_nonchoice_slots(monkeypatch):
+    from fastcycle import study_curriculum as c
+
+    tasks = ['option', 'fact', 'option', 'span', 'language'] * 160
+    monkeypatch.setattr(c.first.data, 'schedule', lambda _: tasks)
+    monkeypatch.setattr(c, 'table', lambda name, seed: name)
+
+    def fake_unpack(records, task, i):
+        assert records == 'raw' and tasks[i] == task
+        return np.array([[0, i]]), np.ones((1, 2))
+
+    monkeypatch.setattr(c, 'unpack', fake_unpack)
+    losses = list(range(320, 0, -1))
+    slots = [row[-1] for row in c.batches(1, losses)]
+    assert sorted(slots) == list(range(800))
+    assert all(
+        i == j or (tasks[i] == tasks[j] == 'option' and i // 400 == j // 400) for i, j in enumerate(slots)
+    )
+    assert slots[0] == 397 and slots[400] == 797
