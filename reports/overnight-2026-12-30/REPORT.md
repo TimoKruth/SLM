@@ -115,3 +115,24 @@ least six. This suggests some question dependence, while the adapter still
 repeated a single answer on 13 of 31 MATH items. The check was devised
 after scoring. It cannot verify the reasoning process, rule out shortcuts,
 or establish transfer. [Reassignment diagnostic](answer-alignment.json)
+
+## Throughput on a queued workload
+
+The [scheduling comparison](PACKED.md) ran each schedule twice in a
+single process, reversing the order on the second pass. All **8,814**
+results matched the saved serial answer, route, token count and length
+stop. Each pass included tokenization and answer rendering.
+
+| Schedule | Broad items/s | Passage items/s |
+| --- | ---: | ---: |
+| Consecutive groups of eight | 31.37 | 58.18 |
+| Group by method and length within 128 requests | 30.65 | 88.44 |
+| Group and release finished cache rows | **39.10** | 86.93 |
+
+Grouping alone slightly slowed the broad workload. Releasing finished
+cache rows as well raised throughput by 24.6% on the broad suite and 49.4%
+on passages versus consecutive batches. Only grouping affects the all-span
+passage path. The small timing difference between the two grouped passage
+passes is expected measurement variation. A window of up to 128 inputs
+can add queueing delay. Use it for offline batches. These results cover the
+shared FP32 model without adapters. [Timing audit](packed.json)

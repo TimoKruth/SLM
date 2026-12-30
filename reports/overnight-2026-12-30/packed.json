@@ -1,0 +1,112 @@
+{
+  "available_gib": 35.03,
+  "finished": "2026-12-30T05:28:46.193+01:00",
+  "journals": {
+    "0-breadth": "669357c04079fb449c589fd84ef229c7895dd63d64753586e9bb71a303e2185b",
+    "0-free": "769c881c66e11dc8a97b0c2a62141e4f084e96f90ef2b710ab006bb2e69d83e3",
+    "1-breadth": "d988d9cf8dbd943edd0ab4360362f2230cdab4d74375cf19fb41b4a5fea66f93",
+    "1-free": "e6223ba83a567a47e06e181177c1ace655a558c470177222f521aaf8df57f21e",
+    "2-breadth": "bb008919840e0144e3687665b8d195c3ac1525ef750c37bc258d4f0ec047f3e4",
+    "2-free": "339f7591c490a24edc1d1a1435feca98a82b6ca41777e910a881d9943a5e56bf",
+    "3-breadth": "f2644c69eab9f6d070a05fb6a0654474a6a8a1fee09939e568afbdc9cbe1059a",
+    "3-free": "a22271d1ef77b3ca97e7f318e532d3db172f3688548773df24e1cb8da4f44be3",
+    "4-breadth": "97980f7bfe97ac3b8a1daf07a7b2c17f9daf8bf4699de6ab5140c81cd65692de",
+    "4-free": "7ad862a3fb53a73affa54ef6cc48025cc21bff3f08751e81d4e62c8411856b62",
+    "5-breadth": "3d954f0494ab028f8a66dfa96bf768b4306145ba2d82e57dba7a7914d954d8d0",
+    "5-free": "f3976d50e0d42f6eb2dcdd1d769ca692abd5ba3de2392e80bbf1fd7222e170f6"
+  },
+  "order": [
+    "arrival",
+    "grouped",
+    "release",
+    "release",
+    "grouped",
+    "arrival"
+  ],
+  "phases": {
+    "packed": 220.289
+  },
+  "plan_sha256": "d3ceb7653795c29372ae77a98095712dcdd17c4f6ca18913a956ca00449e5c92",
+  "powerwatch": {
+    "mains": 16,
+    "max_gap_seconds": 15.045,
+    "mean_cpu_percent": 30.32,
+    "mean_gpu_percent": 81.62,
+    "normal": 16,
+    "samples": 16
+  },
+  "seconds": 234.096,
+  "sections": {
+    "breadth": {
+      "arrival": {
+        "checked": 2042,
+        "differences": {},
+        "items_per_second": 31.371,
+        "matches": 2042,
+        "seconds": [
+          32.027324,
+          33.064686
+        ],
+        "speedup": 1.0
+      },
+      "grouped": {
+        "checked": 2042,
+        "differences": {},
+        "items_per_second": 30.649,
+        "matches": 2042,
+        "seconds": [
+          32.606792,
+          34.018551
+        ],
+        "speedup": 0.977
+      },
+      "release": {
+        "checked": 2042,
+        "differences": {},
+        "items_per_second": 39.1,
+        "matches": 2042,
+        "seconds": [
+          24.938354,
+          27.286044
+        ],
+        "speedup": 1.246
+      }
+    },
+    "free": {
+      "arrival": {
+        "checked": 896,
+        "differences": {},
+        "items_per_second": 58.182,
+        "matches": 896,
+        "seconds": [
+          8.860118,
+          6.539906
+        ],
+        "speedup": 1.0
+      },
+      "grouped": {
+        "checked": 896,
+        "differences": {},
+        "items_per_second": 88.441,
+        "matches": 896,
+        "seconds": [
+          5.006693,
+          5.124356
+        ],
+        "speedup": 1.52
+      },
+      "release": {
+        "checked": 896,
+        "differences": {},
+        "items_per_second": 86.925,
+        "matches": 896,
+        "seconds": [
+          5.062221,
+          5.245559
+        ],
+        "speedup": 1.494
+      }
+    }
+  },
+  "started": "2026-12-30T05:24:52.097+01:00"
+}

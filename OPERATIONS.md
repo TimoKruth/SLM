@@ -335,3 +335,10 @@ out=reports/overnight-2026-12-30
 .venv/bin/python -m fastcycle.supervised audit --study study_fallback --run runs/fallback-2026-12-30 --plan-sha256 12761d52a91b725ac8d0423932ed9e8dc56bfb28a6abd1ba2ed9f390895e5f8d | cmp - "$out/fallback.json"
 .venv/bin/python -m fastcycle.answer_alignment | cmp - "$out/answer-alignment.json"
 ```
+
+The queue scheduling audit checks response equality, including length
+stops, on both timing passes in each schedule.
+
+```sh
+.venv/bin/python -m fastcycle.supervised audit --study study_packed --run runs/packed-2026-12-30 --plan-sha256 d3ceb7653795c29372ae77a98095712dcdd17c4f6ca18913a956ca00449e5c92 | cmp - reports/overnight-2026-12-30/packed.json
+```

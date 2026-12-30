@@ -290,3 +290,85 @@ def test_paired_shuffle_preserves_pairs_and_source_membership():
     assert observed['observed_gain'] == 2 and 0.96 < observed['mean_shuffled_gain'] < 1.04
     with pytest.raises(ValueError):
         paired_shuffle({'a': [a, a[0]]})
+
+
+@pytest.mark.parametrize('precision', ['fp32', 'int8'])
+def test_residual_views_share_weights_and_leave_base_unchanged(precision):
+    import mlx.core as mx
+
+    from fastcycle.compact import convert
+    from fastcycle.joint_model import JointModel
+    from fastcycle.route_adapter import view
+    from slm.model import ModelConfig
+
+    model = convert(
+        JointModel(ModelConfig(vocab_size=64, dim=64, heads=2, layers=2, hidden=128), 1), precision
+    )
+    ids = mx.array([[1, 4, 7, 2, 8, 2]])
+    ends = mx.array([[3, 5]])
+    original = model.backbone.blocks[-1].attn.qkv
+    initial = np.asarray(model.rank(ids, ends))
+    tensors = {}
+    for name, i, o in [('attn.qkv', 64, 192), ('attn.out', 64, 64), ('down', 128, 64)]:
+        tensors['blocks.1.' + name + '.left'] = 0.2 * mx.random.normal((i, 4))
+        tensors['blocks.1.' + name + '.right'] = 0.2 * mx.random.normal((4, o))
+    adapted = view(model, tensors, 1, 4)
+    assert adapted.backbone.blocks[-1].attn.qkv.layer is original
+    assert model.backbone.blocks[-1].attn.qkv is original
+    assert adapted.backbone.blocks[0] is model.backbone.blocks[0]
+    assert adapted.backbone.embedding is model.backbone.embedding
+    assert not np.allclose(initial, np.asarray(adapted.rank(ids, ends)))
+    np.testing.assert_array_equal(initial, np.asarray(model.rank(ids, ends)))
+    with pytest.raises(ValueError, match='Unexpected'):
+        view(model, dict(tensors, unknown=mx.array(0)), 1, 4)
+    with pytest.raises(ValueError, match='Mismatched'):
+        view(model, tensors, 1, 8)
+    with pytest.raises(ValueError, match='Missing'):
+        view(model, {}, 1, 4)
+
+
+def test_deployment_audit_rejects_route_and_stop_drift():
+    from fastcycle.study_composition import compare
+
+    row = dict(method='span', generated='yes', generated_tokens=1, stop_reason='complete')
+    assert compare([row], [row], set()) == {}
+    with pytest.raises(ValueError, match='Route drift'):
+        compare([row], [dict(row, method='causal')], {'span', 'causal'})
+    with pytest.raises(ValueError, match='Unintended'):
+        compare([row], [dict(row, stop_reason='token_limit')], {'causal'})
+    assert compare([row], [dict(row, generated='no')], {'span'}) == {'span': 1}
+
+
+def test_deployment_has_distinct_read_rank_generate_views(tmp_path):
+    import mlx.core as mx
+
+    from benchmark_eval.storage import sha
+    from fastcycle.joint_model import JointModel
+    from fastcycle.route_adapter import compose
+    from slm.model import ModelConfig
+
+    model = JointModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=6, hidden=24), 4)
+
+    def adapter(depth):
+        path = tmp_path / f'{depth}.safetensors'
+        data = {}
+        for i in range(6 - depth, 6):
+            for name, a, b in [('attn.qkv', 16, 48), ('attn.out', 16, 16), ('down', 24, 16)]:
+                data[f'blocks.{i}.{name}.left'] = mx.random.normal((a, 16)) * 0.1
+                data[f'blocks.{i}.{name}.right'] = mx.random.normal((16, b)) * 0.1
+        mx.save_safetensors(str(path), data)
+        return path, sha(path)
+
+    short, choice = adapter(6), adapter(4)
+    first = compose(model, short)
+    both = compose(model, short, choice)
+    x = mx.array([[1, 4, 7, 2, 8, 2]])
+    ends = mx.array([[3, 5]])
+    starts = mx.array([2])
+    np.testing.assert_array_equal(np.asarray(first.read(x, starts)), np.asarray(both.read(x, starts)))
+    np.testing.assert_array_equal(np.asarray(first.rank(x, ends)), np.asarray(model.rank(x, ends)))
+    np.testing.assert_array_equal(np.asarray(first.backbone(x)), np.asarray(both.backbone(x)))
+    assert not np.allclose(np.asarray(first.rank(x, ends)), np.asarray(both.rank(x, ends)))
+    assert not np.allclose(np.asarray(first.backbone(x)), np.asarray(model.backbone(x)))
+    with pytest.raises(ValueError, match='integrity'):
+        compose(model, (short[0], choice[1]))
