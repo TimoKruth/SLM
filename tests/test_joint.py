@@ -77,3 +77,13 @@ def test_joint_inference_validates_both_heads():
         validate(Tok(), prompt, row, 64, True)
         with pytest.raises(ValueError):
             validate(Tok(), prompt, dict(row, generated='replaced'), 64, True)
+
+
+def test_replication_prompt_has_no_key_or_source():
+    from fastcycle.replication_panel import SUFFIX, body_key, requests
+
+    p = 'Read.\n\nPassage: Water.\n\nQuestion: Which?'
+    a = requests([dict(prompt=p, source='a', answer='one', group='hidden')])
+    b = requests([dict(prompt=p, source='b', answer='two')])
+    assert a == b == [dict(id='0', source='internal', kind='external', prompt=p + SUFFIX)]
+    assert body_key(p) == body_key(p.replace('Which?', 'Why?'))
