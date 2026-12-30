@@ -1015,4 +1015,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md)
+[PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_binding.py](fastcycle/study_binding.py) · [binding_data.py](fastcycle/binding_data.py) · [binding_worker.py](fastcycle/binding_worker.py) · [binding_launch.py](fastcycle/binding_launch.py) · [power_budget.py](fastcycle/power_budget.py)

@@ -97,7 +97,13 @@ ACQUISITION_ORDER = tuple(
     f"{kind}-{fold}{seed}" for seed in "12" for fold in ("ab" if seed == "1" else "ba")
     for kind in (ACQUISITION_KINDS if seed == "1" else reversed(ACQUISITION_KINDS))
 )
+BINDING_KINDS = ("mixed", "typed", "typed-extra", "mixed-extra")
+BINDING_ORDER = tuple(
+    f"{kind}-{fold}{seed}" for seed in "12" for fold in ("ab" if seed == "1" else "ba")
+    for kind in (BINDING_KINDS if seed == "1" else reversed(BINDING_KINDS))
+)
 FIT_PLANS = {
+    "fastcycle.study_binding": (BINDING_ORDER, 384, "results.json"),
     "fastcycle.study_acquisition": (ACQUISITION_ORDER, 384, "results.json"),
     "fastcycle.study_curriculum": (CURRICULUM_ORDER, 3200, "results.json"),
     "fastcycle.study_cache": (CACHE_ORDER, 960, "results.json"),
@@ -118,7 +124,7 @@ def learning_progress(state, row):
         return
     stage = row.get("stage")
     total = row.get("total")
-    if phase == "acquisition":
+    if phase in ("acquisition", "binding"):
         valid = arm in (*order, "start") and ((stage == "probe" and total == 768)
                                                or (stage == "development" and total == 30))
     elif phase in ("cache", "recall"):
@@ -181,7 +187,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition"):
+        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding"):
             learning_progress(state, progress)
         elif phase in ("merge", "evening") and "completed" in progress:
             arms = ("shared", "raw", "all") if phase == "merge" else ("control", "candidate")
@@ -323,6 +329,9 @@ def summarize(run, now, errors):
             records = read_json(journal, errors)
             if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER):
                 records = records.get("fits")
+            elif isinstance(records, dict) and order == BINDING_ORDER:
+                fits = records.get("fits")
+                records = {k:v for k,v in fits.items() if k != "start"} if isinstance(fits, dict) and "start" in fits else None
             elif isinstance(records, dict) and order in (RECALL_ORDER, CACHE_ORDER, ACQUISITION_ORDER):
                 records = {k:v for k,v in records.items() if k != "start"} if "start" in records else None
         names = set(records) if isinstance(records, dict) else None

@@ -74,3 +74,11 @@ Eine Probe enthält 768 Ausgaben zu 192 Fakten. Je 30 Entwicklungsfragen
 separat ausweisen. Weder beide Hälften noch beide Seeds als voneinander
 unabhängige Testfragen zählen. Der Minutenleser nutzt bei diesen kurzen
 Läufen vier Blöcke zu 50 Updates ab Schritt 250 je Adapter.
+
+Bei `binding` sind 16 Adapter mit je 384 Schritten vorgesehen. Die
+zwei Hälften enthalten bereits verwendete Trainingsfragen. Je 768
+Proben und 30 Entwicklungsfragen pro Modell. Ladestand, Leistungsfluss
+und Zulassungsbedingungen über `.venv/bin/python tools/cycle_health.py
+--project .` prüfen. `battery.jsonl` im Lauf enthält die zuletzt
+beobachteten Pausen. Netzbetrieb allein schließt Entladung nicht aus.
+Eine Pause setzt das Zeitbudget nicht zurück.

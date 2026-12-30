@@ -982,7 +982,12 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/binding-2026-12-30/PROTOCOL.md"
+      "reports/binding-2026-12-30/PROTOCOL.md",
+      "fastcycle/study_binding.py",
+      "fastcycle/binding_data.py",
+      "fastcycle/binding_worker.py",
+      "fastcycle/binding_launch.py",
+      "fastcycle/power_budget.py"
     ],
     "runs": [
       "binding-2026-12-30"

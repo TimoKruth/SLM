@@ -2,7 +2,7 @@ target-version = "py312"
 line-length = 110
 # Keep all frozen campaign files outside formatting and autofix.
 include = ["benchmark_eval/*.py", "slm/artifacts.py", "slm/chat.py", "tools/doctor.py",
-           "tests/test_power_budget.py",
+           "tests/test_power_budget.py", "tests/test_binding.py",
            "tools/experiment_log.py", "tests/test_experiment_log.py",
            "training_dashboard/*.py", "tests/benchmark_eval/*.py", "tests/conftest.py",
            "tests/test_chat.py", "tests/test_doctor.py", "tests/test_training_dashboard.py",
