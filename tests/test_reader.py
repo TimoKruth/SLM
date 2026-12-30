@@ -96,3 +96,38 @@ def test_span_validation_rejects_replaced_text(tmp_path, monkeypatch):
 
     with pytest.raises(ValueError, match='Invalid extracted'):
         read_prediction('alpha')
+
+
+def test_transposed_boundaries_are_not_interleaved():
+    import mlx.core as mx
+
+    from fastcycle.reader_inference import predict
+
+    item = Passage('abc', [1, 4, 7, 8, 9], [(0, 1), (1, 2), (2, 3)])
+
+    def model(ids, first):
+        return mx.array([[[-1e9, -1e9], [-1e9, -1e9], [-8.0, -6.0], [3.0, -4.0], [-9.0, 5.0]]]).transpose(
+            0, 2, 1
+        )
+
+    assert predict(model, item) == dict(start=3, end=4, generated='bc')
+
+
+def test_marginal_loss_matches_joint_numpy_probability():
+    import mlx.core as mx
+
+    raw = np.array(
+        [[[1.0, -2.0], [0.2, 0.3], [0.5, -1.0]], [[0.8, -1.0], [-3.0, 0.0], [1.0, 4.0]]], dtype=np.float32
+    )
+
+    def model(ids, first):
+        return mx.array(raw).transpose(0, 2, 1)
+
+    probs = np.exp(raw) / np.exp(raw).sum(axis=1, keepdims=True)
+    correct = [
+        probs[0, 0, 0] * probs[0, 1, 1] + probs[0, 2, 0] * probs[0, 2, 1],
+        probs[1, 1, 0] * probs[1, 2, 1],
+    ]
+    ids = mx.array([[1, 2, 3], [2, 3, 4]])
+    labels = mx.array([[0, 0, 1, 2, 2], [0, 1, 2, -1, -1]])
+    assert loss_fn(model, ids, labels).item() == pytest.approx(-np.log(correct).mean(), abs=1e-5)

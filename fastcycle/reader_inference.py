@@ -22,5 +22,7 @@ def predict(model, item):
     from .span_model import best_span
 
     logits = model(mx.array([item.ids]), mx.array([item.first]))
-    start, end = best_span(item, np.asarray(logits[0]))
+    # MLX 0.31.2 can lose the transposed strides on integer indexing.
+    # Materialize the complete batch before selecting the first NumPy row.
+    start, end = best_span(item, np.asarray(mx.contiguous(logits))[0])
     return dict(start=start, end=end, generated=item.answer(start, end))
