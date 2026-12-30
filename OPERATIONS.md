@@ -348,3 +348,10 @@ power mode, total item count, model configuration, section, precision
 and scheduling method. It drops rates on unknown tags, a backward count,
 a gap over three minutes or stale telemetry. Short passes can finish
 before two comparable samples exist. Use the audited journals for those.
+
+The consistency audit checks trained parameter boundaries, the optimizer
+schedule, both answer orders and every changed development decision.
+
+```sh
+.venv/bin/python -m fastcycle.supervised audit --study study_consistency --run runs/consistency-2026-12-30 --plan-sha256 87e8a8f75958994430e03e360b1e6a8c1926686652571b0559336b4afd1838ca | cmp - reports/overnight-2026-12-30/consistency.json
+```

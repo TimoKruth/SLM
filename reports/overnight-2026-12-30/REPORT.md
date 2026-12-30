@@ -136,3 +136,14 @@ passage path. The small timing difference between the two grouped passage
 passes is expected measurement variation. A window of up to 128 inputs
 can add queueing delay. Use it for offline batches. These results cover the
 shared FP32 model without adapters. [Timing audit](packed.json)
+
+## Consistency follow-up
+
+The [option adapter](CONSISTENCY.md) completed 4,800 updates over 28,918
+training draws with each shuffled option set paired with its reverse.
+This **failed to improve either endpoint**. Option accuracy dropped
+from 363 to 356 of 723 (18 gains and 25 losses), giving 427/1,021
+overall. Reversal disagreements rose from 136 to 143. Entailment gained
+four answers but displayed choices lost six and yes/no lost five.
+[Aggregate evidence](consistency.json). The adapter remains a research
+control. All follow-ups leave the September checkpoint unchanged.

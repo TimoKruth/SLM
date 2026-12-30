@@ -1,0 +1,175 @@
+{
+  "available_gib": 35.03,
+  "coverage": {
+    "positions": 6118506,
+    "questions": 723,
+    "training": {
+      "draws": {
+        "anli": 637,
+        "aqua_rat": 4267,
+        "arc": 609,
+        "boolq": 939,
+        "cb": 748,
+        "commonsenseqa": 861,
+        "copa": 577,
+        "cosmos_qa": 511,
+        "dream": 2769,
+        "logiqa": 1804,
+        "medqa": 1747,
+        "mrpc": 1405,
+        "multinli": 907,
+        "multirc": 386,
+        "openbookqa": 667,
+        "qasc": 640,
+        "qqp": 1461,
+        "quarel": 681,
+        "quartz": 619,
+        "race": 353,
+        "scitail": 849,
+        "snli": 848,
+        "social_i_qa": 916,
+        "wic": 1483,
+        "winogrande": 858,
+        "wiqa": 510,
+        "wsc": 866
+      },
+      "eligible": {
+        "anli": 16000,
+        "aqua_rat": 15653,
+        "arc": 3191,
+        "boolq": 8969,
+        "cb": 232,
+        "commonsenseqa": 9154,
+        "copa": 343,
+        "cosmos_qa": 15993,
+        "dream": 5780,
+        "logiqa": 10474,
+        "medqa": 9163,
+        "mrpc": 3316,
+        "multinli": 16000,
+        "multirc": 16000,
+        "openbookqa": 4673,
+        "qasc": 7717,
+        "qqp": 16000,
+        "quarel": 1851,
+        "quartz": 2610,
+        "race": 15951,
+        "scitail": 16000,
+        "snli": 16000,
+        "social_i_qa": 15984,
+        "wic": 4921,
+        "winogrande": 16000,
+        "wiqa": 16000,
+        "wsc": 489
+      },
+      "examples": 28918,
+      "groups": 25326,
+      "positions": 3059253,
+      "reordered": 22320,
+      "steps_by_width": {
+        "1024": 71,
+        "128": 1434,
+        "256": 563,
+        "512": 332
+      }
+    }
+  },
+  "finished": "2026-12-30T05:40:53.794+01:00",
+  "metrics": {
+    "adapter": {
+      "by_kind": {
+        "blank": {
+          "correct": 10,
+          "tasks": 31
+        },
+        "boolean": {
+          "correct": 98,
+          "tasks": 152
+        },
+        "display": {
+          "correct": 150,
+          "tasks": 376
+        },
+        "entailment": {
+          "correct": 82,
+          "tasks": 133
+        },
+        "inline": {
+          "correct": 16,
+          "tasks": 31
+        }
+      },
+      "disagree": 143,
+      "forward": 438,
+      "mean": 427,
+      "option_correct": 356,
+      "reverse": 422
+    },
+    "joint": {
+      "by_kind": {
+        "blank": {
+          "correct": 11,
+          "tasks": 31
+        },
+        "boolean": {
+          "correct": 103,
+          "tasks": 152
+        },
+        "display": {
+          "correct": 156,
+          "tasks": 376
+        },
+        "entailment": {
+          "correct": 78,
+          "tasks": 133
+        },
+        "inline": {
+          "correct": 15,
+          "tasks": 31
+        }
+      },
+      "disagree": 136,
+      "forward": 436,
+      "mean": 434,
+      "option_correct": 363,
+      "reverse": 439
+    }
+  },
+  "paired": {
+    "both_correct": 338,
+    "both_missed": 342,
+    "candidate_only": 18,
+    "control_only": 25,
+    "unscored": 0
+  },
+  "phases": {
+    "consistency": 710.244
+  },
+  "plan_sha256": "87e8a8f75958994430e03e360b1e6a8c1926686652571b0559336b4afd1838ca",
+  "powerwatch": {
+    "mains": 48,
+    "max_gap_seconds": 15.067,
+    "mean_cpu_percent": 25.87,
+    "mean_gpu_percent": 96.08,
+    "normal": 48,
+    "samples": 48
+  },
+  "seconds": 724.016,
+  "started": "2026-12-30T05:28:49.777+01:00",
+  "training": {
+    "answers": "44058a0f19c6e1a6b52b45109391333efa9c0ffc6bbfea061ce35f1094b76baa",
+    "journal": "a13b96e07e80b374aa173ac4c3750b29ea56e8cae28182babfd179879d5490fc",
+    "last": {
+      "elapsed": 698.5105484169908,
+      "loss": 0.7081308364868164,
+      "lr": 1.5000000000000004e-05,
+      "norm": 1.0550445318222046,
+      "step": 4800,
+      "targets": 57836,
+      "tokens": 6118506
+    },
+    "parameters": 475136,
+    "peak_mib": 2440.94,
+    "weights": "6a3c702a4288c11e126cd2c759cd8a1f8082da269b3c1e79661a7649ee33caee"
+  }
+}
