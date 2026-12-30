@@ -269,6 +269,27 @@ def planned_updates(plan):
         return sum(values)
 
 
+def battery_pause(run, now, since):
+    """Report a fresh, intentional wait without changing the last actual step time."""
+    path = run / "battery.jsonl"
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        with path.open("rb") as stream:
+            stream.seek(0, 2)
+            stream.seek(max(0, stream.tell() - 2048))
+            line = stream.read(2048).splitlines()[-1]
+        item = json.loads(line)
+        if not isinstance(item, dict) or item.get("state") != "rest":
+            return None
+        stamp = timestamp(item.get("at"))
+        if stamp and since and since <= stamp <= now and now - stamp <= 30:
+            return round(now - stamp, 1)
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
 def summarize(run, now, errors):
     data = read_json(run / "status.json", errors)
     if not isinstance(data, dict):
@@ -293,7 +314,10 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        if freshness is None or freshness > 180:
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") == "binding" else None
+        if rest_age is not None:
+            result["battery_rest_age_seconds"] = rest_age
+        elif freshness is None or freshness > 180:
             result["warnings"].append("stale_or_missing_liveness_timestamp")
         if freshness is not None and freshness < -5:
             result["warnings"].append("timestamp_in_future_check_clock")

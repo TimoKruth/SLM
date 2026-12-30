@@ -72,3 +72,20 @@ def test_gate_requires_both_seeds_and_no_loss_of_originals():
     assert study.promising(scores)
     scores['mixed-extra1']['taught']['original'] -= 1
     assert not study.promising(scores)
+
+
+def test_rest_keeps_actual_step_age_and_expires(tmp_path):
+    import os
+
+    reader = cycle_health.reader(study.ROOT / '.agents/skills/read-training-status/scripts/status.py')
+    (tmp_path / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='binding', heartbeat=100, deadline=2000))
+    )
+    (tmp_path / 'authorization.json').write_text(json.dumps(dict(parent=os.getpid(), deadline=2000)))
+    (tmp_path / 'battery.jsonl').write_text(
+        ('x' * 4000) + '\n' + json.dumps(dict(at=492, state='rest')) + '\n'
+    )
+    s = reader.summarize(tmp_path, 500, [])
+    assert s['heartbeat_age_seconds'] == 400 and s['battery_rest_age_seconds'] == 8
+    assert 'stale_or_missing_liveness_timestamp' not in s['warnings']
+    assert 'stale_or_missing_liveness_timestamp' in reader.summarize(tmp_path, 550, [])['warnings']

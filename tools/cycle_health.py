@@ -229,6 +229,9 @@ def snapshot(project, status, previous, now, database):
             ):
                 result['warnings'].append('power_mode_changed')
             progress = state.get('progress') or {}
+            if 'battery_rest_age_seconds' in state:
+                result['battery_rest_age_seconds'] = state['battery_rest_age_seconds']
+                progress = {}  # Discard rate history across an intentional wait.
             if not isinstance(progress, dict):
                 progress = {}
             progress = {

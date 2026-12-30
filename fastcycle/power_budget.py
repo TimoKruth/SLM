@@ -59,7 +59,7 @@ def action(row, *, starting=False, resting=False):
         or row['seconds'] < 180
     ):
         return 'stop'
-    if starting:
+    if starting or resting:
         if (
             row['percent'] < START
             or row['gpu_percent'] > 25
@@ -67,8 +67,8 @@ def action(row, *, starting=False, resting=False):
             or row['delta_points'] < 0
             or row['flow_w'] < -2
         ):
-            return 'wait'
-    if row['percent'] <= REST or (resting and row['percent'] < START) or not row['normal']:
+            return 'wait' if starting else 'rest'
+    if row['percent'] <= REST or not row['normal']:
         return 'rest'
     if row['flow_w'] < -5 or row['delta_points'] <= -2:
         return 'pace'
@@ -109,6 +109,8 @@ class Pacer:
             until = self.clock.monotonic() + delay
             while self.clock.monotonic() < until:
                 self.tick()
+                if self.clock.time() >= self.end:
+                    raise ValueError('Absolute cutoff')
                 self.clock.sleep(max(0, min(1, until - self.clock.monotonic())))
             if not self.resting:
                 self.tick()

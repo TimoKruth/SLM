@@ -99,3 +99,13 @@ def test_stop_while_resting(tmp_path):
     with pytest.raises(RuntimeError, match='STOP'):
         Pacer(tmp_path, tick, 400, lambda t: row, clock)()
     assert clock.time() == 302
+
+
+def test_recharge_requires_headroom_and_respects_absolute_cutoff(tmp_path):
+    row = fixture(tmp_path / 'db')
+    assert action(row | {'gpu_percent': 99}, resting=True) == 'rest'
+    assert action(row | {'flow_w': -20}, resting=True) == 'rest'
+    clock = Clock()
+    with pytest.raises(ValueError, match='Absolute cutoff'):
+        Pacer(tmp_path, lambda: None, 303, lambda t: row | {'percent': 50}, clock)()
+    assert clock.time() == 303
