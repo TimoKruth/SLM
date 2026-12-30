@@ -47,3 +47,10 @@ nur Trainingsschritte. Zwischenprüfungen umfassen 128 Fragen, die
 Entwicklungsauswertung 1.021. Beim externen Vergleich sind 1.536
 Optionsreihenfolgen genau 768 Fragen. Niemals einen Zwischenstand als
 Trefferzahl interpretieren oder die externen Antworten vorzeitig bewerten.
+
+Bei `ablation` zählen 10.800 Schritte über sechs 98M-Läufe. Pro Seed
+vergleicht CE die Zielfunktion mit der gespeicherten Margin-Kontrolle.
+Slow und Frozen werden jeweils mit CE verglichen. Reihenfolge CE, Slow,
+Frozen und umgekehrt. Erst nach vollständiger Entwicklungsauswertung
+erscheint ein Lauf in `training.json`. Die 128 Zwischenfragen gehören
+zur Entwicklung. Keine externe Auswertung oder automatische Übernahme.

@@ -253,3 +253,30 @@ def test_long_campaign_resets_per_arm(campaign, tmp_path):
     assert state['evaluation_tags'] == dict(arm='start', update=0)
     state = sample(961, 'untrusted', completed=256, total=1536, update='test')
     assert 'untrusted' not in json.dumps(state) and 'rates' not in state
+
+
+def test_ablation_counts_and_guarded_rate_boundaries(campaign):
+    from fastcycle.study_ablation import RECIPE
+
+    plan = dict(module='fastcycle.study_ablation', recipe=RECIPE)
+    assert status.planned_updates(plan) == 10800
+    (campaign / 'plan.json').write_text(json.dumps(plan))
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='ablation', deadline=2000, heartbeat=800))
+    )
+
+    def sample(**row):
+        (campaign / 'progress.json').write_text(json.dumps(dict(phase='ablation', heartbeat=900, **row)))
+        return status.summarize(campaign, 910, [])
+
+    for i, name in enumerate(RECIPE['arms']):
+        prior = dict.fromkeys(RECIPE['arms'][:i], {})
+        (campaign / 'training.json').write_text(json.dumps(prior))
+        state = sample(step=i * 1800 + 1, arm=name)
+        assert state['training_counts'] == dict(planned=6, completed=i)
+        assert state['training_tags'] == dict(arm=name)
+        assert sample(arm=name, completed=64, update=1800)['evaluation_tags'] == dict(arm=name, update=1800)
+    assert sample(arm='ce1', step=1801)['training_tags']['arm'] == 'unknown'
+    assert sample(arm='start', completed=128, update=0)['evaluation_tags']['arm'] == 'unknown'
+    (campaign / 'training.json').write_text(json.dumps({'ce2': {}}))
+    assert 'unexpected_fit_inventory' in sample(arm='ce2', step=10800)['warnings']
