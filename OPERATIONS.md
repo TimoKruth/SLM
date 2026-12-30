@@ -442,3 +442,36 @@ The second command regenerates the batches in a private temporary directory
 and checks them byte for byte. It reads the pinned local Parquet file,
 whose digest is in the sampler. Keep the entire private draw and raw
 results out of Git. The held-out sample is spent after this comparison.
+
+## Verify the three training comparisons
+
+The [development protocol](reports/ablation-2026-12-30/PROTOCOL.md) uses
+six fresh 98M fits and two saved 98M margin-loss controls. It reuses the
+locked Fresh47 batches. External questions and confirmation are excluded.
+The dashboard's step count is cumulative across all six fits, while
+positions and targets reset at each model boundary. The rate monitor
+separates fits and probe stages. A completed fit appears in the private
+training journal only after its full development evaluation.
+
+For a read-only progress check on the workstation, run
+
+```sh
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py \
+  --project . --run "$PWD/runs/ablation-2026-12-30" --resources
+.venv/bin/python -m tools.cycle_health --project .
+```
+
+With the published aggregate, use the first command below for consistency
+checks. The second requires the original private workstation artifacts.
+
+```sh
+.venv/bin/python -m tools.ablation_evidence
+.venv/bin/python -m tools.ablation_evidence --replay
+```
+
+Replay verifies the plan, prior control hashes, batches, timing and
+per-update records. It compares all final model tensors with the shared
+start, checks that the frozen embedding and first eight blocks are
+byte-identical for both Frozen fits, and recomputes paired results from
+saved development answers. It reads no external answer keys and starts
+no model. A recovery snapshot is excluded from evaluation.

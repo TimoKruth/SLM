@@ -64,3 +64,50 @@ def test_promotion_screen_requires_choice_and_span_retention():
     assert not study.retained(row(30, 11, 10), base)
     assert not study.retained(row(32, 9, 10), base)
     assert not study.retained(row(32, 11, 8), base)
+
+
+def test_endpoint_audit_rejects_changed_frozen_tensor(tmp_path, monkeypatch):
+    import mlx.core as mx
+
+    initial = tmp_path / 'initial.safetensors'
+    final = tmp_path / 'final.safetensors'
+    monkeypatch.setattr(study.gap, 'WEIGHTS', initial)
+
+    def save(path, embedding, upper):
+        mx.save_safetensors(
+            str(path),
+            {
+                'backbone.embedding.weight': mx.array([embedding], dtype=mx.float32),
+                'backbone.blocks.8.down.weight': mx.array([upper, upper], dtype=mx.float32),
+            },
+        )
+
+    save(initial, 1, 1)
+    save(final, 1, 2)
+    assert study.check_endpoint(final, True) == 2
+    with pytest.raises(ValueError, match='Unexpected updated tensors'):
+        study.check_endpoint(final, False)
+    save(final, 2, 2)
+    assert study.check_endpoint(final, False) == 3
+    with pytest.raises(ValueError, match='Unexpected updated tensors'):
+        study.check_endpoint(final, True)
+
+
+def test_paired_decision_requires_matching_counts():
+    from tools.ablation_evidence import check_pair
+    from tools.screen_report import pairs
+
+    def fake(n):
+        return dict(
+            **pairs([1] * n, [1] * n), tasks=n, baseline=n, candidate=n, delta_pp=0, interval_pp=[0, 0]
+        )
+
+    scores = dict(correct=1021, by_route=dict(option=dict(correct=723), span=dict(correct=141)))
+    row = dict(overall=fake(1021), choices=fake(723), retained=False)
+    check_pair(row, scores, scores)
+    row['retained'] = True
+    with pytest.raises(ValueError, match='Retention'):
+        check_pair(row, scores, scores)
+    row['choices']['control_only'] += 1
+    with pytest.raises(ValueError, match='Incomplete pairs'):
+        check_pair(row, scores, scores)
