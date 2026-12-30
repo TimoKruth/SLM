@@ -15,23 +15,39 @@ from slm_perf.gpu_lease import GPULease
 from .admission import admission
 from .answer import parse
 from .compact import MODES, restore
-from .joint_artifact import bundled, local
+from .joint_artifact import COMPACT, PROFILES, adapter_files, bundled, local, package, sources
 from .joint_batch import batch
+from .joint_inference import method
+from .packed import WINDOW, packed
+from .route_adapter import compose
 from .study_joint_eval import RECIPE, TRAIN
 from .supervised import process_guard
 
 
-def questions(data):
-    rows = json.loads(data)
-    if not isinstance(rows, list) or not 1 <= len(rows) <= 8:
-        raise ValueError('Expected an array of 1–8 requests')
+def unique(pairs):
+    row = dict(pairs)
+    need(len(row) == len(pairs), 'Duplicate fields')
+    return row
+
+
+def requests_from(data, maximum=8):
+    rows = json.loads(data, object_pairs_hook=unique)
+    if not isinstance(rows, list) or not 1 <= len(rows) <= maximum:
+        raise ValueError(f'Expected an array of 1–{maximum} requests')
     result = []
     for row in rows:
+        expected = None
         if isinstance(row, dict) and set(row) == {'passage', 'question'}:
+            expected = 'span'
             for text in row.values():
                 need(isinstance(text, str), 'Expected text')
                 validate_text(text)
-            need('Question: ' not in row['question'] and '\n' not in row['question'], 'Expected one question')
+            need(
+                'Question: ' not in row['question']
+                and len(row['question'].splitlines()) == 1
+                and row['question'] == row['question'].strip(),
+                'Expected one question',
+            )
             q = (
                 'Answer the question using the passage.\n\nPassage: '
                 + row['passage']
@@ -42,13 +58,30 @@ def questions(data):
             item = parse(json.dumps([row]))[0]
             q = item['prompt'].rstrip()
             if 'choices' in item:
+                expected = 'option'
                 q += '\n' + '\n'.join(f'{chr(65 + i)}. {c}' for i, c in enumerate(item['choices']))
                 from .options import parse_options
 
                 p = parse_options(q)
                 need(p and p.texts == tuple(item['choices']), 'Conflicting option lists')
-        result.append(q)
+        need(
+            q.isprintable() or all(c.isprintable() or c in '\r\n\t' or ord(c) > 159 for c in q),
+            'Control characters in question',
+        )
+        q.encode('utf-8')
+        result.append((q, expected))
     return result
+
+
+def questions(data):
+    return [q for q, _ in requests_from(data)]
+
+
+def verify_routes(tok, requests):
+    for q, expected in requests:
+        if expected is not None:
+            need(method(tok, q) == expected, 'Requested answer format does not fit the model')
+    return [q for q, _ in requests]
 
 
 def main():
@@ -56,13 +89,23 @@ def main():
     parser.add_argument('--device', choices=['cpu', 'gpu'], default='cpu')
     parser.add_argument('--precision', choices=MODES)
     parser.add_argument('--bundle', type=Path)
+    parser.add_argument(
+        '--adapters', choices=PROFILES, help='Select private residuals. Bundles declare their own profile.'
+    )
+    parser.add_argument('--packed', action='store_true', help='Group up to 128 inputs for offline throughput')
     parser.add_argument('--seconds', type=int, default=60)
     args = parser.parse_args()
     try:
         need(0 < args.seconds <= 600, 'Invalid time budget')
-        data = sys.stdin.buffer.read(65537)
-        need(len(data) <= 65536, 'Request exceeds 64 KiB')
-        requests = questions(data)
+        cap = 2**20 if args.packed else 65536
+        data = sys.stdin.buffer.read(cap + 1)
+        need(len(data) <= cap, 'Request exceeds byte limit')
+        requests = requests_from(data, WINDOW if args.packed else 8)
+        profile = args.adapters or 'none'
+        mode = args.precision or 'fp32'
+        roots = [args.bundle] if args.bundle else [TRAIN, *sources(profile)]
+        if not args.bundle and mode != 'fp32':
+            roots.append(COMPACT)
         gpu = args.device == 'gpu'
         deadline = time.monotonic() + args.seconds
         wall = time.time() + args.seconds
@@ -76,17 +119,20 @@ def main():
             need(
                 time.monotonic() < deadline
                 and time.time() < wall
-                and not ((args.bundle or TRAIN) / 'STOP').exists(),
+                and not any((root / 'STOP').exists() for root in roots),
                 'Stopped or out of time',
             )
 
         with process_guard(), GPULease() if gpu else nullcontext():
             guard()
             if args.bundle:
-                files, mode = bundled(args.bundle, args.precision)
+                files, mode, extras = bundled(args.bundle, args.precision, args.adapters)
             else:
-                mode = args.precision or 'fp32'
+                package(mode, profile)
                 files = local(mode)
+                extras = adapter_files(profile)
+            tok = load_tokenizer(files)
+            prompts = verify_routes(tok, requests)
             guard()
             import mlx.core as mx
 
@@ -97,7 +143,10 @@ def main():
                 mx.set_memory_limit(12 * 2**30)
                 mx.set_cache_limit(512 * 2**20)
             model = restore(ModelConfig(**files.config), RECIPE['depth'], mode, files.weights)
-            outputs = batch(model, load_tokenizer(files), requests, guard)
+            if extras:
+                model = compose(model, *extras)
+            answer = packed if args.packed else batch
+            outputs = answer(model, tok, prompts, guard)
             print(json.dumps(outputs, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))

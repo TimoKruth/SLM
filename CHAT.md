@@ -206,3 +206,20 @@ Use the absolute bundle path when calling from a different checkout.
 The loader checks the manifest, exact weight bytes and tokenizer hash
 against the audited evidence. A `STOP` file in the bundle directory
 prevents inference. Time limits apply after input is read.
+
+### Optional offline batching and short answers
+
+Add `--packed` to process up to 128 requests in one JSON array up to
+1 MiB. Groups stay bounded to eight requests per model batch. The output
+order follows the input. This is most useful for queued work. The
+[throughput measurement](reports/overnight-2026-12-30/PACKED.md) used the
+plain FP32 model on GPU. Other devices and weight formats can round
+differently.
+
+Add `--adapters short` with FP32 or 8-bit weights for concise open answers.
+The option scorer and passage reader retain their own paths. This can
+suppress useful explanation and still produce a wrong answer. Omit the
+flag for ordinary generation. Include the same flag at export to package
+the extra 2.85 MB privately. A bundle declares its own adapter profile
+and rejects conflicting flags or an altered adapter. The September chat
+command is unchanged.

@@ -372,3 +372,77 @@ def test_deployment_has_distinct_read_rank_generate_views(tmp_path):
     assert not np.allclose(np.asarray(first.backbone(x)), np.asarray(model.backbone(x)))
     with pytest.raises(ValueError, match='integrity'):
         compose(model, (short[0], choice[1]))
+
+
+def test_explicit_request_contract_and_window_limit():
+    import json
+    from types import SimpleNamespace
+
+    from fastcycle.try_joint import requests_from, verify_routes
+
+    data = json.dumps([{'prompt': 'Hello'}] * 9)
+    with pytest.raises(ValueError):
+        requests_from(data)
+    assert len(requests_from(data, 128)) == 9
+    for message in [
+        '[{"prompt":"A","prompt":"B"}]',
+        json.dumps([{'prompt': 'A\x00Z'}]),
+        json.dumps([{'question': 'A\rB', 'passage': 'Context'}]),
+        json.dumps([{'prompt': '\ud800'}]),
+    ]:
+        with pytest.raises(ValueError):
+            requests_from(message)
+    tok = SimpleNamespace(encode=lambda text: SimpleNamespace(ids=[1] * 1024, offsets=[]))
+    for example in [
+        {'passage': 'Too long', 'question': 'Where?'},
+        {'prompt': 'Too long', 'choices': ['foo', 'bar']},
+    ]:
+        with pytest.raises(ValueError, match='does not fit'):
+            verify_routes(tok, requests_from(json.dumps([example])))
+
+
+def test_compact_adapter_package_verify_stop_and_tamper(tmp_path, monkeypatch):
+    from benchmark_eval.storage import sha, write
+    from fastcycle import joint_artifact as a
+    from slm.artifacts import ModelFiles
+
+    monkeypatch.setattr(a, 'ROOT', tmp_path)
+    monkeypatch.setattr(a, 'load_tokenizer', lambda files: None)
+    t = tmp_path / 't'
+    t.write_bytes(b'vocab')
+    w = tmp_path / 'w'
+    w.write_bytes(b'weights')
+    folder = tmp_path / 'runs/fallback-2026-12-30'
+    (folder / 'adapter').mkdir(parents=True)
+    path = folder / 'adapter/adapter.safetensors'
+    path.write_bytes(b'residual')
+    write(folder / 'status.json', dict(status='completed'))
+    monkeypatch.setitem(a.ADAPTERS, 'short', ('fallback', sha(path)))
+    monkeypatch.setattr(
+        a,
+        'manifest',
+        lambda mode: dict(precision=mode, size=7, config=a.CONFIG, weights=sha(w), tokenizer=sha(t)),
+    )
+    monkeypatch.setattr(a, 'local', lambda mode: ModelFiles(tmp_path, w, a.CONFIG, t))
+    bundle = tmp_path / 'runs/private'
+    a.export('int8', bundle, 'short')
+    assert set(p.name for p in bundle.iterdir()) == {
+        'manifest.json',
+        'model.safetensors',
+        'tokenizer.json',
+        'short.safetensors',
+    }
+    assert a.bundled(bundle)[2] == [(bundle / 'short.safetensors', sha(path))]
+    with pytest.raises(FileExistsError):
+        a.export('int8', bundle, 'short')
+    with pytest.raises(ValueError, match='adapter mismatch'):
+        a.bundled(bundle, profile='none')
+    with pytest.raises(ValueError, match='require'):
+        a.package('int4', 'short')
+    (bundle / 'STOP').touch()
+    with pytest.raises(ValueError, match='stopped'):
+        a.bundled(bundle)
+    (bundle / 'STOP').unlink()
+    (bundle / 'short.safetensors').write_bytes(b'damaged')
+    with pytest.raises(ValueError, match='integrity'):
+        a.bundled(bundle)
