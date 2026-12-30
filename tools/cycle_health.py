@@ -155,6 +155,10 @@ def snapshot(project, status, previous, now, database):
             result['progress'] = progress
             if all(k in progress for k in ('step', 'elapsed')):
                 same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))
+                tags = state.get('training_tags', {})
+                if tags:
+                    result['training_tags'] = tags
+                same = same and tags == previous.get('training_tags', {}) and 'unknown' not in tags.values()
                 history = previous.get('history', []) if same else []
                 if history and any(
                     progress[k] < history[-1][k]

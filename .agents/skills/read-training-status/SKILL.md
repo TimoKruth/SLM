@@ -32,3 +32,10 @@ Für Performancevergleiche `RUN_CONDITIONS.json`/`.md` und aktuelle Leistungsein
 Vorhandene `historical_inference_speed` in Statusupdates mit Checkpoint und Messumfang nennen. Für den finalen Fresh47-Checkpoint `checkpoint-0215720` sind rund **215 Ausgabetokens/s** aus 66.177 Tokens über 2.536 Prompts in rund 308 Sekunden dokumentiert ([Messbeleg](../../../reports/fresh47-2026-09-18/inference-speed.json)). Dies ist ein historischer Gesamtdurchsatz einschließlich Start, Promptverarbeitung und Scoring, keine isolierte Decoding-Messung und keine CPU-Chat-Prognose. Nicht mit den 5.872 Trainingstokens/s verwechseln oder auf neue Checkpoints übertragen. Fehlende Geschwindigkeitsdaten offenlassen; eine Statusfrage startet keine neue Messung.
 
 Die Abfrage liest ausschließlich. Keine Statusdateien regenerieren, eingefrorene Eingaben ändern, Jobs starten/pausieren oder Dienste neu starten. Antworte kompakt; bei wiederholten Statusfragen neue Entwicklungen hervorheben.
+
+Im Tiefenvergleich läuft der Schrittzähler über alle sechs Varianten.
+Die Minutenmessung trennt die Trainingsabschnitte an den 100-Schritt-Prüfungen
+und den Modellwechseln. 64 Fragen sind eine Zwischenprüfung, 1.021 die
+vollständige Entwicklungsauswertung. Die Zahl verarbeiteter Fragen ist
+keine Trefferzahl. Die 216 neuen Vergleichsgruppen bleiben nach dem
+einmaligen Vergleich von jeder weiteren Optimierung ausgeschlossen.

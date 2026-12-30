@@ -193,3 +193,38 @@ def test_rates_cannot_cross_evaluation_configurations(campaign, tmp_path):
         assert 'private-string' not in json.dumps(state)
         assert state['evaluation_tags'] == {'arm': 'unknown', 'section': 'unknown'}
         assert 'rates' not in state
+
+
+def test_depth_checks_reset_training_and_evaluation_rates(campaign, tmp_path):
+    (campaign / 'status.json').write_text(
+        json.dumps(
+            dict(
+                status='running',
+                phase='depth',
+                deadline=2000,
+                heartbeat=800,
+                training_tags={'arm': 'private'},
+            )
+        )
+    )
+    state = {}
+
+    def sample(ts, arm='12-30123101', **fields):
+        row = dict(phase='depth', heartbeat=ts, arm=arm, **fields)
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        return health.snapshot(tmp_path, status, state, ts, tmp_path / 'missing')
+
+    state = sample(900, step=20, elapsed=10)
+    state = sample(910, step=40, elapsed=20)
+    assert state['rates'] == {'steps_per_second': 2}
+    state = sample(1000, step=120, elapsed=110)
+    assert state['rates'] == {}
+    state = sample(1010, arm='26-30123101', step=140, elapsed=120)
+    assert state['rates'] == {}
+    state = sample(1020, update=300, assessed=8)
+    state = sample(1030, update=300, assessed=88)
+    assert state['rates'] == {'items_per_second': 8}
+    state = sample(1040, arm='private', update=300, assessed=168)
+    assert 'rates' not in state and 'private' not in json.dumps(state)
+    state = sample(1050, arm=[], update=300, assessed=3000)
+    assert not state['progress']

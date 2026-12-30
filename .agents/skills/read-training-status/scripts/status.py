@@ -69,6 +69,21 @@ def process(pid):
         return {"pid": pid, "present": None}
 
 
+def depth_progress(state, row):
+    """Split cumulative progress at every evaluation and model transition."""
+    arm = row.get("arm")
+    allowed = {f"{layers}-{seed}" for layers in (12, 26, 48) for seed in (30123101, 30123102)}
+    arm = arm if isinstance(arm, str) and arm in allowed else "unknown"
+    step, update, done = (row.get(k) for k in ("step", "update", "assessed"))
+    if type(step) is int and 1 <= step <= 1800:
+        state["training_tags"] = {"arm": arm, "block": (step - 1) // 100}
+    elif type(update) is int and update in (100, 200, 300) and type(done) is int:
+        total = 1021 if update == 300 else 64
+        if 0 <= done <= total:
+            state["progress"] = {"phase": "depth", "completed": done, "total": total}
+            state["evaluation_tags"] = {"arm": arm, "update": update}
+
+
 def live_state(run, data, errors):
     """Use only the current phase's durable progress, never a previous worker's heartbeat."""
     if "completed_tasks" in data and "total_tasks" in data:
@@ -95,7 +110,9 @@ def live_state(run, data, errors):
         state["heartbeat"] = progress["heartbeat"]
         state["progress"] = {k:progress[k] for k in ("phase", "completed", "total", "step", "tokens",
             "targets", "elapsed", "loss") if k in progress}
-        if "completed" in progress:
+        if phase == "depth":
+            depth_progress(state, progress)
+        elif "completed" in progress:
             tags = {}
             for key, allowed in EVALUATION_TAGS.items():
                 if key in progress:
@@ -168,10 +185,11 @@ def summarize(run, now, errors):
         return {"run": str(run), "error": "missing_or_invalid_status"}
     # Derive tags from the bounded worker fields only. Ignore raw status tags.
     data.pop("evaluation_tags", None)
+    data.pop("training_tags", None)
     data = live_state(run, data, errors)
     result = {"run": str(run), "status": data.get("status"), "phase": data.get("phase"),
               "warnings": [], "status_age_seconds": age(run / "status.json", now)}
-    for key in ("progress", "evaluation_tags", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
+    for key in ("progress", "evaluation_tags", "training_tags", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
                 "total_budget_spent_seconds", "frozen_inputs_unchanged"):
         if key in data:
             result[key] = data[key]
