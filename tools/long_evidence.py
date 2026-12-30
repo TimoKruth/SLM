@@ -106,6 +106,45 @@ def check(data):
     require(data['size_advantage'] is advantage(dev, external), 'Decision mismatch')
 
 
+def check_choices(data, choices):
+    rows = data['development']['metrics']
+    require(set(choices['models']) == set(ARMS), 'Missing choice diagnostics')
+    for name, item in choices['models'].items():
+        for task, steps in rows[name]['training']['by_objective'].items():
+            norms = choices['gradients'][name][task]
+            require(
+                0 <= norms['above_one'] <= norms['steps'] == steps['steps'] and norms['median'] >= 0,
+                'Invalid gradient totals',
+            )
+        total = item['total']
+        require(
+            total['tasks'] == 723
+            and total['correct'] == rows[name]['by_route']['option']['correct']
+            and total['correct']
+            == rows['start']['by_route']['option']['correct'] + total['wins'] - total['losses']
+            and 0 <= total['wins'] + total['losses'] <= total['changed'] <= 723,
+            'Invalid choice changes',
+        )
+        for field in ('by_source', 'by_kind'):
+            require(
+                all(sum(row[k] for row in item[field].values()) == value for k, value in total.items()),
+                'Inconsistent choice breakdown',
+            )
+    for group, names in [
+        ('large', ['large1', 'large2']),
+        ('small', ['small1', 'small2']),
+        ('all', list(ARMS)),
+    ]:
+        common = choices['agreement'][group]
+        require(0 <= common['same_answer'] <= 723, 'Invalid agreement')
+        for field in ('wins', 'losses'):
+            key = 'common_gains' if field == 'wins' else 'common_losses'
+            require(
+                0 <= common[key] <= min(choices['models'][m]['total'][field] for m in names),
+                'Inconsistent overlap',
+            )
+
+
 def replay_training_inputs():
     manifest = TRAIN / 'manifest.json'
     require(sha(manifest) == TRAIN_HASH, 'Training manifest changed')
@@ -129,7 +168,10 @@ def main():
     parser.add_argument('--replay', action='store_true')
     args = parser.parse_args()
     raw = (REPORTS / 'aggregate.json').read_bytes()
-    check(json.loads(raw))
+    data = json.loads(raw)
+    choices = (REPORTS / 'choices.json').read_bytes()
+    check(data)
+    check_choices(data, json.loads(choices))
     print('Training and evaluation counts are consistent', flush=True)
     if args.replay:
         replay_training_inputs()
@@ -147,6 +189,8 @@ def main():
             PLAN,
         ]
         require(subprocess.check_output(cmd, cwd=ROOT, timeout=420) == raw, 'Private audit mismatch')
+        cmd = [sys.executable, '-m', 'tools.long_choices']
+        require(subprocess.check_output(cmd, cwd=ROOT, timeout=60) == choices, 'Choice diagnostic mismatch')
         print('All endpoints and comparisons reproduced', flush=True)
 
 

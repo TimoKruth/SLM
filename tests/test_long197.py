@@ -154,3 +154,13 @@ def test_incomplete_passes_cannot_open_external_labels(tmp_path, monkeypatch):
             dict(coverage=dict(external=dict(items=768))),
             dict(long197=dict(observed_training_steps=7200)),
         )
+
+
+def test_norm_diagnostics_use_preclip_threshold():
+    from tools.long_choices import gradient_summary
+
+    rows = [dict(task=k, norm=n) for k in ('option', 'span', 'language') for n in (0.5, 1.0, 2.0)]
+    assert gradient_summary(rows)['option'] == dict(steps=3, above_one=1, median=1)
+    rows[0]['norm'] = float('nan')
+    with pytest.raises(ValueError):
+        gradient_summary(rows)
