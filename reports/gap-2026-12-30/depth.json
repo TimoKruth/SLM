@@ -1,0 +1,3018 @@
+{
+  "available_gib": 35.69,
+  "base": {
+    "by_family": {
+      "commonsense_and_social": {
+        "correct": 70,
+        "cutoffs": 0,
+        "tasks": 167
+      },
+      "dialogue": {
+        "correct": 15,
+        "cutoffs": 0,
+        "tasks": 30
+      },
+      "entailment": {
+        "correct": 78,
+        "cutoffs": 0,
+        "tasks": 133
+      },
+      "factual_knowledge": {
+        "correct": 0,
+        "cutoffs": 0,
+        "tasks": 30
+      },
+      "language_meaning": {
+        "correct": 62,
+        "cutoffs": 0,
+        "tasks": 93
+      },
+      "logical_reasoning": {
+        "correct": 19,
+        "cutoffs": 0,
+        "tasks": 30
+      },
+      "mathematics": {
+        "correct": 15,
+        "cutoffs": 33,
+        "tasks": 124
+      },
+      "medical_knowledge": {
+        "correct": 11,
+        "cutoffs": 0,
+        "tasks": 30
+      },
+      "multilingual_reading": {
+        "correct": 13,
+        "cutoffs": 0,
+        "tasks": 30
+      },
+      "reading_and_extraction": {
+        "correct": 66,
+        "cutoffs": 0,
+        "tasks": 161
+      },
+      "science_and_causality": {
+        "correct": 85,
+        "cutoffs": 0,
+        "tasks": 193
+      }
+    },
+    "correct": 434,
+    "tasks": 1021
+  },
+  "base_groups": {
+    "anli": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "aqua_rat": {
+      "correct": 12,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "arc": {
+      "correct": 13,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "boolq": {
+      "correct": 23,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "causal": {
+      "correct": 21,
+      "empty": 0,
+      "limited": 33,
+      "losses": 0,
+      "tasks": 157,
+      "wins": 0
+    },
+    "cb": {
+      "correct": 6,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 9,
+      "wins": 0
+    },
+    "commonsenseqa": {
+      "correct": 5,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "copa": {
+      "correct": 20,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "cosmos_qa": {
+      "correct": 15,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "dream": {
+      "correct": 15,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 30,
+      "wins": 0
+    },
+    "drop": {
+      "correct": 8,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "go_emotions": {
+      "correct": 18,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "gsm8k": {
+      "correct": 0,
+      "empty": 0,
+      "limited": 8,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "logiqa": {
+      "correct": 19,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 30,
+      "wins": 0
+    },
+    "math": {
+      "correct": 0,
+      "empty": 0,
+      "limited": 25,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "medqa": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 30,
+      "wins": 0
+    },
+    "mrpc": {
+      "correct": 22,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "multinli": {
+      "correct": 12,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "multirc": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 16,
+      "wins": 0
+    },
+    "openbookqa": {
+      "correct": 12,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "option": {
+      "correct": 363,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 723,
+      "wins": 0
+    },
+    "qasc": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "qqp": {
+      "correct": 20,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "quarel": {
+      "correct": 15,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "quartz": {
+      "correct": 1,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 3,
+      "wins": 0
+    },
+    "quoref": {
+      "correct": 8,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "race": {
+      "correct": 6,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "ropes": {
+      "correct": 5,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 9,
+      "wins": 0
+    },
+    "sciq": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "scitail": {
+      "correct": 29,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "snli": {
+      "correct": 20,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "social_i_qa": {
+      "correct": 14,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "span": {
+      "correct": 50,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 141,
+      "wins": 0
+    },
+    "squad": {
+      "correct": 5,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 12,
+      "wins": 0
+    },
+    "tabmwp": {
+      "correct": 3,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "triviaqa": {
+      "correct": 0,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 30,
+      "wins": 0
+    },
+    "tydiqa": {
+      "correct": 13,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 30,
+      "wins": 0
+    },
+    "wic": {
+      "correct": 20,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "winogrande": {
+      "correct": 11,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 31,
+      "wins": 0
+    },
+    "wiqa": {
+      "correct": 2,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 4,
+      "wins": 0
+    },
+    "wsc": {
+      "correct": 7,
+      "empty": 0,
+      "limited": 0,
+      "losses": 0,
+      "tasks": 12,
+      "wins": 0
+    }
+  },
+  "base_probe": 20,
+  "coverage": {
+    "development": 1021,
+    "probe": 64,
+    "training": {
+      "30123101": {
+        "counts": {
+          "go_emotions": 100,
+          "gsm8k": 300,
+          "math": 150,
+          "sciq": 150,
+          "snli": 100,
+          "squad": 100,
+          "tabmwp": 150,
+          "triviaqa": 150
+        },
+        "draws": 1200,
+        "targets": 10563,
+        "tokens": 107934,
+        "unique_questions": 1200
+      },
+      "30123102": {
+        "counts": {
+          "go_emotions": 100,
+          "gsm8k": 300,
+          "math": 150,
+          "sciq": 150,
+          "snli": 100,
+          "squad": 100,
+          "tabmwp": 150,
+          "triviaqa": 150
+        },
+        "draws": 1200,
+        "targets": 10633,
+        "tokens": 109415,
+        "unique_questions": 1200
+      }
+    }
+  },
+  "finished": "2026-12-30T13:09:41.835+01:00",
+  "phases": {
+    "depth": 807.522
+  },
+  "plan_sha256": "17078c47474165e0a7903a0be35d236afd1f1c820cb7d300be13fb13def04c7e",
+  "powerwatch": {
+    "mains": 55,
+    "max_gap_seconds": 15.897,
+    "mean_cpu_percent": 64.9,
+    "mean_gpu_percent": 89.4,
+    "normal": 55,
+    "samples": 55
+  },
+  "results": {
+    "12-30123101": {
+      "100": {
+        "count": 64,
+        "sha256": "29fe67a70881b8f4ddeb1e9aadfd984143636d2b68719ab7d4e91d2caca7476b"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "29e1aa154e1a9bc69311ac8766a70ee4e9989dd831dc44bf14a51be5ac20a167"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "deec3644bb318bce9b37a952981172d9f2961ad5524697e3e66fb9fd394b0ff3"
+      },
+      "answers_per_second": 43.3,
+      "by_group": {
+        "anli": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "aqua_rat": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "correct": 23,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "causal": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 29,
+          "losses": 1,
+          "tasks": 157,
+          "wins": 2
+        },
+        "cb": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "cosmos_qa": {
+          "correct": 15,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "dream": {
+          "correct": 17,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 3
+        },
+        "drop": {
+          "correct": 9,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 28,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "logiqa": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 3
+        },
+        "math": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 1,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "medqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 2
+        },
+        "mrpc": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "option": {
+          "correct": 363,
+          "empty": 0,
+          "limited": 0,
+          "losses": 24,
+          "tasks": 723,
+          "wins": 24
+        },
+        "qasc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qqp": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "quarel": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "quartz": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "quoref": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "ropes": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "scitail": {
+          "correct": 27,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "social_i_qa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 51,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 141,
+          "wins": 2
+        },
+        "squad": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 0
+        },
+        "tabmwp": {
+          "correct": 3,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "triviaqa": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 0
+        },
+        "tydiqa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 0
+        },
+        "wic": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "winogrande": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "wiqa": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 12,
+          "wins": 1
+        }
+      },
+      "inference_seconds": 23.579,
+      "mean_last_loss": 2.2996753430366517,
+      "paired": {
+        "both_correct": 408,
+        "both_missed": 559,
+        "candidate_only": 28,
+        "control_only": 26,
+        "unscored": 0
+      },
+      "parameters": 97539072,
+      "peak_mib": 3080.97,
+      "probe_correct": {
+        "100": 22,
+        "200": 21,
+        "300": 22
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 68,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 77,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 60,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 21,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 17,
+            "cutoffs": 29,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 68,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 84,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 436,
+        "tasks": 1021
+      },
+      "seconds": 60.676,
+      "steps": "f9d83ec3f6fc9e154a349ebdc727e6d26d8eff968c2439694654f01f59016129",
+      "tokens_per_second": 3399.6,
+      "train_seconds": 31.749,
+      "valid_traces": 0,
+      "weights": "4abcf4f62ff595e7aef488724b5e35d1ceba42a2d763d0014893a08c1433301a"
+    },
+    "12-30123102": {
+      "100": {
+        "count": 64,
+        "sha256": "c25ebdd41c2acf1130e0597b8e147e21e99f1bd5f590fef525a820030c207293"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "2f7d87d89707e1262c9cb455c4bc749cca02c33c896f11fbc3a1c468635fb1f3"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "cbaf324f6462b38c9c6f952507bcb7bfc72bc9c0e0f33252a2419985e425233d"
+      },
+      "answers_per_second": 41.97,
+      "by_group": {
+        "anli": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "arc": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "correct": 23,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "causal": {
+          "correct": 24,
+          "empty": 0,
+          "limited": 30,
+          "losses": 0,
+          "tasks": 157,
+          "wins": 3
+        },
+        "cb": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "cosmos_qa": {
+          "correct": 17,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "dream": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 1
+        },
+        "drop": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 28,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "logiqa": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 0
+        },
+        "math": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 1,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "medqa": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 3
+        },
+        "mrpc": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "multinli": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 16,
+          "wins": 0
+        },
+        "openbookqa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "option": {
+          "correct": 366,
+          "empty": 0,
+          "limited": 0,
+          "losses": 17,
+          "tasks": 723,
+          "wins": 20
+        },
+        "qasc": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qqp": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "quarel": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "quartz": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "quoref": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 7,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "ropes": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "scitail": {
+          "correct": 29,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 3
+        },
+        "social_i_qa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 47,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 141,
+          "wins": 0
+        },
+        "squad": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 0
+        },
+        "tabmwp": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "triviaqa": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 1,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 0
+        },
+        "tydiqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 0
+        },
+        "wic": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "winogrande": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "wiqa": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 12,
+          "wins": 0
+        }
+      },
+      "inference_seconds": 24.327,
+      "mean_last_loss": 2.3897125339508056,
+      "paired": {
+        "both_correct": 414,
+        "both_missed": 564,
+        "candidate_only": 23,
+        "control_only": 20,
+        "unscored": 0
+      },
+      "parameters": 97539072,
+      "peak_mib": 3080.97,
+      "probe_correct": {
+        "100": 20,
+        "200": 20,
+        "300": 20
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 69,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 81,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 1,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 63,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 16,
+            "cutoffs": 29,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 12,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 65,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 85,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 437,
+        "tasks": 1021
+      },
+      "seconds": 56.213,
+      "steps": "aa54f1141ba524d3b0f8930aadb26089d3167c87bd17d8d7e836d29cc1c367b4",
+      "tokens_per_second": 3644.86,
+      "train_seconds": 30.019,
+      "valid_traces": 0,
+      "weights": "e8e4d079e97bbf40285d848409b9bccb6a01105fcaca05f443ec5fa161c87a2b"
+    },
+    "26-30123101": {
+      "100": {
+        "count": 64,
+        "sha256": "9f26f17fc552d7d1cf8fb1e74c5e74300869a157ad333f6c37cca27477cbae7d"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "72a1a80b71eb8f213258b80b94bdc316e2c0efb86b6244c23cd46f78681a2d2d"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "cc534021a637160c55224f4d4f372452353dc8268e669da61db8fcf364edfcb3"
+      },
+      "answers_per_second": 14.19,
+      "by_group": {
+        "anli": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "arc": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "causal": {
+          "correct": 26,
+          "empty": 0,
+          "limited": 24,
+          "losses": 1,
+          "tasks": 157,
+          "wins": 6
+        },
+        "cb": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "cosmos_qa": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "dream": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 5
+        },
+        "drop": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 23,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "logiqa": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 2
+        },
+        "math": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 1,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "medqa": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 3
+        },
+        "mrpc": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "option": {
+          "correct": 365,
+          "empty": 0,
+          "limited": 0,
+          "losses": 31,
+          "tasks": 723,
+          "wins": 33
+        },
+        "qasc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "qqp": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "quarel": {
+          "correct": 17,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 3
+        },
+        "quartz": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "quoref": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "ropes": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "scitail": {
+          "correct": 26,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 52,
+          "empty": 0,
+          "limited": 0,
+          "losses": 4,
+          "tasks": 141,
+          "wins": 6
+        },
+        "squad": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 1
+        },
+        "tabmwp": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 4
+        },
+        "triviaqa": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 1
+        },
+        "tydiqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 0
+        },
+        "wic": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "winogrande": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "wiqa": {
+          "correct": 3,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 1
+        },
+        "wsc": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 12,
+          "wins": 1
+        }
+      },
+      "inference_seconds": 71.952,
+      "mean_last_loss": 2.3962756061553954,
+      "paired": {
+        "both_correct": 398,
+        "both_missed": 542,
+        "candidate_only": 45,
+        "control_only": 36,
+        "unscored": 0
+      },
+      "parameters": 196651008,
+      "peak_mib": 4897.5,
+      "probe_correct": {
+        "100": 24,
+        "200": 20,
+        "300": 23
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 70,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 75,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 61,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 20,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 18,
+            "cutoffs": 24,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 14,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 88,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 443,
+        "tasks": 1021
+      },
+      "seconds": 150.654,
+      "steps": "2f2a079478e46a11024126e2fad1bae26629abbc9846b57cf9e0f4e9f8b9be3f",
+      "tokens_per_second": 1450.46,
+      "train_seconds": 74.4137,
+      "valid_traces": 0,
+      "weights": "d91850c6a7ee5f6aa9dc69a1632c7f9dec0c3b4972f5efef7d21af3fd63e9f47"
+    },
+    "26-30123102": {
+      "100": {
+        "count": 64,
+        "sha256": "3441a72284f386cee8fd4830c03da3c2e72186eff72a2693fdae7dfd227fc2eb"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "a2f8bd8d5670c1b6c303d17286b242e8d1884ed663c8c70e653963f36e5bf5c0"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "e2c45e393b332769bce5d80fbb77369736a974a513f6a5d4be397d42d649fb08"
+      },
+      "answers_per_second": 26.26,
+      "by_group": {
+        "anli": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "aqua_rat": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "correct": 24,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "causal": {
+          "correct": 24,
+          "empty": 0,
+          "limited": 25,
+          "losses": 1,
+          "tasks": 157,
+          "wins": 4
+        },
+        "cb": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "cosmos_qa": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "dream": {
+          "correct": 17,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 3
+        },
+        "drop": {
+          "correct": 9,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 25,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "logiqa": {
+          "correct": 17,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 1
+        },
+        "math": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "medqa": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 3
+        },
+        "mrpc": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "option": {
+          "correct": 370,
+          "empty": 0,
+          "limited": 0,
+          "losses": 31,
+          "tasks": 723,
+          "wins": 38
+        },
+        "qasc": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "qqp": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "quarel": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 5
+        },
+        "quartz": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "quoref": {
+          "correct": 7,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "ropes": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "scitail": {
+          "correct": 30,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "snli": {
+          "correct": 20,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 49,
+          "empty": 0,
+          "limited": 0,
+          "losses": 5,
+          "tasks": 141,
+          "wins": 4
+        },
+        "squad": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 0
+        },
+        "tabmwp": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "triviaqa": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 1
+        },
+        "tydiqa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 1
+        },
+        "wic": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "winogrande": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 3
+        },
+        "wiqa": {
+          "correct": 3,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 1
+        },
+        "wsc": {
+          "correct": 7,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 12,
+          "wins": 1
+        }
+      },
+      "inference_seconds": 38.887,
+      "mean_last_loss": 2.489628758430481,
+      "paired": {
+        "both_correct": 397,
+        "both_missed": 541,
+        "candidate_only": 46,
+        "control_only": 37,
+        "unscored": 0
+      },
+      "parameters": 196651008,
+      "peak_mib": 4897.5,
+      "probe_correct": {
+        "100": 23,
+        "200": 22,
+        "300": 22
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 73,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 80,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 62,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 16,
+            "cutoffs": 25,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 12,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 65,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 87,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 443,
+        "tasks": 1021
+      },
+      "seconds": 107.176,
+      "steps": "2fc53bb3bd5fc73ff08234500786b01d94e4219811d2515a62c65c0834bf4978",
+      "tokens_per_second": 1696.29,
+      "train_seconds": 64.5027,
+      "valid_traces": 0,
+      "weights": "6c2ecd2272ef4c2584d73cab52b61c068bc2fdd88127ddcec3d14e3a245f26b9"
+    },
+    "48-30123101": {
+      "100": {
+        "count": 64,
+        "sha256": "a976177f8b80dbdb53c2c930cf04609a058c291666dce4463d64a7aa1f12cf62"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "db4645fc10990e809d95b3d977c4dcc90d9bf01cb2d6befd400661da1afbac7b"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "2fdcad8f28483a695e1ee27bc55d00b7025c905813a709382e538544ad31e564"
+      },
+      "answers_per_second": 14.69,
+      "by_group": {
+        "anli": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "boolq": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "causal": {
+          "correct": 26,
+          "empty": 0,
+          "limited": 12,
+          "losses": 2,
+          "tasks": 157,
+          "wins": 7
+        },
+        "cb": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "copa": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "cosmos_qa": {
+          "correct": 15,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "dream": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 2
+        },
+        "drop": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 12,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "logiqa": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 3
+        },
+        "math": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "medqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 1
+        },
+        "mrpc": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "multinli": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "correct": 9,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 16,
+          "wins": 0
+        },
+        "openbookqa": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "option": {
+          "correct": 357,
+          "empty": 0,
+          "limited": 0,
+          "losses": 41,
+          "tasks": 723,
+          "wins": 35
+        },
+        "qasc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qqp": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "quarel": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 5
+        },
+        "quartz": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 1
+        },
+        "quoref": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "ropes": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "scitail": {
+          "correct": 26,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 40,
+          "empty": 0,
+          "limited": 0,
+          "losses": 14,
+          "tasks": 141,
+          "wins": 4
+        },
+        "squad": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 0
+        },
+        "tabmwp": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 4
+        },
+        "triviaqa": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 1
+        },
+        "tydiqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 1
+        },
+        "wic": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "winogrande": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "wiqa": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 12,
+          "wins": 2
+        }
+      },
+      "inference_seconds": 69.495,
+      "mean_last_loss": 2.5628855562210084,
+      "paired": {
+        "both_correct": 377,
+        "both_missed": 541,
+        "candidate_only": 46,
+        "control_only": 57,
+        "unscored": 0
+      },
+      "parameters": 352398336,
+      "peak_mib": 7991.65,
+      "probe_correct": {
+        "100": 23,
+        "200": 19,
+        "300": 18
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 70,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 73,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 1,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 61,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 17,
+            "cutoffs": 12,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 52,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 92,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 423,
+        "tasks": 1021
+      },
+      "seconds": 201.239,
+      "steps": "318820f06fc02436a5583f40a0663bf65b25ba91cd725d7831a15cc5563fc374",
+      "tokens_per_second": 865.06,
+      "train_seconds": 124.7702,
+      "valid_traces": 2,
+      "weights": "7af289a024198ea900d14652fd21527c1c41fb6cac3ea569efadf753e22af86f"
+    },
+    "48-30123102": {
+      "100": {
+        "count": 64,
+        "sha256": "5b2f845c2547d43f0ccfdc129cf248fefb0f3265aa4cc11829de0d9e86fdaeef"
+      },
+      "200": {
+        "count": 64,
+        "sha256": "d43b4569f9686a1603245660fa4ac7ce6c0d89103617e3ecadef43e68060960c"
+      },
+      "300": {
+        "count": 1021,
+        "sha256": "ed5fed5bfa0560d37d7a59859b89cc57c384939958c4695c9102640d1e552bc0"
+      },
+      "answers_per_second": 11.05,
+      "by_group": {
+        "anli": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "boolq": {
+          "correct": 24,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "causal": {
+          "correct": 22,
+          "empty": 0,
+          "limited": 23,
+          "losses": 2,
+          "tasks": 157,
+          "wins": 3
+        },
+        "cb": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "correct": 21,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "cosmos_qa": {
+          "correct": 15,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 3
+        },
+        "dream": {
+          "correct": 15,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 2
+        },
+        "drop": {
+          "correct": 8,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "go_emotions": {
+          "correct": 18,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "gsm8k": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 21,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "logiqa": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 4,
+          "tasks": 30,
+          "wins": 1
+        },
+        "math": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "medqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 3
+        },
+        "mrpc": {
+          "correct": 25,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 4
+        },
+        "multinli": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "multirc": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "correct": 12,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "option": {
+          "correct": 347,
+          "empty": 0,
+          "limited": 0,
+          "losses": 52,
+          "tasks": 723,
+          "wins": 36
+        },
+        "qasc": {
+          "correct": 6,
+          "empty": 0,
+          "limited": 0,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 0
+        },
+        "qqp": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "quarel": {
+          "correct": 16,
+          "empty": 0,
+          "limited": 0,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 5
+        },
+        "quartz": {
+          "correct": 0,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 3,
+          "wins": 0
+        },
+        "quoref": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 0
+        },
+        "race": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "ropes": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 9,
+          "wins": 0
+        },
+        "sciq": {
+          "correct": 10,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "scitail": {
+          "correct": 27,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "snli": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "social_i_qa": {
+          "correct": 13,
+          "empty": 0,
+          "limited": 0,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "span": {
+          "correct": 40,
+          "empty": 0,
+          "limited": 0,
+          "losses": 15,
+          "tasks": 141,
+          "wins": 5
+        },
+        "squad": {
+          "correct": 5,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 12,
+          "wins": 0
+        },
+        "tabmwp": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "triviaqa": {
+          "correct": 1,
+          "empty": 0,
+          "limited": 2,
+          "losses": 0,
+          "tasks": 30,
+          "wins": 1
+        },
+        "tydiqa": {
+          "correct": 11,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 1
+        },
+        "wic": {
+          "correct": 19,
+          "empty": 0,
+          "limited": 0,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "winogrande": {
+          "correct": 14,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 3
+        },
+        "wiqa": {
+          "correct": 2,
+          "empty": 0,
+          "limited": 0,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "correct": 4,
+          "empty": 0,
+          "limited": 0,
+          "losses": 3,
+          "tasks": 12,
+          "wins": 0
+        }
+      },
+      "inference_seconds": 92.358,
+      "mean_last_loss": 2.5914253330230714,
+      "paired": {
+        "both_correct": 365,
+        "both_missed": 543,
+        "candidate_only": 44,
+        "control_only": 69,
+        "unscored": 0
+      },
+      "parameters": 352398336,
+      "peak_mib": 8003.59,
+      "probe_correct": {
+        "100": 21,
+        "200": 19,
+        "300": 20
+      },
+      "score": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 68,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 75,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 1,
+            "cutoffs": 2,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 63,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 13,
+            "cutoffs": 21,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 58,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 78,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "correct": 409,
+        "tasks": 1021
+      },
+      "seconds": 231.397,
+      "steps": "6c5f27b20bc0ad5cd691e7b8dfddd68a5d55374c8cd66e02bf8baaf03fdea953",
+      "tokens_per_second": 828.33,
+      "train_seconds": 132.0905,
+      "valid_traces": 0,
+      "weights": "e8b5e2ec5bc08fb06f0e5bc227f57131aa7967566506539b1a661f1a586c4248"
+    }
+  },
+  "seconds": 823.298,
+  "started": "2026-12-30T12:55:58.537+01:00"
+}
