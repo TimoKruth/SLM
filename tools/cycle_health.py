@@ -99,7 +99,8 @@ def update_windows(run, state, plans):
     if not spec or arm not in spec[0] or type(step) is not int or age is None or not 0 <= age <= 180:
         return None
     local = step - spec[0].index(arm) * spec[1]
-    if not 500 <= local <= spec[1]:
+    width = 50 if state['phase'] == 'acquisition' else 100
+    if not 5 * width <= local <= spec[1]:
         return None
     path = run / arm / 'steps.jsonl'
     if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
@@ -126,11 +127,11 @@ def update_windows(run, state, plans):
             ):
                 return None
             seconds.append(t)
-            if len(seconds) == 401:
+            if len(seconds) == 4 * width + 1:
                 break
-        if len(seconds) < 401:
+        if len(seconds) < 4 * width + 1:
             return None
-        rates = [100 / (seconds[i] - seconds[i + 100]) for i in range(0, 400, 100)]
+        rates = [width / (seconds[i] - seconds[i + width]) for i in range(0, 4 * width, width)]
         if not all(0 < r < 1e9 for r in rates):
             return None
         typical = median(rates[1:])
@@ -244,7 +245,8 @@ def snapshot(project, status, previous, now, database):
                 if window:
                     result['update_window'] = window
                     if window['slowdown']:
-                        result['warnings'].append('last_100_updates_down_over_20_percent')
+                        width = 50 if state['phase'] == 'acquisition' else 100
+                        result['warnings'].append(f'last_{width}_updates_down_over_20_percent')
                 estimate = projection(state, progress, history)
                 if estimate:
                     result['projection'] = estimate

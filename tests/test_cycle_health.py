@@ -424,3 +424,31 @@ def test_curriculum_status_counts_fits_only(campaign):
     assert state['training_counts'] == dict(planned=2, completed=1)
     assert state['training_tags'] == dict(arm='sorted2')
     assert state['planned_updates'] == 6400
+
+
+def test_acquisition_status_tracks_crossover_and_short_windows(campaign):
+    from fastcycle.study_acquisition import ARMS, RECIPE
+
+    assert tuple(ARMS) == status.ACQUISITION_ORDER
+    (campaign / 'plan.json').write_text(json.dumps(dict(module='fastcycle.study_acquisition', recipe=RECIPE)))
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='acquisition', heartbeat=800, deadline=2000))
+    )
+    (campaign / 'results.json').write_text(json.dumps({'start': {}, ARMS[0]: {}}))
+
+    def sample(**row):
+        (campaign / 'progress.json').write_text(json.dumps(dict(phase='acquisition', heartbeat=900, **row)))
+        return status.summarize(campaign, 910, [])
+
+    state = sample(step=684, arm=ARMS[1])
+    assert state['training_counts'] == dict(completed=1, planned=16)
+    assert state['planned_updates'] == 6144
+    folder = campaign / ARMS[1]
+    folder.mkdir()
+    (folder / 'steps.jsonl').write_text(
+        ''.join(json.dumps(dict(step=i, seconds=i + max(0, i - 250))) + '\n' for i in range(1, 301))
+    )
+    window = health.update_windows(campaign, state, status.FIT_PLANS)
+    assert window['fit_step'] == 300 and window['slowdown']
+    assert sample(arm=ARMS[1], stage='probe', completed=8, total=768)['evaluation_tags']['arm'] == ARMS[1]
+    assert sample(arm=ARMS[0], step=684)['training_tags']['arm'] == 'unknown'

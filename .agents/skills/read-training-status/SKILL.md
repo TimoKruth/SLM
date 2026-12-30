@@ -66,3 +66,11 @@ Adapterläufen. Der unveränderte Start ist keine Trainingsstufe.
 Die 576 Abrufe enthalten dieselben 240 Fakten in zwei Formulierungen
 sowie 96 ausgelassene Fragen. Nur 30 Entwicklungsfragen werden neu
 generiert. Andere Entwicklungsantworten bleiben unverändert.
+
+Bei `acquisition` zählen 6.144 Schritte über 16 Adapter zu je 384
+Schritten. `start` ist der unveränderte Kontrolllauf. Ein Adapter lernt
+96 Fakten einer Hälfte und sieht die andere Hälfte nur in der Auswertung.
+Eine Probe enthält 768 Ausgaben zu 192 Fakten. Je 30 Entwicklungsfragen
+separat ausweisen. Weder beide Hälften noch beide Seeds als voneinander
+unabhängige Testfragen zählen. Der Minutenleser nutzt bei diesen kurzen
+Läufen vier Blöcke zu 50 Updates ab Schritt 250 je Adapter.

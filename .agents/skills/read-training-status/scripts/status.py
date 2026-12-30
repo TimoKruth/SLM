@@ -92,7 +92,13 @@ RECALL_ORDER = ("blocked1", "spaced1", "varied1", "varied2", "spaced2", "blocked
 CACHE_ORDER = ("fixed1", "varied1", "direct1", "direct2", "varied2", "fixed2")
 FILTER_ORDER = ("filter1", "filter2")
 CURRICULUM_ORDER = ("sorted1", "sorted2")
+ACQUISITION_KINDS = ("plain-spaced", "plain-cluster", "rewrite-cluster", "rewrite-spaced")
+ACQUISITION_ORDER = tuple(
+    f"{kind}-{fold}{seed}" for seed in "12" for fold in ("ab" if seed == "1" else "ba")
+    for kind in (ACQUISITION_KINDS if seed == "1" else reversed(ACQUISITION_KINDS))
+)
 FIT_PLANS = {
+    "fastcycle.study_acquisition": (ACQUISITION_ORDER, 384, "results.json"),
     "fastcycle.study_curriculum": (CURRICULUM_ORDER, 3200, "results.json"),
     "fastcycle.study_cache": (CACHE_ORDER, 960, "results.json"),
     "fastcycle.study_filter": (FILTER_ORDER, 3200, "results.json"),
@@ -112,7 +118,10 @@ def learning_progress(state, row):
         return
     stage = row.get("stage")
     total = row.get("total")
-    if phase in ("cache", "recall"):
+    if phase == "acquisition":
+        valid = arm in (*order, "start") and ((stage == "probe" and total == 768)
+                                               or (stage == "development" and total == 30))
+    elif phase in ("cache", "recall"):
         count = 1056 if phase == "cache" else 576
         valid = ((stage == "probe" and arm in (*order, "start") and total == count)
                  or (phase == "recall" and stage == "development" and arm in order and total == 30))
@@ -172,7 +181,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall", "filter", "cache", "curriculum"):
+        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition"):
             learning_progress(state, progress)
         elif phase in ("merge", "evening") and "completed" in progress:
             arms = ("shared", "raw", "all") if phase == "merge" else ("control", "candidate")
@@ -314,7 +323,7 @@ def summarize(run, now, errors):
             records = read_json(journal, errors)
             if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER):
                 records = records.get("fits")
-            elif isinstance(records, dict) and order in (RECALL_ORDER, CACHE_ORDER):
+            elif isinstance(records, dict) and order in (RECALL_ORDER, CACHE_ORDER, ACQUISITION_ORDER):
                 records = {k:v for k,v in records.items() if k != "start"} if "start" in records else None
         names = set(records) if isinstance(records, dict) else None
         if names is not None and names == set(order[:len(names)]):
