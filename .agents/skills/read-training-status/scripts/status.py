@@ -91,7 +91,9 @@ LEARNING_ORDER = ("raw1", "clean1", "ordered1", "repeat1", "repeat2", "ordered2"
 RECALL_ORDER = ("blocked1", "spaced1", "varied1", "varied2", "spaced2", "blocked2")
 CACHE_ORDER = ("fixed1", "varied1", "direct1", "direct2", "varied2", "fixed2")
 FILTER_ORDER = ("filter1", "filter2")
+CURRICULUM_ORDER = ("sorted1", "sorted2")
 FIT_PLANS = {
+    "fastcycle.study_curriculum": (CURRICULUM_ORDER, 3200, "results.json"),
     "fastcycle.study_cache": (CACHE_ORDER, 960, "results.json"),
     "fastcycle.study_filter": (FILTER_ORDER, 3200, "results.json"),
     "fastcycle.study_recall": (RECALL_ORDER, 960, "results.json"),
@@ -115,7 +117,7 @@ def learning_progress(state, row):
         valid = ((stage == "probe" and arm in (*order, "start") and total == count)
                  or (phase == "recall" and stage == "development" and arm in order and total == 30))
     else:
-        valid = ((phase == "learning" and stage == "difficulty"
+        valid = ((phase in ("learning", "curriculum") and stage == "difficulty"
                   and arm in ("30125001", "30125002") and total == 1600)
                  or (stage == "recall" and total == 288
                      and (arm in order or (phase == "learning" and arm == "start")))
@@ -170,7 +172,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall", "filter", "cache"):
+        elif phase in ("learning", "recall", "filter", "cache", "curriculum"):
             learning_progress(state, progress)
         elif phase in ("merge", "evening") and "completed" in progress:
             arms = ("shared", "raw", "all") if phase == "merge" else ("control", "candidate")
@@ -310,7 +312,7 @@ def summarize(run, now, errors):
         records = {}
         if journal.exists():
             records = read_json(journal, errors)
-            if isinstance(records, dict) and order == LEARNING_ORDER:
+            if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER):
                 records = records.get("fits")
             elif isinstance(records, dict) and order in (RECALL_ORDER, CACHE_ORDER):
                 records = {k:v for k,v in records.items() if k != "start"} if "start" in records else None

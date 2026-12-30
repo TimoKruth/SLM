@@ -1,4 +1,4 @@
-"""Install or remove the per-user, low-priority SLM telemetry reader on macOS."""
+"""Install or remove the per-user, low-I/O-priority SLM telemetry reader on macOS."""
 
 import argparse
 import os
@@ -59,9 +59,9 @@ def main():
         ProgramArguments=command,
         RunAtLoad=True,
         StartInterval=60,
-        Nice=10,
         LowPriorityIO=True,
-        ProcessType='Background',
+        # Background QoS can defer the reader by several minutes during training.
+        ProcessType='Standard',
     )
     PLIST.write_bytes(plistlib.dumps(config))
     PLIST.chmod(0o600)

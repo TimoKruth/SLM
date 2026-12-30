@@ -407,3 +407,20 @@ def test_last_rate_requires_same_stage_and_fit():
     unknown = dict(state, training_tags={'arm': 'unknown'})
     assert not health.matching_sample(unknown, unknown)
     assert not health.matching_sample(state, dict(state, evaluation_tags={'arm': 'fixed1'}))
+
+
+def test_curriculum_status_counts_fits_only(campaign):
+    from fastcycle.study_curriculum import RECIPE
+
+    (campaign / 'plan.json').write_text(json.dumps(dict(module='fastcycle.study_curriculum', recipe=RECIPE)))
+    (campaign / 'results.json').write_text(json.dumps(dict(difficulty='hash', fits={'sorted1': {}})))
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='curriculum', deadline=2000, heartbeat=800))
+    )
+    (campaign / 'progress.json').write_text(
+        json.dumps(dict(phase='curriculum', heartbeat=900, arm='sorted2', step=3220))
+    )
+    state = status.summarize(campaign, 910, [])
+    assert state['training_counts'] == dict(planned=2, completed=1)
+    assert state['training_tags'] == dict(arm='sorted2')
+    assert state['planned_updates'] == 6400
