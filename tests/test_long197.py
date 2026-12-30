@@ -75,3 +75,82 @@ def test_size_claim_needs_both_seeds_and_retained_reading():
     test['paired']['large2_vs_small2']['interval_pp'][0] = 0.1
     dev['metrics']['large1']['by_route']['span']['correct'] = 3
     assert not advantage(dev, test)
+
+
+def test_reversed_choices_keep_their_coordinates():
+    from types import SimpleNamespace
+
+    import mlx.core as mx
+
+    from fastcycle.long_worker import test_choices
+
+    class Encoder:
+        def encode(self, text):
+            return SimpleNamespace(ids=[5 + len(text), 2])
+
+    class Network:
+        def rank(self, ids, ends):
+            return mx.take_along_axis(ids, mx.maximum(ends - 1, 0), axis=1).astype(mx.float32)
+
+    prompts = [question(dict(question='Choose.', choices=['x', 'yy', 'zzzzz', 'ww'])) for _ in range(10)]
+    # Use distinct texts of unequal lengths to expose any order mismatch.
+    scores = test_choices(Network(), Encoder(), prompts, lambda: None, lambda _: None)
+    assert scores.shape == (10, 2, 4)
+    np.testing.assert_array_equal(scores[:, 0], scores[:, 1])
+    assert (scores.argmax(axis=2) == 2).all()
+
+
+def test_training_stream_does_not_mutate_shared_pools(tmp_path, monkeypatch):
+    from fastcycle import long_data
+    from fastcycle.options import Encoded
+
+    monkeypatch.setattr(long_data, 'ROUTES', dict(option=['arc'], span=['squad'], language=['triviaqa']))
+    pool = dict(
+        option={('arc', 128): [(Encoded([1, 4], [[7, 2], [8, 2]]), 0, 'group', 'choice')]},
+        span={('squad', 256): [([1, 2, 3, 4], [2, 2, 3], 'g', 'reading')]},
+        language={('triviaqa', 192): [([1, 4, 8, 2], [0, 0, 1, 1], 'knowledge', 'question')]},
+    )
+    for seed in (30, 31, 30):
+        counts = long_data.build(tmp_path, pool, seed, 20)
+        assert counts['option']['draws'] == 84 and counts['option']['groups'] == 1
+        assert counts['span']['draws'] == 9 and counts['language']['draws'] == 12
+        for task, x, y, n, t in long_data.batches(tmp_path, seed, 20):
+            if task == 'option':
+                assert np.all(x[np.arange(len(y)), y[:, 1] - 1] == 7)
+            elif task == 'language':
+                assert t == 8 and n == 12
+            else:
+                assert t == 6 and n == 12
+    assert pool['option']['arc', 128][0][0].prefix == [1, 4]
+
+
+def test_incomplete_passes_cannot_open_external_labels(tmp_path, monkeypatch):
+    from benchmark_eval.storage import sha, write
+    from fastcycle import study_long as study
+
+    results = {name: dict(weights=name) for name in study.ARMS}
+    write(tmp_path / 'training.json', results)
+    write(tmp_path / 'plan.json', {})
+    lock = tmp_path / 'endpoints.json'
+    write(
+        lock,
+        dict(
+            training=sha(tmp_path / 'training.json'),
+            plan=sha(tmp_path / 'plan.json'),
+            base=study.gap.BASE,
+            weights={name: name for name in study.ARMS},
+            locked=12,
+        ),
+    )
+    write(tmp_path / 'external.json', dict(lock=sha(lock), arms={'start': {}}))
+
+    def fail(_):
+        pytest.fail('Scoring started before all passes were checked')
+
+    monkeypatch.setattr(study, 'unlock', fail)
+    with pytest.raises(ValueError, match='Endpoint lock drift'):
+        study.report(
+            tmp_path,
+            dict(coverage=dict(external=dict(items=768))),
+            dict(long197=dict(observed_training_steps=7200)),
+        )

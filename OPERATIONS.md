@@ -404,3 +404,41 @@ worker progress file and the process when a scheduled sample is delayed.
 The comparison used a single sealed draw. Its 216 groups are retired.
 Use the request strings only for future exclusions. Do not copy prompts,
 private draws, raw responses, weights or logs to the public repository.
+
+## Verify the longer 197M campaign
+
+The matched experiment uses the [longer training protocol](reports/long197-2026-12-30/PROTOCOL.md).
+No earlier short-run endpoint continues training. The shared model supplies
+the initial weights. The primary comparison holds updates and examples fixed.
+The larger network takes more computation per step.
+
+For a read-only check on the original Mac, use the project status reader.
+
+```sh
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py \
+  --project . --run "$PWD/runs/long197-2026-12-30" --resources
+```
+
+The cumulative step counter covers four 1,800-step fits. Each model starts
+a new token counter. The final external stage processes two orderings for
+each of 768 questions per model. The step counter and ordering counter
+are independent. A recovery snapshot saves model and optimizer state but
+confers no restart permission. The model weights in each arm directory
+are research checkpoints with a joint backbone, reader and option head.
+A regular September chat loader expects a different format.
+
+The public consistency check reads aggregate reports only. Run the second
+command on the original workstation to reconstruct training batches and
+the external draw, verify weights, and replay the audited predictions.
+It requires the original private files and PowerWatch history. Neither
+command runs inference, loads model tensors or starts training.
+
+```sh
+.venv/bin/python -m tools.long_evidence
+.venv/bin/python -m tools.long_evidence --replay
+```
+
+The second command regenerates the batches in a private temporary directory
+and checks them byte for byte. It reads the pinned local Parquet file,
+whose digest is in the sampler. Keep the entire private draw and raw
+results out of Git. The held-out sample is spent after this comparison.
