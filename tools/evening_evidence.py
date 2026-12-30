@@ -20,7 +20,7 @@ PLANS = {
     'filter': 'a6ee45219ecd859bbd2c38e8d1524d131aeee935a5db2faf3243b93b839d83fb',
     'curriculum': '77a19f7f5b2a3d4fc73b0e1fe190c00d023f6421a6768674be01e0fde9e2e976',
 }
-PUBLISHED = ('merge', 'cache', 'evening')
+PUBLISHED = ('merge', 'cache', 'evening', 'filter')
 BUDGET = dict(merge=900, cache=1200, evening=600, filter=1000, curriculum=900)
 NETWORKS = ['shared', 'raw', 'all']
 POLICIES = ['dual', 'balanced', 'calibrated']

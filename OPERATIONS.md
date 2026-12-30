@@ -547,3 +547,12 @@ is specific to a frozen prefix and repeatedly reused token sequences.
 Never reuse the cache after changing any prefix weights, tokenization,
 positions or training inputs. Its direct controls are implementation
 comparisons on the same seeds.
+
+
+The [filtering follow-up](reports/learning-2026-12-30/FILTER.md) added
+two full fits. The evening verifier rebuilds Filter from the original
+train reservoir in a temporary directory during private replay. It checks
+the prior Raw and Clean batches concurrently, recomputes all four paired
+contrasts and checks the supervised endpoints. The comparison on 997
+groups remains independent of Filter selection. The extra Raw curriculum
+was only prepared and is excluded from the published results.

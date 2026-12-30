@@ -18,8 +18,11 @@ generated much shorter answers. The September default is unchanged.
 The new sample is retired. No Qwen model ran on it.
 
 - [Training data, curriculum and knowledge](reports/learning-2026-12-30/TRAINING.md)
-  compares eight matched fits. The original data policy scored highest
-  on development. Ordering helped slightly on the filtered queues.
+  compares eight matched fits. Sorting batches by difficulty helped
+  slightly on filtered, interleaved queues. A [two-fit follow-up](reports/learning-2026-12-30/FILTER.md)
+  separated filtering from sampling. Filtering alone scored 442 and
+  443/1,021, compared with 426 and 428 after interleaving. These are
+  exploratory development scores.
 - [Spacing and instruction variation](reports/learning-2026-12-30/RECALL.md)
   improved retention of familiar answers. The
   [second set of training facts](reports/learning-2026-12-30/CACHE.md)

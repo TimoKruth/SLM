@@ -17,6 +17,11 @@
   independent test data. No automatic retry, adoption or extension.
   See `reports/learning-2026-12-30/PANEL.md` and `OPERATIONS.md`.
 
+- Both Filter fits finished at 20:45:41 CET or earlier. The extra Raw
+  curriculum plan missed its 20:45 start cutoff and remains unstarted.
+  Its preparation is not a training result or a future authorization.
+  Keep all reports and input snapshots immutable for verification.
+
 ## Three training comparisons — 30 December 2026
 
 - The six 98M fits in `runs/ablation-2026-12-30/` are complete.

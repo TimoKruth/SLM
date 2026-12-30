@@ -62,3 +62,11 @@ def test_panel_rejects_replaced_weights_and_route_pair_drift():
     d['by_route']['option']['candidate_only'] += 1
     with pytest.raises(ValueError, match='pairs'):
         evidence.check_panel(d, merge)
+
+
+def test_filter_requires_matched_fact_exposure():
+    d = report('filter')
+    evidence.check_filter(d, original())
+    d['coverage']['seeds']['30125002']['groups']['fact'] -= 1
+    with pytest.raises(ValueError, match='Factual'):
+        evidence.check_filter(d, original())
