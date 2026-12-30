@@ -154,6 +154,8 @@ def test_training_projection_only_for_supported_recipes():
         assert (
             status.planned_updates(dict(module='fastcycle.study_joint', recipe=dict(updates=updates))) is None
         )
+    assert status.planned_updates(dict(module='fastcycle.study_fallback', recipe=dict(updates=4800))) == 4800
+    assert status.planned_updates(dict(module='fastcycle.study_fallback', recipe=dict(updates=True))) is None
     assert status.planned_updates(dict(module='other', recipe=dict(updates=10, arms=['x']))) is None
     state = dict(planned_updates=1000, budget_seconds_remaining_now=320, heartbeat_age_seconds=5)
     history = [dict(steps_per_second=n) for n in (10, 3, 2, 3, 3, 4)]
