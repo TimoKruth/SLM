@@ -316,3 +316,22 @@ the read-only audit. It checks both arms and their paired inputs.
 ```sh
 .venv/bin/python -m fastcycle.supervised audit --study study_options_eval --run runs/options-eval-2026-12-30 --plan-sha256 474b120103b7f5bb33894c7a2e7f4c26d66c3b7ce2dcef6ea5dd2812eee37689 | cmp - reports/overnight-2026-12-30/options.json
 ```
+
+The same reader now projects the two single-adapter training schedules.
+It stops forecasting once the worker enters scoring. Every command below
+checks saved records and produces aggregates only. Run these on the
+original workstation from the repository root with the private files
+intact. The replication command checks all six completed arms together.
+Its digest identifies the locked participants. Keep the question groups
+retired. No command grants permission for a fresh start.
+
+```sh
+set -o pipefail
+out=reports/overnight-2026-12-30
+.venv/bin/python -m fastcycle.replication_report --digest c249a5727f86d57b2b5a670439b10766f6397b789c7f1af3349721890b954e18 | cmp - "$out/replication.json"
+.venv/bin/python -m fastcycle.supervised audit --study study_joint_eval --run runs/joint-eval-2026-12-30 --plan-sha256 4a4464bbb99cb6c73b1481762355be52594cf0c33cb08e23380e1ef3b009a9dc | cmp - "$out/joint.json"
+.venv/bin/python -m fastcycle.supervised audit --study study_joint_speed --run runs/joint-speed-2026-12-30 --plan-sha256 531c314fa596a274613fab5e6a964c8eb8bf2a77653bf3cd8ba7762999690bae | cmp - "$out/speed.json"
+.venv/bin/python -m fastcycle.supervised audit --study study_compact --run runs/compact-2026-12-30 --plan-sha256 1be7a27c113f2bca229c146129a15f0ec13632d3aa03094123fc11726be06cba | cmp - "$out/compact.json"
+.venv/bin/python -m fastcycle.supervised audit --study study_fallback --run runs/fallback-2026-12-30 --plan-sha256 12761d52a91b725ac8d0423932ed9e8dc56bfb28a6abd1ba2ed9f390895e5f8d | cmp - "$out/fallback.json"
+.venv/bin/python -m fastcycle.answer_alignment | cmp - "$out/answer-alignment.json"
+```

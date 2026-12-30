@@ -1,0 +1,143 @@
+{
+  "adapter_bytes": 2854087,
+  "available_gib": 37.33,
+  "coverage": {
+    "draws": {
+      "go_emotions": 6400,
+      "gsm8k": 6400,
+      "math": 6400,
+      "sciq": 6400,
+      "tabmwp": 6400,
+      "triviaqa": 6400
+    },
+    "groups": 36992,
+    "positions": 3370547,
+    "questions": 157,
+    "targets": 136177,
+    "unique": 37095
+  },
+  "finished": "2026-12-30T05:24:32.043+01:00",
+  "metrics": {
+    "adapter": {
+      "by_source": {
+        "go_emotions": {
+          "correct": 18,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 32
+        },
+        "gsm8k": {
+          "correct": 3,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 33
+        },
+        "math": {
+          "correct": 1,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 37
+        },
+        "sciq": {
+          "correct": 0,
+          "cutoffs": 0,
+          "tasks": 3,
+          "tokens": 6
+        },
+        "tabmwp": {
+          "correct": 5,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 81
+        },
+        "triviaqa": {
+          "correct": 0,
+          "cutoffs": 0,
+          "tasks": 30,
+          "tokens": 113
+        }
+      },
+      "correct": 440,
+      "fallback_correct": 27
+    },
+    "joint": {
+      "by_source": {
+        "go_emotions": {
+          "correct": 18,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 31
+        },
+        "gsm8k": {
+          "correct": 0,
+          "cutoffs": 8,
+          "tasks": 31,
+          "tokens": 3911
+        },
+        "math": {
+          "correct": 0,
+          "cutoffs": 25,
+          "tasks": 31,
+          "tokens": 6737
+        },
+        "sciq": {
+          "correct": 0,
+          "cutoffs": 0,
+          "tasks": 3,
+          "tokens": 6
+        },
+        "tabmwp": {
+          "correct": 3,
+          "cutoffs": 0,
+          "tasks": 31,
+          "tokens": 82
+        },
+        "triviaqa": {
+          "correct": 0,
+          "cutoffs": 0,
+          "tasks": 30,
+          "tokens": 358
+        }
+      },
+      "correct": 434,
+      "fallback_correct": 21
+    }
+  },
+  "paired": {
+    "both_correct": 21,
+    "both_missed": 130,
+    "candidate_only": 6,
+    "control_only": 0,
+    "unscored": 0
+  },
+  "phases": {
+    "fallback": 690.672
+  },
+  "plan_sha256": "12761d52a91b725ac8d0423932ed9e8dc56bfb28a6abd1ba2ed9f390895e5f8d",
+  "powerwatch": {
+    "mains": 47,
+    "max_gap_seconds": 15.069,
+    "mean_cpu_percent": 40.13,
+    "mean_gpu_percent": 97.96,
+    "normal": 47,
+    "samples": 47
+  },
+  "seconds": 703.971,
+  "started": "2026-12-30T05:12:48.072+01:00",
+  "training": {
+    "answers": "56ed36694a5c044b6a46a8c799eb8a57bc4109ed6d19e4a4a2f98fbdf47272d8",
+    "journal": "cbc9667545807b9dda622dfc515e9c575bfd1b66e3789724d187dabd2b0c75d4",
+    "last": {
+      "elapsed": 687.8973638330353,
+      "loss": 2.1523537635803223,
+      "lr": 2.000000000000001e-05,
+      "norm": 2.5676918029785156,
+      "step": 4800,
+      "targets": 136177,
+      "tokens": 3370547
+    },
+    "parameters": 712704,
+    "peak_mib": 2479.94,
+    "weights": "0106e3312fc19a3b36d38a5d31f56e330bd6ac4e4ce806aa4f2d9caed5df05b1"
+  }
+}

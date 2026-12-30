@@ -158,3 +158,51 @@ generation ceiling and the usual 1,024-token context check. Use
 adds a short-answer contract. It preserves a supplied pilot contract.
 The exact wording and layout matter. Check calculations and retrieval
 against the original source before relying on them.
+
+## Experimental shared model
+
+Run this from the checkout on the training Mac. It reads a JSON array
+from standard input and writes a JSON array in request order. The model
+returns a span from a supplied passage, the selected choice text, or
+a generated answer. Check the returned `method`, `tokens` and `limited`
+fields. Free text can also match a supported template.
+
+```sh
+.venv/bin/python -m fastcycle.try_joint --precision int8 --seconds 60 <<'JSON'
+[
+  {"passage":"A blue boat arrived at noon.","question":"When did the boat arrive?"},
+  {"prompt":"Which is a colour?","choices":["blue","boat"]},
+  {"prompt":"What is two plus three?"}
+]
+JSON
+```
+
+The default here is FP32 on CPU. The normal chat command still uses the
+September model. Choose `fp32`, `fp16`, `int8` or `int4` explicitly to
+compare representations. Only the FP32 model participated in the locked
+comparison. Use `--device gpu` only with a free GPU lease, mains power
+and fresh PowerWatch telemetry. This is a local tool. It starts no server.
+
+Use one to eight requests and at most 64 KiB of JSON. Give two to eight
+distinct single-line choices. Keep passage questions on one line. The
+model has a 1,024-token context and reserves 256 tokens for free answers.
+It can be confidently wrong, particularly on calculations and factual
+questions. See the [measurements](reports/overnight-2026-12-30/REPORT.md).
+
+### Move a private copy between local checkouts
+
+A clean checkout supplies code and checksums. Weights and the tokenizer
+remain private. Export once on the training Mac to a **new** directory
+directly under `runs`. The output contains only the tokenizer, weights and
+manifest. Keep the directory private and outside version control.
+
+```sh
+.venv/bin/python -m fastcycle.joint_artifact --precision int8 --output runs/my-int8-copy
+printf '%s\n' '[{"prompt":"Which is a colour?","choices":["blue","boat"]}]' |
+  .venv/bin/python -m fastcycle.try_joint --bundle runs/my-int8-copy --seconds 60
+```
+
+Use the absolute bundle path when calling from a different checkout.
+The loader checks the manifest, exact weight bytes and tokenizer hash
+against the audited evidence. A `STOP` file in the bundle directory
+prevents inference. Time limits apply after input is read.

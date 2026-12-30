@@ -1,5 +1,16 @@
 # Current project instructions
 
+## Internal replication — 30 December 2026
+
+- The six-arm, 464-question internal replication is complete and spent.
+  Keep all its groups out of optimization, model selection, prompt tuning
+  and subsequent testing. Keep all keys, draws and predictions private.
+  The aggregate audit can be reproduced without inference. See
+  `reports/overnight-2026-12-30/REPORT.md` and `OPERATIONS.md`.
+- Only the FP32 shared model participated alongside September and Qwen
+  on that panel. Compact variants and later adapters are development-only.
+  No automatic adoption or restart. The September default is unchanged.
+
 ## Transfer evaluation — 29 December 2026
 
 - The December pilot is retired as an optimization target. Exclude all 52

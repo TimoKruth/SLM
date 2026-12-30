@@ -1,0 +1,115 @@
+{
+  "all_fallback": {
+    "central_95pct_shuffled": [
+      -1,
+      3
+    ],
+    "draws": 10000,
+    "draws_ge_observed": 1,
+    "mean_shuffled_gain": 0.7867,
+    "observed_gain": 6
+  },
+  "arithmetic": {
+    "central_95pct_shuffled": [
+      0,
+      4
+    ],
+    "draws": 10000,
+    "draws_ge_observed": 3,
+    "mean_shuffled_gain": 1.3112,
+    "observed_gain": 6
+  },
+  "by_source": {
+    "go_emotions": {
+      "adapter": {
+        "correct": 18,
+        "distinct": 3,
+        "expected_if_shuffled": 15.9677,
+        "most_frequent": 29
+      },
+      "joint": {
+        "correct": 18,
+        "distinct": 2,
+        "expected_if_shuffled": 16.4839,
+        "most_frequent": 30
+      },
+      "tasks": 31
+    },
+    "gsm8k": {
+      "adapter": {
+        "correct": 3,
+        "distinct": 11,
+        "expected_if_shuffled": 1.0323,
+        "most_frequent": 9
+      },
+      "joint": {
+        "correct": 0,
+        "distinct": 31,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 1
+      },
+      "tasks": 31
+    },
+    "math": {
+      "adapter": {
+        "correct": 1,
+        "distinct": 8,
+        "expected_if_shuffled": 0.2258,
+        "most_frequent": 13
+      },
+      "joint": {
+        "correct": 0,
+        "distinct": 31,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 1
+      },
+      "tasks": 31
+    },
+    "sciq": {
+      "adapter": {
+        "correct": 0,
+        "distinct": 3,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 1
+      },
+      "joint": {
+        "correct": 0,
+        "distinct": 3,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 1
+      },
+      "tasks": 3
+    },
+    "tabmwp": {
+      "adapter": {
+        "correct": 5,
+        "distinct": 29,
+        "expected_if_shuffled": 0.1935,
+        "most_frequent": 2
+      },
+      "joint": {
+        "correct": 3,
+        "distinct": 28,
+        "expected_if_shuffled": 0.1613,
+        "most_frequent": 2
+      },
+      "tasks": 31
+    },
+    "triviaqa": {
+      "adapter": {
+        "correct": 0,
+        "distinct": 29,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 2
+      },
+      "joint": {
+        "correct": 0,
+        "distinct": 28,
+        "expected_if_shuffled": 0.0,
+        "most_frequent": 2
+      },
+      "tasks": 30
+    }
+  },
+  "plan_sha256": "12761d52a91b725ac8d0423932ed9e8dc56bfb28a6abd1ba2ed9f390895e5f8d"
+}

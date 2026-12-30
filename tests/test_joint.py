@@ -277,3 +277,16 @@ def test_no_export_outside_private_runs(tmp_path):
 
     with pytest.raises(ValueError, match='private'):
         export('int8', tmp_path / 'outside')
+
+
+def test_paired_shuffle_preserves_pairs_and_source_membership():
+    from fastcycle.answer_alignment import DRAWS, distribution, paired_shuffle
+
+    a = np.eye(2, dtype=int)
+    assert distribution(a) == {'correct': 2, 'expected_if_shuffled': 1}
+    zero = paired_shuffle({'a': [a, a], 'b': [np.ones((1, 1)), np.ones((1, 1))]})
+    assert zero['observed_gain'] == 0 and zero['draws_ge_observed'] == DRAWS
+    observed = paired_shuffle({'a': [np.zeros_like(a), a]})
+    assert observed['observed_gain'] == 2 and 0.96 < observed['mean_shuffled_gain'] < 1.04
+    with pytest.raises(ValueError):
+        paired_shuffle({'a': [a, a[0]]})

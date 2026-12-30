@@ -9,7 +9,20 @@ The repository contains code, locked dependencies, plans and aggregate evidence.
 Datasets, weights, generated answers and process logs stay on the workstation.
 A clean checkout can run the synthetic CPU suite without those files.
 
-## Latest experiment
+## Latest results
+
+The [overnight study](reports/overnight-2026-12-30/REPORT.md) trained one
+shared model to generate answers, choose among visible options and extract
+passage spans. On **464 additional question groups**, the routed SLM
+scored **197/464 (42.5%)** versus **152/464 (32.8%)** for the September
+SLM with option scoring. Pure generation showed no clear improvement.
+Local Qwen 3.8 and Qwen 4 scored 327 and 297. The panel used familiar
+sources and is now retired. These are internal research results.
+
+The September checkpoint remains the default.
+[Try the shared model or its private 8-bit bundle](CHAT.md#experimental-shared-model).
+
+## Previous evidence study
 
 In the [matched evidence study](reports/grounding-2026-12-29/REPORT.md),
 the original SLM generated 63/448 exact answers. Supervised training
