@@ -57,3 +57,35 @@ was prepared and its synthetic permutation test passed. Filter finished
 at 20:45:41 CET. The 900-second budget could no longer fit by 21:00.
 That optional plan was never started and has no model result. The
 original [curriculum experiment](TRAINING.md) completed on both seeds.
+
+## Why the sampling contrast cannot establish an ordering effect
+
+A [post hoc reconstruction](queues.json) matched each choice row to the
+source queue that produced it. It regenerated the full encoded record,
+option order, positions and target and checked those against both saved
+training tables. For each source, intersecting the two multisets of
+normalized prompts counts the examples present in both, ignoring order
+and respecting multiplicity.
+
+| Seed | Choice examples per fit | Common prompts | Replacements | Changes in target counts | Changes in displayed position counts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 7,196 | 203 (2.8%) | 6,993 | 449 | 327 |
+| 2 | 6,802 | 140 (2.1%) | 6,662 | 400 | 277 |
+
+The final two columns give the minimum number of replacements needed to
+match marginal histograms within source, summed across sources. The
+first uses the original option index, the second its shuffled position.
+Both comparisons had identical source totals and a common eligible pool.
+Interleaving ran **before** the finite draw stopped. The two policies
+used almost entirely different subsets. This can happen even when they
+start from the same shuffle, because the interleaver can consume the
+other end of a queue first.
+
+MRPC lost five and two development hits on 31 questions, while its target
+histograms differed by 75 of 388 and 57 of 342 training examples.
+QQP also showed sizable histogram shifts but gained zero and two hits.
+These descriptive comparisons cannot assign causality to label balance.
+Future order-only experiments should select a finite stream once, retain
+all permutations and targets, and verify exact multiset equality before
+training. The completed Ordered versus Clean experiment used identical
+batches and changed only their order.

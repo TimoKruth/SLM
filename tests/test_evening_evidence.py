@@ -70,3 +70,12 @@ def test_filter_requires_matched_fact_exposure():
     d['coverage']['seeds']['30125002']['groups']['fact'] -= 1
     with pytest.raises(ValueError, match='Factual'):
         evidence.check_filter(d, original())
+
+
+def test_queue_analysis_is_bound_to_matching_exposure():
+    d = report('queues')
+    filtered = (evidence.REPORTS / 'filter.json').read_bytes()
+    evidence.check_queues(d, original(), filtered)
+    d['seeds']['1']['mrpc']['examples'] += 1
+    with pytest.raises(ValueError, match='Source coverage'):
+        evidence.check_queues(d, original(), filtered)

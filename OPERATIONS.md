@@ -556,3 +556,23 @@ the prior Raw and Clean batches concurrently, recomputes all four paired
 contrasts and checks the supervised endpoints. The comparison on 997
 groups remains independent of Filter selection. The extra Raw curriculum
 was only prepared and is excluded from the published results.
+
+For the post hoc queue diagnostic, compare the reconstructed aggregate
+directly with the published bytes. It reads the original train reservoir,
+the two frozen training tables per seed and ordinary development journals.
+
+```sh
+.venv/bin/python -m tools.queue_diagnostic | cmp - reports/learning-2026-12-30/queues.json
+```
+
+Before starting a new order-only comparison, check the two packed
+training tables for the same seed. The command checks complete choice
+batches, including labels, padded widths and option permutations, within
+each 400-update window. It requires identical non-choice slots. It does
+not verify optimizer settings, the parent checkpoint or the origin of
+either input. Those checks remain separate.
+
+```sh
+.venv/bin/python -m tools.check_batch_order \
+  --reference "$REFERENCE_NPZ" --candidate "$CANDIDATE_NPZ" --seed 30125001
+```

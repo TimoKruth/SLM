@@ -30,3 +30,38 @@ def test_rebuild_stops_on_reference_drift(tmp_path, monkeypatch):
     ref['ids'][0, 0] = 8
     with pytest.raises(ValueError, match='replay reference'):
         f.generate({key: rows}, {key: rows}, seed)
+
+
+def test_replacement_counts_preserve_multiplicity_and_ignore_order():
+    from collections import Counter
+
+    from tools.queue_diagnostic import drift
+
+    assert drift(Counter([1, 1, 2]), Counter([2, 1, 1])) == 0
+    assert drift(Counter([1, 1, 2]), Counter([2, 2, 1])) == 1
+    assert drift(Counter([1, 1, 1]), Counter([2, 2, 2])) == 3
+    with pytest.raises(ValueError, match='Exposure'):
+        drift(Counter([1]), Counter([2, 2]))
+
+
+def test_order_guard_checks_full_batches_and_multiplicity():
+    from tools.check_batch_order import verify
+
+    tasks = ['option', 'option', 'option', 'span', 'option']
+    a = dict(
+        ids=np.array([[1], [1], [2], [3], [4]]),
+        labels=np.zeros((5, 2), dtype=np.int32),
+        widths=np.ones(5, dtype=np.int32),
+    )
+
+    def reorder(indices):
+        return {k: v[indices] for k, v in a.items()}
+
+    b = reorder([2, 0, 1, 3, 4])
+    assert verify(a, b, tasks, 4) == 2
+    b['labels'][0, 0] = 1
+    with pytest.raises(ValueError, match='membership'):
+        verify(a, b, tasks, 4)
+    for indices in ([2, 2, 1, 3, 4], [4, 0, 1, 3, 2], [0, 1, 3, 2, 4]):
+        with pytest.raises(ValueError):
+            verify(a, reorder(indices), tasks, 4)

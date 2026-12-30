@@ -1,0 +1,819 @@
+{
+  "filter_report": "bd8006f5860d0d7837255578069fda13bb2eed52dda1366b9b6ead830353c800",
+  "seeds": {
+    "1": {
+      "anli": {
+        "correct": [
+          12,
+          12
+        ],
+        "dev_questions": 31,
+        "examples": 192,
+        "groups": [
+          185,
+          192
+        ],
+        "label_replacements": 17,
+        "position_replacements": 6,
+        "prompt_replacements": 192
+      },
+      "aqua_rat": {
+        "correct": [
+          11,
+          11
+        ],
+        "dev_questions": 31,
+        "examples": 1101,
+        "groups": [
+          1086,
+          1101
+        ],
+        "label_replacements": 87,
+        "position_replacements": 57,
+        "prompt_replacements": 1101
+      },
+      "arc": {
+        "correct": [
+          10,
+          11
+        ],
+        "dev_questions": 31,
+        "examples": 141,
+        "groups": [
+          141,
+          141
+        ],
+        "label_replacements": 10,
+        "position_replacements": 13,
+        "prompt_replacements": 141
+      },
+      "boolq": {
+        "correct": [
+          23,
+          22
+        ],
+        "dev_questions": 31,
+        "examples": 229,
+        "groups": [
+          226,
+          228
+        ],
+        "label_replacements": 35,
+        "position_replacements": 17,
+        "prompt_replacements": 229
+      },
+      "cb": {
+        "correct": [
+          6,
+          6
+        ],
+        "dev_questions": 9,
+        "examples": 175,
+        "groups": [
+          175,
+          175
+        ],
+        "label_replacements": 2,
+        "position_replacements": 4,
+        "prompt_replacements": 32
+      },
+      "commonsenseqa": {
+        "correct": [
+          4,
+          4
+        ],
+        "dev_questions": 31,
+        "examples": 232,
+        "groups": [
+          232,
+          232
+        ],
+        "label_replacements": 12,
+        "position_replacements": 10,
+        "prompt_replacements": 232
+      },
+      "copa": {
+        "correct": [
+          20,
+          20
+        ],
+        "dev_questions": 31,
+        "examples": 153,
+        "groups": [
+          153,
+          153
+        ],
+        "label_replacements": 9,
+        "position_replacements": 3,
+        "prompt_replacements": 153
+      },
+      "cosmos_qa": {
+        "correct": [
+          15,
+          15
+        ],
+        "dev_questions": 31,
+        "examples": 141,
+        "groups": [
+          141,
+          140
+        ],
+        "label_replacements": 8,
+        "position_replacements": 12,
+        "prompt_replacements": 141
+      },
+      "dream": {
+        "correct": [
+          15,
+          15
+        ],
+        "dev_questions": 30,
+        "examples": 666,
+        "groups": [
+          653,
+          662
+        ],
+        "label_replacements": 20,
+        "position_replacements": 20,
+        "prompt_replacements": 666
+      },
+      "logiqa": {
+        "correct": [
+          18,
+          18
+        ],
+        "dev_questions": 30,
+        "examples": 452,
+        "groups": [
+          451,
+          452
+        ],
+        "label_replacements": 15,
+        "position_replacements": 20,
+        "prompt_replacements": 451
+      },
+      "medqa": {
+        "correct": [
+          11,
+          14
+        ],
+        "dev_questions": 30,
+        "examples": 409,
+        "groups": [
+          409,
+          409
+        ],
+        "label_replacements": 21,
+        "position_replacements": 10,
+        "prompt_replacements": 409
+      },
+      "mrpc": {
+        "correct": [
+          23,
+          18
+        ],
+        "dev_questions": 31,
+        "examples": 388,
+        "groups": [
+          385,
+          388
+        ],
+        "label_replacements": 75,
+        "position_replacements": 15,
+        "prompt_replacements": 388
+      },
+      "multinli": {
+        "correct": [
+          16,
+          16
+        ],
+        "dev_questions": 31,
+        "examples": 211,
+        "groups": [
+          211,
+          211
+        ],
+        "label_replacements": 5,
+        "position_replacements": 8,
+        "prompt_replacements": 211
+      },
+      "multirc": {
+        "correct": [
+          11,
+          11
+        ],
+        "dev_questions": 16,
+        "examples": 80,
+        "groups": [
+          68,
+          79
+        ],
+        "label_replacements": 3,
+        "position_replacements": 11,
+        "prompt_replacements": 80
+      },
+      "openbookqa": {
+        "correct": [
+          14,
+          14
+        ],
+        "dev_questions": 31,
+        "examples": 162,
+        "groups": [
+          162,
+          162
+        ],
+        "label_replacements": 8,
+        "position_replacements": 9,
+        "prompt_replacements": 162
+      },
+      "qasc": {
+        "correct": [
+          11,
+          10
+        ],
+        "dev_questions": 31,
+        "examples": 141,
+        "groups": [
+          141,
+          141
+        ],
+        "label_replacements": 8,
+        "position_replacements": 18,
+        "prompt_replacements": 141
+      },
+      "qqp": {
+        "correct": [
+          21,
+          21
+        ],
+        "dev_questions": 31,
+        "examples": 379,
+        "groups": [
+          355,
+          379
+        ],
+        "label_replacements": 37,
+        "position_replacements": 3,
+        "prompt_replacements": 379
+      },
+      "quarel": {
+        "correct": [
+          17,
+          13
+        ],
+        "dev_questions": 31,
+        "examples": 138,
+        "groups": [
+          138,
+          138
+        ],
+        "label_replacements": 4,
+        "position_replacements": 6,
+        "prompt_replacements": 138
+      },
+      "quartz": {
+        "correct": [
+          0,
+          0
+        ],
+        "dev_questions": 3,
+        "examples": 147,
+        "groups": [
+          113,
+          147
+        ],
+        "label_replacements": 3,
+        "position_replacements": 1,
+        "prompt_replacements": 147
+      },
+      "race": {
+        "correct": [
+          7,
+          7
+        ],
+        "dev_questions": 31,
+        "examples": 65,
+        "groups": [
+          65,
+          65
+        ],
+        "label_replacements": 6,
+        "position_replacements": 14,
+        "prompt_replacements": 65
+      },
+      "scitail": {
+        "correct": [
+          28,
+          27
+        ],
+        "dev_questions": 31,
+        "examples": 218,
+        "groups": [
+          218,
+          218
+        ],
+        "label_replacements": 29,
+        "position_replacements": 1,
+        "prompt_replacements": 218
+      },
+      "snli": {
+        "correct": [
+          20,
+          19
+        ],
+        "dev_questions": 31,
+        "examples": 225,
+        "groups": [
+          225,
+          225
+        ],
+        "label_replacements": 6,
+        "position_replacements": 22,
+        "prompt_replacements": 225
+      },
+      "social_i_qa": {
+        "correct": [
+          13,
+          12
+        ],
+        "dev_questions": 31,
+        "examples": 199,
+        "groups": [
+          199,
+          199
+        ],
+        "label_replacements": 11,
+        "position_replacements": 15,
+        "prompt_replacements": 199
+      },
+      "wic": {
+        "correct": [
+          21,
+          20
+        ],
+        "dev_questions": 31,
+        "examples": 371,
+        "groups": [
+          268,
+          371
+        ],
+        "label_replacements": 2,
+        "position_replacements": 8,
+        "prompt_replacements": 371
+      },
+      "winogrande": {
+        "correct": [
+          13,
+          10
+        ],
+        "dev_questions": 31,
+        "examples": 216,
+        "groups": [
+          216,
+          216
+        ],
+        "label_replacements": 1,
+        "position_replacements": 3,
+        "prompt_replacements": 216
+      },
+      "wiqa": {
+        "correct": [
+          3,
+          3
+        ],
+        "dev_questions": 4,
+        "examples": 140,
+        "groups": [
+          103,
+          128
+        ],
+        "label_replacements": 14,
+        "position_replacements": 16,
+        "prompt_replacements": 140
+      },
+      "wsc": {
+        "correct": [
+          7,
+          8
+        ],
+        "dev_questions": 12,
+        "examples": 225,
+        "groups": [
+          162,
+          221
+        ],
+        "label_replacements": 1,
+        "position_replacements": 5,
+        "prompt_replacements": 166
+      }
+    },
+    "2": {
+      "anli": {
+        "correct": [
+          12,
+          10
+        ],
+        "dev_questions": 31,
+        "examples": 149,
+        "groups": [
+          148,
+          148
+        ],
+        "label_replacements": 19,
+        "position_replacements": 8,
+        "prompt_replacements": 149
+      },
+      "aqua_rat": {
+        "correct": [
+          11,
+          9
+        ],
+        "dev_questions": 31,
+        "examples": 994,
+        "groups": [
+          990,
+          994
+        ],
+        "label_replacements": 68,
+        "position_replacements": 35,
+        "prompt_replacements": 994
+      },
+      "arc": {
+        "correct": [
+          13,
+          12
+        ],
+        "dev_questions": 31,
+        "examples": 141,
+        "groups": [
+          141,
+          141
+        ],
+        "label_replacements": 12,
+        "position_replacements": 11,
+        "prompt_replacements": 140
+      },
+      "boolq": {
+        "correct": [
+          24,
+          22
+        ],
+        "dev_questions": 31,
+        "examples": 236,
+        "groups": [
+          235,
+          236
+        ],
+        "label_replacements": 19,
+        "position_replacements": 3,
+        "prompt_replacements": 236
+      },
+      "cb": {
+        "correct": [
+          6,
+          6
+        ],
+        "dev_questions": 9,
+        "examples": 174,
+        "groups": [
+          174,
+          174
+        ],
+        "label_replacements": 6,
+        "position_replacements": 11,
+        "prompt_replacements": 58
+      },
+      "commonsenseqa": {
+        "correct": [
+          4,
+          5
+        ],
+        "dev_questions": 31,
+        "examples": 186,
+        "groups": [
+          186,
+          186
+        ],
+        "label_replacements": 18,
+        "position_replacements": 10,
+        "prompt_replacements": 186
+      },
+      "copa": {
+        "correct": [
+          20,
+          20
+        ],
+        "dev_questions": 31,
+        "examples": 147,
+        "groups": [
+          147,
+          147
+        ],
+        "label_replacements": 0,
+        "position_replacements": 6,
+        "prompt_replacements": 147
+      },
+      "cosmos_qa": {
+        "correct": [
+          15,
+          15
+        ],
+        "dev_questions": 31,
+        "examples": 155,
+        "groups": [
+          152,
+          154
+        ],
+        "label_replacements": 5,
+        "position_replacements": 5,
+        "prompt_replacements": 155
+      },
+      "dream": {
+        "correct": [
+          14,
+          14
+        ],
+        "dev_questions": 30,
+        "examples": 647,
+        "groups": [
+          629,
+          646
+        ],
+        "label_replacements": 5,
+        "position_replacements": 15,
+        "prompt_replacements": 647
+      },
+      "logiqa": {
+        "correct": [
+          20,
+          18
+        ],
+        "dev_questions": 30,
+        "examples": 506,
+        "groups": [
+          505,
+          506
+        ],
+        "label_replacements": 31,
+        "position_replacements": 17,
+        "prompt_replacements": 506
+      },
+      "medqa": {
+        "correct": [
+          13,
+          11
+        ],
+        "dev_questions": 30,
+        "examples": 450,
+        "groups": [
+          450,
+          450
+        ],
+        "label_replacements": 9,
+        "position_replacements": 9,
+        "prompt_replacements": 450
+      },
+      "mrpc": {
+        "correct": [
+          20,
+          18
+        ],
+        "dev_questions": 31,
+        "examples": 342,
+        "groups": [
+          340,
+          342
+        ],
+        "label_replacements": 57,
+        "position_replacements": 25,
+        "prompt_replacements": 342
+      },
+      "multinli": {
+        "correct": [
+          14,
+          17
+        ],
+        "dev_questions": 31,
+        "examples": 206,
+        "groups": [
+          206,
+          206
+        ],
+        "label_replacements": 5,
+        "position_replacements": 8,
+        "prompt_replacements": 206
+      },
+      "multirc": {
+        "correct": [
+          11,
+          11
+        ],
+        "dev_questions": 16,
+        "examples": 107,
+        "groups": [
+          87,
+          99
+        ],
+        "label_replacements": 0,
+        "position_replacements": 10,
+        "prompt_replacements": 107
+      },
+      "openbookqa": {
+        "correct": [
+          11,
+          12
+        ],
+        "dev_questions": 31,
+        "examples": 119,
+        "groups": [
+          119,
+          119
+        ],
+        "label_replacements": 6,
+        "position_replacements": 10,
+        "prompt_replacements": 119
+      },
+      "qasc": {
+        "correct": [
+          11,
+          10
+        ],
+        "dev_questions": 31,
+        "examples": 131,
+        "groups": [
+          131,
+          131
+        ],
+        "label_replacements": 11,
+        "position_replacements": 19,
+        "prompt_replacements": 131
+      },
+      "qqp": {
+        "correct": [
+          20,
+          22
+        ],
+        "dev_questions": 31,
+        "examples": 347,
+        "groups": [
+          330,
+          347
+        ],
+        "label_replacements": 52,
+        "position_replacements": 2,
+        "prompt_replacements": 347
+      },
+      "quarel": {
+        "correct": [
+          18,
+          16
+        ],
+        "dev_questions": 31,
+        "examples": 132,
+        "groups": [
+          132,
+          132
+        ],
+        "label_replacements": 7,
+        "position_replacements": 1,
+        "prompt_replacements": 132
+      },
+      "quartz": {
+        "correct": [
+          1,
+          1
+        ],
+        "dev_questions": 3,
+        "examples": 153,
+        "groups": [
+          127,
+          152
+        ],
+        "label_replacements": 4,
+        "position_replacements": 8,
+        "prompt_replacements": 153
+      },
+      "race": {
+        "correct": [
+          8,
+          8
+        ],
+        "dev_questions": 31,
+        "examples": 71,
+        "groups": [
+          71,
+          71
+        ],
+        "label_replacements": 5,
+        "position_replacements": 11,
+        "prompt_replacements": 71
+      },
+      "scitail": {
+        "correct": [
+          30,
+          27
+        ],
+        "dev_questions": 31,
+        "examples": 185,
+        "groups": [
+          185,
+          185
+        ],
+        "label_replacements": 22,
+        "position_replacements": 4,
+        "prompt_replacements": 185
+      },
+      "snli": {
+        "correct": [
+          19,
+          20
+        ],
+        "dev_questions": 31,
+        "examples": 199,
+        "groups": [
+          199,
+          199
+        ],
+        "label_replacements": 3,
+        "position_replacements": 16,
+        "prompt_replacements": 199
+      },
+      "social_i_qa": {
+        "correct": [
+          13,
+          13
+        ],
+        "dev_questions": 31,
+        "examples": 188,
+        "groups": [
+          188,
+          188
+        ],
+        "label_replacements": 8,
+        "position_replacements": 3,
+        "prompt_replacements": 188
+      },
+      "wic": {
+        "correct": [
+          22,
+          20
+        ],
+        "dev_questions": 31,
+        "examples": 369,
+        "groups": [
+          279,
+          369
+        ],
+        "label_replacements": 4,
+        "position_replacements": 16,
+        "prompt_replacements": 369
+      },
+      "winogrande": {
+        "correct": [
+          13,
+          11
+        ],
+        "dev_questions": 31,
+        "examples": 172,
+        "groups": [
+          172,
+          172
+        ],
+        "label_replacements": 7,
+        "position_replacements": 7,
+        "prompt_replacements": 172
+      },
+      "wiqa": {
+        "correct": [
+          2,
+          2
+        ],
+        "dev_questions": 4,
+        "examples": 108,
+        "groups": [
+          87,
+          99
+        ],
+        "label_replacements": 8,
+        "position_replacements": 4,
+        "prompt_replacements": 108
+      },
+      "wsc": {
+        "correct": [
+          7,
+          7
+        ],
+        "dev_questions": 12,
+        "examples": 188,
+        "groups": [
+          145,
+          186
+        ],
+        "label_replacements": 9,
+        "position_replacements": 3,
+        "prompt_replacements": 165
+      }
+    }
+  }
+}

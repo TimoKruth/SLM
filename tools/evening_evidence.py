@@ -302,6 +302,41 @@ def check_cache(d):
     require(set(d['paired']) == expected, 'Unexpected cache comparison')
 
 
+def check_queues(data, original, filtered):
+    prior = json.loads(original)
+    current = json.loads(filtered)
+    require(
+        data['filter_report'] == hashlib.sha256(filtered).hexdigest() and set(data['seeds']) == {'1', '2'},
+        'Queue lineage drift',
+    )
+    for i, rows in data['seeds'].items():
+        seed = '3012500' + i
+        exposure = prior['coverage']['seeds'][seed]
+        require(
+            {src: r['examples'] for src, r in rows.items()} == exposure['draws']['option'],
+            'Source coverage drift',
+        )
+        for r in rows.values():
+            n = r['examples']
+            require(
+                all(
+                    type(r[k]) is int and 0 <= r[k] <= n
+                    for k in ('prompt_replacements', 'label_replacements', 'position_replacements')
+                )
+                and all(0 <= v <= r['dev_questions'] for v in r['correct'])
+                and len(r['correct']) == len(r['groups']) == 2
+                and all(0 < g <= n for g in r['groups']),
+                'Invalid queue count',
+            )
+        require(sum(r['dev_questions'] for r in rows.values()) == 723, 'Queue denominator drift')
+        for j, (report, name) in enumerate([(current, 'filter'), (prior, 'clean')]):
+            require(
+                sum(r['correct'][j] for r in rows.values())
+                == report['metrics'][name + i]['by_route']['option']['correct'],
+                'Queue score drift',
+            )
+
+
 def check_lengths(run, panel):
     """Post hoc cost diagnostic on saved answers. No scoring key or inference."""
     from statistics import median
@@ -363,6 +398,7 @@ def main():
             check_merge(d, original)
         elif name == 'filter':
             check_filter(d, original)
+            check_queues(json.loads((REPORTS / 'queues.json').read_bytes()), original, raw)
         elif name == 'curriculum':
             check_curriculum(d, original)
         elif name == 'cache':
