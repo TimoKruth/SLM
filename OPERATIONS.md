@@ -517,3 +517,33 @@ locked environment, frozen sources, synthetic MLX tests and dashboard.
 python3 -S -m tools.overnight_evidence
 python3 -S -m tools.portable_evidence
 ```
+
+For the December learning studies, run the following from the repository
+root. The first three commands check the public aggregates without MLX.
+The others require the original private workstation. Replay reads saved
+outputs, recreates input schedules, checks endpoint tensors and compares
+the audit output byte for byte. It does not run inference or training.
+
+```sh
+python3 -S -m tools.learning_evidence
+python3 -S -m tools.recall_evidence
+python3 -S -m tools.evening_evidence
+.venv/bin/python -m tools.learning_evidence --replay
+.venv/bin/python -m tools.recall_evidence --replay
+.venv/bin/python -m tools.evening_evidence --replay
+.venv/bin/python -m fastcycle.retired_panels
+```
+
+The [internal panel](reports/learning-2026-12-30/PANEL.md) is spent.
+The exclusion check resolves all 997 prompts using original development
+rows and the private question lists. It also checks earlier exclusions.
+It neither needs nor reads the new panel's labels or model outputs.
+For future samples also verify the new candidates against training and
+confirmation partitions. Simple wording transformations do not create
+fresh test questions.
+
+The [cached training experiment](reports/learning-2026-12-30/CACHE.md)
+is specific to a frozen prefix and repeatedly reused token sequences.
+Never reuse the cache after changing any prefix weights, tokenization,
+positions or training inputs. Its direct controls are implementation
+comparisons on the same seeds.

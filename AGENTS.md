@@ -1,5 +1,22 @@
 # Current project instructions
 
+## Learning and internal evaluation — 30 December 2026
+
+- The additional 997-group comparison is complete and retired. Exclude all
+  four internal panels, their groups, normalized prompts and recognized
+  passage bodies from future training, selection and testing. For new
+  draws use `fastcycle.retired_panels.exclusions()` and retain the original
+  train and confirmation split checks. The new private request file is
+  `runs/evening-2026-12-30/requests.json`, plain strings without a suffix.
+  Never open scoring keys or predictions for exclusion planning.
+- The two-Raw mean scored 399/997 versus 396/997 for the shared start.
+  No clear accuracy gain. Keep the September default and preserve all
+  frozen inputs, including source manifests and private batches.
+  The data, ordering and recall experiments are development diagnostics.
+  Changed prompts on exposed facts measure memorization. They are never
+  independent test data. No automatic retry, adoption or extension.
+  See `reports/learning-2026-12-30/PANEL.md` and `OPERATIONS.md`.
+
 ## Three training comparisons — 30 December 2026
 
 - The six 98M fits in `runs/ablation-2026-12-30/` are complete.

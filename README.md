@@ -11,6 +11,28 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest results
 
+On [997 additional internal questions](reports/learning-2026-12-30/PANEL.md)
+the selected 98M model scored **399 versus 396** for the shared start.
+The paired 95% interval includes zero. It eliminated 23 length stops and
+generated much shorter answers. The September default is unchanged.
+The new sample is retired. No Qwen model ran on it.
+
+- [Training data, curriculum and knowledge](reports/learning-2026-12-30/TRAINING.md)
+  compares eight matched fits. The original data policy scored highest
+  on development. Ordering helped slightly on the filtered queues.
+- [Spacing and instruction variation](reports/learning-2026-12-30/RECALL.md)
+  improved retention of familiar answers. The
+  [second set of training facts](reports/learning-2026-12-30/CACHE.md)
+  shows the tradeoff between original and changed wording. Reusing the
+  frozen prefix accelerated repeated adapter training by 1.20–1.23×
+  with small numerical differences.
+- [Model selection](reports/learning-2026-12-30/SELECTION_RESULTS.md)
+  documents the fixed choice before the new draw.
+  [Check the evidence](OPERATIONS.md#diagnose-training-data-order-and-recall)
+  without loading a model.
+
+## Earlier training comparisons
+
 In [three matched 98M experiments](reports/ablation-2026-12-30/REPORT.md),
 freezing the embedding and first eight blocks preserved the most accuracy.
 The frozen fits scored **429 and 434 out of 1,021** on development versus
