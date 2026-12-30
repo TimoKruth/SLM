@@ -20,7 +20,11 @@ def main():
     opt = parser.parse_args()
     domain = f'gui/{os.getuid()}'
     name = domain + '/' + LABEL
-    files = [ROOT / 'tools/cycle_health.py', ROOT / '.agents/skills/read-training-status/scripts/status.py']
+    files = [
+        ROOT / 'fastcycle/power_budget.py',
+        ROOT / 'tools/cycle_health.py',
+        ROOT / '.agents/skills/read-training-status/scripts/status.py',
+    ]
     if PLIST.exists():
         existing = plistlib.loads(PLIST.read_bytes())
         if existing.get('Label') != LABEL or str(HOME / 'cycle_health.py') not in existing.get(

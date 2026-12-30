@@ -30,6 +30,22 @@ def power_mode():
     return int(match[1]) if match else None
 
 
+def battery_status(now, database):
+    """Include the charge trend even between campaigns and while macOS reports AC."""
+    location = Path(__file__).resolve()
+    path = location.with_name('power_budget.py')
+    if not path.is_file():
+        path = location.parents[1] / 'fastcycle/power_budget.py'
+    try:
+        power = reader(path)
+        row = power.sample(now, database)
+        return dict(
+            **row, admission=power.action(row, starting=True), draining_on_ac=row['ac'] and row['flow_w'] < -5
+        )
+    except (OSError, sqlite3.Error, ValueError, TypeError):
+        return dict(admission='stop', reason='missing_or_invalid_battery_telemetry')
+
+
 def resources(now, database):
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
         db.execute('PRAGMA query_only=ON')
@@ -189,7 +205,7 @@ def projection(state, progress, history):
 def snapshot(project, status, previous, now, database):
     errors = []
     run, choices = status.discover(project, errors, now)
-    result = dict(at=status.iso(now), active=False, warnings=[])
+    result = dict(at=status.iso(now), active=False, warnings=[], battery=battery_status(now, database))
     if run is None:
         if choices:
             result['warnings'].append('multiple_active_runs')
@@ -203,6 +219,8 @@ def snapshot(project, status, previous, now, database):
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
             )
             result['power_mode'] = power_mode()
+            if result['battery'].get('draining_on_ac'):
+                result['warnings'].append('battery_draining_on_ac')
             if (
                 previous.get('active')
                 and previous.get('power_mode') is not None

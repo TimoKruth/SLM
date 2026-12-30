@@ -600,3 +600,24 @@ row IDs and frames. It compares token and mask bytes with multiplicity
 inside every matched 96-step window and checks the held-out token
 prefixes. It also recomputes the exploratory counts. Neither command
 starts a model. Keep the private cohort and all fit folders intact.
+
+## Battery-aware experiments
+
+The installed minute reader includes a `battery` section between runs.
+It checks percentage change over up to five minutes and uses the last
+90 seconds for mean battery flow and system GPU use. Negative watts mean
+the battery is supplying power. The AC and charging indicators alone can
+miss this. Run `.venv/bin/python tools/cycle_health.py --project .` to see
+the latest reading. This only observes the system.
+
+Workers opting into `fastcycle.power_budget` can use its stricter admission
+rule and cooperative pacing. Require mains, normal thermals, at least
+60% charge, nondeclining charge, mean flow of at least −2 W, system GPU
+at most 25% and continuous recent data before starting. During work the
+pacer yields four seconds in ten when battery flow falls below −5 W or
+charge falls by two points. At 55% or below it rests until at least 60%.
+At 45% or below, disconnected power, stale or incomplete telemetry or
+serious thermal pressure, it stops. Rest consumes the original budget.
+These checks supplement the supervisor's lease and resource checks.
+They neither change macOS settings nor pause other applications. Legacy
+workers keep their original, frozen behavior.
