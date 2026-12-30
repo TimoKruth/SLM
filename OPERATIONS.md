@@ -475,3 +475,35 @@ start, checks that the frozen embedding and first eight blocks are
 byte-identical for both Frozen fits, and recomputes paired results from
 saved development answers. It reads no external answer keys and starts
 no model. A recovery snapshot is excluded from evaluation.
+
+## Diagnose training data, order and recall
+
+The [eight-fit study](reports/learning-2026-12-30/PROTOCOL.md) compares
+two schedules per treatment. Each order is reconstructed from recorded
+training losses. A new counter starts per model for tokens and targets.
+The cumulative step counter spans 25,600 updates. The 288-item recall
+diagnostic contains 96 pairs of instructions on identical questions.
+Keep the original and changed instruction scores separate.
+
+The [factual adapter follow-up](reports/learning-2026-12-30/RECALL_PROTOCOL.md)
+uses six separate 960-update fits and a parent control. The original
+embedding and backbone remain frozen. Results apply only to a small
+subset of original training data. The factual development total reuses
+991 unchanged answers. The read-only status reader accepts either run.
+
+```sh
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py \
+  --project . --run "$PWD/runs/learning-2026-12-30" --resources
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py \
+  --project . --run "$PWD/runs/recall-2026-12-30" --resources
+```
+
+The portable evidence checks run with Python 3.12 and no third-party
+packages. The Ubuntu job can run even if a macOS runner is unavailable.
+It checks aggregate consistency. The Apple Silicon job still checks the
+locked environment, frozen sources, synthetic MLX tests and dashboard.
+
+```sh
+python3 -S -m tools.overnight_evidence
+python3 -S -m tools.portable_evidence
+```
