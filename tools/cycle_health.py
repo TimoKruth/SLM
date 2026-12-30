@@ -39,8 +39,12 @@ def battery_status(now, database):
     try:
         power = reader(path)
         row = power.sample(now, database)
+        stop, wait = power.blockers(row)
         return dict(
-            **row, admission=power.action(row, starting=True), draining_on_ac=row['ac'] and row['flow_w'] < -5
+            **row,
+            admission=power.action(row, starting=True),
+            blockers=stop + wait,
+            draining_on_ac=row['ac'] and row['flow_w'] < -5,
         )
     except (OSError, sqlite3.Error, ValueError, TypeError):
         return dict(admission='stop', reason='missing_or_invalid_battery_telemetry')
@@ -348,6 +352,8 @@ def snapshot(project, status, previous, now, database):
                 result['warnings'].append('powerwatch_unavailable')
     if result['battery'].get('draining_on_ac'):
         result['warnings'].append('battery_draining_on_ac')
+    if 'battery_at_or_below_floor' in result['battery'].get('blockers', []):
+        result['warnings'].append('battery_at_or_below_floor')
     if result['battery'].get('reason'):
         result['warnings'].append(result['battery']['reason'])
     if errors:

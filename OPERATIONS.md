@@ -638,3 +638,10 @@ uses the 90-second average. Counts are observations, not elapsed minutes.
 An empty window has no charge estimate. Readings cover the whole machine
 and cannot establish which process drew power. Only the normal minute
 check is saved, never the extended query.
+
+`battery.blockers` lists all current barriers to starting, including
+insufficient samples and a busy GPU. The warning
+`battery_at_or_below_floor` stays visible at or below 45% even when
+the adapter starts supplying enough power to recharge. An empty list
+only clears the battery check. The separate campaign, resource and
+authorization checks still apply.

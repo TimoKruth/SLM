@@ -497,3 +497,28 @@ def test_idle_battery_warning_and_observed_history(tmp_path):
         'missing_or_invalid_battery_telemetry'
         in health.snapshot(tmp_path, status, result, 600, db)['warnings']
     )
+
+
+def test_low_charge_remains_visible_when_flow_turns_positive(tmp_path):
+    db = tmp_path / 'telemetry'
+    (tmp_path / 'runs').mkdir()
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            'create table samples(ts,power_source,thermal_state,battery_percent,battery_flow_w,gpu_device)'
+        )
+        conn.executemany(
+            'insert into samples values (?,?,?,?,?,?)',
+            [(i, 'AC Power', 'normal', 7, 0.9, 97) for i in range(0, 301, 15)],
+        )
+    result = health.snapshot(tmp_path, status, {}, 300, db)
+    assert result['warnings'] == ['battery_at_or_below_floor']
+    assert result['battery']['blockers'] == ['battery_at_or_below_floor', 'gpu_busy']
+    assert result['battery']['admission'] == 'stop'
+    with sqlite3.connect(db) as conn:
+        conn.execute('update samples set battery_percent=59, gpu_device=25')
+    row = health.battery_status(300, db)
+    assert row['blockers'] == ['insufficient_charge'] and row['admission'] == 'wait'
+    with sqlite3.connect(db) as conn:
+        conn.execute('update samples set battery_percent=60')
+    row = health.battery_status(300, db)
+    assert row['blockers'] == [] and row['admission'] == 'run'

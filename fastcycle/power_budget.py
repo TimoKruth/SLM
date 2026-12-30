@@ -48,26 +48,37 @@ def sample(now, database=DATABASE):
     )
 
 
+def blockers(row):
+    """Separate conditions requiring a stop from those that only prevent a start."""
+    stop, wait = [], []
+    if not row['ac']:
+        stop.append('mains_unstable')
+    if row['percent'] <= FLOOR:
+        stop.append('battery_at_or_below_floor')
+    elif row['percent'] < START:
+        wait.append('insufficient_charge')
+    if row['thermal'] not in ('normal', 'fair'):
+        stop.append('thermal_pressure')
+    elif not row['normal']:
+        wait.append('thermal_recovery')
+    if not row['continuous'] or row['samples'] < 4 or row['seconds'] < 180:
+        stop.append('insufficient_telemetry')
+    if row['gpu_percent'] > 25:
+        wait.append('gpu_busy')
+    if row['delta_points'] < 0:
+        wait.append('charge_falling')
+    if row['flow_w'] < -2:
+        wait.append('negative_battery_flow')
+    return stop, wait
+
+
 def action(row, *, starting=False, resting=False):
     """A reserve, hysteresis and measured flow protect against drain on a small adapter."""
-    if (
-        not row['ac']
-        or row['percent'] <= FLOOR
-        or row['thermal'] not in ('normal', 'fair')
-        or not row['continuous']
-        or row['samples'] < 4
-        or row['seconds'] < 180
-    ):
+    stop, wait = blockers(row)
+    if stop:
         return 'stop'
-    if starting or resting:
-        if (
-            row['percent'] < START
-            or row['gpu_percent'] > 25
-            or not row['normal']
-            or row['delta_points'] < 0
-            or row['flow_w'] < -2
-        ):
-            return 'wait' if starting else 'rest'
+    if (starting or resting) and wait:
+        return 'wait' if starting else 'rest'
     if row['percent'] <= REST or not row['normal']:
         return 'rest'
     if row['flow_w'] < -5 or row['delta_points'] <= -2:
