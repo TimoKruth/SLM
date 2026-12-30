@@ -25,6 +25,7 @@ jobs:
           python3 -S -m tools.overnight_evidence
           python3 -S -m tools.portable_evidence
           python3 -S -m tools.learning_evidence
+          python3 -S -m tools.recall_evidence
           git diff --exit-code
 
   cpu:
