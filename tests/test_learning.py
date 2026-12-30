@@ -1,0 +1,100 @@
+"""Public CPU checks for paired data policies and recall diagnostics."""
+
+import json
+from collections import Counter
+
+import numpy as np
+import pytest
+
+from benchmark_eval.storage import sha
+from fastcycle import learning_batches as batches
+from fastcycle import learning_data as data
+from fastcycle import study_learning as study
+from fastcycle.options import Options
+
+
+def test_curriculum_moves_only_choices_inside_window():
+    tasks = ['span', 'option', 'option', 'language', 'option', 'fact', 'option', 'option']
+    order = batches.order(tasks, [4, 2, 3, 1, 1], 4)
+    assert order == [0, 2, 1, 3, 6, 5, 7, 4]
+    for bad in ([2], [0, 1, 2, -1, 3], [0, 1, 2, float('nan'), 3]):
+        with pytest.raises(ValueError):
+            batches.order(tasks, bad, 4)
+    for seed in data.SEEDS:
+        tasks = data.schedule(seed)
+        assert len(tasks) == 3200
+        assert all(Counter(tasks[i : i + 20]) == Counter(data.BLOCK) for i in range(0, len(tasks), 20))
+
+
+def test_filters_drop_all_conflicts_and_keep_distinct_option_sets():
+    stem = ('q', ('a', 'b'))
+    alt = ('q', ('a', 'c'))
+    row = (None, 1, 'g', 'q', '', stem)
+    good = (None, 1, 'g', 'q', '', alt)
+    k = ('option', 'test', 128)
+    counts = Counter()
+    result = data.curate({k: [row, row, good, good]}, {stem: {'a', 'b'}, alt: {'c'}}, counts)
+    assert result[k] == [good]
+    assert counts == {'ambiguous_target': 2, 'duplicate': 1}
+    for words, reason in [
+        (('a', 'b'), ' '),
+        (('a', 'none of the above'), 'position_dependent'),
+        (('a', 'a!'), 'punctuation_collision'),
+    ]:
+        assert data.quality(Options('q', words, words, 'display')) == reason.strip()
+
+
+def test_balanced_stream_defers_group_reuse():
+    import random
+
+    rows = [(None, i % 2, i // 2) for i in range(10)]
+    stream = data.sampler(rows, random.Random(1), True)
+    result = [next(stream) for _ in rows]
+    assert len({r[2] for r in result[:5]}) == 5
+    assert Counter(result) == Counter(rows)
+
+
+def test_held_facts_never_enter_replay_set():
+    rows = [(str(i), str(i), 'g' + str(i), None, None) for i in range(2300)]
+    picked = data.choose_facts(rows + rows)
+    assert len({r[2] for r in picked}) == 2160
+    assert len({r[1] for r in picked}) == 2160
+    assert not set(picked[:1920]) & set(picked[1920:])
+
+
+def test_recall_rejects_truncation_and_wrong_route(tmp_path, monkeypatch):
+    labels = tmp_path / 'answers.json'
+    labels.write_text(json.dumps(['Paris'] * 288))
+    monkeypatch.setattr(study, 'ANSWERS', labels)
+    path = tmp_path / 'probe'
+    rows = [dict(method='causal', text=' PARIS ', tokens=1, limited=False) for _ in range(288)]
+    rows[0].update(limited=True, tokens=16)
+    rows[97]['text'] = 'Paris or London'
+
+    def score():
+        path.write_text(
+            ''.join(
+                json.dumps(dict(offset=i, seconds=1, outputs=rows[i : i + 8])) + '\n'
+                for i in range(0, 288, 8)
+            )
+        )
+        return study.score_recall(path, dict(count=288, sha256=sha(path)))
+
+    assert score() == dict(exposed=95, omitted=95, instruction=96, limited=1, seconds=36)
+    rows[-1]['method'] = 'option'
+    with pytest.raises(ValueError):
+        score()
+
+
+def test_batch_width_and_option_permutation_preserve_target(monkeypatch):
+    monkeypatch.setattr(data, 'UPDATES', 1)
+    import random
+
+    from fastcycle.options import Encoded
+
+    table = data.arrays()
+    data.write_row(table, 0, 0, 128, 'option', Encoded([1, 4], [[7, 2], [9, 2]]), 1, random.Random(1))
+    ids, labels = batches.unpack(table, 'option', 0)
+    assert ids[0, labels[0, 1 + labels[0, 0]] - 1] == 9
+    assert labels[0, 0] == 1
+    assert np.all(labels[0, 3:] == -1)

@@ -10,7 +10,7 @@ include = ["benchmark_eval/*.py", "slm/artifacts.py", "slm/chat.py", "tools/doct
            "wording/*.py", "tests/test_wording.py", "tools/wording_report.py",
            "arithmetic/*.py", "tests/test_arithmetic.py", "tools/arithmetic_operands.py",
            "fastcycle/*.py", "tests/test_fastcycle.py", "tools/cycle_health.py",
-           "tools/install_cycle_health.py", "tests/test_cycle_health.py", "tests/test_adapter.py", "tests/test_transfer.py", "tests/test_grounding.py", "tools/grounding_diagnostic.py", "tests/test_reader.py", "tests/test_options.py", "tests/test_joint.py", "tests/test_packed.py", "tests/test_blind.py", "tests/test_gap.py", "tests/test_long197.py", "tests/test_ablation.py", "tools/overnight_evidence.py", "tools/gap_evidence.py", "tools/long_evidence.py", "tools/ablation_evidence.py", "tools/long_choices.py", "tools/depth_diagnostic.py", "tests/test_overnight_evidence.py"]
+           "tools/install_cycle_health.py", "tests/test_cycle_health.py", "tests/test_adapter.py", "tests/test_transfer.py", "tests/test_grounding.py", "tools/grounding_diagnostic.py", "tests/test_reader.py", "tests/test_options.py", "tests/test_joint.py", "tests/test_packed.py", "tests/test_blind.py", "tests/test_gap.py", "tests/test_long197.py", "tests/test_ablation.py", "tests/test_learning.py", "tools/overnight_evidence.py", "tools/gap_evidence.py", "tools/long_evidence.py", "tools/ablation_evidence.py", "tools/long_choices.py", "tools/depth_diagnostic.py", "tests/test_overnight_evidence.py"]
 
 [lint]
 select = ["E4", "E7", "E9", "F", "I"]
