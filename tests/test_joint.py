@@ -212,3 +212,37 @@ def test_compact_round_trip_all_heads(tmp_path, mode):
     for expected, actual in zip(answers(model), answers(loaded), strict=True):
         assert np.isfinite(np.asarray(actual)).all()
         np.testing.assert_array_equal(np.asarray(expected), np.asarray(actual))
+
+
+def test_low_rank_changes_only_residuals(tmp_path):
+    import mlx.core as mx
+    import mlx.optimizers as optim
+    from mlx.utils import tree_flatten
+
+    from fastcycle.align_worker import sparse_loss
+    from fastcycle.joint_worker import make_step
+    from fastcycle.low_rank import attach, load, save
+    from slm.model import LanguageModel, ModelConfig
+
+    model = LanguageModel(ModelConfig(vocab_size=16, dim=16, heads=2, layers=2, hidden=24))
+    ids = mx.array([[1, 4, 8, 2]])
+    original = np.array(model(ids))
+    assert attach(model, 1, 4) == 4 * (64 + 32 + 40)
+    np.testing.assert_array_equal(original, np.asarray(model(ids)))
+    frozen = {
+        k: np.array(v) for k, v in tree_flatten(model.parameters()) if not k.endswith(('.left', '.right'))
+    }
+    opt = optim.AdamW(learning_rate=1e-3)
+    opt.init(model.trainable_parameters())
+    step = make_step(model, opt, sparse_loss)
+    value, norm = step(mx.array(1e-3), ids, mx.array([2]), mx.array([9]), mx.array([1.0]))
+    mx.eval(model.parameters(), opt.state, value, norm)
+    assert np.isfinite(value.item()) and norm.item() > 0
+    assert np.max(np.abs(original - np.asarray(model(ids)))) > 0
+    for k, v in tree_flatten(model.parameters()):
+        if k in frozen:
+            np.testing.assert_array_equal(frozen[k], np.asarray(v))
+    path = tmp_path / 'adapter.safetensors'
+    save(model, path)
+    load(model, path)
+    assert len(mx.load(str(path))) == 6
