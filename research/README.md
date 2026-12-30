@@ -1,0 +1,93 @@
+# What improved in a 98M benchmark-trained model?
+
+[Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
+
+## Findings through 30 December 2026
+
+**The strongest evidence is for choosing and extracting answers.** The
+same gains did not appear when the model had to generate the answer freely.
+This distinction explains why a better system score can coexist with
+limited improvement in factual knowledge or arithmetic.
+
+The [September baseline](../EXPERIMENTS.md#fresh47) was trained from
+scratch on the training partitions of 47 benchmark sources. Its primary
+confirmation result was 300/1,064 scored answers, with 203 ungraded.
+December studies reused those weights and then developed a shared
+97,539,072-parameter model with separate heads for choice and span
+prediction. Ordinary generation stayed causal. The September checkpoint
+remains the default.
+
+### Results worth citing together
+
+| Question and evidence | Matched comparison | What it supports |
+| --- | --- | --- |
+| [Why did the pilot move from 6 to 20?](../EXPERIMENTS.md#assistance) | On 43 graded items, direct prompting scored 6, question parsing plus ranking 18 and an assisted system 20. Both additional hits came from calculation helpers. | The target was met on a reused pilot with assistance. On [520 new synthetic questions](../EXPERIMENTS.md#paired-transfer), retraining scored 56 versus 57 at baseline. |
+| [Did routing hold up?](../reports/overnight-2026-12-30/REPORT.md) | On 464 new internal groups, shared routing scored 197 versus 152 for September likelihood ranking. The paired gain was 9.70 percentage points with a 95% interval of 4.74 to 14.44. The two greedy generators scored 125 versus 128. | The improvement depended on the response method. One training seed limits reproducibility claims. |
+| [Did shorter answers help?](../reports/overnight-2026-12-30/ADAPTER-NOTES.md) | On 496 generation items from a separate 816-group panel, correct answers rose from 58 to 69 and length stops fell from 83 to zero. | Strong evidence of shorter replies on this sample. The math subset remained inconclusive. |
+| [How far away was Qwen?](../reports/gap-2026-12-30/REPORT.md) | On 216 further groups the short-answer SLM scored 98, assisted SLM 102, Qwen 4 145 and Qwen 3.8 155. Choices accounted for 50 of the 57 missing hits versus Qwen 3.8. | Option selection still left a large gap. These local runs do not establish an official benchmark ranking. |
+| [Did more layers help?](../EXPERIMENTS.md#depth-screen) | The short 197M screen gained nine development hits on both seeds. In the [longer comparison](../EXPERIMENTS.md#long-depth), 197M gained one and lost five versus matched 98M models on 768 external items. | No clear advantage under the longer recipe. The training mix and objective changed between studies, precluding a duration-only interpretation. |
+| [Did better training data transfer?](../EXPERIMENTS.md#raw-panel) | After selecting among nine development readouts, the average of two Raw endpoints scored 399 versus 396 on 997 additional groups. The paired interval was −0.90 to +1.51 points. | Length stops disappeared but there was no clear accuracy gain. |
+| [Did the model acquire facts?](../EXPERIMENTS.md#acquisition) | Spacing identical batches gained 3–8 of 192 under two wording changes. Two of four paired intervals included zero. All 16 adapters scored 0/30 on separate factual development items. | Repeated exposure improved recall of specific questions. Transfer remains unproven. Each total combines two complementary adapters. |
+
+### Why the controls changed
+
+On reused development tasks, [filtering and interleaving](../EXPERIMENTS.md#filter-only)
+looked worse than ordinary sampling. Reconstructing the queues showed that
+only 2.8% and 2.1% of choice prompts overlapped across the supposedly
+comparable draws. The next study fixed every batch and checked the token
+and label bytes within each window. That makes the ordering comparison
+interpretable while still allowing recency and learning-rate effects.
+
+The [efficiency results](../EXPERIMENTS.md#offline-queue) need their
+own measures. Releasing finished cache rows and grouping requests raised
+broad offline throughput from 31.37 to 39.10 items/s with unchanged
+outputs. [Caching frozen training activations](../EXPERIMENTS.md#training-cache)
+accelerated repeated training by 1.20–1.23×. All 2,112 paired probe outputs
+agreed despite slightly different adapter weights. Neither comparison
+establishes better answers.
+
+### Limits for a paper
+
+- Report comparisons within the same questions, grader and intervention.
+  The September development total of 315 became 307 when the December
+  grader rejected eight saved answers. The later 1,021-item set excludes
+  43 scored pilot questions. A single accuracy curve across these sets
+  would conflate changes in scoring, sampling and model behavior.
+- Keep the 464, 816, 216 and 997 internal panels separate. They draw
+  on familiar source distributions and are retired. Group exclusions
+  cannot establish semantic independence. The external sample covered
+  only 12 MMLU subjects. Never pool repeated seeds as independent tasks.
+- Cite linked primary reports and their exact denominators. Intervals
+  usually quantify item sampling conditional on the trained models.
+  Model selection, multiple comparisons and training variation remain.
+  Include stopped runs, null results and post-hoc diagnostics.
+- The register is a retrospective reading aid through 30 December.
+  Dates come from run records, reports or dated changes. The
+  [chat pipeline measurement](https://github.com/TimoKruth/SLM/commit/b61657537fc2528dc8fab09bcfcef71672efd959)
+  is supported by a commit message. No new model runs were made for
+  this reconstruction. Unrecorded work and private-only experiments
+  may be missing.
+
+## Before the 47-source restart
+
+The earlier benchmark lists were retired on 16 September. Their results
+remain **deprecated and ZIP-only**. The [archive guide](../archives/README.md)
+and [hash index](../archives/legacy-index.json) explain the private backups.
+The [public ZIP](../archives/deprecated-reports-2026-09-16.zip) contains
+18 historical report members. Use their original context and dates
+for historical work. Exclude these outcomes from current baseline selection.
+
+| Period | Where to look inside the public ZIP |
+| --- | --- |
+| 7–8 September | The 11 September index covers code evaluation, broad mixtures, monitoring overhead, model sizes and random search. |
+| 9–11 September | The same index covers size continuation, two research rounds, the parallel probe, parameter recovery and the long-horizon comparison. |
+| 12–15 September | The 15 September index and adjacent report directories cover the second long-horizon block, expanded diagnostics, matched 75M confirmation, conservative FP32 and the JEPA assessment. |
+
+From the repository root, list the records and read a historical index
+directly in memory. Change the final member name to inspect an individual report.
+
+```sh
+zip=archives/deprecated-reports-2026-09-16.zip
+unzip -Z1 "$zip" | grep '/REPORT.md$'
+unzip -p "$zip" deprecated/results/2026-09-11/INDEX.md
+```

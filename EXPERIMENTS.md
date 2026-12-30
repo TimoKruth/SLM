@@ -1,0 +1,997 @@
+# SLM experiment log
+
+[Research brief and archive guide](research/README.md) · [How to add an entry](DEVELOPMENT.md#experiment-log) · [Editable register](research/experiments.json)
+
+Read each result against its own control. The entries include diagnostics, engineering checks and plans. Several analyze the same runs, so the entry count is not a count of independent experiments.
+
+Dates use local Central European time. A range ending earlier on the clock crosses midnight. A date alone indicates day-level evidence. Backfill means reconstructed from existing records. It makes no claim that the summary was written before the experiment.
+
+| When | Question | Scope | Status |
+| --- | --- | --- | --- |
+| 2026-09-16 11:08 | [How much could a fresh decoder learn from 47 benchmark sources?](#fresh47) | confirmation | completed |
+| 2026-09-18 20:38–22:49 | [Could the original scorer compare local Qwen models fairly?](#first-reference) | confirmation | partial |
+| 2026-09-21 | [Could explicit answer contracts and separate reasoning profiles fit the tasks?](#response-contracts) | preparation | prepared |
+| 2026-09-23 | [Can decoding overlap device work and host overhead?](#chat-pipeline) | engineering | completed |
+| 2026-10-06 | [Would the revised runner preserve partial evidence and stop safely?](#runner-reliability) | preparation | prepared |
+| 2026-12-28 | [Could the research environment and model inputs be verified again?](#runtime-readiness) | preparation | prepared |
+| 2026-12-28 22:28–22:58 | [Where did the September SLM trail the new local references?](#reference-pilot) | pilot | completed |
+| 2026-12-28 23:43:11–23:43:26 | [Did instruction length explain the loss on familiar questions?](#prompt-forms) | pilot | completed |
+| 2026-12-29 00:03–01:02 | [Could shorter math supervision or stronger stopping improve accuracy?](#math-screen) | development | completed |
+| 2026-12-29 20:11–20:32 | [Does instruction diversity transfer to unseen math wording?](#math-wording) | development | completed |
+| 2026-12-29 21:04–21:07 | [Did a changed operand change the answer correctly?](#arithmetic-generation) | diagnostic | completed |
+| 2026-12-29 21:21–21:22 | [Could the network recognize arithmetic answers it failed to generate?](#arithmetic-recognition) | diagnostic | completed |
+| 2026-12-29 21:21–21:22 | [How much faster is scoring a fixed set of completions in batches?](#completion-batching) | engineering | completed |
+| 2026-12-29 21:27–21:38 | [Would loss on answer tokens teach the requested output format?](#answer-loss) | development | completed |
+| 2026-12-29 21:38:34–21:38:57 | [Could explicit option ranking recover misses without new weights?](#rank-options) | development | completed |
+| 2026-12-29 21:41–21:42 | [Does ranking also help September weights at batch speed?](#batch-baseline) | development | completed |
+| 2026-12-29 22:02–22:04 | [Could routing and deterministic helpers reach 20 of 43?](#assistance) | pilot | completed |
+| 2026-12-29 22:22–22:46 | [Did the pilot improvements transfer to newly constructed pairs?](#paired-transfer) | synthetic | completed |
+| 2026-12-29 22:40:28–22:40:53 | [Did the installed Qwen 4 inventory match the transfer plan?](#inventory-stop) | engineering | failed |
+| 2026-12-29 23:10–23:26 | [Does contrastive supervision improve reading with competing answers?](#competing-evidence) | diagnostic | completed |
+| 2026-12-29 23:37–00:16 | [Would bidirectional upper blocks suffice for a passage reader?](#reader-interruption) | training | interrupted |
+| 2026-12-30 | [Could option training recover from a process scan failure?](#guarded-options) | preparation | unstarted |
+| 2026-12-30 00:21–02:15 | [Does randomizing choice order remove position bias?](#option-order) | development | completed |
+| 2026-12-30 02:15–04:40 | [Could one network rank, extract and generate?](#shared-backbone) | development | completed |
+| 2026-12-30 04:40–05:07 | [Did routing help on additional groups from familiar sources?](#internal-replication) | internal | completed |
+| 2026-12-30 05:07–05:08 | [Can batched inference reproduce all serial decisions?](#shared-batching) | engineering | completed |
+| 2026-12-30 05:08–05:12 | [What did smaller weights cost in changed decisions?](#precision) | engineering | completed |
+| 2026-12-30 05:12–05:24 | [Could a small adapter reduce long failed generations?](#short-adapter) | development | completed |
+| 2026-12-30 05:24–05:28 | [Can grouping and releasing cache rows increase throughput?](#offline-queue) | engineering | completed |
+| 2026-12-30 05:28–05:40 | [Would a reversal penalty improve option stability further?](#consistency) | development | completed |
+| 2026-12-30 05:41–05:43 | [Can adapters and compressed weights be combined safely?](#deploy-adapters) | engineering | completed |
+| 2026-12-30 05:43–05:46 | [Would shorter generation and consistency help on unseen groups?](#adapter-panel) | internal | completed |
+| 2026-12-30 | [Can an 8-bit file serve small CPU batches faster?](#cpu-deployment) | engineering | completed |
+| 2026-12-30 12:50–12:55 | [Could independent scoring or hard replay repair weak choices?](#choice-verifier) | development | completed |
+| 2026-12-30 12:55–13:09 | [Would growing the shared model preserve its skills while learning?](#depth-screen) | development | completed |
+| 2026-12-30 13:09–13:20 | [Which tasks accounted for the remaining gap to Qwen?](#reference-gap) | internal | completed |
+| 2026-12-30 13:56–14:16 | [Did the 197M advantage survive longer training and external testing?](#long-depth) | external | completed |
+| 2026-12-30 15:06–15:25 | [Could loss, learning rate or freezing explain accuracy losses?](#optimization) | development | completed |
+| 2026-12-30 19:11–19:57 | [Could filtering, curriculum or repetition improve learning?](#data-curriculum) | development | completed |
+| 2026-12-30 19:57–20:09 | [Do spaced practice and varied instructions improve retention?](#repetition) | recall | completed |
+| 2026-12-30 20:09–20:13 | [Can averaging weights and changing option order improve selection?](#average-weights) | development | completed |
+| 2026-12-30 20:14–20:26 | [Would instruction variation survive a simultaneous question rewrite?](#recall-rewrites) | recall | completed |
+| 2026-12-30 20:14–20:26 | [Can repeatedly used frozen activations reduce training cost?](#training-cache) | engineering | completed |
+| 2026-12-30 20:26–20:30 | [Did the selected Raw mean outperform the shared start?](#raw-panel) | internal | completed |
+| 2026-12-30 20:30–20:45 | [Did filtering or interleaving account for the Clean regression?](#filter-only) | development | completed |
+| 2026-12-30 20:45 | [Would the identical-batch curriculum help on Raw queues?](#raw-curriculum) | development | unstarted |
+| 2026-12-30 21:50–22:01 | [Does spacing help when every training batch is identical across orders?](#acquisition) | recall | completed |
+
+## fresh47
+
+**How much could a fresh decoder learn from 47 benchmark sources?**
+
+2026-09-16 11:08 · confirmation · completed · backfill
+
+**Method**
+
+Train a 97,536,768-parameter decoder from scratch on 2,343,583 original training examples. Balance 13 families, then sources. After power interruptions, a user pause and an approved continuation, end training on 18 September after inspecting development. Evaluate the chronological endpoint at 215,720 updates and 394,558,006 tokens.
+
+**Result**
+
+Checkpoint 0215720 scored 315/1,064 on development and 300/1,064 on confirmation. Final evaluation ended 18 September at 20:27. The two suites left 205 and 203 tasks ungraded. Periodic development loss rose from a low of 1.179 to 1.191.
+
+**Decision and limits**
+
+Keep this checkpoint as the default. Endpoint timing was adaptive. HotpotQA lacks a safe direct holdout and 46 sources contribute evaluation tasks. No functional code or factual summary score.
+
+[REPORT.md](reports/fresh47-2026-09-18/REPORT.md) · [aggregate.json](reports/fresh47-2026-09-18/aggregate.json) · [inference-speed.json](reports/fresh47-2026-09-18/inference-speed.json) · [plan.json](plans/fresh47-2026-09-16/plan.json) · [PREPARATION_CHECKS.json](plans/fresh47-2026-09-16/PREPARATION_CHECKS.json) · [STOP](plans/fresh47-2026-09-16/STOP) · [FRESH_47_TRAINING.md](FRESH_47_TRAINING.md) · [FRESH_47_START.md](FRESH_47_START.md) · [BENCHMARKS_47.md](BENCHMARKS_47.md)
+
+## first-reference
+
+**Could the original scorer compare local Qwen models fairly?**
+
+2026-09-18 20:38–22:49 · confirmation · partial · backfill
+
+**Method**
+
+Start Qwen 3.6 27B on the same confirmation prompts. Compare only completed cases with saved September predictions. Qwen 3.8 was scheduled second.
+
+**Result**
+
+User stopped the run after 510/1,267 answers. On the 414 scored items Qwen had 40 correct and the SLM 81. Qwen hit its cap 178 times. Qwen 3.8 never started.
+
+**Decision and limits**
+
+Close the partial comparison. Source order biased the prefix and strict formatting rejected explanatory answers. Revise response contracts before comparing again.
+
+[REPORT.md](reports/qwen-partial-2026-09-18/REPORT.md) · [aggregate.json](reports/qwen-partial-2026-09-18/aggregate.json) · [plan.json](plans/qwen-reference-2026-09-16/plan.json) · [PREPARATION_CHECKS.json](plans/qwen-reference-2026-09-16/PREPARATION_CHECKS.json) · [STOP](plans/qwen-reference-2026-09-16/STOP) · [QWEN_REFERENCE_COMPARISON.md](QWEN_REFERENCE_COMPARISON.md) · [QWEN_REFERENCE_START.md](QWEN_REFERENCE_START.md)
+
+## response-contracts
+
+**Could explicit answer contracts and separate reasoning profiles fit the tasks?**
+
+2026-09-21 · preparation · prepared · backfill
+
+**Method**
+
+Prepare standard and reasoning Qwen profiles and a fixed 1,024-token SLM profile. Separate thinking from the graded answer and inspect token budgets on CPU.
+
+**Result**
+
+All 1,269 development tasks fit preparation. The SLM had 247–1,006 tokens available per answer. Earlier snapshots became stale after dependencies changed.
+
+**Decision and limits**
+
+Keep standard and reasoning results separate. No runtime, quality or long-context claim follows from admission.
+
+[BENCHMARK_SETTINGS.md](BENCHMARK_SETTINGS.md) · [README.md](plans/evaluation-settings-2026-09-21/README.md) · [preparation.json](plans/evaluation-settings-2026-09-21/preparation.json) · [reasoning-preparation.json](plans/evaluation-settings-2026-09-21/reasoning-preparation.json)
+
+## chat-pipeline
+
+**Can decoding overlap device work and host overhead?**
+
+2026-09-23 · engineering · completed · backfill
+
+**Method**
+
+Queue a cached forward step before reading the current token on checkpoint 0215720. Compare median throughput over three runs on eight prompts.
+
+**Result**
+
+The implementation commit reports GPU throughput rising from 298 to 454 tokens/s and CPU from 57.0 to 59.7 with identical outputs.
+
+**Decision and limits**
+
+Keep pipelining within context and stop limits. This is a small chat timing from commit b616575. The separate end-to-end September evaluation averaged 214.88 output tokens/s including overhead.
+
+[CHAT.md](CHAT.md) · [chat.py](slm/chat.py) · [inference-speed.json](reports/fresh47-2026-09-18/inference-speed.json)
+
+## runner-reliability
+
+**Would the revised runner preserve partial evidence and stop safely?**
+
+2026-10-06 · preparation · prepared · backfill
+
+**Method**
+
+Serialize startup with cancellation, use two clocks for deadlines and persist completed responses before advancing. Rebuild five development snapshots.
+
+**Result**
+
+Five profiles admitted all 1,269 tasks and passed read-only inspection. Blob hashing was deferred. Earlier September plans had stale dependencies.
+
+**Decision and limits**
+
+Use fresh plans with per-source counts. Mocked lifecycle checks and preparation supply no inference results.
+
+[README.md](plans/evaluation-maintenance-2026-10-06/README.md) · [preparation.json](plans/evaluation-maintenance-2026-10-06/preparation.json)
+
+## runtime-readiness
+
+**Could the research environment and model inputs be verified again?**
+
+2026-12-28 · preparation · prepared · backfill
+
+**Method**
+
+Rebuild five version 2 plans at runner revision 4fb2354, validate checkpoint structure and hash the ten distinct local Ollama blobs.
+
+**Result**
+
+All 1,269 tasks fit each profile. Historical hashes matched for 337/337 SLM inputs and 50/51 Qwen inputs. The installed Ollama executable changed.
+
+**Decision and limits**
+
+Preserve the historical mismatch. Use fresh metadata for new runs. No new scores or inference.
+
+[README.md](plans/evaluation-readiness-2026-12-28/README.md) · [preparation.json](plans/evaluation-readiness-2026-12-28/preparation.json)
+
+## reference-pilot
+
+**Where did the September SLM trail the new local references?**
+
+2026-12-28 22:28–22:58 · pilot · completed · backfill
+
+**Method**
+
+Run the same 52 development items across 13 families once per model. Compare 43 internally scored answers and leave nine ungraded.
+
+**Result**
+
+SLM 6/43, Qwen 3.8 23/43 and Qwen 4 25/43. Phase times were 15.2, 1,441.3 and 329.7 seconds. Replaying the original SLM prompts suggested an eight-answer formatting penalty.
+
+**Decision and limits**
+
+Test prompt sensitivity before training. Only eight scored items distinguished the Qwens. Different native limits and generation lengths complicate timing.
+
+[REPORT.md](reports/reference-pilot-2026-12-28/REPORT.md) · [aggregate.json](reports/reference-pilot-2026-12-28/aggregate.json) · [DIAGNOSIS.md](reports/reference-pilot-2026-12-28/DIAGNOSIS.md) · [diagnosis.json](reports/reference-pilot-2026-12-28/diagnosis.json) · [README.md](plans/reference-pilot-2026-12-28/README.md) · [preparation.json](plans/reference-pilot-2026-12-28/preparation.json)
+
+## prompt-forms
+
+**Did instruction length explain the loss on familiar questions?**
+
+2026-12-28 23:43:11–23:43:26 · pilot · completed · backfill
+
+**Method**
+
+Hold checkpoint, 43 questions, scoring and greedy decoding fixed. Generate 129 answers across original, pilot and shorter revised prompts.
+
+**Result**
+
+Original scored 14/43, pilot 6/43 and revision 7/43. Valid choices were 9, 0 and 6 of 17. Repetition persisted.
+
+**Decision and limits**
+
+Use the original prompt for this baseline. Design training controls for math targets, instructions and termination. Reused pilot items cannot confirm transfer.
+
+[PROTOCOL.md](reports/prompt-study-2026-12-28/PROTOCOL.md) · [REPORT.md](reports/prompt-study-2026-12-28/REPORT.md) · [aggregate.json](reports/prompt-study-2026-12-28/aggregate.json) · [design.json](reports/prompt-study-2026-12-28/design.json) · [replay.json](reports/prompt-study-2026-12-28/replay.json) · [targets.json](reports/prompt-study-2026-12-28/targets.json) · [TRAINING_DESIGN.md](reports/prompt-study-2026-12-28/TRAINING_DESIGN.md)
+
+## math-screen
+
+**Could shorter math supervision or stronger stopping improve accuracy?**
+
+2026-12-29 00:03–01:02 · development · completed · backfill
+
+**Method**
+
+Continue September weights for 1,000 updates per arm. Compare ordinary continuation A, short math prompts and targets B, added short choice instructions C and double terminal weight D on original and revised prompts.
+
+**Result**
+
+Original prompts scored 315, 326, 315 and 315 of 1,064. All scored 3/128 math. Repetitive math cutoffs rose from 58 to 60, 63 and 63. With revised prompts math hits were 3, 8, 11 and 10 of 128. C and D had identical inputs.
+
+**Decision and limits**
+
+No arm met the joint criteria. The higher total for B did not solve math. Check robustness under new wordings.
+
+[PROTOCOL.md](reports/screen-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/screen-2026-12-29/REPORT.md) · [aggregate.json](reports/screen-2026-12-29/aggregate.json) · [preparation.json](reports/screen-2026-12-29/preparation.json)
+
+## math-wording
+
+**Does instruction diversity transfer to unseen math wording?**
+
+2026-12-29 20:11–20:32 · development · completed · backfill
+
+**Method**
+
+Compare E trained with four instructions against the saved A and B controls. Require success on each problem under both new wordings.
+
+**Result**
+
+A, B and E solved 1, 3 and 4 of 128 under both. Very short wrong answers increased from 53 to 105 of 256 for E versus B.
+
+**Decision and limits**
+
+Decline replication. Separate the ability to emit a number from the ability to calculate it.
+
+[PROTOCOL.md](reports/wording-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/wording-2026-12-29/REPORT.md) · [aggregate.json](reports/wording-2026-12-29/aggregate.json) · [preparation.json](reports/wording-2026-12-29/preparation.json)
+
+## arithmetic-generation
+
+**Did a changed operand change the answer correctly?**
+
+2026-12-29 21:04–21:07 · diagnostic · completed · backfill
+
+**Method**
+
+Present 128 underlying pairs as equations and word problems across four operations. Score both members together for September, A, B and E.
+
+**Result**
+
+All four checkpoints solved 0/256 displayed pairs. They scored 0, 0, 3 and 2 of 512 individual questions. B and E returned numbers on all word problems but got just one right between them.
+
+**Decision and limits**
+
+Check recognition separately. The two formats reuse the same underlying problems.
+
+[PROTOCOL.md](reports/arithmetic-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/arithmetic-2026-12-29/REPORT.md) · [aggregate.json](reports/arithmetic-2026-12-29/aggregate.json) · [operands.json](reports/arithmetic-2026-12-29/operands.json) · [preparation.json](reports/arithmetic-2026-12-29/preparation.json)
+
+## arithmetic-recognition
+
+**Could the network recognize arithmetic answers it failed to generate?**
+
+2026-12-29 21:21–21:22 · diagnostic · completed · backfill
+
+**Method**
+
+Rank four supplied completions per item, compare scores without the question and subtract answer priors. Candidate construction used the correct answer.
+
+**Result**
+
+September solved 11/256 pairs versus 14 without the question and 16 expected by chance. B and E both solved 6 and picked operands on 404 and 400 of 512 items.
+
+**Decision and limits**
+
+No reliable calculation signal. Supplied choices make this a diagnostic only.
+
+[PROTOCOL.md](reports/recognition-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/recognition-2026-12-29/REPORT.md) · [aggregate.json](reports/recognition-2026-12-29/aggregate.json) · [preparation.json](reports/recognition-2026-12-29/preparation.json)
+
+## completion-batching
+
+**How much faster is scoring a fixed set of completions in batches?**
+
+2026-12-29 21:21–21:22 · engineering · completed · backfill
+
+**Method**
+
+Within the arithmetic recognition run, time September scoring of the same 64 completions individually and in groups of eight and 32.
+
+**Result**
+
+Median times were 370.3, 118.8 and 103.6 ms. The largest batch was 3.57 times as fast as individual scoring.
+
+**Decision and limits**
+
+Test batching on end-to-end workloads. This timing covers fixed candidate scoring only.
+
+[PROTOCOL.md](reports/recognition-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/recognition-2026-12-29/REPORT.md) · [aggregate.json](reports/recognition-2026-12-29/aggregate.json)
+
+## answer-loss
+
+**Would loss on answer tokens teach the requested output format?**
+
+2026-12-29 21:27–21:38 · development · completed · backfill
+
+**Method**
+
+Train F for 1,000 updates on the math screen control draws, masking prompt loss and reformatting eligible targets. Compare with September on pilot prompts and full original development. Both masking and formatting changed.
+
+**Result**
+
+F produced the requested marker on all 43 graded pilot tasks but scored 5/43 versus 6/43. It scored 312/1,064 on development and answered just 1/17 pilot choices correctly.
+
+**Decision and limits**
+
+Reject F as a replacement. Test explicit ranking of displayed candidates.
+
+[PROTOCOL.md](reports/alignment-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/alignment-2026-12-29/REPORT.md) · [aggregate.json](reports/alignment-2026-12-29/aggregate.json) · [preparation.json](reports/alignment-2026-12-29/preparation.json)
+
+## rank-options
+
+**Could explicit option ranking recover misses without new weights?**
+
+2026-12-29 21:38:34–21:38:57 · development · completed · backfill
+
+**Method**
+
+Compare F greedy decoding with likelihood ranking on displayed choices. Reuse every non-choice output.
+
+**Result**
+
+Pilot accuracy rose from 5 to 10 of 43. Development rose from 312 to 378 of 1,064, driven by 58 to 124 of 393 choices.
+
+**Decision and limits**
+
+The screen passed. Check another checkpoint and distinguish valid output from reasoning.
+
+[PROTOCOL.md](reports/selection-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/selection-2026-12-29/REPORT.md) · [aggregate.json](reports/selection-2026-12-29/aggregate.json) · [preparation.json](reports/selection-2026-12-29/preparation.json)
+
+## batch-baseline
+
+**Does ranking also help September weights at batch speed?**
+
+2026-12-29 21:41–21:42 · development · completed · backfill
+
+**Method**
+
+Batch 1,269 original questions, score explicit options and compare against saved greedy answers under the December grader.
+
+**Result**
+
+307 to 363 of 1,064 in 95.6 seconds, with 62 wins and six losses. All 876 free generations matched. Ranked choices scored 112/393 against a uniform expectation of 105.8.
+
+**Decision and limits**
+
+Keep ranking optional. The December grader rejected eight answers counted in September’s 315, so use 307 for this comparison.
+
+[PROTOCOL.md](reports/batched-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/batched-2026-12-29/REPORT.md) · [aggregate.json](reports/batched-2026-12-29/aggregate.json) · [preparation.json](reports/batched-2026-12-29/preparation.json)
+
+## assistance
+
+**Could routing and deterministic helpers reach 20 of 43?**
+
+2026-12-29 22:02–22:04 · pilot · completed · backfill
+
+**Method**
+
+Parse the request, rank visible options and render answers separately. Add structured calculation, retrieval and year extraction. Also replay F on choices and B elsewhere.
+
+**Result**
+
+Direct, adapted and assisted September scored 6, 18 and 20 of 43. Two inspected calculation formats supplied the last two hits. The F/B replay scored 18. Outside the pilot, adaptation, assistance and replay scored 343, 354 and 367 of 1,021.
+
+**Decision and limits**
+
+Report the 20 as assisted development performance. Retire the entire pilot and test transfer independently.
+
+[PROTOCOL.md](reports/adapter-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/adapter-2026-12-29/REPORT.md) · [aggregate.json](reports/adapter-2026-12-29/aggregate.json) · [preparation.json](reports/adapter-2026-12-29/preparation.json) · [ROUTING.md](reports/adapter-2026-12-29/ROUTING.md) · [routing.json](reports/adapter-2026-12-29/routing.json) · [study_adapter.py](fastcycle/study_adapter.py)
+
+## paired-transfer
+
+**Did the pilot improvements transfer to newly constructed pairs?**
+
+2026-12-29 22:22–22:46 · synthetic · completed · backfill
+
+**Method**
+
+Train for 1,000 updates with eight complete short examples per step and per-example answer loss. Lock an exam with 20 pairs per family. Compare five systems and require both answers for pair credit.
+
+**Result**
+
+September scored 57/520, retrained 56, assisted 119, Qwen 3.8 508 and Qwen 4 499. Retraining gained 14 and lost 15. Assistance solved 16/260 full pairs, ten via helpers. One Qwen 4 metadata check closed before any request. A corrected inventory allowed one real pass within the original deadline.
+
+**Decision and limits**
+
+Retire the 520 questions. Reject the new endpoint. Valid choice formatting and helpers explain much of the apparent gain. Test whether the model can locate evidence.
+
+[TRAINING.md](reports/transfer-2026-12-29/TRAINING.md) · [PROTOCOL.md](reports/transfer-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/transfer-2026-12-29/REPORT.md) · [INVENTORY.md](reports/transfer-2026-12-29/INVENTORY.md) · [aggregate.json](reports/transfer-2026-12-29/aggregate.json) · [lineage.json](reports/transfer-2026-12-29/lineage.json) · [study_transfer.py](fastcycle/study_transfer.py) · [study_exam.py](fastcycle/study_exam.py)
+
+## inventory-stop
+
+**Did the installed Qwen 4 inventory match the transfer plan?**
+
+2026-12-29 22:40:28–22:40:53 · engineering · failed · backfill
+
+**Method**
+
+During paired-transfer, verify metadata against the frozen model configuration before allowing the first question.
+
+**Result**
+
+The installed set of supported thinking modes differed. Admission stopped with zero chat requests, zero predictions and no score.
+
+**Decision and limits**
+
+Preserve the stopped attempt. A separate corrected snapshot retained the original deadline and model digests. Only that snapshot served the Qwen 4 pass reported above.
+
+[INVENTORY.md](reports/transfer-2026-12-29/INVENTORY.md) · [aggregate.json](reports/transfer-2026-12-29/aggregate.json)
+
+## competing-evidence
+
+**Does contrastive supervision improve reading with competing answers?**
+
+2026-12-29 23:10–23:26 · diagnostic · completed · backfill
+
+**Method**
+
+Compare September, supervised and contrastive continuations on two questions for each of 224 passages. Separately assign two supplied answers to their questions.
+
+**Result**
+
+Free generation scored 63, 66 and 61 of 448. September assigned 183/224 pairs correctly but generated both answers on only 2/224. Broader development fell from 293 to 283 and 286 of 1,021.
+
+**Decision and limits**
+
+Neither continuation qualifies. Matching supplied answers is much easier. Test extractive span prediction without candidates.
+
+[PROTOCOL.md](reports/grounding-2026-12-29/PROTOCOL.md) · [REPORT.md](reports/grounding-2026-12-29/REPORT.md) · [aggregate.json](reports/grounding-2026-12-29/aggregate.json) · [diagnostic.json](reports/grounding-2026-12-29/diagnostic.json) · [study_grounding.py](fastcycle/study_grounding.py) · [study_grounding_eval.py](fastcycle/study_grounding_eval.py)
+
+## reader-interruption
+
+**Would bidirectional upper blocks suffice for a passage reader?**
+
+2026-12-29 23:37–00:16 · training · interrupted · backfill
+
+**Method**
+
+Plan two 9,000-step readers with four versus twelve bidirectional layers. Train on token-aligned literal answers, allowing multiple occurrences.
+
+**Result**
+
+On 30 December the competing-job process scan failed on macOS at step 8,525 of the first arm. No endpoint was saved. The second arm never started.
+
+**Decision and limits**
+
+No quality estimate. Later runs use rolling recovery snapshots and one rescan for this specific process-list race. Reuse prepared batches only.
+
+[READER.md](reports/overnight-2026-12-30/READER.md) · [INTERRUPTION.md](reports/overnight-2026-12-30/INTERRUPTION.md) · [study_reader.py](fastcycle/study_reader.py) · [study_reader_eval.py](fastcycle/study_reader_eval.py)
+
+## guarded-options
+
+**Could option training recover from a process scan failure?**
+
+2026-12-30 · preparation · unstarted · backfill
+
+**Method**
+
+Replace the unused preparation with an otherwise matched plan that saves optimizer and model state every 1,000 updates and rescans once on the observed process race.
+
+**Result**
+
+Original preparation was stopped before training. The subsequent guarded campaign completed and recorded a successful rescan.
+
+**Decision and limits**
+
+Preserve the unused plan separately. No automatic retry of interrupted model work.
+
+[OPTIONS.md](reports/overnight-2026-12-30/OPTIONS.md) · [ORDER-RESULTS.md](reports/overnight-2026-12-30/ORDER-RESULTS.md)
+
+## option-order
+
+**Does randomizing choice order remove position bias?**
+
+2026-12-30 00:21–02:15 · development · completed · backfill
+
+**Method**
+
+Train ordered and shuffled specialists for 12,000 updates each on matched records. Average forward and reversed logits for 723 supported items. Keep the other 298 outputs fixed.
+
+**Result**
+
+Ordered and shuffled scored 364 and 366 of 1,021 versus 353 for September likelihood. Reversals dropped from 413 to 137 of 723. Two extra hits concealed 129 gains and 127 losses.
+
+**Decision and limits**
+
+Use shuffling for stability. One seed and strong task differences limit accuracy claims. Preserve the two-order comparison.
+
+[OPTIONS.md](reports/overnight-2026-12-30/OPTIONS.md) · [ORDER-RESULTS.md](reports/overnight-2026-12-30/ORDER-RESULTS.md) · [options.json](reports/overnight-2026-12-30/options.json) · [study_options.py](fastcycle/study_options.py) · [study_options_eval.py](fastcycle/study_options_eval.py)
+
+## shared-backbone
+
+**Could one network rank, extract and generate?**
+
+2026-12-30 02:15–04:40 · development · completed · backfill
+
+**Method**
+
+Add 2,304 head parameters to September, use bidirectional upper layers for two tasks and retain causal replay. Train 27,000 updates. Compare routed and purely causal outputs.
+
+**Result**
+
+September greedy, shared greedy and shared routed scored 293, 301 and 434 of 1,021. On 448 passage questions they scored 63, 50 and 145. September likelihood scored 353/1,021.
+
+**Decision and limits**
+
+Use this 97,539,072-parameter model as the shared experimental control. Check routing on unused groups before attributing gains to generation.
+
+[JOINT.md](reports/overnight-2026-12-30/JOINT.md) · [DEVELOPMENT.md](reports/overnight-2026-12-30/DEVELOPMENT.md) · [joint.json](reports/overnight-2026-12-30/joint.json) · [study_joint.py](fastcycle/study_joint.py) · [study_joint_eval.py](fastcycle/study_joint_eval.py)
+
+## internal-replication
+
+**Did routing help on additional groups from familiar sources?**
+
+2026-12-30 04:40–05:07 · internal · completed · backfill
+
+**Method**
+
+Freeze six systems and score once on 464 groups from 30 sources after all passes finished. Compare against both likelihood and greedy September controls.
+
+**Result**
+
+Routed shared scored 197/464 versus 152 with September likelihood, 97 wins and 52 losses. Gain +9.70 percentage points, paired 95% interval +4.74 to +14.44. Greedy shared scored 125 versus 128. Qwen 3.8 scored 327 and Qwen 4 scored 297.
+
+**Decision and limits**
+
+Retire this panel. Evidence supports routed performance within this pool. Greedy generation did not improve clearly and the shared model had one training seed.
+
+[REPLICATION.md](reports/overnight-2026-12-30/REPLICATION.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [replication.json](reports/overnight-2026-12-30/replication.json) · [study_replication.py](fastcycle/study_replication.py)
+
+## shared-batching
+
+**Can batched inference reproduce all serial decisions?**
+
+2026-12-30 05:07–05:08 · engineering · completed · backfill
+
+**Method**
+
+Compare shared FP32 batches with saved serial answers, route, token count and stop behavior on development and passages.
+
+**Result**
+
+All 1,469 outputs matched. Broad time fell from 54.09 to 33.23 seconds. Passage time increased from 7.20 to 9.13 seconds.
+
+**Decision and limits**
+
+Offer batching and measure each workload separately. Serial and batched timings came from different runs.
+
+[REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [speed.json](reports/overnight-2026-12-30/speed.json) · [study_joint_speed.py](fastcycle/study_joint_speed.py)
+
+## precision
+
+**What did smaller weights cost in changed decisions?**
+
+2026-12-30 05:08–05:12 · engineering · completed · backfill
+
+**Method**
+
+Convert the shared FP32 model to mixed FP16, 8-bit and 4-bit representations. Evaluate the same 1,021 broad and 448 passage questions in batches.
+
+**Result**
+
+File sizes were 390.17, 220.30, 109.81 and 61.06 MB. Broad hits were 434, 434, 438 and 430. Converted outputs or stops changed on 3, 28 and 282 of 1,469.
+
+**Decision and limits**
+
+Keep 8-bit optional for storage. Small development differences and single timings cannot establish superiority. Converted models were outside the locked comparison.
+
+[COMPACT.md](reports/overnight-2026-12-30/COMPACT.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [compact.json](reports/overnight-2026-12-30/compact.json) · [study_compact.py](fastcycle/study_compact.py)
+
+## short-adapter
+
+**Could a small adapter reduce long failed generations?**
+
+2026-12-30 05:12–05:24 · development · completed · backfill
+
+**Method**
+
+Train 712,704 rank-16 adapter parameters for 4,800 updates. Route only the 157 generative questions through it. Reassign responses within source after scoring to diagnose shortcuts.
+
+**Result**
+
+Generation rose from 21 to 27 of 157, overall from 434 to 440 of 1,021. Length stops fell from 33 to zero. Generated tokens fell from 11,125 to 302. A single answer recurred on 13/31 MATH items.
+
+**Decision and limits**
+
+Test on fresh groups. The exploratory reassignment check cannot demonstrate math reasoning.
+
+[FALLBACK.md](reports/overnight-2026-12-30/FALLBACK.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [fallback.json](reports/overnight-2026-12-30/fallback.json) · [answer-alignment.json](reports/overnight-2026-12-30/answer-alignment.json) · [study_fallback.py](fastcycle/study_fallback.py)
+
+## offline-queue
+
+**Can grouping and releasing cache rows increase throughput?**
+
+2026-12-30 05:24–05:28 · engineering · completed · backfill
+
+**Method**
+
+Compare groups of eight, method and length grouping within 128 requests, and grouping plus removal of completed cache rows. Reverse schedule order on the second pass.
+
+**Result**
+
+All 8,814 outputs matched. Broad throughput was 31.37, 30.65 and 39.10 items/s. Passage throughput was 58.18, 88.44 and 86.93 items/s.
+
+**Decision and limits**
+
+Offer the combined schedule offline. Grouping alone slowed the broad mix slightly. Waiting for a queue adds latency.
+
+[PACKED.md](reports/overnight-2026-12-30/PACKED.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [packed.json](reports/overnight-2026-12-30/packed.json) · [study_packed.py](fastcycle/study_packed.py)
+
+## consistency
+
+**Would a reversal penalty improve option stability further?**
+
+2026-12-30 05:28–05:40 · development · completed · backfill
+
+**Method**
+
+Train an adapter for 4,800 updates on shuffled choices and their reversed views with a consistency penalty. Compare with the shared scorer.
+
+**Result**
+
+Correct choices fell from 363 to 356 of 723 with 18 wins and 25 losses. Reversal disagreements rose from 136 to 143. Overall accuracy fell to 427/1,021.
+
+**Decision and limits**
+
+Keep as a negative control. Neither planned endpoint improved.
+
+[CONSISTENCY.md](reports/overnight-2026-12-30/CONSISTENCY.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [consistency.json](reports/overnight-2026-12-30/consistency.json) · [study_consistency.py](fastcycle/study_consistency.py)
+
+## deploy-adapters
+
+**Can adapters and compressed weights be combined safely?**
+
+2026-12-30 05:41–05:43 · engineering · completed · backfill
+
+**Method**
+
+Reload FP32 and 8-bit packages with the short adapter alone or both adapters. Compare integrated calls to separate serial paths.
+
+**Result**
+
+Short alone scored 440 and 444 of 1,021 for FP32 and 8-bit. Both adapters scored 433 and 434. Every representation scored 145/448 on passages. Both FP32 paths reproduced separate serial outputs.
+
+**Decision and limits**
+
+Keep packages opt-in. The 8-bit short configuration changed 19 broad outputs versus FP32 short. Check empty answers explicitly.
+
+[COMPOSITION.md](reports/overnight-2026-12-30/COMPOSITION.md) · [REPORT.md](reports/overnight-2026-12-30/REPORT.md) · [composition.json](reports/overnight-2026-12-30/composition.json) · [study_composition.py](fastcycle/study_composition.py)
+
+## adapter-panel
+
+**Would shorter generation and consistency help on unseen groups?**
+
+2026-12-30 05:43–05:46 · internal · completed · backfill
+
+**Method**
+
+Compare five locked systems on 816 additional groups, split into 496 generative and 320 choice tasks.
+
+**Result**
+
+FP32 short improved from 58 to 69 of 496 with 15 wins and four losses. Paired gain +2.22 points, 95% interval +0.61 to +4.03. Length stops fell from 83 to zero. Adding consistency raised option hits from 146 to 149 of 320.
+
+**Decision and limits**
+
+Retire the sample. Short answers helped this targeted mix. Math and option effects remain uncertain. These questions differ from the 464-group comparison.
+
+[LOCKED_ADAPTERS.md](reports/overnight-2026-12-30/LOCKED_ADAPTERS.md) · [ADAPTER-NOTES.md](reports/overnight-2026-12-30/ADAPTER-NOTES.md) · [blind.json](reports/overnight-2026-12-30/blind.json) · [study_blind.py](fastcycle/study_blind.py)
+
+## cpu-deployment
+
+**Can an 8-bit file serve small CPU batches faster?**
+
+2026-12-30 · engineering · completed · backfill
+
+**Method**
+
+Check CPU and GPU responses on 12 synthetic requests across four configurations. Time two cold CPU processes per condition with compressed versus expanded matrices.
+
+**Result**
+
+All 48 paired records agreed. Expansion accelerated shared and short paths by 10.1× and 14.5× with peak memory up to 726 MiB. Both adapter configurations produced two empty answers in four generation requests.
+
+**Decision and limits**
+
+Expose empty responses and offer CPU expansion when memory allows. Synthetic timing provides no accuracy evidence.
+
+[CPU.md](reports/overnight-2026-12-30/CPU.md)
+
+## choice-verifier
+
+**Could independent scoring or hard replay repair weak choices?**
+
+2026-12-30 12:50–12:55 · development · completed · backfill
+
+**Method**
+
+Compare independent scoring, strongest-rival margin, residual verification, hard replay and confidence gating on two seeds. Hold 298 non-choice answers fixed.
+
+**Result**
+
+Independent reached 414 and 423 of 1,021. Margin scored 419 and 423. Hard replay with gating reached 433 and 439 versus 434 at start. Averaging the gated replay logits gained 32 and lost 31 of 723 choices.
+
+**Decision and limits**
+
+No scorer met the five-hit threshold on both seeds. Keep the shared two-order mean and include the verifier only as an exploratory comparator.
+
+[CHOICES.md](reports/gap-2026-12-30/CHOICES.md) · [candidates.json](reports/gap-2026-12-30/candidates.json) · [study_candidates.py](fastcycle/study_candidates.py)
+
+## depth-screen
+
+**Would growing the shared model preserve its skills while learning?**
+
+2026-12-30 12:55–13:09 · development · completed · backfill
+
+**Method**
+
+Insert initially function-preserving blocks and train 12, 26 or 48 layers for 300 updates on identical batches per seed. Start from the shared model at 434/1,021.
+
+**Result**
+
+98M scored 436 and 437, 197M scored 443 twice, and 352M scored 423 and 409 of 1,021. The 197M gains of nine hid 45/36 and 46/37 wins/losses.
+
+**Decision and limits**
+
+Test 197M longer with matched controls. Drop the 352M direction for now. None of the larger models entered the Qwen panel.
+
+[DEPTH.md](reports/gap-2026-12-30/DEPTH.md) · [depth.json](reports/gap-2026-12-30/depth.json) · [diagnostic.json](reports/gap-2026-12-30/diagnostic.json) · [study_depth.py](fastcycle/study_depth.py)
+
+## reference-gap
+
+**Which tasks accounted for the remaining gap to Qwen?**
+
+2026-12-30 13:09–13:20 · internal · completed · backfill
+
+**Method**
+
+Compare shared, short, gated, assisted and two local Qwen systems once on 216 additional groups from 27 sources. Lock policies before grading.
+
+**Result**
+
+Correct totals were 96, 98, 97, 102, 145 for Qwen 4 and 155 for Qwen 3.8. Short gained three and lost one versus shared, +0.93 points with 95% interval −0.93 to +2.78. Choices accounted for 50 of the 57 missing hits versus Qwen 3.8.
+
+**Decision and limits**
+
+Retire the panel. Keep assistance separate and prioritize choice accuracy. The verifier cost extra time and lost a hit.
+
+[PROTOCOL.md](reports/gap-2026-12-30/PROTOCOL.md) · [REPORT.md](reports/gap-2026-12-30/REPORT.md) · [panel.json](reports/gap-2026-12-30/panel.json) · [study_gap.py](fastcycle/study_gap.py)
+
+## long-depth
+
+**Did the 197M advantage survive longer training and external testing?**
+
+2026-12-30 13:56–14:16 · external · completed · backfill
+
+**Method**
+
+Train matched 98M and 197M continuations for 1,800 updates per seed using margin, span and language losses. Compare to the shared start on 768 screened MMLU test items from 12 subjects, averaging two option orders.
+
+**Result**
+
+External hits were 203 at start, 205 and 216 for 98M, 206 and 211 for 197M. Paired size differences were +1 and −5, both intervals spanning zero. Larger development totals fell to 407 and 402 of 1,021 at about twice the training time.
+
+**Decision and limits**
+
+Reject a size advantage under this recipe. The earlier screen used a different mix and objective. Over 99% of steps exceeded the norm clip. Retire this sample and avoid official MMLU claims.
+
+[PROTOCOL.md](reports/long197-2026-12-30/PROTOCOL.md) · [REPORT.md](reports/long197-2026-12-30/REPORT.md) · [aggregate.json](reports/long197-2026-12-30/aggregate.json) · [choices.json](reports/long197-2026-12-30/choices.json) · [study_long.py](fastcycle/study_long.py)
+
+## optimization
+
+**Could loss, learning rate or freezing explain accuracy losses?**
+
+2026-12-30 15:06–15:25 · development · completed · backfill
+
+**Method**
+
+Reuse the two 98M margin controls. Run six matched fits with plain cross-entropy, quarter learning rate or frozen embeddings and first eight layers.
+
+**Result**
+
+Margin scored 417 and 424, plain 416 and 419, quarter rate 425 and 431, frozen 429 and 434 of 1,021. Freezing reduced peak MLX memory by about 29%. No fit beat the shared start of 434.
+
+**Decision and limits**
+
+Use freezing to limit regression and cost in the next data study. Overall difference intervals included zero.
+
+[PROTOCOL.md](reports/ablation-2026-12-30/PROTOCOL.md) · [REPORT.md](reports/ablation-2026-12-30/REPORT.md) · [aggregate.json](reports/ablation-2026-12-30/aggregate.json) · [study_ablation.py](fastcycle/study_ablation.py)
+
+## data-curriculum
+
+**Could filtering, curriculum or repetition improve learning?**
+
+2026-12-30 19:11–19:57 · development · completed · backfill
+
+**Method**
+
+Train eight 3,200-step fits with frozen lower layers. Compare Raw, Clean with filters and interleaving, Ordered with identical Clean batches sorted by initial loss, and Repeat with 240 facts shown eight times instead of 1,920 once.
+
+**Result**
+
+Raw scored 441 and 437, Clean 426 and 428, Ordered 429 and 432, Repeat 431 and 427 of 1,021 versus 434 at start. Repeat raised original recall from 3 to 28 of 96 on both seeds. Changing the instruction erased all 28 hits.
+
+**Decision and limits**
+
+Investigate prompt-sensitive memorization and separate filtering from sampling. The combined Clean comparison confounds both. Raw gains had intervals spanning zero.
+
+[PROTOCOL.md](reports/learning-2026-12-30/PROTOCOL.md) · [TRAINING.md](reports/learning-2026-12-30/TRAINING.md) · [aggregate.json](reports/learning-2026-12-30/aggregate.json) · [study_learning.py](fastcycle/study_learning.py)
+
+## repetition
+
+**Do spaced practice and varied instructions improve retention?**
+
+2026-12-30 19:57–20:09 · recall · completed · backfill
+
+**Method**
+
+Train six adapters with 32 exposures per fact. Compare blocked practice, spacing and spacing with varied headers on the same 240 training questions.
+
+**Result**
+
+Original hits were 52 and 47 blocked, 153 and 158 spaced, 104 and 110 varied. Under a new instruction, spaced scored 4 and 3, varied 104 and 107. Both varied fits solved the same one of 30 factual development questions.
+
+**Decision and limits**
+
+Vary headers to test recall across prompts. The questions stayed identical and varied practice cost original hits. Check an independent cohort of training facts with new wording.
+
+[RECALL_PROTOCOL.md](reports/learning-2026-12-30/RECALL_PROTOCOL.md) · [RECALL.md](reports/learning-2026-12-30/RECALL.md) · [recall.json](reports/learning-2026-12-30/recall.json) · [study_recall.py](fastcycle/study_recall.py)
+
+## average-weights
+
+**Can averaging weights and changing option order improve selection?**
+
+2026-12-30 20:09–20:13 · development · completed · backfill
+
+**Method**
+
+Cross the shared start, the two Raw endpoints averaged and all eight averaged with Dual, Balanced and Calibrated choice policies. Use the fixed selection rule on nine development readouts.
+
+**Result**
+
+Raw mean with Dual scored 441/1,021 versus 434, with 28 wins and 21 losses. Its 95% interval was −0.69 to +1.96 points. The all-fit Dual mean scored 434. More expensive choice policies lost hits.
+
+**Decision and limits**
+
+Lock Raw mean with Dual before the new panel. Nine-way selection adds uncertainty. Keep the shared control.
+
+[SELECTION.md](reports/learning-2026-12-30/SELECTION.md) · [SELECTION_RESULTS.md](reports/learning-2026-12-30/SELECTION_RESULTS.md) · [merge.json](reports/learning-2026-12-30/merge.json) · [study_merge.py](fastcycle/study_merge.py)
+
+## recall-rewrites
+
+**Would instruction variation survive a simultaneous question rewrite?**
+
+2026-12-30 20:14–20:26 · recall · completed · backfill
+
+**Method**
+
+Use 240 other training facts from the previous single-pass study. Match 32 presentations per fact and test two seeds with fixed versus varied instructions. Evaluate four prompt forms plus 96 omitted controls.
+
+**Result**
+
+Under both changes, fixed scored 4 and 6 versus 100 and 93 varied. Original recall fell from 164 and 165 to 124 and 128. Omitted controls did not improve.
+
+**Decision and limits**
+
+This measures recall under template changes. The rewrite rules were not individually reviewed. Avoid comparing absolute scores across cohorts.
+
+[CACHE_PROTOCOL.md](reports/learning-2026-12-30/CACHE_PROTOCOL.md) · [CACHE.md](reports/learning-2026-12-30/CACHE.md) · [cache.json](reports/learning-2026-12-30/cache.json) · [study_cache.py](fastcycle/study_cache.py)
+
+## training-cache
+
+**Can repeatedly used frozen activations reduce training cost?**
+
+2026-12-30 20:14–20:26 · engineering · completed · backfill
+
+**Method**
+
+Within the same recall-rewrites run, compare direct versus cached execution on both seeds. Include cache construction in measured training time.
+
+**Result**
+
+Training accelerated 1.20× and 1.23×. All 2,112 paired probe outputs matched. All 36 adapter tensors differed slightly on each seed. Peak MLX memory increased from 1,735 to about 2,009 MiB.
+
+**Decision and limits**
+
+Use the same cache implementation on all arms of the next study. Do not count execution variants as additional seeds or assume numerical identity.
+
+[CACHE_PROTOCOL.md](reports/learning-2026-12-30/CACHE_PROTOCOL.md) · [CACHE.md](reports/learning-2026-12-30/CACHE.md) · [cache.json](reports/learning-2026-12-30/cache.json)
+
+## raw-panel
+
+**Did the selected Raw mean outperform the shared start?**
+
+2026-12-30 20:26–20:30 · internal · completed · backfill
+
+**Method**
+
+Freeze model choice and both response journals before grading a separate 997-group internal sample. Compare identical routes under a 256-token limit.
+
+**Result**
+
+Raw mean scored 399/997 versus 396, 21 wins and 18 losses. The paired 95% interval was −0.90 to +1.51 points. Length stops dropped from 23 to zero. The 182 generative answers used 386 tokens versus 9,329.
+
+**Decision and limits**
+
+Retire the panel. The shorter outputs are useful but accuracy remains inconclusive. No Qwen comparison on this panel.
+
+[PANEL_PROTOCOL.md](reports/learning-2026-12-30/PANEL_PROTOCOL.md) · [PANEL.md](reports/learning-2026-12-30/PANEL.md) · [evening.json](reports/learning-2026-12-30/evening.json) · [study_evening.py](fastcycle/study_evening.py)
+
+## filter-only
+
+**Did filtering or interleaving account for the Clean regression?**
+
+2026-12-30 20:30–20:45 · development · completed · backfill
+
+**Method**
+
+Run two Filter fits on ordinary shuffled queues with the same eligible pool as Clean. Compare with saved Raw and Clean results. Reconstruct the choice queues after scoring.
+
+**Result**
+
+Filter scored 442 and 443 of 1,021 versus Raw 441 and 437 and Clean 426 and 428. Filter and Clean shared only 203/7,196 and 140/6,802 sampled choice prompts. Filtering gains were uncertain.
+
+**Decision and limits**
+
+Correct the interpretation of Clean. The finite draw changed as well as order. Require identical whole-batch multisets before attributing an effect to ordering.
+
+[FILTER_PROTOCOL.md](reports/learning-2026-12-30/FILTER_PROTOCOL.md) · [FILTER.md](reports/learning-2026-12-30/FILTER.md) · [filter.json](reports/learning-2026-12-30/filter.json) · [queues.json](reports/learning-2026-12-30/queues.json) · [study_filter.py](fastcycle/study_filter.py)
+
+## raw-curriculum
+
+**Would the identical-batch curriculum help on Raw queues?**
+
+2026-12-30 20:45 · development · unstarted · backfill
+
+**Method**
+
+Prepare a two-seed permutation of 1,600 frozen Raw choice batches per seed within 400-update windows. Keep non-choice slots unchanged.
+
+**Result**
+
+The synthetic permutation test passed. Filter ended at 20:45:41, too late to fit the 900-second budget before 21:00. Zero model runs and no accuracy measurement.
+
+**Decision and limits**
+
+Close without a start or extension. Keep separate from the completed Ordered versus Clean experiment.
+
+[CURRICULUM_PROTOCOL.md](reports/learning-2026-12-30/CURRICULUM_PROTOCOL.md) · [FILTER.md](reports/learning-2026-12-30/FILTER.md) · [study_curriculum.py](fastcycle/study_curriculum.py)
+
+## acquisition
+
+**Does spacing help when every training batch is identical across orders?**
+
+2026-12-30 21:50–22:01 · recall · completed · backfill
+
+**Method**
+
+Train 16 rank-16 adapters on complementary halves of 192 TriviaQA training facts. Cross spacing and question rewriting over two seeds. Match token and mask bytes with multiplicity per 96-step window. Change the median practice gap from three to twelve steps.
+
+**Result**
+
+With both prompt changes, plain spaced scored 15 and 17 versus clustered 9 and 14 of 192. Rewritten spaced scored 16 and 17 versus 8 and 12. Omitted targets scored zero. Two of four spacing intervals included zero. All adapters scored 0/30 on separate development facts.
+
+**Decision and limits**
+
+Keep the default. Each score combines complementary adapters. In plain spaced seed two, 104 of 175 misses repeated another taught answer. Test association errors separately from recall. No measured improvement on new questions.
+
+[PROTOCOL.md](reports/acquisition-2026-12-30/PROTOCOL.md) · [REPORT.md](reports/acquisition-2026-12-30/REPORT.md) · [aggregate.json](reports/acquisition-2026-12-30/aggregate.json) · [diagnostic.json](reports/acquisition-2026-12-30/diagnostic.json) · [study_acquisition.py](fastcycle/study_acquisition.py)

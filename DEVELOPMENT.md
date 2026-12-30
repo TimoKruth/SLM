@@ -93,3 +93,81 @@ official benchmark comparability.
 Use [the audit procedure](OPERATIONS.md#verify-completed-or-partial-evidence)
 to verify terminal results with the original plan digest. Tests use miniature
 checkpoints and a synthetic backend through the actual light monitoring hook.
+
+## Experiment log
+
+The [chronology](EXPERIMENTS.md) is mandatory for every model, data,
+sampling, scoring, prompt, routing and performance experiment. Record
+negative results, incomplete trials and abandoned plans. Ordinary code
+maintenance with no research claim stays in Git history.
+
+### Register before running
+
+1. Give the experiment a stable lowercase ID. Add a dated protocol under
+   `reports/` or `plans/`, using a name such as `PROTOCOL.md`. Specify the
+   hypothesis, control, intervention, model and code revisions, data and
+   exclusions, seeds, exposure, budget, primary metric, uncertainty
+   method, stopping rule and decision criterion. Preserve a plan digest
+   in the linked evidence when available.
+2. Append a record to [research/experiments.json](research/experiments.json)
+   in start-date order. Replace all example values below. Use local Central
+   European time and only safe relative folder names. List each top-level
+   run folder once under its owning study. Link all new protocols, study
+   modules and evidence. Keep private data, outputs, keys and logs local.
+3. Regenerate the chronology, verify registration and commit both files
+   with the protocol before the first measured run. The registration check
+   does not start anything. Authorization, timing, power and resource
+   admission remain separate. Existing frozen launchers stay unchanged.
+
+```json
+{
+  "id": "example-spacing",
+  "when": "2027-01-02",
+  "origin": "prospective",
+  "scope": "recall",
+  "status": "planned",
+  "question": "Does spacing improve recall after a wording change?",
+  "method": "Compare the same batches under two schedules with a frozen control.",
+  "result": "Pending",
+  "decision": "Pending",
+  "evidence": ["reports/example-spacing/PROTOCOL.md"],
+  "runs": ["example-spacing"]
+}
+```
+
+```sh
+python3 -S -m tools.experiment_log --write
+python3 -S -m tools.experiment_log --ready example-spacing
+make check-log
+```
+
+### Close every attempt
+
+- Use `running` during execution. Only `planned` and `running` take
+  `Pending` for both result and decision. Close with `completed`, `partial`,
+  `failed`, `interrupted`, `cancelled`, `unstarted` or `prepared` for
+  preparation-only work. Use the actual date and time range where known.
+  Record why a trial stopped, what was recoverable and which comparisons
+  cannot be made. A separately launched replacement gets its own ID.
+- For completed or partial prospective studies, include a public results
+  JSON under `reports/`. Link the dated report, protocol and supporting
+  files. Give all arm scores and denominators, gains and losses, intervals,
+  actual training cost, evaluation conditions, deviations and limitations
+  in that evidence. Summarize the result and adoption decision in the
+  register. State what the comparison changes about the next experiment.
+- Use `post-hoc` for a new analysis of existing results, with links back to
+  the source study and an empty run list when it has no new folder.
+  Reserve `backfill` for historical reconstruction. A new measured trial
+  always uses `prospective`. Preserve the original plan and prior outcomes.
+  Document corrections with their reason in Git.
+- Regenerate with `--write`, then run `make check-log` and, on the original
+  workstation, `python3 -S -m tools.experiment_log --local`. Commit the
+  register, generated chronology and public evidence together.
+
+The public check runs in CI and in `make check`. It validates structure,
+dates, IDs, links, generated text and coverage of visible files in
+`plans/`, `reports/` and `fastcycle/study_*.py`. The workstation check
+also finds campaign markers under `runs/`, excluding system telemetry,
+and checks top-level terminal states. It cannot detect an undocumented
+trial that left no markers. Neither check verifies scientific claims.
+Use the [study audits](OPERATIONS.md) for numerical verification.

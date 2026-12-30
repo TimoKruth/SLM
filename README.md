@@ -9,6 +9,12 @@ The repository contains code, locked dependencies, plans and aggregate evidence.
 Datasets, weights, generated answers and process logs stay on the workstation.
 A clean checkout can run the synthetic CPU suite without those files.
 
+The [experiment log](EXPERIMENTS.md) records each research question,
+control, result and decision in chronological order. The
+[research brief](research/README.md) connects the strongest findings,
+negative results and limitations. [Registration and closeout](DEVELOPMENT.md#experiment-log)
+are mandatory for all new experiments.
+
 ## Latest results
 
 [Controlled factual practice](reports/acquisition-2026-12-30/REPORT.md)

@@ -1,5 +1,26 @@
 # Current project instructions
 
+## Mandatory experiment log
+
+- Follow [the registration procedure](DEVELOPMENT.md#experiment-log) for
+  every new research experiment, including diagnostics, performance
+  comparisons, failed attempts, interrupted runs and abandoned plans.
+  Edit `research/experiments.json` and regenerate `EXPERIMENTS.md`.
+- Before training, inference or a measured performance experiment, commit
+  the planned entry and protocol. Check registration with
+  `python3 -S -m tools.experiment_log --ready ID`. Authorization, time
+  budget, frozen inputs and resource checks remain separate. Do not edit
+  frozen launchers or protocols to add logging.
+- At each material change and before handing off, update status. On
+  closure record actual timing, all arms and denominators, limitations,
+  deviations, decision and dated links to public evidence. Keep failures
+  and negative results. Label exploratory analyses as post-hoc. Assign
+  new IDs to independent attempts. Never overwrite an earlier outcome.
+- Run `make check-log` and, on the research workstation,
+  `python3 -S -m tools.experiment_log --local`. Commit the updated
+  log and safe aggregate evidence together. Never publish private records
+  or unpack retired results into the tree.
+
 ## Factual acquisition — 30 December 2026
 
 - The campaign in `runs/acquisition-2026-12-30/` finished at 22:01 CET.
