@@ -164,3 +164,20 @@ def test_norm_diagnostics_use_preclip_threshold():
     rows[0]['norm'] = float('nan')
     with pytest.raises(ValueError):
         gradient_summary(rows)
+
+
+def test_published_campaign_rejects_counter_and_pair_drift():
+    import json
+
+    from tools.long_evidence import REPORTS, check, check_choices
+
+    data = json.loads((REPORTS / 'aggregate.json').read_bytes())
+    choices = json.loads((REPORTS / 'choices.json').read_bytes())
+    check(data)
+    check_choices(data, choices)
+    choices['models']['large1']['total']['wins'] += 1
+    with pytest.raises(ValueError, match='Invalid choice changes'):
+        check_choices(data, choices)
+    data['external']['paired']['large2_vs_small2']['control_only'] += 1
+    with pytest.raises(ValueError, match='pairs'):
+        check(data)

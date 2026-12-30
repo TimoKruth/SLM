@@ -1,5 +1,17 @@
 # Current project instructions
 
+## Longer 197M campaign — 30 December 2026
+
+- The four matched fits and five external evaluations are complete.
+  Neither seed established a size advantage. Keep the September default
+  and original shared experiment unchanged. No restart or extension.
+- Retire all 768 external questions permanently from training, tuning,
+  selection and further tests. Use only the private question text from
+  `runs/long197-input-2026-12-30/external/requests.json` for exclusions.
+  Keep the draw, labels, outputs and weights private. Preserve the frozen
+  inputs for read-only replay. See `reports/long197-2026-12-30/REPORT.md`
+  and `OPERATIONS.md`.
+
 ## Six-phase comparison — 30 December 2026
 
 - The additional 216-group panel is reserved for its one locked comparison

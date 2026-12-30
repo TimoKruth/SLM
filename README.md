@@ -11,6 +11,16 @@ A clean checkout can run the synthetic CPU suite without those files.
 
 ## Latest results
 
+The [longer 197M campaign](reports/long197-2026-12-30/REPORT.md) found
+**no clear advantage from added depth** after 1,800 updates per model.
+On 768 external choice questions the 197M model gained one correct answer
+over the matched 98M control on one seed and lost five on the other.
+On development it fell from the shared start's 434/1,021 to 407 and 402.
+Training took about twice as long. The September default is unchanged.
+[Verify the campaign](OPERATIONS.md#verify-the-longer-197m-campaign).
+
+## Earlier Qwen comparison
+
 The [six-phase comparison](reports/gap-2026-12-30/REPORT.md) evaluated
 **216 new groups from 27 sources**. The shared model answered 96 correctly,
 the short-answer system 98, and the separately assisted system 102.

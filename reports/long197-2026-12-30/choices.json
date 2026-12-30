@@ -1,0 +1,1039 @@
+{
+  "agreement": {
+    "all": {
+      "common_gains": 6,
+      "common_losses": 5,
+      "same_answer": 440
+    },
+    "large": {
+      "common_gains": 18,
+      "common_losses": 28,
+      "same_answer": 524
+    },
+    "small": {
+      "common_gains": 11,
+      "common_losses": 16,
+      "same_answer": 588
+    }
+  },
+  "gradients": {
+    "large1": {
+      "language": {
+        "above_one": 270,
+        "median": 97.604,
+        "steps": 270
+      },
+      "option": {
+        "above_one": 1257,
+        "median": 38.684,
+        "steps": 1260
+      },
+      "span": {
+        "above_one": 270,
+        "median": 241.196,
+        "steps": 270
+      }
+    },
+    "large2": {
+      "language": {
+        "above_one": 270,
+        "median": 99.841,
+        "steps": 270
+      },
+      "option": {
+        "above_one": 1256,
+        "median": 45.405,
+        "steps": 1260
+      },
+      "span": {
+        "above_one": 268,
+        "median": 242.594,
+        "steps": 270
+      }
+    },
+    "small1": {
+      "language": {
+        "above_one": 270,
+        "median": 51.075,
+        "steps": 270
+      },
+      "option": {
+        "above_one": 1258,
+        "median": 24.37,
+        "steps": 1260
+      },
+      "span": {
+        "above_one": 270,
+        "median": 103.298,
+        "steps": 270
+      }
+    },
+    "small2": {
+      "language": {
+        "above_one": 270,
+        "median": 52.9,
+        "steps": 270
+      },
+      "option": {
+        "above_one": 1253,
+        "median": 27.61,
+        "steps": 1260
+      },
+      "span": {
+        "above_one": 265,
+        "median": 114.569,
+        "steps": 270
+      }
+    }
+  },
+  "models": {
+    "large1": {
+      "by_kind": {
+        "blank": {
+          "changed": 6,
+          "correct": 13,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 4
+        },
+        "boolean": {
+          "changed": 28,
+          "correct": 97,
+          "losses": 17,
+          "tasks": 152,
+          "wins": 11
+        },
+        "display": {
+          "changed": 118,
+          "correct": 132,
+          "losses": 46,
+          "tasks": 376,
+          "wins": 22
+        },
+        "entailment": {
+          "changed": 23,
+          "correct": 72,
+          "losses": 12,
+          "tasks": 133,
+          "wins": 6
+        },
+        "inline": {
+          "changed": 8,
+          "correct": 21,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 7
+        }
+      },
+      "by_source": {
+        "anli": {
+          "changed": 7,
+          "correct": 11,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 3
+        },
+        "aqua_rat": {
+          "changed": 14,
+          "correct": 11,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 3
+        },
+        "arc": {
+          "changed": 5,
+          "correct": 11,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "changed": 3,
+          "correct": 22,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "cb": {
+          "changed": 0,
+          "correct": 6,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "changed": 11,
+          "correct": 5,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "copa": {
+          "changed": 5,
+          "correct": 21,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 3
+        },
+        "cosmos_qa": {
+          "changed": 9,
+          "correct": 10,
+          "losses": 6,
+          "tasks": 31,
+          "wins": 1
+        },
+        "dream": {
+          "changed": 7,
+          "correct": 14,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 2
+        },
+        "logiqa": {
+          "changed": 10,
+          "correct": 15,
+          "losses": 5,
+          "tasks": 30,
+          "wins": 1
+        },
+        "medqa": {
+          "changed": 17,
+          "correct": 8,
+          "losses": 5,
+          "tasks": 30,
+          "wins": 2
+        },
+        "mrpc": {
+          "changed": 4,
+          "correct": 24,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 3
+        },
+        "multinli": {
+          "changed": 10,
+          "correct": 10,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 2
+        },
+        "multirc": {
+          "changed": 2,
+          "correct": 11,
+          "losses": 1,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "changed": 9,
+          "correct": 8,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qasc": {
+          "changed": 9,
+          "correct": 10,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "qqp": {
+          "changed": 4,
+          "correct": 20,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "quarel": {
+          "changed": 8,
+          "correct": 21,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 7
+        },
+        "quartz": {
+          "changed": 0,
+          "correct": 1,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "race": {
+          "changed": 15,
+          "correct": 7,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 4
+        },
+        "scitail": {
+          "changed": 3,
+          "correct": 26,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "changed": 3,
+          "correct": 19,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "social_i_qa": {
+          "changed": 5,
+          "correct": 11,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 1
+        },
+        "wic": {
+          "changed": 9,
+          "correct": 13,
+          "losses": 8,
+          "tasks": 31,
+          "wins": 1
+        },
+        "winogrande": {
+          "changed": 6,
+          "correct": 13,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 4
+        },
+        "wiqa": {
+          "changed": 2,
+          "correct": 0,
+          "losses": 2,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "changed": 6,
+          "correct": 7,
+          "losses": 3,
+          "tasks": 12,
+          "wins": 3
+        }
+      },
+      "total": {
+        "changed": 183,
+        "correct": 335,
+        "losses": 78,
+        "tasks": 723,
+        "wins": 50
+      }
+    },
+    "large2": {
+      "by_kind": {
+        "blank": {
+          "changed": 3,
+          "correct": 14,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 3
+        },
+        "boolean": {
+          "changed": 21,
+          "correct": 96,
+          "losses": 14,
+          "tasks": 152,
+          "wins": 7
+        },
+        "display": {
+          "changed": 97,
+          "correct": 139,
+          "losses": 37,
+          "tasks": 376,
+          "wins": 20
+        },
+        "entailment": {
+          "changed": 18,
+          "correct": 72,
+          "losses": 10,
+          "tasks": 133,
+          "wins": 4
+        },
+        "inline": {
+          "changed": 10,
+          "correct": 15,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 5
+        }
+      },
+      "by_source": {
+        "anli": {
+          "changed": 4,
+          "correct": 13,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "changed": 13,
+          "correct": 11,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "arc": {
+          "changed": 4,
+          "correct": 9,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "changed": 2,
+          "correct": 21,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "cb": {
+          "changed": 1,
+          "correct": 5,
+          "losses": 1,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "changed": 9,
+          "correct": 3,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "changed": 4,
+          "correct": 20,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "cosmos_qa": {
+          "changed": 9,
+          "correct": 11,
+          "losses": 6,
+          "tasks": 31,
+          "wins": 2
+        },
+        "dream": {
+          "changed": 9,
+          "correct": 14,
+          "losses": 4,
+          "tasks": 30,
+          "wins": 3
+        },
+        "logiqa": {
+          "changed": 10,
+          "correct": 17,
+          "losses": 5,
+          "tasks": 30,
+          "wins": 3
+        },
+        "medqa": {
+          "changed": 12,
+          "correct": 7,
+          "losses": 5,
+          "tasks": 30,
+          "wins": 1
+        },
+        "mrpc": {
+          "changed": 5,
+          "correct": 19,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "changed": 3,
+          "correct": 9,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "multirc": {
+          "changed": 3,
+          "correct": 10,
+          "losses": 2,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "changed": 6,
+          "correct": 15,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 4
+        },
+        "qasc": {
+          "changed": 8,
+          "correct": 10,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "qqp": {
+          "changed": 1,
+          "correct": 21,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "quarel": {
+          "changed": 10,
+          "correct": 15,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 5
+        },
+        "quartz": {
+          "changed": 1,
+          "correct": 2,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 1
+        },
+        "race": {
+          "changed": 8,
+          "correct": 6,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "scitail": {
+          "changed": 3,
+          "correct": 26,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "changed": 7,
+          "correct": 19,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "changed": 4,
+          "correct": 12,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "wic": {
+          "changed": 6,
+          "correct": 18,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 2
+        },
+        "winogrande": {
+          "changed": 3,
+          "correct": 14,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 3
+        },
+        "wiqa": {
+          "changed": 0,
+          "correct": 2,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 0
+        },
+        "wsc": {
+          "changed": 4,
+          "correct": 7,
+          "losses": 2,
+          "tasks": 12,
+          "wins": 2
+        }
+      },
+      "total": {
+        "changed": 149,
+        "correct": 336,
+        "losses": 66,
+        "tasks": 723,
+        "wins": 39
+      }
+    },
+    "small1": {
+      "by_kind": {
+        "blank": {
+          "changed": 2,
+          "correct": 11,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "boolean": {
+          "changed": 18,
+          "correct": 95,
+          "losses": 13,
+          "tasks": 152,
+          "wins": 5
+        },
+        "display": {
+          "changed": 67,
+          "correct": 142,
+          "losses": 24,
+          "tasks": 376,
+          "wins": 10
+        },
+        "entailment": {
+          "changed": 14,
+          "correct": 79,
+          "losses": 5,
+          "tasks": 133,
+          "wins": 6
+        },
+        "inline": {
+          "changed": 6,
+          "correct": 17,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 4
+        }
+      },
+      "by_source": {
+        "anli": {
+          "changed": 5,
+          "correct": 13,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 3
+        },
+        "aqua_rat": {
+          "changed": 10,
+          "correct": 9,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "changed": 5,
+          "correct": 10,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "changed": 2,
+          "correct": 23,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "cb": {
+          "changed": 1,
+          "correct": 6,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "changed": 6,
+          "correct": 6,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "copa": {
+          "changed": 1,
+          "correct": 19,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "cosmos_qa": {
+          "changed": 3,
+          "correct": 14,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "dream": {
+          "changed": 4,
+          "correct": 14,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 1
+        },
+        "logiqa": {
+          "changed": 4,
+          "correct": 19,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 1
+        },
+        "medqa": {
+          "changed": 7,
+          "correct": 10,
+          "losses": 2,
+          "tasks": 30,
+          "wins": 1
+        },
+        "mrpc": {
+          "changed": 6,
+          "correct": 18,
+          "losses": 5,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "changed": 2,
+          "correct": 13,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multirc": {
+          "changed": 4,
+          "correct": 9,
+          "losses": 3,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "changed": 5,
+          "correct": 10,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qasc": {
+          "changed": 8,
+          "correct": 10,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qqp": {
+          "changed": 0,
+          "correct": 20,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "quarel": {
+          "changed": 6,
+          "correct": 17,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 4
+        },
+        "quartz": {
+          "changed": 0,
+          "correct": 1,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "race": {
+          "changed": 7,
+          "correct": 6,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 2
+        },
+        "scitail": {
+          "changed": 3,
+          "correct": 26,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "snli": {
+          "changed": 3,
+          "correct": 21,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "changed": 5,
+          "correct": 11,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 0
+        },
+        "wic": {
+          "changed": 1,
+          "correct": 19,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 0
+        },
+        "winogrande": {
+          "changed": 2,
+          "correct": 11,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "wiqa": {
+          "changed": 2,
+          "correct": 3,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 1
+        },
+        "wsc": {
+          "changed": 5,
+          "correct": 6,
+          "losses": 3,
+          "tasks": 12,
+          "wins": 2
+        }
+      },
+      "total": {
+        "changed": 107,
+        "correct": 344,
+        "losses": 45,
+        "tasks": 723,
+        "wins": 26
+      }
+    },
+    "small2": {
+      "by_kind": {
+        "blank": {
+          "changed": 1,
+          "correct": 12,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "boolean": {
+          "changed": 23,
+          "correct": 96,
+          "losses": 15,
+          "tasks": 152,
+          "wins": 8
+        },
+        "display": {
+          "changed": 60,
+          "correct": 152,
+          "losses": 19,
+          "tasks": 376,
+          "wins": 15
+        },
+        "entailment": {
+          "changed": 14,
+          "correct": 81,
+          "losses": 4,
+          "tasks": 133,
+          "wins": 7
+        },
+        "inline": {
+          "changed": 10,
+          "correct": 13,
+          "losses": 6,
+          "tasks": 31,
+          "wins": 4
+        }
+      },
+      "by_source": {
+        "anli": {
+          "changed": 3,
+          "correct": 12,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "aqua_rat": {
+          "changed": 7,
+          "correct": 11,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "arc": {
+          "changed": 2,
+          "correct": 11,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "boolq": {
+          "changed": 5,
+          "correct": 20,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 1
+        },
+        "cb": {
+          "changed": 1,
+          "correct": 6,
+          "losses": 0,
+          "tasks": 9,
+          "wins": 0
+        },
+        "commonsenseqa": {
+          "changed": 8,
+          "correct": 3,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 0
+        },
+        "copa": {
+          "changed": 0,
+          "correct": 20,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 0
+        },
+        "cosmos_qa": {
+          "changed": 2,
+          "correct": 16,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "dream": {
+          "changed": 3,
+          "correct": 16,
+          "losses": 1,
+          "tasks": 30,
+          "wins": 2
+        },
+        "logiqa": {
+          "changed": 7,
+          "correct": 17,
+          "losses": 4,
+          "tasks": 30,
+          "wins": 2
+        },
+        "medqa": {
+          "changed": 8,
+          "correct": 8,
+          "losses": 3,
+          "tasks": 30,
+          "wins": 0
+        },
+        "mrpc": {
+          "changed": 5,
+          "correct": 19,
+          "losses": 4,
+          "tasks": 31,
+          "wins": 1
+        },
+        "multinli": {
+          "changed": 3,
+          "correct": 13,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "multirc": {
+          "changed": 2,
+          "correct": 11,
+          "losses": 1,
+          "tasks": 16,
+          "wins": 1
+        },
+        "openbookqa": {
+          "changed": 5,
+          "correct": 13,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "qasc": {
+          "changed": 7,
+          "correct": 10,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "qqp": {
+          "changed": 3,
+          "correct": 21,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "quarel": {
+          "changed": 10,
+          "correct": 13,
+          "losses": 6,
+          "tasks": 31,
+          "wins": 4
+        },
+        "quartz": {
+          "changed": 0,
+          "correct": 1,
+          "losses": 0,
+          "tasks": 3,
+          "wins": 0
+        },
+        "race": {
+          "changed": 6,
+          "correct": 10,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 4
+        },
+        "scitail": {
+          "changed": 2,
+          "correct": 29,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 1
+        },
+        "snli": {
+          "changed": 5,
+          "correct": 21,
+          "losses": 1,
+          "tasks": 31,
+          "wins": 2
+        },
+        "social_i_qa": {
+          "changed": 4,
+          "correct": 13,
+          "losses": 2,
+          "tasks": 31,
+          "wins": 1
+        },
+        "wic": {
+          "changed": 5,
+          "correct": 19,
+          "losses": 3,
+          "tasks": 31,
+          "wins": 2
+        },
+        "winogrande": {
+          "changed": 1,
+          "correct": 12,
+          "losses": 0,
+          "tasks": 31,
+          "wins": 1
+        },
+        "wiqa": {
+          "changed": 1,
+          "correct": 3,
+          "losses": 0,
+          "tasks": 4,
+          "wins": 1
+        },
+        "wsc": {
+          "changed": 3,
+          "correct": 6,
+          "losses": 2,
+          "tasks": 12,
+          "wins": 1
+        }
+      },
+      "total": {
+        "changed": 108,
+        "correct": 354,
+        "losses": 44,
+        "tasks": 723,
+        "wins": 35
+      }
+    }
+  }
+}

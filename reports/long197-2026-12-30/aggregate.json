@@ -1,0 +1,1302 @@
+{
+  "available_gib": 33.63,
+  "coverage": {
+    "development": 1021,
+    "external": {
+      "eligible_before_overlap": {
+        "astronomy": 90,
+        "college_mathematics": 93,
+        "conceptual_physics": 141,
+        "elementary_mathematics": 255,
+        "high_school_geography": 134,
+        "high_school_government_and_politics": 139,
+        "high_school_macroeconomics": 239,
+        "high_school_microeconomics": 149,
+        "high_school_psychology": 420,
+        "high_school_statistics": 196,
+        "philosophy": 153,
+        "prehistory": 217
+      },
+      "items": 768,
+      "overlap_exclusions": 2,
+      "per_subject": 64,
+      "scanned": {
+        "confirmation": 85129,
+        "dev": 87272,
+        "train": 2343583
+      },
+      "source_sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "subjects": [
+        "astronomy",
+        "conceptual_physics",
+        "elementary_mathematics",
+        "college_mathematics",
+        "high_school_geography",
+        "high_school_psychology",
+        "prehistory",
+        "high_school_statistics",
+        "high_school_government_and_politics",
+        "high_school_microeconomics",
+        "philosophy",
+        "high_school_macroeconomics"
+      ]
+    },
+    "probe": 128,
+    "training": {
+      "30124001": {
+        "language": {
+          "draws": 1080,
+          "groups": 1080,
+          "sources": {
+            "go_emotions": 249,
+            "gsm8k": 84,
+            "math": 100,
+            "sciq": 289,
+            "tabmwp": 97,
+            "triviaqa": 261
+          },
+          "unique_prompts": 1080
+        },
+        "option": {
+          "draws": 5525,
+          "groups": 5343,
+          "sources": {
+            "anli": 124,
+            "aqua_rat": 813,
+            "arc": 109,
+            "boolq": 180,
+            "cb": 146,
+            "commonsenseqa": 170,
+            "copa": 123,
+            "cosmos_qa": 107,
+            "dream": 538,
+            "logiqa": 359,
+            "medqa": 320,
+            "mrpc": 289,
+            "multinli": 170,
+            "multirc": 59,
+            "openbookqa": 104,
+            "qasc": 107,
+            "qqp": 289,
+            "quarel": 109,
+            "quartz": 122,
+            "race": 63,
+            "scitail": 184,
+            "snli": 167,
+            "social_i_qa": 174,
+            "wic": 266,
+            "winogrande": 153,
+            "wiqa": 123,
+            "wsc": 157
+          },
+          "unique_prompts": 5525
+        },
+        "span": {
+          "draws": 922,
+          "groups": 905,
+          "sources": {
+            "drop": 34,
+            "quoref": 17,
+            "ropes": 51,
+            "sciq": 477,
+            "squad": 70,
+            "tydiqa": 273
+          },
+          "unique_prompts": 922
+        }
+      },
+      "30124002": {
+        "language": {
+          "draws": 1080,
+          "groups": 1080,
+          "sources": {
+            "go_emotions": 245,
+            "gsm8k": 89,
+            "math": 85,
+            "sciq": 273,
+            "tabmwp": 94,
+            "triviaqa": 294
+          },
+          "unique_prompts": 1080
+        },
+        "option": {
+          "draws": 5584,
+          "groups": 5412,
+          "sources": {
+            "anli": 146,
+            "aqua_rat": 823,
+            "arc": 114,
+            "boolq": 153,
+            "cb": 120,
+            "commonsenseqa": 178,
+            "copa": 134,
+            "cosmos_qa": 125,
+            "dream": 562,
+            "logiqa": 331,
+            "medqa": 346,
+            "mrpc": 274,
+            "multinli": 151,
+            "multirc": 50,
+            "openbookqa": 140,
+            "qasc": 128,
+            "qqp": 279,
+            "quarel": 123,
+            "quartz": 123,
+            "race": 59,
+            "scitail": 167,
+            "snli": 150,
+            "social_i_qa": 184,
+            "wic": 280,
+            "winogrande": 189,
+            "wiqa": 89,
+            "wsc": 166
+          },
+          "unique_prompts": 5584
+        },
+        "span": {
+          "draws": 829,
+          "groups": 807,
+          "sources": {
+            "drop": 36,
+            "quoref": 27,
+            "ropes": 69,
+            "sciq": 364,
+            "squad": 67,
+            "tydiqa": 266
+          },
+          "unique_prompts": 829
+        }
+      }
+    }
+  },
+  "development": {
+    "metrics": {
+      "large1": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 64,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 14,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 72,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 57,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 8,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 12,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 67,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 83,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "by_route": {
+          "causal": {
+            "correct": 22,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 157
+          },
+          "option": {
+            "correct": 335,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 723
+          },
+          "span": {
+            "correct": 50,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 141
+          }
+        },
+        "correct": 407,
+        "inference_seconds": 20.3478,
+        "items_per_second": 50.178,
+        "probes": {
+          "1200": 36,
+          "1800": 44,
+          "600": 40
+        },
+        "tasks": 1021,
+        "training": {
+          "by_objective": {
+            "language": {
+              "examples": 1080,
+              "steps": 270,
+              "targets": 4231,
+              "tokens": 90105
+            },
+            "option": {
+              "examples": 5525,
+              "steps": 1260,
+              "targets": 5525,
+              "tokens": 574789
+            },
+            "span": {
+              "examples": 922,
+              "steps": 270,
+              "targets": 1844,
+              "tokens": 131652
+            }
+          },
+          "positions_per_second": 2368.03,
+          "targets": 11600,
+          "tokens": 796546
+        }
+      },
+      "large2": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 65,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 14,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 72,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 58,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 7,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 10,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 61,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 82,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "by_route": {
+          "causal": {
+            "correct": 23,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 157
+          },
+          "option": {
+            "correct": 336,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 723
+          },
+          "span": {
+            "correct": 43,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 141
+          }
+        },
+        "correct": 402,
+        "inference_seconds": 20.3922,
+        "items_per_second": 50.068,
+        "probes": {
+          "1200": 37,
+          "1800": 41,
+          "600": 38
+        },
+        "tasks": 1021,
+        "training": {
+          "by_objective": {
+            "language": {
+              "examples": 1080,
+              "steps": 270,
+              "targets": 4202,
+              "tokens": 88377
+            },
+            "option": {
+              "examples": 5584,
+              "steps": 1260,
+              "targets": 5584,
+              "tokens": 572807
+            },
+            "span": {
+              "examples": 829,
+              "steps": 270,
+              "targets": 1658,
+              "tokens": 131938
+            }
+          },
+          "positions_per_second": 2088.66,
+          "targets": 11444,
+          "tokens": 793122
+        }
+      },
+      "small1": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 65,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 14,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 79,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 57,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 14,
+            "cutoffs": 1,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 10,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 12,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 65,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 82,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "by_route": {
+          "causal": {
+            "correct": 22,
+            "empty": 0,
+            "limited": 1,
+            "tasks": 157
+          },
+          "option": {
+            "correct": 344,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 723
+          },
+          "span": {
+            "correct": 51,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 141
+          }
+        },
+        "correct": 417,
+        "inference_seconds": 12.6734,
+        "items_per_second": 80.562,
+        "probes": {
+          "1200": 37,
+          "1800": 43,
+          "600": 41
+        },
+        "tasks": 1021,
+        "training": {
+          "by_objective": {
+            "language": {
+              "examples": 1080,
+              "steps": 270,
+              "targets": 4231,
+              "tokens": 90105
+            },
+            "option": {
+              "examples": 5525,
+              "steps": 1260,
+              "targets": 5525,
+              "tokens": 574789
+            },
+            "span": {
+              "examples": 922,
+              "steps": 270,
+              "targets": 1844,
+              "tokens": 131652
+            }
+          },
+          "positions_per_second": 4671.44,
+          "targets": 11600,
+          "tokens": 796546
+        }
+      },
+      "small2": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 68,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 16,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 81,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 59,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 17,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 8,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 68,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 81,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "by_route": {
+          "causal": {
+            "correct": 22,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 157
+          },
+          "option": {
+            "correct": 354,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 723
+          },
+          "span": {
+            "correct": 48,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 141
+          }
+        },
+        "correct": 424,
+        "inference_seconds": 10.9209,
+        "items_per_second": 93.491,
+        "probes": {
+          "1200": 41,
+          "1800": 42,
+          "600": 43
+        },
+        "tasks": 1021,
+        "training": {
+          "by_objective": {
+            "language": {
+              "examples": 1080,
+              "steps": 270,
+              "targets": 4202,
+              "tokens": 88377
+            },
+            "option": {
+              "examples": 5584,
+              "steps": 1260,
+              "targets": 5584,
+              "tokens": 572807
+            },
+            "span": {
+              "examples": 829,
+              "steps": 270,
+              "targets": 1658,
+              "tokens": 131938
+            }
+          },
+          "positions_per_second": 4777.09,
+          "targets": 11444,
+          "tokens": 793122
+        }
+      },
+      "start": {
+        "by_family": {
+          "commonsense_and_social": {
+            "correct": 70,
+            "cutoffs": 0,
+            "tasks": 167
+          },
+          "dialogue": {
+            "correct": 15,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "entailment": {
+            "correct": 78,
+            "cutoffs": 0,
+            "tasks": 133
+          },
+          "factual_knowledge": {
+            "correct": 0,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "language_meaning": {
+            "correct": 62,
+            "cutoffs": 0,
+            "tasks": 93
+          },
+          "logical_reasoning": {
+            "correct": 19,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "mathematics": {
+            "correct": 15,
+            "cutoffs": 33,
+            "tasks": 124
+          },
+          "medical_knowledge": {
+            "correct": 11,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "multilingual_reading": {
+            "correct": 13,
+            "cutoffs": 0,
+            "tasks": 30
+          },
+          "reading_and_extraction": {
+            "correct": 66,
+            "cutoffs": 0,
+            "tasks": 161
+          },
+          "science_and_causality": {
+            "correct": 85,
+            "cutoffs": 0,
+            "tasks": 193
+          }
+        },
+        "by_route": {
+          "causal": {
+            "correct": 21,
+            "empty": 0,
+            "limited": 33,
+            "tasks": 157
+          },
+          "option": {
+            "correct": 363,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 723
+          },
+          "span": {
+            "correct": 50,
+            "empty": 0,
+            "limited": 0,
+            "tasks": 141
+          }
+        },
+        "correct": 434,
+        "probe": 42,
+        "tasks": 1021
+      }
+    },
+    "paired": {
+      "large1_vs_small1": {
+        "baseline": 417,
+        "both_correct": 351,
+        "both_missed": 548,
+        "candidate": 407,
+        "candidate_only": 56,
+        "control_only": 66,
+        "delta_pp": -0.979,
+        "interval_pp": [
+          -3.036,
+          1.077
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      },
+      "large1_vs_start": {
+        "baseline": 434,
+        "both_correct": 346,
+        "both_missed": 526,
+        "candidate": 407,
+        "candidate_only": 61,
+        "control_only": 88,
+        "delta_pp": -2.644,
+        "interval_pp": [
+          -4.897,
+          -0.392
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      },
+      "large2_vs_small2": {
+        "baseline": 424,
+        "both_correct": 360,
+        "both_missed": 555,
+        "candidate": 402,
+        "candidate_only": 42,
+        "control_only": 64,
+        "delta_pp": -2.155,
+        "interval_pp": [
+          -4.114,
+          -0.294
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      },
+      "large2_vs_start": {
+        "baseline": 434,
+        "both_correct": 355,
+        "both_missed": 540,
+        "candidate": 402,
+        "candidate_only": 47,
+        "control_only": 79,
+        "delta_pp": -3.134,
+        "interval_pp": [
+          -5.289,
+          -1.077
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      },
+      "small1_vs_start": {
+        "baseline": 434,
+        "both_correct": 385,
+        "both_missed": 555,
+        "candidate": 417,
+        "candidate_only": 32,
+        "control_only": 49,
+        "delta_pp": -1.665,
+        "interval_pp": [
+          -3.33,
+          0.002
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      },
+      "small2_vs_start": {
+        "baseline": 434,
+        "both_correct": 385,
+        "both_missed": 548,
+        "candidate": 424,
+        "candidate_only": 39,
+        "control_only": 49,
+        "delta_pp": -0.979,
+        "interval_pp": [
+          -2.742,
+          0.784
+        ],
+        "tasks": 1021,
+        "unscored": 0
+      }
+    }
+  },
+  "external": {
+    "journals": {
+      "arms": {
+        "large1": {
+          "peak_mib": 2773.63,
+          "scores": "e6ae74209e0beec0fa21061f24f1e99ef10a1abc62af764f0ea24ac91f6b8f64",
+          "seconds": 8.569179374957457,
+          "started": 1798636538.161152,
+          "weights": "b6c68442d1c5e83fd40d64464222fbfbb3f118ffd81a89c5b8c18fcbbf85a3de"
+        },
+        "large2": {
+          "peak_mib": 2773.63,
+          "scores": "22b117fbac57cc0c9c4acfd1964c11f99cfe5115e91564c8afbf69e2d70597af",
+          "seconds": 9.944760083046276,
+          "started": 1798636556.3077602,
+          "weights": "2b76f2f3784cd6c8b21bbed0ac5dfdf6da2412e40dd0414f3044f893795b14d1"
+        },
+        "small1": {
+          "peak_mib": 2313.51,
+          "scores": "87f9afaf073ee13f357057c84be9bff8c40ddf98d5c943500b2f557d93d8597e",
+          "seconds": 4.311912125034723,
+          "started": 1798636546.963598,
+          "weights": "58a587718ec85cc9c30bd2ec44e1d785d1d2203eea36c9c33e3483498ca65892"
+        },
+        "small2": {
+          "peak_mib": 2313.51,
+          "scores": "874642f3c663c85769b15a8ec128d9a0bcd1c65c0194553489910b1be06a178a",
+          "seconds": 4.356587167014368,
+          "started": 1798636551.506175,
+          "weights": "cae9af2d33d5cf89987c400149a3caa97714a05697f30351ae7ec2375b722ac0"
+        },
+        "start": {
+          "peak_mib": 2313.51,
+          "scores": "69cda101b03a5cd7de9271cd3ac207d1438fc02c154b2519946574841db3a9f2",
+          "seconds": 4.35556437500054,
+          "started": 1798636533.357103,
+          "weights": "3235473b59b23bb14e010455798c2ef6dfc55aef780cff679169a30bac61cfe1"
+        }
+      },
+      "lock": "a785da17d6054bae384f991d9b35bb961010ab4399c784c777c97a3ef3582b43"
+    },
+    "metrics": {
+      "large1": {
+        "by_subject": {
+          "astronomy": {
+            "correct": 22,
+            "tasks": 64
+          },
+          "college_mathematics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "conceptual_physics": {
+            "correct": 12,
+            "tasks": 64
+          },
+          "elementary_mathematics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "high_school_geography": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_government_and_politics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_macroeconomics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_microeconomics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "high_school_psychology": {
+            "correct": 11,
+            "tasks": 64
+          },
+          "high_school_statistics": {
+            "correct": 24,
+            "tasks": 64
+          },
+          "philosophy": {
+            "correct": 22,
+            "tasks": 64
+          },
+          "prehistory": {
+            "correct": 15,
+            "tasks": 64
+          }
+        },
+        "correct": 206,
+        "tasks": 768
+      },
+      "large2": {
+        "by_subject": {
+          "astronomy": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "college_mathematics": {
+            "correct": 17,
+            "tasks": 64
+          },
+          "conceptual_physics": {
+            "correct": 16,
+            "tasks": 64
+          },
+          "elementary_mathematics": {
+            "correct": 17,
+            "tasks": 64
+          },
+          "high_school_geography": {
+            "correct": 15,
+            "tasks": 64
+          },
+          "high_school_government_and_politics": {
+            "correct": 20,
+            "tasks": 64
+          },
+          "high_school_macroeconomics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_microeconomics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_psychology": {
+            "correct": 12,
+            "tasks": 64
+          },
+          "high_school_statistics": {
+            "correct": 16,
+            "tasks": 64
+          },
+          "philosophy": {
+            "correct": 24,
+            "tasks": 64
+          },
+          "prehistory": {
+            "correct": 19,
+            "tasks": 64
+          }
+        },
+        "correct": 211,
+        "tasks": 768
+      },
+      "small1": {
+        "by_subject": {
+          "astronomy": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "college_mathematics": {
+            "correct": 15,
+            "tasks": 64
+          },
+          "conceptual_physics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "elementary_mathematics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "high_school_geography": {
+            "correct": 17,
+            "tasks": 64
+          },
+          "high_school_government_and_politics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_macroeconomics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_microeconomics": {
+            "correct": 17,
+            "tasks": 64
+          },
+          "high_school_psychology": {
+            "correct": 10,
+            "tasks": 64
+          },
+          "high_school_statistics": {
+            "correct": 22,
+            "tasks": 64
+          },
+          "philosophy": {
+            "correct": 25,
+            "tasks": 64
+          },
+          "prehistory": {
+            "correct": 17,
+            "tasks": 64
+          }
+        },
+        "correct": 205,
+        "tasks": 768
+      },
+      "small2": {
+        "by_subject": {
+          "astronomy": {
+            "correct": 20,
+            "tasks": 64
+          },
+          "college_mathematics": {
+            "correct": 20,
+            "tasks": 64
+          },
+          "conceptual_physics": {
+            "correct": 14,
+            "tasks": 64
+          },
+          "elementary_mathematics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "high_school_geography": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_government_and_politics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_macroeconomics": {
+            "correct": 18,
+            "tasks": 64
+          },
+          "high_school_microeconomics": {
+            "correct": 21,
+            "tasks": 64
+          },
+          "high_school_psychology": {
+            "correct": 12,
+            "tasks": 64
+          },
+          "high_school_statistics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "philosophy": {
+            "correct": 25,
+            "tasks": 64
+          },
+          "prehistory": {
+            "correct": 17,
+            "tasks": 64
+          }
+        },
+        "correct": 216,
+        "tasks": 768
+      },
+      "start": {
+        "by_subject": {
+          "astronomy": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "college_mathematics": {
+            "correct": 14,
+            "tasks": 64
+          },
+          "conceptual_physics": {
+            "correct": 13,
+            "tasks": 64
+          },
+          "elementary_mathematics": {
+            "correct": 11,
+            "tasks": 64
+          },
+          "high_school_geography": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_government_and_politics": {
+            "correct": 17,
+            "tasks": 64
+          },
+          "high_school_macroeconomics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_microeconomics": {
+            "correct": 19,
+            "tasks": 64
+          },
+          "high_school_psychology": {
+            "correct": 10,
+            "tasks": 64
+          },
+          "high_school_statistics": {
+            "correct": 20,
+            "tasks": 64
+          },
+          "philosophy": {
+            "correct": 24,
+            "tasks": 64
+          },
+          "prehistory": {
+            "correct": 18,
+            "tasks": 64
+          }
+        },
+        "correct": 203,
+        "tasks": 768
+      }
+    },
+    "paired": {
+      "large1_vs_small1": {
+        "baseline": 205,
+        "both_correct": 150,
+        "both_missed": 507,
+        "candidate": 206,
+        "candidate_only": 56,
+        "control_only": 55,
+        "delta_pp": 0.13,
+        "interval_pp": [
+          -2.604,
+          2.865
+        ],
+        "tasks": 768,
+        "unscored": 0
+      },
+      "large1_vs_start": {
+        "baseline": 203,
+        "both_correct": 134,
+        "both_missed": 493,
+        "candidate": 206,
+        "candidate_only": 72,
+        "control_only": 69,
+        "delta_pp": 0.391,
+        "interval_pp": [
+          -2.604,
+          3.516
+        ],
+        "tasks": 768,
+        "unscored": 0
+      },
+      "large2_vs_small2": {
+        "baseline": 216,
+        "both_correct": 153,
+        "both_missed": 494,
+        "candidate": 211,
+        "candidate_only": 58,
+        "control_only": 63,
+        "delta_pp": -0.651,
+        "interval_pp": [
+          -3.385,
+          2.214
+        ],
+        "tasks": 768,
+        "unscored": 0
+      },
+      "large2_vs_start": {
+        "baseline": 203,
+        "both_correct": 135,
+        "both_missed": 489,
+        "candidate": 211,
+        "candidate_only": 76,
+        "control_only": 68,
+        "delta_pp": 1.042,
+        "interval_pp": [
+          -1.953,
+          4.036
+        ],
+        "tasks": 768,
+        "unscored": 0
+      },
+      "small1_vs_start": {
+        "baseline": 203,
+        "both_correct": 168,
+        "both_missed": 528,
+        "candidate": 205,
+        "candidate_only": 37,
+        "control_only": 35,
+        "delta_pp": 0.26,
+        "interval_pp": [
+          -1.953,
+          2.474
+        ],
+        "tasks": 768,
+        "unscored": 0
+      },
+      "small2_vs_start": {
+        "baseline": 203,
+        "both_correct": 161,
+        "both_missed": 510,
+        "candidate": 216,
+        "candidate_only": 55,
+        "control_only": 42,
+        "delta_pp": 1.693,
+        "interval_pp": [
+          -0.781,
+          4.297
+        ],
+        "tasks": 768,
+        "unscored": 0
+      }
+    }
+  },
+  "finished": "2026-12-30T14:16:11.608+01:00",
+  "phases": {
+    "long197": 1183.451
+  },
+  "plan_sha256": "1c640aba09c38526a6e257355240d4eefbb7151eeb97b7455afcd63f306ae06f",
+  "powerwatch": {
+    "mains": 80,
+    "max_gap_seconds": 15.068,
+    "mean_cpu_percent": 33.33,
+    "mean_gpu_percent": 95.16,
+    "normal": 80,
+    "samples": 80
+  },
+  "seconds": 1196.865,
+  "size_advantage": false,
+  "started": "2026-12-30T13:56:14.743+01:00",
+  "training": {
+    "large1": {
+      "1200": {
+        "count": 128,
+        "sha256": "b6337e7b3093524175730dce5d9cb62b1b30fecd7f942581b9fd0aa980dbb8a0"
+      },
+      "1800": {
+        "count": 1021,
+        "sha256": "29e951474fb90324d860d65aac431a87c88dee8a4702d6fce43042e26c992c2d"
+      },
+      "600": {
+        "count": 128,
+        "sha256": "8cdb627803382aa2117479d6cf6e87135d9d2f41b8f9f02a0ef6c69740867d3a"
+      },
+      "parameters": 196651008,
+      "peak_mib": 6405.38,
+      "steps": "a06401a22b49f0977699b746de92322f73ad76092afce6c95db49c0b661def66",
+      "train_seconds": 336.37545562611194,
+      "weights": "b6c68442d1c5e83fd40d64464222fbfbb3f118ffd81a89c5b8c18fcbbf85a3de"
+    },
+    "large2": {
+      "1200": {
+        "count": 128,
+        "sha256": "908aa21170fce8b302c2d6b9417a6de2666a741276f653e9f71addd8747237c6"
+      },
+      "1800": {
+        "count": 1021,
+        "sha256": "131f1036c7dea6258886b12fcb89551ce1548bf8d444e8e8ca176e6bfb2158e2"
+      },
+      "600": {
+        "count": 128,
+        "sha256": "157bd618e249e8c3e373787d73832b5f79061c2e59ebc7554ad3019ff87d3f7a"
+      },
+      "parameters": 196651008,
+      "peak_mib": 6405.41,
+      "steps": "5ca76de1ec07ed5649c2e77b14e141ae3efb343d2530e1a69fae0c5fa2bcfeaf",
+      "train_seconds": 379.7271237191744,
+      "weights": "2b76f2f3784cd6c8b21bbed0ac5dfdf6da2412e40dd0414f3044f893795b14d1"
+    },
+    "small1": {
+      "1200": {
+        "count": 128,
+        "sha256": "3ff0c126128072b6a89728b0c381f6a80efa800721dcfca0df69812ed25f317c"
+      },
+      "1800": {
+        "count": 1021,
+        "sha256": "b82cc1bb8d1370f7da1063d56b67f6d1993028ed4afd7c2a151c4d209d78e87a"
+      },
+      "600": {
+        "count": 128,
+        "sha256": "f9e6cc57c4e05f9e03243133d48eaf77a1a6d419d67435aa827bfad4a8381ebd"
+      },
+      "parameters": 97539072,
+      "peak_mib": 3605.14,
+      "steps": "9c8cc02e62199fa4041ddfc24837d78e763b0537e868e4794863083b36b6e1b8",
+      "train_seconds": 170.5141014996334,
+      "weights": "58a587718ec85cc9c30bd2ec44e1d785d1d2203eea36c9c33e3483498ca65892"
+    },
+    "small2": {
+      "1200": {
+        "count": 128,
+        "sha256": "11c8c9a93eca847f749f8d95cad5e2ac4d4f6fd35300d2e528204f97eaa80272"
+      },
+      "1800": {
+        "count": 1021,
+        "sha256": "e657589c51e6d31addedcc5950718449699c2db2b578a1d2c90074dc9fba898c"
+      },
+      "600": {
+        "count": 128,
+        "sha256": "a921a2b6c7eb62a94795f0c2594e123b0926edc6104c6b76e117ae699ac47225"
+      },
+      "parameters": 97539072,
+      "peak_mib": 3605.13,
+      "steps": "73e91f1bb133119a4d8c4f779165475836cbf0eb22f55311e51c98c6b7071e13",
+      "train_seconds": 166.0262163724983,
+      "weights": "cae9af2d33d5cf89987c400149a3caa97714a05697f30351ae7ec2375b722ac0"
+    }
+  }
+}
