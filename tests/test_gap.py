@@ -70,3 +70,49 @@ def test_exact_equations_only():
     assert trace('<<3*4=12>> <<12-5=7>>\n#### 7') == '3*4=12\n12-5=7\nFinal answer: 7'
     assert trace('<<3*4=12>>\n#### 8') is None
     assert not verified('2+3=5\nFinal answer: 5\nmore')
+
+
+def test_rerank_preserves_original_coordinates():
+    from fastcycle.study_gap import close, rerank
+
+    assert close([0.3, 1.0, 0.2])
+    assert not close([0.2, 1.0, 0.1])
+    assert rerank([[0.3, 1.0, 0.2], [0.3, 1.0, 0.2]], [[2, 1, 3], [2, 1, 3]]) == 0
+    with pytest.raises(ValueError):
+        rerank([[0.1, 0.3], [0.1, 0.3]], [[1, 2], [float('nan'), 0]])
+
+
+def test_no_key_access_for_partial_references(tmp_path, monkeypatch):
+    from fastcycle import gap_report as module
+
+    monkeypatch.setattr(module, 'SLM', tmp_path)
+    outputs = {k: [{}] for k in module.ARMS + list(module.BUDGETS)}
+    outputs['qwen4'] = []
+    with pytest.raises(ValueError, match='Missing complete passes'):
+        module.unlock(outputs, {'draw': {'items': 1}})
+    del outputs['qwen4']
+    with pytest.raises(ValueError, match='Missing complete passes'):
+        module.unlock(outputs, {'draw': {'items': 1}})
+
+
+def test_paired_reporting_counts_cutoffs_even_with_correct_text():
+    from fastcycle.gap_report import ARMS, BUDGETS, compare
+
+    rows = [dict(source='gsm8k', original_id='a', prompt='Compute.', answer='#### 5')]
+    result = dict(
+        generated='5',
+        generated_tokens=1,
+        stop_reason='special_token',
+        method='causal',
+        seconds=0.1,
+        first_token_seconds=0.01,
+    )
+    outputs = {k: [result] for k in ARMS + list(BUDGETS)}
+    outputs['qwen38'] = [dict(result, stop_reason='output_limit')]
+    outputs['base'] = [dict(result, generated='')]
+    data = compare(rows, outputs)
+    assert data['metrics']['base']['empty'] == 1
+    assert data['metrics']['qwen38']['correct'] == 0
+    assert data['metrics']['primary']['correct'] == 1
+    assert data['paired']['primary_vs_base']['candidate_only'] == 1
+    assert data['paired']['qwen38_vs_primary']['control_only'] == 1

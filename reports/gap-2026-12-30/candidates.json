@@ -1,0 +1,229 @@
+{
+  "available_gib": 35.96,
+  "close": 455,
+  "coverage": {
+    "counts": {
+      "anli": 512,
+      "aqua_rat": 512,
+      "arc": 512,
+      "boolq": 512,
+      "cb": 232,
+      "commonsenseqa": 512,
+      "copa": 343,
+      "cosmos_qa": 512,
+      "dream": 512,
+      "logiqa": 512,
+      "medqa": 512,
+      "mrpc": 512,
+      "multinli": 512,
+      "multirc": 393,
+      "openbookqa": 512,
+      "qasc": 512,
+      "qqp": 512,
+      "quarel": 512,
+      "quartz": 275,
+      "race": 512,
+      "scitail": 512,
+      "snli": 512,
+      "social_i_qa": 512,
+      "wic": 512,
+      "winogrande": 512,
+      "wiqa": 251,
+      "wsc": 245
+    },
+    "development": 723,
+    "groups": 12491,
+    "training": 12491
+  },
+  "finished": "2026-12-30T12:55:20.690+01:00",
+  "metrics": {
+    "base": {
+      "correct": 434,
+      "options": 363
+    },
+    "comparator": {
+      "correct": 421,
+      "options": 350,
+      "paired": {
+        "both_correct": 315,
+        "both_missed": 325,
+        "candidate_only": 35,
+        "control_only": 48,
+        "unscored": 0
+      },
+      "seeds": [
+        419,
+        423
+      ]
+    },
+    "curriculum": {
+      "correct": 432,
+      "options": 361,
+      "paired": {
+        "both_correct": 330,
+        "both_missed": 329,
+        "candidate_only": 31,
+        "control_only": 33,
+        "unscored": 0
+      },
+      "seeds": [
+        434,
+        439
+      ]
+    },
+    "curriculum_gate": {
+      "correct": 435,
+      "options": 364,
+      "paired": {
+        "both_correct": 332,
+        "both_missed": 328,
+        "candidate_only": 32,
+        "control_only": 31,
+        "unscored": 0
+      },
+      "seeds": [
+        433,
+        439
+      ]
+    },
+    "independent": {
+      "correct": 417,
+      "options": 346,
+      "paired": {
+        "both_correct": 316,
+        "both_missed": 330,
+        "candidate_only": 30,
+        "control_only": 47,
+        "unscored": 0
+      },
+      "seeds": [
+        414,
+        423
+      ]
+    },
+    "verifier": {
+      "correct": 434,
+      "options": 363,
+      "paired": {
+        "both_correct": 340,
+        "both_missed": 337,
+        "candidate_only": 23,
+        "control_only": 23,
+        "unscored": 0
+      },
+      "seeds": [
+        432,
+        434
+      ]
+    },
+    "verifier_gate": {
+      "correct": 434,
+      "options": 363,
+      "paired": {
+        "both_correct": 340,
+        "both_missed": 337,
+        "candidate_only": 23,
+        "control_only": 23,
+        "unscored": 0
+      },
+      "seeds": [
+        432,
+        434
+      ]
+    }
+  },
+  "phases": {
+    "candidates": 302.759
+  },
+  "plan_sha256": "be721ae6dabb8e25e0568c2486bc8a966913b90fb1f87e8326e2bded571abc91",
+  "powerwatch": {
+    "mains": 22,
+    "max_gap_seconds": 15.074,
+    "mean_cpu_percent": 85.07,
+    "mean_gpu_percent": 78.91,
+    "normal": 22,
+    "samples": 22
+  },
+  "seconds": 320.493,
+  "selected": "base",
+  "started": "2026-12-30T12:50:00.197+01:00",
+  "training": {
+    "feature_seconds": 275.728,
+    "fits": {
+      "comparator-30123101": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 1.1118574249744415,
+        "seconds": 3.197,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "3ed1842dfcca89af720c66e74be82fb95f2c9bb6bf1c373720b5bdb328bae9b0"
+      },
+      "comparator-30123102": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 1.100284197330475,
+        "seconds": 2.585,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "9bc5089732b51275e3dc6bfcd95796fba829ff52db31be137f2412b2a611cd48"
+      },
+      "curriculum-30123101": {
+        "draws": 49964,
+        "hard_draws": 35344,
+        "loss": 1.0453068685531617,
+        "seconds": 2.89,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "f5d89efc288a2e2518255502abdbba128afcfccfdb868bdd30b6481cc298422c"
+      },
+      "curriculum-30123102": {
+        "draws": 49964,
+        "hard_draws": 35286,
+        "loss": 1.0353648519515992,
+        "seconds": 2.912,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "e40ffde23c0a6be27049fb45e8e57c4a40550589d2bb2c723eeb2e1c88b94aa2"
+      },
+      "independent-30123101": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 0.8812359321117401,
+        "seconds": 4.954,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "de6c1c06dad08c81e53f9891a1d5c49cdab55f4f9778ab3ad5395e92b0976257"
+      },
+      "independent-30123102": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 0.8652152419090271,
+        "seconds": 2.897,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "2e14ff5cfb7f6b64989cc3e203506d528c13ce40ffd36521f7fe674965cf1d76"
+      },
+      "verifier-30123101": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 0.8727186930179596,
+        "seconds": 3.647,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "05a7183073d704ae8547daa23967598c63b269c6d9f29c3295a3fa9da0498cd6"
+      },
+      "verifier-30123102": {
+        "draws": 49964,
+        "hard_draws": 33244,
+        "loss": 0.8570137321949005,
+        "seconds": 3.333,
+        "steps": 784,
+        "unique": 12491,
+        "weights": "e5b598d2639c1b6108d45314167524e6a2af5405ceae369e5259a734d4fd2994"
+      }
+    },
+    "peak_mib": 2405.16,
+    "scores": "171b56516ee38e9b3700917c86b789a4057e2b3c0575351005711441d800a2ff"
+  }
+}
