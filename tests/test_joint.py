@@ -173,3 +173,13 @@ def test_joint_batch_matches_serial_decisions():
             raise TimeoutError
 
         batch(model, tok, questions, stop)
+
+
+def test_equivalence_includes_limit_and_method():
+    from fastcycle.study_joint_speed import compare
+
+    serial = dict(generated='abc', method='causal', generated_tokens=3, stop_reason='special_token')
+    batch = dict(text='abc', method='causal', tokens=3, limited=False)
+    assert compare(serial, batch)
+    for change in [dict(limited=True), dict(method='span'), dict(text='abcd'), dict(tokens=2)]:
+        assert not compare(serial, dict(batch, **change))
