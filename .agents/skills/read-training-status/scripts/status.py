@@ -87,6 +87,26 @@ def depth_progress(state, row):
 ABLATION_ORDER = ("ce1", "slow1", "frozen1", "frozen2", "slow2", "ce2")
 
 
+LEARNING_ORDER = ("raw1", "clean1", "ordered1", "repeat1", "repeat2", "ordered2", "clean2", "raw2")
+FIT_PLANS = {
+    "fastcycle.study_ablation": (ABLATION_ORDER, 1800, "training.json"),
+    "fastcycle.study_learning": (LEARNING_ORDER, 3200, "results.json"),
+}
+
+
+def learning_progress(state, row):
+    arm, step = row.get("arm"), row.get("step")
+    if "completed" not in row:
+        valid = type(step) is int and 1 <= step <= 25600 and arm == LEARNING_ORDER[(step - 1) // 3200]
+        state["training_tags"] = {"arm": arm if valid else "unknown"}
+        return
+    stage = row.get("stage")
+    valid = ((stage == "difficulty" and arm in ("30125001", "30125002") and row.get("total") == 1600)
+             or (stage == "recall" and arm in (*LEARNING_ORDER, "start") and row.get("total") == 288)
+             or (stage == "development" and arm in LEARNING_ORDER and row.get("total") == 1021))
+    state["evaluation_tags"] = {"arm": arm if valid else "unknown", "stage": stage if valid else "unknown"}
+
+
 def long_progress(state, row):
     """The long campaign resets its token counters for each fit."""
     ablation = state.get("phase") == "ablation"
@@ -134,6 +154,8 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
+        elif phase == "learning":
+            learning_progress(state, progress)
         elif phase in ("long197", "ablation"):
             long_progress(state, progress)
         elif "completed" in progress:
@@ -192,10 +214,11 @@ def planned_updates(plan):
         values = list(count.values())
     elif plan.get("module") in ("fastcycle.study_fallback", "fastcycle.study_consistency"):
         values = [count]
-    elif plan.get("module") == "fastcycle.study_ablation":
-        if recipe.get("arms") != list(ABLATION_ORDER) or count != 1800:
+    elif isinstance(plan.get("module"), str) and plan["module"] in FIT_PLANS:
+        order, updates, _ = FIT_PLANS[plan["module"]]
+        if recipe.get("arms") != list(order) or count != updates:
             return None
-        values = [count] * len(ABLATION_ORDER)
+        values = [count] * len(order)
     elif plan.get("module") in ("fastcycle.study_options", "fastcycle.study_reader"):
         arms = recipe.get("arms")
         if not isinstance(arms, (list, dict)) or not 1 <= len(arms) <= 16:
@@ -259,12 +282,15 @@ def summarize(run, now, errors):
     completed_names = {s.get("name") for s in train_stages if s.get("status") == "completed"}
     result["training_counts"] = {"planned": len(job_names) or None,
         "completed": len(completed_names) if job_names else None}
-    if updates == 10800 and plan.get("module") == "fastcycle.study_ablation":
-        journal = run / "training.json"
+    if updates and plan.get("module") in FIT_PLANS:
+        order, _, journal_name = FIT_PLANS[plan["module"]]
+        journal = run / journal_name
         records = read_json(journal, errors) if journal.exists() else {}
+        if journal.exists() and journal_name == "results.json" and isinstance(records, dict):
+            records = records.get("fits")
         names = set(records) if isinstance(records, dict) else None
-        if names is not None and names == set(ABLATION_ORDER[:len(names)]):
-            result["training_counts"] = {"planned": len(ABLATION_ORDER), "completed": len(names)}
+        if names is not None and names == set(order[:len(names)]):
+            result["training_counts"] = {"planned": len(order), "completed": len(names)}
         else:
             result["warnings"].append("unexpected_fit_inventory")
     result["completed_training"] = []

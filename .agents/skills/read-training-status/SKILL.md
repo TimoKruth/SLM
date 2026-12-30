@@ -54,3 +54,9 @@ Slow und Frozen werden jeweils mit CE verglichen. Reihenfolge CE, Slow,
 Frozen und umgekehrt. Erst nach vollständiger Entwicklungsauswertung
 erscheint ein Lauf in `training.json`. Die 128 Zwischenfragen gehören
 zur Entwicklung. Keine externe Auswertung oder automatische Übernahme.
+
+Bei `learning` sind 25.600 Updates auf acht Läufe mit je 3.200 Schritten
+verteilt. `difficulty` bewertet Trainingsbatches für die Reihenfolge.
+`recall` umfasst 288 Trainingsdiagnosen, `development` 1.021 Fragen.
+Wiederholte Fakten und geänderte Instruktionen belegen keine Übertragung.
+Abgeschlossene Läufe stehen in `results.json` unter `fits`.

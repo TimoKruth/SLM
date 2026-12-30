@@ -280,3 +280,31 @@ def test_ablation_counts_and_guarded_rate_boundaries(campaign):
     assert sample(arm='start', completed=128, update=0)['evaluation_tags']['arm'] == 'unknown'
     (campaign / 'training.json').write_text(json.dumps({'ce2': {}}))
     assert 'unexpected_fit_inventory' in sample(arm='ce2', step=10800)['warnings']
+
+
+def test_learning_labels_reset_on_training_and_recall(campaign):
+    from fastcycle.study_learning import RECIPE
+
+    plan = dict(module='fastcycle.study_learning', recipe=RECIPE)
+    assert status.planned_updates(plan) == 25600
+    (campaign / 'plan.json').write_text(json.dumps(plan))
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='learning', deadline=2000, heartbeat=800))
+    )
+    (campaign / 'results.json').write_text(json.dumps(dict(fits={'raw1': {}})))
+
+    def sample(**row):
+        (campaign / 'progress.json').write_text(json.dumps(dict(phase='learning', heartbeat=900, **row)))
+        return status.summarize(campaign, 910, [])
+
+    state = sample(step=3201, arm='clean1')
+    assert state['training_tags'] == dict(arm='clean1')
+    assert state['training_counts'] == dict(planned=8, completed=1)
+    assert (
+        sample(arm='clean1', stage='recall', completed=8, total=288)['evaluation_tags']['stage'] == 'recall'
+    )
+    assert (
+        sample(arm='start', stage='development', completed=8, total=1021)['evaluation_tags']['arm']
+        == 'unknown'
+    )
+    assert sample(arm=[], stage='private', completed=8, total=288)['evaluation_tags']['stage'] == 'unknown'
