@@ -1388,7 +1388,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/neighbors-2026-12-31/PROTOCOL.md"
+      "reports/neighbors-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_neighbors.py",
+      "fastcycle/neighbor_pool.py",
+      "fastcycle/neighbors_worker.py",
+      "fastcycle/neighbors_launch.py"
     ],
     "runs": [
       "neighbors-2026-12-31"

@@ -165,7 +165,8 @@ def update_windows(run, state, plans):
     local = step - spec[0].index(arm) * spec[1]
     width = (
         50
-        if state['phase'] in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting')
+        if state['phase']
+        in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting', 'neighbors')
         else 100
     )
     if not 5 * width <= local <= spec[1]:
@@ -368,7 +369,15 @@ def snapshot(project, status, previous, now, database):
                         width = (
                             50
                             if state['phase']
-                            in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting')
+                            in (
+                                'acquisition',
+                                'binding',
+                                'readout',
+                                'authors',
+                                'scale',
+                                'weighting',
+                                'neighbors',
+                            )
                             else 100
                         )
                         result['warnings'].append(f'last_{width}_updates_down_over_20_percent')
