@@ -19,6 +19,14 @@ PLANS = {
         '18:30',
         '987ceaec3b2d3b52790a256821a85326c409fe030a2a31135b41d8c3b4556c0f',
     ),
+    'memory': (
+        'memory',
+        'memory',
+        'memory',
+        900,
+        '19:25',
+        '5ae30e8e5a530d58de459ff1bfbb24026e566eaebc8109178f6462371cca940a',
+    ),
     'day': (
         'binding-cpu',
         'binding-cpu',
@@ -127,8 +135,8 @@ def check_capped(data):
     )
 
 
-def check_day(data):
-    check_budget(data, 'day')
+def check_cpu(data, study):
+    check_budget(data, study)
     battery = data['battery']
     require(
         data['device'] == 'cpu'
@@ -140,6 +148,10 @@ def check_day(data):
         == 10 * battery['states'].get('rest', 0) + 4 * battery['states'].get('pace', 0),
         'Invalid CPU history',
     )
+
+
+def check_day(data):
+    check_cpu(data, 'day')
     cov = data['coverage']
     require(
         cov['updates'] == 6144
@@ -220,6 +232,80 @@ def check_day(data):
     require(data['promising'] is gate and set(pairs) == expect, 'Decision or pairing drift')
 
 
+def check_memory(data):
+    check_cpu(data, 'memory')
+    require(
+        data['coverage'] == dict(classes=96, training=384, test=990, relations=192, development=30, halves=2),
+        'Memory inventory',
+    )
+    stages = data['stages']
+    require(
+        set(stages) == {'probes', *(f'{k}-{f}' for f in 'ab' for k in ('encode', 'fit', 'predict'))}
+        and all(0 < t <= data['seconds'] for t in stages.values())
+        and sum(stages.values()) <= data['seconds'] + 0.002,
+        'Stage timing',
+    )
+    require(set(data['sizes']) == {'a', 'b'}, 'Missing fit')
+    for s in data['sizes'].values():
+        require(
+            s['shared_mean'] == 768 * 8
+            and s['shared'] == s['shared_mean'] * 96
+            and s['words'] == s['word_mean'] * 96
+            and s['word_mean'] > 0
+            and s['combined'] == s['shared'] + s['words']
+            and s['vocab'] > 0,
+            'Fit size',
+        )
+    arms = data['arms']
+    require(
+        set(arms) == {'words', 'shared', 'combined'} and set(data['paired']) == {'shared', 'combined'},
+        'Memory arms',
+    )
+    for name, row in arms.items():
+        dev = row['development_accepted']
+        require(
+            set(dev) == {'a', 'b'} and all(type(n) is int and 0 <= n <= 30 for n in dev.values()),
+            'Invalid coverage',
+        )
+        rel = row['relation']
+        require(0 <= rel['reused'] <= rel['accepted'] <= 192, 'Relation counts')
+        for side in ('taught', 'omitted'):
+            require(set(row[side]) == {'original', 'instruction', 'wording', 'joint'}, 'Missing form')
+            for r in row[side].values():
+                require(
+                    set(r) == {'forced', 'correct', 'accepted'}
+                    and all(type(n) is int and 0 <= n <= 192 for n in r.values())
+                    and r['correct'] <= min(r['accepted'], r['forced'])
+                    and r['forced'] - r['correct'] <= 192 - r['accepted']
+                    and (side == 'taught' or r['forced'] == 0),
+                    'Invalid memory result',
+                )
+        if name == 'words':
+            continue
+        p = data['paired'][name]
+        a = arms['words']['taught']['joint']['correct']
+        b = row['taught']['joint']['correct']
+        check_pairs(p, 192, a, b)
+        lo, hi = p['interval_pp']
+        require(
+            p['baseline'] == a
+            and p['candidate'] == b
+            and p['tasks'] == 192
+            and -100 <= lo <= hi <= 100
+            and p['delta_pp'] == round(100 * (b - a) / 192, 3),
+            'Memory contrast',
+        )
+    p = data['paired']['combined']
+    row = arms['combined']
+    gate = (
+        p['candidate'] - p['baseline'] >= 5
+        and p['interval_pp'][0] > 0
+        and row['omitted']['joint']['accepted'] <= 9
+        and row['relation']['accepted'] <= 19
+    )
+    require(data['promising'] is gate, 'Memory gate')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', choices=PLANS)
@@ -227,7 +313,7 @@ def main():
     args = parser.parse_args()
     folder, run, _, _, _, digest = PLANS[args.study]
     raw = (ROOT / f'reports/{folder}-2026-12-31/aggregate.json').read_bytes()
-    (check_capped if args.study == 'capped' else check_day)(json.loads(raw))
+    {'capped': check_capped, 'day': check_day, 'memory': check_memory}[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
     if args.replay:
         command = [
