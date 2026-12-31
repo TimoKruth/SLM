@@ -73,7 +73,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
-| 2026-12-31 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | planned |
+| 2026-12-31 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | running |
 
 ## fresh47
 
@@ -1379,7 +1379,7 @@ Failed the overall, seed and large-set criteria. Keep shared. The screen reused 
 
 **Can weighting distinctive question tokens and increasing the question signal improve paired recall?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 
