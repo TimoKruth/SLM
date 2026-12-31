@@ -21,6 +21,15 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Selector scaling — 31 December 2026
+
+- The [six-seed comparison](reports/scale-2026-12-31/REPORT.md)
+  finished at 16:57:53. All 24 heads and the private output journal
+  are frozen. Scaling passed the routing rule on practiced questions.
+  All omitted conditions scored zero. Keep both halves development-only.
+  The cache check covered 12 of 144 batches with 24 heads per batch.
+  No general inference speed claim, automatic adoption or restart.
+
 ## Second external draw — 31 December 2026
 
 - The completed [support comparison](reports/support-2026-12-31/REPORT.md)

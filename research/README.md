@@ -76,6 +76,15 @@ failure while holding the words constant. All omitted conditions scored
 zero, so even successful routing would only demonstrate a way to use
 previously taught information.
 
+In the [six-seed follow-up](../reports/scale-2026-12-31/REPORT.md),
+scaling the logits before softmax improved stable marker routing from
+one to six seeds. The exact paired sign probability was 0.0625.
+Gains in fully solved pairs were smaller and inconsistent, with a
+median of +1.5 out of 96. This separates deciding which field to
+read from generating its answer. Reusing the prompt cache saved
+50.92 seconds across 12 checked batches with 24 different readouts.
+Every checked continuation matched the independent decoder.
+
 ### Did the choice interventions transfer?
 
 A [contextual correction](../reports/context-choice-2026-12-31/REPORT.md)

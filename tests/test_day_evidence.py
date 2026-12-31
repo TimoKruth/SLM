@@ -145,3 +145,23 @@ def test_support_draw_and_evidence_contrasts():
             ('advance',),
         ],
     )
+
+
+def test_scale_pairing_routing_and_cache_comparisons():
+    from tools.day_evidence import check_scale
+
+    assert_tampering_detected(
+        'scale',
+        check_scale,
+        [
+            ('coverage', 'updates'),
+            ('training', 'scaled-a6', 'gates', 1, 1),
+            ('routing', '2', 0),
+            ('sign_probability',),
+            ('median_change',),
+            ('cache', 'comparisons', 5, 'direct_first'),
+            ('cache', 'checked'),
+            ('cache', 'seconds'),
+            ('promising',),
+        ],
+    )

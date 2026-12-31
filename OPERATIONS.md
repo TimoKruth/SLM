@@ -688,7 +688,7 @@ The commands check counts, contrasts, the research decision and the
 recorded operating limits. They never start a model.
 
 ```sh
-for study in capped day memory readout context authors support; do
+for study in capped day memory readout context authors support scale; do
   python3 -S -m tools.day_evidence "$study" || exit 1
 done
 python3 -S -m tools.reservoir_audit
