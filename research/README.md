@@ -29,6 +29,32 @@ remains the default.
 | [Did better training data transfer?](../EXPERIMENTS.md#raw-panel) | After selecting among nine development readouts, the average of two Raw endpoints scored 399 versus 396 on 997 additional groups. The paired interval was −0.90 to +1.51 points. | Length stops disappeared but there was no clear accuracy gain. |
 | [Did the model acquire facts?](../EXPERIMENTS.md#acquisition) | Spacing identical batches gained 3–8 of 192 under two wording changes. Two of four paired intervals included zero. All 16 adapters scored 0/30 on separate factual development items. | Repeated exposure improved recall of specific questions. Transfer remains unproven. Each total combines two complementary adapters. |
 
+### What counted as a real improvement on 31 December?
+
+The [mixed-batch follow-up](../reports/binding-cpu-2026-12-31/REPORT.md)
+shows why the error breakdown matters. On two seeds, adding a loss for
+competing answers reduced substitutions of another taught answer from
+104 to 9 and from 103 to 19. Yet the correct counts also fell from 19
+to 14 and 18 to 12 of 192. Counting just one kind of error would have
+reversed the decision.
+
+The [answer memory](../reports/memory-2026-12-31/REPORT.md) gave a
+second warning. A word-count classifier and a combined neural and word
+classifier both returned all 192 answers after two wording changes.
+Both repeated every original answer when the question asked for a
+different relation. The edited questions have no verified answers.
+They show that rephrasing a familiar subject can be too weak a control
+for an explicit memory.
+
+On 723 reused choices, [adding a lexical scorer](../reports/lexical-2026-12-31/REPORT.md)
+gained nine overall but lost seven on the 277 larger choice sets.
+The [specialist follow-up](../reports/specialists-2026-12-31/REPORT.md)
+failed during preparation. Only nine sources remained eligible under a
+ten-source minimum. There is no independent confirmation of the
+apparent small-set gain. The [reservoir audit](../reports/lexical-2026-12-31/RESERVOIR.md)
+also found 57 extra records in earlier source pools. The impact on
+previously fitted models is unknown.
+
 ### Why the controls changed
 
 The [choice review](../reports/choice-audit-2026-12-30/PAIRS.md) shows
@@ -39,9 +65,9 @@ source and choice count. The latter figure fell to 52.65% on four or
 more choices. Each source used a single choice count, so their effects
 cannot be separated. These comparisons reuse development questions.
 
-The [follow-up to factual acquisition](../reports/binding-2026-12-30/REPORT.md)
+The [overnight attempt at factual acquisition](../reports/binding-2026-12-30/REPORT.md)
 was prepared but could not start within the battery and time limits.
-It adds no evidence for or against the training methods.
+The later CPU run above has a separate registration and time budget.
 
 On reused development tasks, [filtering and interleaving](../EXPERIMENTS.md#filter-only)
 looked worse than ordinary sampling. Reconstructing the queues showed that

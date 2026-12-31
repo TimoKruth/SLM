@@ -21,6 +21,29 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Daytime experiments — 31 December 2026
+
+- The [capped lexical study](reports/lexical-2026-12-31/REPORT.md)
+  failed its large-option safeguard. Use the corrected
+  `fastcycle.bounded_pool` for new sampling. Retain the historical
+  sampler, frozen lists and their [audit](reports/lexical-2026-12-31/RESERVOIR.md).
+- The [specialist comparison](reports/specialists-2026-12-31/REPORT.md)
+  failed before training. Preserve STOP. The failed draw has no saved
+  identifiers. Exclude the remaining two- and three-option population
+  in that sampling frame from independent tests. Check source and
+  group ceilings before future draws. A quota check alone cannot
+  establish eligibility or independence.
+- The [CPU binding run](reports/binding-cpu-2026-12-31/REPORT.md) and
+  [closed-set memory](reports/memory-2026-12-31/REPORT.md) are complete.
+  Both failed their advancement rules. Preserve all 192 spent facts
+  and their variants as development-only. Perfect word-based lookup on
+  rephrased facts did not survive the relation sensitivity check.
+  Do not treat memory results as unassisted generation.
+- The CPU reserve is specific to opt-in workers. Read the
+  [operating guide](OPERATIONS.md#cpu-campaigns-on-the-65-w-supply)
+  before interpreting the monitor. Existing starts are single-use.
+  No automatic restarts, budget extensions, model adoption or Qwen run.
+
 ## Overnight work — 31 December 2026
 
 - The [binding study](reports/binding-2026-12-30/REPORT.md) was closed
