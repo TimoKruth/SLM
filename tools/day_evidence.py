@@ -11,6 +11,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'support': (
+        'support',
+        'support',
+        'support',
+        3600,
+        '19:25',
+        '0f65d78339d63ad2bb09b3992c33dfda711bd1e128d2e4de88bae5378b894022',
+    ),
     'authors': (
         'author-pairs',
         'author-pairs',
@@ -564,6 +572,87 @@ def check_authors(data):
     require(data['promising'] is gate, 'Selector gate')
 
 
+def check_support(data):
+    check_cpu(data, 'support')
+    coverage = data['coverage']
+    draw = coverage['draw']
+    sources = draw['sources']
+    require(
+        len(sources) == 12
+        and sum(sources.values()) == draw['tasks'] == 923
+        and all(0 < n <= min(draw['available'][k], 100) for k, n in sources.items())
+        and draw['overlap'] == 16
+        and draw['scanned'] == dict(train=2343583, dev=87272, confirmation=85129)
+        and len(coverage['training']) == 9
+        and sum(coverage['training'].values()) == 8205,
+        'External coverage',
+    )
+    models = data['models']
+    require(
+        set(models) == {'supported', 'independent', 'prior'}
+        and set(data['coefficients']) == set(models) | {'scale'}
+        and all(
+            len(x) == (4 if k == 'prior' else 10) and all(math.isfinite(v) for v in x)
+            for k, x in data['coefficients'].items()
+        )
+        and min(data['coefficients']['scale']) > 0
+        and all(
+            0 <= r['steps'] < 40 and 0 <= r['gradient'] < 1e-6 and 0 <= r['loss'] < math.inf
+            for r in models.values()
+        ),
+        'Fit drift',
+    )
+    index = data['index']
+    require(
+        index['documents'] > 1000
+        and index['terms'] > 0
+        and len(index['by_source']) == 8
+        and min(index['by_source'].values()) > 0,
+        'Document coverage',
+    )
+    stages = data['stages']
+    require(
+        set(stages) == {'index', 'training_features', 'fit', 'external_features', 'inference'}
+        and min(stages.values()) > 0
+        and sum(stages.values()) <= data['seconds'] + 0.001,
+        'Support timing',
+    )
+    table = data['by_subject']
+    a = data['correct']
+    require(
+        set(a) == set(models) | {'control'}
+        and set(table) == set(sources)
+        and all(
+            row['tasks'] == sources[k]
+            and set(row) == set(a) | {'tasks'}
+            and all(type(n) is int and 0 <= n <= sources[k] for n in row.values())
+            for k, row in table.items()
+        )
+        and all(sum(row[k] for row in table.values()) == v for k, v in a.items()),
+        'Subject totals',
+    )
+    macro = 100 * sum((v['supported'] - v['control']) / v['tasks'] for v in table.values()) / len(table)
+    paired = data['paired']
+    require(set(paired) == set(models) | {'vs_prior'} and data['macro_pp'] == round(macro, 6), 'Macro drift')
+    for k, r in paired.items():
+        base, new = (a['prior'], a['supported']) if k == 'vs_prior' else (a['control'], a[k])
+        check_pairs(r, 923, base, new)
+        lo, hi = r['interval_pp']
+        require(
+            r['tasks'] == 923
+            and r['baseline'] == base
+            and r['candidate'] == new
+            and -100 <= lo <= hi <= 100
+            and r['delta_pp'] == round(100 * (new - base) / 923, 3),
+            'External contrast',
+        )
+    require(
+        data['advance']
+        is (macro > 0 and min(paired[k]['interval_pp'][0] for k in ('supported', 'vs_prior')) > 0),
+        'Support decision',
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', choices=PLANS)
@@ -578,6 +667,7 @@ def main():
         'readout': check_readout,
         'context': check_context,
         'authors': check_authors,
+        'support': check_support,
     }[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
     if args.replay:
