@@ -576,3 +576,53 @@ def test_minute_reader_separates_cpu_from_gpu_limits(campaign, tmp_path, monkeyp
         assert status.summarize(campaign, 102, [])['evaluation_tags']['stage'] == (
             'unknown' if stage == 'private-value' else stage
         )
+
+
+def test_multihead_eta_is_based_on_two_check_periods():
+    def sample(n):
+        return dict(
+            active=True,
+            run='test',
+            phase='weighting',
+            worker='weighting',
+            power_mode=1,
+            progress=dict(completed=n, total=1152),
+            sample_time=2 * n,
+            evaluation_tags=dict(arm='all', stage='probe'),
+        )
+
+    state = dict(
+        heartbeat_age_seconds=5,
+        budget_seconds_remaining_now=1800,
+        training_counts=dict(planned=48, completed=48),
+    )
+    trace = [sample(n) for n in range(8, 201, 32)]
+    current = sample(200)
+    summary = health.shared_probe(state, current, trace)
+    assert summary == dict(
+        heads=48,
+        answers_completed=9600,
+        answers_planned=55296,
+        direct_checks_completed=1152,
+        sampled_prompts=192,
+        answers_per_second=24,
+        estimated_remaining_seconds=1904,
+        estimated_spare_seconds=-104,
+    )
+    assert health.shared_probe(state, sample(96), [])['direct_checks_completed'] == 384
+    assert health.shared_probe(state, sample(1152), [])['direct_checks_completed'] == 4608
+    for change in (
+        dict(worker='other'),
+        dict(power_mode=2),
+        dict(battery_rest_age_seconds=1),
+        dict(sample_time=5),
+        dict(progress={'total': 1152, 'completed': 240}),
+    ):
+        modified = [*trace[:3], trace[3] | change, *trace[4:]]
+        assert 'estimated_remaining_seconds' not in health.shared_probe(state, current, modified)
+    for change in (
+        dict(heartbeat_age_seconds=181),
+        dict(battery_rest_age_seconds=2),
+        dict(training_counts={}),
+    ):
+        assert health.shared_probe(state | change, current, trace) is None

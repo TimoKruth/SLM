@@ -711,3 +711,19 @@ text without scoring. The first covers both external draws, the
 second covers the four retired internal panels. Also honor the
 [failed specialist draw](reports/specialists-2026-12-31/REPORT.md)
 and the additional spent cohorts in [the project guide](AGENTS.md).
+
+### Reading shared decoder progress
+
+For shared author probes the worker reports completed **prompts**,
+eight at a time. After every head has been saved, the minute reader's
+`shared_probe` also reports how many answer sequences this represents
+across the 24 or 48 heads. Independent decoder checks are counted
+separately. These are execution counts, never numbers of correct answers.
+The reader uses only progress metadata.
+
+The estimate requires at least 192 prompts, covering two scheduled
+integrity checks. It includes the cost of the checks and excludes final
+audit time. It resets on changes to worker, phase, run or power mode,
+counter regressions, intentional battery rests or gaps over 180 seconds.
+If less than a minute of margin remains the monitor adds
+`evaluation_deadline_at_risk`. The monitor cannot launch or extend a run.

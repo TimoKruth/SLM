@@ -228,6 +228,73 @@ def matching_sample(current, previous):
     return current.get('progress', {}).get('total') == previous.get('progress', {}).get('total')
 
 
+def shared_probe(state, current, trace):
+    """Count completed answers and estimate time over at least two direct-check periods."""
+    phase = current.get('phase')
+    heads = {'scale': 24, 'weighting': 48, 'neighbors': 24}.get(phase)
+    age = state.get('heartbeat_age_seconds')
+    budget = state.get('budget_seconds_remaining_now')
+
+    def point(sample):
+        p = sample.get('progress', {})
+        stamp = sample.get('sample_time')
+        n = p.get('completed')
+        if (
+            p.get('total') == 1152
+            and type(n) is int
+            and 0 <= n <= 1152
+            and n % 8 == 0
+            and type(stamp) in (float, int)
+            and math.isfinite(stamp)
+            and 'battery_rest_age_seconds' not in sample
+        ):
+            return n, stamp
+
+    last = point(current)
+    if not (
+        last
+        and heads
+        and current.get('active')
+        and current.get('worker') == phase
+        and current.get('evaluation_tags') == dict(arm='all', stage='probe')
+        and state.get('training_counts') == dict(planned=heads, completed=heads)
+        and type(age) in (float, int)
+        and 0 <= age <= 180
+        and 'battery_rest_age_seconds' not in state
+    ):
+        return None
+    n, stamp = last
+    summary = dict(
+        heads=heads,
+        answers_completed=n * heads,
+        answers_planned=1152 * heads,
+        direct_checks_completed=((n + 95) // 96) * 8 * heads,
+    )
+    if n == 1152 or type(budget) is not int or budget < 0:
+        return summary
+    prev = last
+    for sample in reversed(trace):
+        if not matching_sample(current, sample) or not (earlier := point(sample)):
+            break
+        if earlier == prev:
+            continue
+        if not (0 < prev[1] - earlier[1] <= 180 and earlier[0] < prev[0]):
+            break
+        prev = earlier
+        count = n - earlier[0]
+        if count >= 192:
+            seconds = stamp - earlier[1]
+            remaining = math.ceil(seconds * (1152 - n) / count)
+            summary.update(
+                sampled_prompts=count,
+                answers_per_second=round(heads * count / seconds, 2),
+                estimated_remaining_seconds=remaining,
+                estimated_spare_seconds=budget - remaining,
+            )
+            break
+    return summary
+
+
 def projection(state, progress, history):
     """Estimate time for updates only. Never change deadlines or launch work."""
     total = state.get('planned_updates')
@@ -411,6 +478,11 @@ def snapshot(project, status, previous, now, database):
                     elif 0 < delta <= 180 and items > 0 and 0 <= state['heartbeat_age_seconds'] <= 180:
                         result['rates'] = dict(items_per_second=round(items / delta, 3))
                 result['worker'] = state['progress'].get('phase')
+                summary = shared_probe(state, result, previous.get('trace', []))
+                if summary:
+                    result['shared_probe'] = summary
+                    if summary.get('estimated_spare_seconds', 60) < 60:
+                        result['warnings'].append('evaluation_deadline_at_risk')
             try:
                 conditions, warnings = resources(now, database)
                 result['system'] = conditions
