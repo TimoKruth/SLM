@@ -1393,4 +1393,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md) · [study_weighting.py](fastcycle/study_weighting.py) · [field_weights.py](fastcycle/field_weights.py) · [paired_engine.py](fastcycle/paired_engine.py) · [paired_audit.py](fastcycle/paired_audit.py) · [weighting_worker.py](fastcycle/weighting_worker.py) · [weighting_launch.py](fastcycle/weighting_launch.py)

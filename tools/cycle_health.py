@@ -163,7 +163,11 @@ def update_windows(run, state, plans):
     if not spec or arm not in spec[0] or type(step) is not int or age is None or not 0 <= age <= 180:
         return None
     local = step - spec[0].index(arm) * spec[1]
-    width = 50 if state['phase'] in ('acquisition', 'binding', 'readout', 'authors', 'scale') else 100
+    width = (
+        50
+        if state['phase'] in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting')
+        else 100
+    )
     if not 5 * width <= local <= spec[1]:
         return None
     path = run / arm / 'steps.jsonl'
@@ -363,7 +367,8 @@ def snapshot(project, status, previous, now, database):
                     if window['slowdown']:
                         width = (
                             50
-                            if state['phase'] in ('acquisition', 'binding', 'readout', 'authors', 'scale')
+                            if state['phase']
+                            in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting')
                             else 100
                         )
                         result['warnings'].append(f'last_{width}_updates_down_over_20_percent')

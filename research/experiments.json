@@ -1365,7 +1365,13 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/weighting-2026-12-31/PROTOCOL.md"
+      "reports/weighting-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_weighting.py",
+      "fastcycle/field_weights.py",
+      "fastcycle/paired_engine.py",
+      "fastcycle/paired_audit.py",
+      "fastcycle/weighting_worker.py",
+      "fastcycle/weighting_launch.py"
     ],
     "runs": [
       "weighting-2026-12-31"
