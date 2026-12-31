@@ -1328,5 +1328,22 @@
     "runs": [
       "scale-2026-12-31"
     ]
+  },
+  {
+    "id": "token-interaction",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "development",
+    "status": "planned",
+    "question": "Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?",
+    "method": "Train four small neural heads over frozen token embeddings with paired batches and seeds. Compare uniform and attention corrections to shared dual-order logits on 723 reused choices. Check permutation equivariance.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/interaction-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "interaction-2026-12-31"
+    ]
   }
 ]

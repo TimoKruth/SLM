@@ -72,6 +72,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | running |
+| 2026-12-31 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | planned |
 
 ## fresh47
 
@@ -1352,3 +1353,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/scale-2026-12-31/PROTOCOL.md) · [scale_head.py](fastcycle/scale_head.py) · [shared_prefix.py](fastcycle/shared_prefix.py) · [study_scale.py](fastcycle/study_scale.py) · [scale_launch.py](fastcycle/scale_launch.py) · [scale_worker.py](fastcycle/scale_worker.py)
+
+## token-interaction
+
+**Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?**
+
+2026-12-31 · development · planned · prospective
+
+**Method**
+
+Train four small neural heads over frozen token embeddings with paired batches and seeds. Compare uniform and attention corrections to shared dual-order logits on 723 reused choices. Check permutation equivariance.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md)
