@@ -74,7 +74,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
-| 2026-12-31 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | running |
+| 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
 | 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | planned |
 
 ## fresh47
@@ -1401,7 +1401,7 @@ Passes the replication rule on spent author questions. More length stops with bo
 
 **Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?**
 
-2026-12-31 · recall · running · prospective
+2026-12-31 17:54:41–18:17:47 · recall · completed · prospective
 
 **Method**
 
@@ -1409,13 +1409,13 @@ Freeze 96 new pairs from original training. Teach the facts with different partn
 
 **Result**
 
-Pending
+The combined method solved 14–19 of 96 wrapped pairs vs 4–10, improving all six seeds by a median of 11. Other-answer substitutions fell 545 to 293. Practiced accuracy declined and 16-token stops rose from 148 to 837 across repeated evaluations.
 
 **Decision and limits**
 
-Pending
+Passes on different practice material but omitted accuracy stays zero. Retain the default and test the predeclared position mechanism.
 
-[PROTOCOL.md](reports/neighbors-2026-12-31/PROTOCOL.md) · [study_neighbors.py](fastcycle/study_neighbors.py) · [neighbor_pool.py](fastcycle/neighbor_pool.py) · [neighbors_worker.py](fastcycle/neighbors_worker.py) · [neighbors_launch.py](fastcycle/neighbors_launch.py)
+[PROTOCOL.md](reports/neighbors-2026-12-31/PROTOCOL.md) · [study_neighbors.py](fastcycle/study_neighbors.py) · [neighbor_pool.py](fastcycle/neighbor_pool.py) · [neighbors_worker.py](fastcycle/neighbors_worker.py) · [neighbors_launch.py](fastcycle/neighbors_launch.py) · [REPORT.md](reports/neighbors-2026-12-31/REPORT.md) · [aggregate.json](reports/neighbors-2026-12-31/aggregate.json)
 
 ## answer-position
 

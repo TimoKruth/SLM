@@ -1381,20 +1381,22 @@
   },
   {
     "id": "similar-distractors",
-    "when": "2026-12-31",
+    "when": "2026-12-31 17:54:41–18:17:47",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "completed",
     "question": "Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?",
     "method": "Freeze 96 new pairs from original training. Teach the facts with different partners. Compare two scaled selectors under both display orders and both markers on six new seeds with and without a neutral wrapper.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "The combined method solved 14–19 of 96 wrapped pairs vs 4–10, improving all six seeds by a median of 11. Other-answer substitutions fell 545 to 293. Practiced accuracy declined and 16-token stops rose from 148 to 837 across repeated evaluations.",
+    "decision": "Passes on different practice material but omitted accuracy stays zero. Retain the default and test the predeclared position mechanism.",
     "evidence": [
       "reports/neighbors-2026-12-31/PROTOCOL.md",
       "fastcycle/study_neighbors.py",
       "fastcycle/neighbor_pool.py",
       "fastcycle/neighbors_worker.py",
-      "fastcycle/neighbors_launch.py"
+      "fastcycle/neighbors_launch.py",
+      "reports/neighbors-2026-12-31/REPORT.md",
+      "reports/neighbors-2026-12-31/aggregate.json"
     ],
     "runs": [
       "neighbors-2026-12-31"
