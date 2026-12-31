@@ -190,6 +190,10 @@ def live_state(run, data, errors):
             depth_progress(state, progress)
         elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding"):
             learning_progress(state, progress)
+        elif phase == "memory" and "completed" in progress:
+            stage = progress.get("stage")
+            valid = stage in ("encode-a", "encode-b", "probes")
+            state["evaluation_tags"] = {"stage": stage if valid else "unknown"}
         elif phase in ("merge", "evening") and "completed" in progress:
             arms = ("shared", "raw", "all") if phase == "merge" else ("control", "candidate")
             arm, stage = progress.get("arm"), progress.get("stage")
@@ -315,7 +319,7 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") == "binding" else None
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory") else None
         if rest_age is not None:
             result["battery_rest_age_seconds"] = rest_age
         elif freshness is None or freshness > 180:
@@ -329,6 +333,9 @@ def summarize(run, now, errors):
     if (run / "STOP").exists():
         result["warnings"].append("STOP_file_present")
     plan = read_json(run / "plan.json", errors)
+    if isinstance(plan, dict) and isinstance(plan.get("recipe"), dict):
+        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory") and plan["recipe"].get("device") == "cpu":
+            result["reserve_policy"] = "cpu"
     updates = planned_updates(plan)
     if updates is not None:
         result["planned_updates"] = updates

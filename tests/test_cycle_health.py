@@ -522,3 +522,57 @@ def test_low_charge_remains_visible_when_flow_turns_positive(tmp_path):
         conn.execute('update samples set battery_percent=60')
     row = health.battery_status(300, db)
     assert row['blockers'] == [] and row['admission'] == 'run'
+
+
+def test_forecast_includes_whole_fits_not_just_update_time(campaign):
+    order = status.BINDING_ORDER
+    state = dict(
+        phase='binding',
+        training_counts=dict(planned=len(order), completed=2),
+        budget_seconds_remaining_now=1500,
+        heartbeat_age_seconds=1,
+    )
+    assert health.fit_projection(campaign, state, order, 350) is None
+    for name, t in zip(('start', *order[:2]), (100, 190, 300), strict=True):
+        folder = campaign / name
+        folder.mkdir()
+        journal = folder / 'development.jsonl'
+        journal.write_text('unreadable')
+        os.utime(journal, (t, t))
+    assert health.fit_projection(campaign, state, order, 350) == dict(
+        completed_fits=2,
+        median_fit_seconds=100,
+        estimated_remaining_seconds=1350,
+        estimated_spare_seconds=150,
+    )
+    assert health.fit_projection(campaign, state, order, 500)['estimated_remaining_seconds'] == 1300
+    assert health.fit_projection(campaign, state, order, 299) is None
+    assert health.fit_projection(campaign, state | dict(battery_rest_age_seconds=0), order, 350) is None
+    assert health.fit_projection(campaign, state | dict(heartbeat_age_seconds=181), order, 350) is None
+    (campaign / order[0] / 'development.jsonl').unlink()
+    (campaign / order[0] / 'development.jsonl').symlink_to(campaign / 'status.json')
+    assert health.fit_projection(campaign, state, order, 350) is None
+
+
+def test_minute_reader_separates_cpu_from_gpu_limits(campaign, tmp_path, monkeypatch):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='memory', deadline=2000, heartbeat=100))
+    )
+    (campaign / 'plan.json').write_text(
+        json.dumps(dict(module='fastcycle.study_memory', recipe=dict(device='cpu')))
+    )
+    monkeypatch.setattr(health, 'resources', lambda *args: ({}, []))
+    monkeypatch.setattr(health, 'power_mode', lambda: 1)
+    for pct, expected in [(40, []), (30, ['cpu_battery_rest']), (25, ['cpu_battery_at_or_below_floor'])]:
+        monkeypatch.setattr(
+            health, 'battery_status', lambda *args: dict(percent=pct, blockers=['battery_at_or_below_floor'])
+        )
+        result = health.snapshot(tmp_path, status, {}, 100, tmp_path / 'missing')
+        assert result['reserve_policy'] == 'cpu' and result['warnings'] == expected
+    for stage in ['encode-a', 'encode-b', 'probes', 'private-value']:
+        (campaign / 'progress.json').write_text(
+            json.dumps(dict(phase='memory', heartbeat=101, stage=stage, completed=8, total=384))
+        )
+        assert status.summarize(campaign, 102, [])['evaluation_tags']['stage'] == (
+            'unknown' if stage == 'private-value' else stage
+        )

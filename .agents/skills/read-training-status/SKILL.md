@@ -88,3 +88,11 @@ Der neue Lauf `binding-cpu-2026-12-31` verwendet dieselben 16 Fits und
 bezieht sich auf GPU-Arbeit. Für den CPU-Lauf gelten eigene konservative
 Schwellen aus `fastcycle/cpu_reserve.py` und dem registrierten Protokoll.
 Den älteren, ungestarteten Lauf mit STOP nicht als Fortsetzung verwenden.
+
+Bei `reserve_policy=cpu` gelten die Ladestufen 35/30/25 Prozent für
+Start, Pause und Stopp. Die Felder unter `battery.admission` und
+`battery.blockers` im Minutenleser betreffen weiterhin nur den GPU-Start.
+Bei Binding schätzt `fit_projection` die Restzeit ab zwei vollständigen
+Adaptern inklusive beider Auswertungen anhand der Dateizeiten. Die
+abschließende Prüfung ist nicht enthalten. Die Schätzung kann bei einer
+Verlangsamung zu kurz ausfallen. Sie ändert keine Frist.

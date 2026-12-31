@@ -250,6 +250,48 @@ def projection(state, progress, history):
     )
 
 
+def fit_projection(run, state, order, now):
+    """Use completion times of whole adapter fits, excluding the initial parent evaluation."""
+    counts = state.get('training_counts', {})
+    done = counts.get('completed')
+    budget = state.get('budget_seconds_remaining_now')
+    age = state.get('heartbeat_age_seconds')
+    if not (
+        state.get('phase') == 'binding'
+        and counts.get('planned') == len(order)
+        and type(done) is int
+        and 2 <= done < len(order)
+        and type(budget) is int
+        and budget >= 0
+        and age is not None
+        and 0 <= age <= 180
+        and 'battery_rest_age_seconds' not in state
+    ):
+        return None
+    stamps = []
+    try:
+        # Fixed names from the reader. Never open private answer journals.
+        for name in ('start', *order[:done]):
+            path = run / name / 'development.jsonl'
+            if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+                return None
+            stamps.append(path.stat().st_mtime)
+    except OSError:
+        return None
+    durations = [b - a for a, b in zip(stamps, stamps[1:])]
+    if min(durations) <= 0 or stamps[-1] > now or max(durations) > 10800:
+        return None
+    typical = median(durations)
+    # Once the current fit runs longer than expected, keep subsequent fits in the estimate.
+    remaining = max(0, typical - (now - stamps[-1])) + (len(order) - done - 1) * typical
+    return dict(
+        completed_fits=done,
+        median_fit_seconds=round(typical, 1),
+        estimated_remaining_seconds=round(remaining),
+        estimated_spare_seconds=round(budget - remaining),
+    )
+
+
 def snapshot(project, status, previous, now, database):
     errors = []
     run, choices = status.discover(project, errors, now)
@@ -267,6 +309,13 @@ def snapshot(project, status, previous, now, database):
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
             )
             result['power_mode'] = power_mode()
+            if state.get('reserve_policy') == 'cpu':
+                result['reserve_policy'] = 'cpu'
+            fits = fit_projection(run, state, getattr(status, 'BINDING_ORDER', ()), now)
+            if fits:
+                result['fit_projection'] = fits
+                if fits['estimated_spare_seconds'] < 60:
+                    result['warnings'].append('evaluation_deadline_at_risk')
             if (
                 previous.get('active')
                 and previous.get('power_mode') is not None
@@ -352,7 +401,13 @@ def snapshot(project, status, previous, now, database):
                 result['warnings'].append('powerwatch_unavailable')
     if result['battery'].get('draining_on_ac'):
         result['warnings'].append('battery_draining_on_ac')
-    if 'battery_at_or_below_floor' in result['battery'].get('blockers', []):
+    if result.get('reserve_policy') == 'cpu':
+        percent = result['battery'].get('percent')
+        if percent is not None and percent <= 25:
+            result['warnings'].append('cpu_battery_at_or_below_floor')
+        elif percent is not None and percent <= 30:
+            result['warnings'].append('cpu_battery_rest')
+    elif 'battery_at_or_below_floor' in result['battery'].get('blockers', []):
         result['warnings'].append('battery_at_or_below_floor')
     if result['battery'].get('reason'):
         result['warnings'].append(result['battery']['reason'])

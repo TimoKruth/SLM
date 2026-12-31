@@ -645,3 +645,37 @@ insufficient samples and a busy GPU. The warning
 the adapter starts supplying enough power to recharge. An empty list
 only clears the battery check. The separate campaign, resource and
 authorization checks still apply.
+
+### CPU campaigns on the 65 W supply
+
+The [adapter CPU protocol](reports/binding-cpu-2026-12-31/PROTOCOL.md)
+and [answer memory](reports/memory-2026-12-31/PROTOCOL.md) retain the
+supervisor's AC, lease, memory, process and deadline checks. For these
+workers specifically, `fastcycle.cpu_reserve` applies a 35% start and
+resume threshold, 30% rest threshold and 25% stop threshold. Charge
+trend, flow, thermal and coverage checks still apply. The actual worker
+decision is in the private battery journal. System GPU activity can
+reflect other users of the machine. The CPU policy does not stop or
+reprioritize those applications.
+
+When a recognized CPU campaign is active the minute reader shows
+`reserve_policy=cpu` and uses these two lower thresholds for level
+warnings. The nested `battery.admission` and `battery.blockers` fields
+always describe the separate GPU policy. Idle warnings remain conservative.
+A read-only check for the CPU reserve is available in the project environment.
+
+```sh
+.venv/bin/python -c 'from fastcycle.cpu_reserve import action,sample; import time; r=sample(time.time()); print(r,action(r,True))'
+```
+
+For binding runs, `fit_projection` uses the median elapsed time between
+completed development journals once at least two full adapters have
+finished. This includes training, reload and both evaluations, and
+excludes the initial parent evaluation and final verification. The
+reader checks timestamps without opening answers. It suppresses this
+estimate during a recorded rest, on stale progress or missing journals.
+An overlong active fit contributes zero remaining time for that fit,
+so the estimate can be optimistic. The warning
+`evaluation_deadline_at_risk` indicates less than a minute of estimated
+margin. `projection` continues to refer only to remaining updates.
+Neither estimate changes the deadline or initiates a run.
