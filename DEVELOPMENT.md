@@ -124,7 +124,11 @@ maintenance with no research claim stays in Git history.
    modules and evidence. Keep private data, outputs, keys and logs local.
 3. Regenerate the chronology, verify registration and commit both files
    with the protocol before the first measured run. The registration check
-   does not start anything. Authorization, timing, power and resource
+   accepts a prepared plan but refuses local STOP, authorization, status
+   or result markers in a proposed run, including nested stages. It also
+   rejects a linked run folder. Reconcile the original entry and use a
+   fresh ID and directory for an independent attempt. The check starts
+   nothing. Authorization, timing, power and resource
    admission remain separate. Existing frozen launchers stay unchanged.
 
 ```json

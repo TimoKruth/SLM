@@ -127,3 +127,32 @@ def test_public_log_and_research_brief_references():
         assert (log.ROOT / 'research' / path).is_file()
         if path.endswith('EXPERIMENTS.md') and anchor:
             assert anchor in {row['id'] for row in register}
+
+
+@pytest.mark.parametrize('marker', ['STOP', 'AUTHORIZATION.json', 'status.json', 'nested/results.json'])
+def test_planned_entry_cannot_hide_a_used_or_stopped_run(tmp_path, entry, marker):
+    save(tmp_path, entry)
+    log.check(tmp_path, write=True)
+    run = tmp_path / 'runs/cache-a'
+    run.mkdir(parents=True)
+    (run / 'plan.json').write_text('{}')
+    log.check(tmp_path, ready='cache-test')
+    path = run / marker
+    path.parent.mkdir(exist_ok=True)
+    path.touch()
+    with pytest.raises(ValueError, match='prior run evidence'):
+        log.check(tmp_path, ready='cache-test')
+    if marker != 'STOP':
+        with pytest.raises(ValueError, match='start markers'):
+            log.check(tmp_path, local=True)
+
+
+def test_empty_id_and_linked_run_folder_cannot_pass_preflight(tmp_path, entry):
+    save(tmp_path, entry)
+    log.check(tmp_path, write=True)
+    with pytest.raises(ValueError, match='planned experiment'):
+        log.check(tmp_path, ready='')
+    (tmp_path / 'runs').mkdir()
+    (tmp_path / 'runs/cache-a').symlink_to(tmp_path / 'missing')
+    with pytest.raises(ValueError, match='symlink'):
+        log.check(tmp_path, ready='cache-test')

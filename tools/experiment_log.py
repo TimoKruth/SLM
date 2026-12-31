@@ -34,6 +34,7 @@ SCOPES = {
     'preparation',
 }
 OPEN = {'planned', 'running'}
+START_MARKERS = {'status.json', 'authorization.json', 'result.json', 'results.json'}
 STATES = OPEN | {'completed', 'partial', 'interrupted', 'failed', 'prepared', 'unstarted', 'cancelled'}
 CLOCK = r'(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?'
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -144,17 +145,14 @@ def check_local(root, owners):
     for folder in runs.iterdir():
         if not folder.is_dir() or folder.is_symlink() or folder.name == 'system-resources':
             continue
-        markers = {p.name.lower() for p in folder.rglob('*.json')} & {
-            'plan.json',
-            'status.json',
-            'authorization.json',
-            'result.json',
-        }
+        markers = {p.name.lower() for p in folder.rglob('*') if p.suffix.lower() == '.json'} & (
+            START_MARKERS | {'plan.json'}
+        )
         if not markers:
             continue
         require(folder.name in owners, f'Unregistered local run: {folder.name}')
         row = owners[folder.name]
-        if markers - {'plan.json'}:
+        if markers & START_MARKERS:
             require(
                 row['status'] not in {'prepared', 'unstarted', 'planned'},
                 f'{row["id"]}: reconcile start markers',
@@ -226,9 +224,19 @@ def check(root=ROOT, *, write=False, local=False, ready=None):
         output.is_file() and output.read_bytes() == content.encode(),
         'Stale EXPERIMENTS.md. Run python3 -S -m tools.experiment_log --write',
     )
-    if ready:
+    if ready is not None:
         row = next((r for r in rows if r['id'] == ready), None)
         require(row and row['status'] == 'planned', 'Expected a planned experiment ID')
+        for name in row['runs']:
+            folder = root / 'runs' / name
+            require(not folder.is_symlink(), f'{name}: unexpected run symlink')
+            if folder.exists():
+                require(folder.is_dir(), f'{name}: expected a run directory')
+                for path in folder.rglob('*'):
+                    require(
+                        path.name.lower() not in START_MARKERS | {'stop'},
+                        f'{name}: STOP or prior run evidence, reconcile the register',
+                    )
         print('Registration verified only. This grants no permission or resource clearance.')
     print(
         f'{len(rows)} entries, {len(owners)} run folders, {len(set(inventory(root)))} evidence files and study modules covered'
