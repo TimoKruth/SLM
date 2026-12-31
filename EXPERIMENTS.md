@@ -75,6 +75,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | running |
+| 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | planned |
 
 ## fresh47
 
@@ -1415,3 +1416,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/neighbors-2026-12-31/PROTOCOL.md) · [study_neighbors.py](fastcycle/study_neighbors.py) · [neighbor_pool.py](fastcycle/neighbor_pool.py) · [neighbors_worker.py](fastcycle/neighbors_worker.py) · [neighbors_launch.py](fastcycle/neighbors_launch.py)
+
+## answer-position
+
+**Can a fixed relative answer position reduce cutoffs without degrading practiced recall?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Compare the same combined readout with and without a deterministic position signal on two spent cohorts. Use four new matched seeds per cohort, check greedy token equivalence and require separate accuracy safeguards.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/position-2026-12-31/PROTOCOL.md)
