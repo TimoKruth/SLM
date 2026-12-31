@@ -1188,7 +1188,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/readout-2026-12-31/PROTOCOL.md"
+      "reports/readout-2026-12-31/PROTOCOL.md",
+      "fastcycle/prompt_readout.py",
+      "fastcycle/study_readout.py",
+      "fastcycle/readout_worker.py",
+      "fastcycle/readout_launch.py"
     ],
     "runs": [
       "readout-2026-12-31"
