@@ -1446,5 +1446,23 @@
     "runs": [
       "packing-2026-12-31"
     ]
+  },
+  {
+    "id": "cutoff-bounds",
+    "when": "2026-12-31 19:20",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?",
+    "method": "Bound changes to truncated answers only, allowing either method perfect repairs in each training half. Reuse public counts from the two completed six-seed studies.",
+    "result": "Even with all its cutoffs repaired the combined method loses 2–16 and 26–58 correct practiced answers of 384. Favoring the base still leaves gains of at least 11 and 2 fully solved changed pairs of 96 on every seed of the respective cohorts.",
+    "decision": "Require separate safeguards for practiced accuracy and length stops. These are deterministic bounds on reused observations.",
+    "evidence": [
+      "reports/cutoffs-2026-12-31/REPORT.md",
+      "reports/cutoffs-2026-12-31/bounds.json",
+      "reports/weighting-2026-12-31/REPORT.md",
+      "reports/neighbors-2026-12-31/REPORT.md"
+    ],
+    "runs": []
   }
 ]

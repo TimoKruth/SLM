@@ -77,6 +77,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
 | 2026-12-31 18:19:51–19:14:51 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | interrupted |
 | 2026-12-31 19:05 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | unstarted |
+| 2026-12-31 19:20 | [Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?](#cutoff-bounds) | diagnostic | completed |
 
 ## fresh47
 
@@ -1457,3 +1458,23 @@ No start or timing. The position run still held the lease during a battery rest 
 Preserve STOP. No full-size speed, memory or equivalence claim. Keep the existing decoder.
 
 [PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md) · [study_packing.py](fastcycle/study_packing.py) · [packed_prefix.py](fastcycle/packed_prefix.py) · [packing_worker.py](fastcycle/packing_worker.py) · [packing_launch.py](fastcycle/packing_launch.py) · [REPORT.md](reports/packing-2026-12-31/REPORT.md)
+
+## cutoff-bounds
+
+**Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?**
+
+2026-12-31 19:20 · diagnostic · completed · post-hoc
+
+**Method**
+
+Bound changes to truncated answers only, allowing either method perfect repairs in each training half. Reuse public counts from the two completed six-seed studies.
+
+**Result**
+
+Even with all its cutoffs repaired the combined method loses 2–16 and 26–58 correct practiced answers of 384. Favoring the base still leaves gains of at least 11 and 2 fully solved changed pairs of 96 on every seed of the respective cohorts.
+
+**Decision and limits**
+
+Require separate safeguards for practiced accuracy and length stops. These are deterministic bounds on reused observations.
+
+[REPORT.md](reports/cutoffs-2026-12-31/REPORT.md) · [bounds.json](reports/cutoffs-2026-12-31/bounds.json) · [REPORT.md](reports/weighting-2026-12-31/REPORT.md) · [REPORT.md](reports/neighbors-2026-12-31/REPORT.md)

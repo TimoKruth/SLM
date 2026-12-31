@@ -41,6 +41,7 @@ check-evidence: check-log
 	python3 -S -m tools.choice_capacity
 	python3 -S -m tools.day_evidence all
 	python3 -S -m tools.position_receipt
+	python3 -S -m tools.cutoff_bounds
 
 check: check-evidence doctor lint test
 

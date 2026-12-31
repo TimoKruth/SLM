@@ -122,6 +122,14 @@ scored zero on omitted facts. This is evidence for a specific
 improvement in composing taught answers under distraction. It
 provides no basis for promoting a new general assistant.
 
+A [post-hoc bound](../reports/cutoffs-2026-12-31/REPORT.md) separates
+length from accuracy. Giving the combined method credit for every
+truncated answer still leaves it 26–58 answers behind on the original
+pairings of the second cohort and 2–16 behind on the first. Giving
+the base the same advantage instead cannot erase the gain in fully
+solved pairs on the changed prompts of either cohort. A future study
+needs separate safeguards for practiced accuracy and length.
+
 The [position follow-up](../reports/position-2026-12-31/REPORT.md)
 tested whether marking each generated token's position could reduce
 length stops. Battery discharge on AC forced a rest. The deadline
