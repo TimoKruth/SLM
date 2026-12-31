@@ -1209,7 +1209,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/context-choice-2026-12-31/PROTOCOL.md"
+      "reports/context-choice-2026-12-31/PROTOCOL.md",
+      "fastcycle/context_choice.py",
+      "fastcycle/study_context.py",
+      "fastcycle/context_worker.py",
+      "fastcycle/context_launch.py"
     ],
     "runs": [
       "context-choice-2026-12-31"

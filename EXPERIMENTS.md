@@ -1246,4 +1246,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md) · [context_choice.py](fastcycle/context_choice.py) · [study_context.py](fastcycle/study_context.py) · [context_worker.py](fastcycle/context_worker.py) · [context_launch.py](fastcycle/context_launch.py)

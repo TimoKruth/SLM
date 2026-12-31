@@ -195,6 +195,13 @@ def live_state(run, data, errors):
             depth_progress(state, progress)
         elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout"):
             learning_progress(state, progress)
+        elif phase == "context":
+            if "completed" in progress:
+                stage = progress.get("stage")
+                state["evaluation_tags"] = {"stage": stage if stage in ("train", "eval") else "unknown"}
+            elif "step" in progress:
+                arm = progress.get("arm")
+                state["training_tags"] = {"arm": arm if arm in ("first", "second") else "unknown"}
         elif phase == "memory" and "completed" in progress:
             stage = progress.get("stage")
             valid = stage in ("encode-a", "encode-b", "probes")
@@ -324,7 +331,7 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout") else None
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context") else None
         if rest_age is not None:
             result["battery_rest_age_seconds"] = rest_age
         elif freshness is None or freshness > 180:
@@ -339,7 +346,7 @@ def summarize(run, now, errors):
         result["warnings"].append("STOP_file_present")
     plan = read_json(run / "plan.json", errors)
     if isinstance(plan, dict) and isinstance(plan.get("recipe"), dict):
-        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout") and plan["recipe"].get("device") == "cpu":
+        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout", "fastcycle.study_context") and plan["recipe"].get("device") == "cpu":
             result["reserve_policy"] = "cpu"
     updates = planned_updates(plan)
     if updates is not None:
