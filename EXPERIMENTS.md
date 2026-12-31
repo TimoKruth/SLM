@@ -1509,7 +1509,7 @@ Set the target effect and check group capacity before sampling. The calculation 
 
 **Method**
 
-Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET. The supervisor started in a waiting state. Only recorded optimizer steps count as training.
+Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET. Supervisor queued at 20:28:41. Training began at 22:09:50 CET after charge recovered to 60%. Verified 196,648,704 parameters and a step-ten checkpoint with optimizer and sampler state.
 
 **Result**
 
