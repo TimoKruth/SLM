@@ -1425,20 +1425,21 @@
   },
   {
     "id": "pack-continuations",
-    "when": "2026-12-31",
+    "when": "2026-12-31 19:05",
     "origin": "prospective",
     "scope": "engineering",
-    "status": "planned",
+    "status": "unstarted",
     "question": "Can active-row packing reduce repeated CPU decoding time without changing any tokens?",
     "method": "Compare shared prefill to grouped continuation packing over 24 frozen readouts on synthetic prompts. Alternate execution order and audit every output, active row count, timing and peak memory.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "No start or timing. The position run still held the lease during a battery rest when the 1,200-second budget ceased to fit. Tiny synthetic equivalence tests passed.",
+    "decision": "Preserve STOP. No full-size speed, memory or equivalence claim. Keep the existing decoder.",
     "evidence": [
       "reports/packing-2026-12-31/PROTOCOL.md",
       "fastcycle/study_packing.py",
       "fastcycle/packed_prefix.py",
       "fastcycle/packing_worker.py",
-      "fastcycle/packing_launch.py"
+      "fastcycle/packing_launch.py",
+      "reports/packing-2026-12-31/REPORT.md"
     ],
     "runs": [
       "packing-2026-12-31"

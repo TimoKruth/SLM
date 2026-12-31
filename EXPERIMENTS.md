@@ -76,7 +76,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
 | 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | running |
-| 2026-12-31 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | planned |
+| 2026-12-31 19:05 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | unstarted |
 
 ## fresh47
 
@@ -1442,7 +1442,7 @@ Pending
 
 **Can active-row packing reduce repeated CPU decoding time without changing any tokens?**
 
-2026-12-31 · engineering · planned · prospective
+2026-12-31 19:05 · engineering · unstarted · prospective
 
 **Method**
 
@@ -1450,10 +1450,10 @@ Compare shared prefill to grouped continuation packing over 24 frozen readouts o
 
 **Result**
 
-Pending
+No start or timing. The position run still held the lease during a battery rest when the 1,200-second budget ceased to fit. Tiny synthetic equivalence tests passed.
 
 **Decision and limits**
 
-Pending
+Preserve STOP. No full-size speed, memory or equivalence claim. Keep the existing decoder.
 
-[PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md) · [study_packing.py](fastcycle/study_packing.py) · [packed_prefix.py](fastcycle/packed_prefix.py) · [packing_worker.py](fastcycle/packing_worker.py) · [packing_launch.py](fastcycle/packing_launch.py)
+[PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md) · [study_packing.py](fastcycle/study_packing.py) · [packed_prefix.py](fastcycle/packed_prefix.py) · [packing_worker.py](fastcycle/packing_worker.py) · [packing_launch.py](fastcycle/packing_launch.py) · [REPORT.md](reports/packing-2026-12-31/REPORT.md)
