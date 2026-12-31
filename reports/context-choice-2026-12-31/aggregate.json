@@ -1,0 +1,668 @@
+{
+  "advance": false,
+  "all": {
+    "by_source": {
+      "anli": {
+        "control": 11,
+        "first": 10,
+        "mean": 11,
+        "second": 12,
+        "tasks": 31
+      },
+      "aqua_rat": {
+        "control": 12,
+        "first": 10,
+        "mean": 8,
+        "second": 9,
+        "tasks": 31
+      },
+      "arc": {
+        "control": 13,
+        "first": 12,
+        "mean": 12,
+        "second": 11,
+        "tasks": 31
+      },
+      "boolq": {
+        "control": 23,
+        "first": 22,
+        "mean": 23,
+        "second": 24,
+        "tasks": 31
+      },
+      "cb": {
+        "control": 6,
+        "first": 6,
+        "mean": 6,
+        "second": 6,
+        "tasks": 9
+      },
+      "commonsenseqa": {
+        "control": 5,
+        "first": 4,
+        "mean": 5,
+        "second": 5,
+        "tasks": 31
+      },
+      "copa": {
+        "control": 20,
+        "first": 20,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "cosmos_qa": {
+        "control": 15,
+        "first": 14,
+        "mean": 14,
+        "second": 9,
+        "tasks": 31
+      },
+      "dream": {
+        "control": 15,
+        "first": 16,
+        "mean": 16,
+        "second": 16,
+        "tasks": 30
+      },
+      "logiqa": {
+        "control": 19,
+        "first": 18,
+        "mean": 17,
+        "second": 18,
+        "tasks": 30
+      },
+      "medqa": {
+        "control": 11,
+        "first": 9,
+        "mean": 9,
+        "second": 9,
+        "tasks": 30
+      },
+      "mrpc": {
+        "control": 22,
+        "first": 19,
+        "mean": 18,
+        "second": 19,
+        "tasks": 31
+      },
+      "multinli": {
+        "control": 12,
+        "first": 14,
+        "mean": 14,
+        "second": 14,
+        "tasks": 31
+      },
+      "multirc": {
+        "control": 11,
+        "first": 12,
+        "mean": 11,
+        "second": 10,
+        "tasks": 16
+      },
+      "openbookqa": {
+        "control": 12,
+        "first": 14,
+        "mean": 14,
+        "second": 16,
+        "tasks": 31
+      },
+      "qasc": {
+        "control": 11,
+        "first": 10,
+        "mean": 11,
+        "second": 9,
+        "tasks": 31
+      },
+      "qqp": {
+        "control": 20,
+        "first": 21,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "quarel": {
+        "control": 15,
+        "first": 18,
+        "mean": 17,
+        "second": 15,
+        "tasks": 31
+      },
+      "quartz": {
+        "control": 1,
+        "first": 2,
+        "mean": 2,
+        "second": 2,
+        "tasks": 3
+      },
+      "race": {
+        "control": 6,
+        "first": 8,
+        "mean": 7,
+        "second": 7,
+        "tasks": 31
+      },
+      "scitail": {
+        "control": 29,
+        "first": 29,
+        "mean": 29,
+        "second": 29,
+        "tasks": 31
+      },
+      "snli": {
+        "control": 20,
+        "first": 19,
+        "mean": 17,
+        "second": 17,
+        "tasks": 31
+      },
+      "social_i_qa": {
+        "control": 14,
+        "first": 10,
+        "mean": 10,
+        "second": 11,
+        "tasks": 31
+      },
+      "wic": {
+        "control": 20,
+        "first": 20,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "winogrande": {
+        "control": 11,
+        "first": 16,
+        "mean": 15,
+        "second": 17,
+        "tasks": 31
+      },
+      "wiqa": {
+        "control": 2,
+        "first": 3,
+        "mean": 4,
+        "second": 3,
+        "tasks": 4
+      },
+      "wsc": {
+        "control": 7,
+        "first": 7,
+        "mean": 7,
+        "second": 6,
+        "tasks": 12
+      }
+    },
+    "changed": {
+      "first": 166,
+      "mean": 152,
+      "second": 163
+    },
+    "correct": {
+      "control": 363,
+      "first": 363,
+      "mean": 357,
+      "second": 354
+    },
+    "paired": {
+      "first": {
+        "baseline": 363,
+        "both_correct": 305,
+        "both_missed": 302,
+        "candidate": 363,
+        "candidate_only": 58,
+        "control_only": 58,
+        "delta_pp": 0.0,
+        "interval_pp": [
+          -2.766,
+          2.905
+        ],
+        "tasks": 723,
+        "unscored": 0
+      },
+      "mean": {
+        "baseline": 363,
+        "both_correct": 305,
+        "both_missed": 308,
+        "candidate": 357,
+        "candidate_only": 52,
+        "control_only": 58,
+        "delta_pp": -0.83,
+        "interval_pp": [
+          -3.596,
+          1.936
+        ],
+        "tasks": 723,
+        "unscored": 0
+      },
+      "second": {
+        "baseline": 363,
+        "both_correct": 298,
+        "both_missed": 304,
+        "candidate": 354,
+        "candidate_only": 56,
+        "control_only": 65,
+        "delta_pp": -1.245,
+        "interval_pp": [
+          -4.149,
+          1.66
+        ],
+        "tasks": 723,
+        "unscored": 0
+      }
+    },
+    "tasks": 723
+  },
+  "available_gib": 29.36,
+  "battery": {
+    "digest": "c036e7c3b00fcfc3561b5e96162df7b2b556981f373a8d28e212a6cd2950e8c0",
+    "end": 67.0,
+    "max_gap": 11.803,
+    "minimum": 55.0,
+    "paced_seconds": 0,
+    "start": 55.0,
+    "states": {
+      "run": 193
+    }
+  },
+  "coverage": {
+    "by_source": {
+      "anli": 1000,
+      "aqua_rat": 1000,
+      "arc": 1000,
+      "boolq": 1000,
+      "cb": 232,
+      "commonsenseqa": 1000,
+      "copa": 343,
+      "cosmos_qa": 844,
+      "dream": 1000,
+      "logiqa": 1000,
+      "medqa": 1000,
+      "mrpc": 1000,
+      "multinli": 1000,
+      "multirc": 673,
+      "openbookqa": 1000,
+      "qasc": 1000,
+      "qqp": 1000,
+      "quarel": 1000,
+      "quartz": 1000,
+      "race": 362,
+      "scitail": 1000,
+      "snli": 1000,
+      "social_i_qa": 1000,
+      "wic": 1000,
+      "winogrande": 1000,
+      "wiqa": 1000,
+      "wsc": 489
+    },
+    "development": 723,
+    "encoded_tokens": 4733332,
+    "steps": 2250,
+    "training": 23943
+  },
+  "device": "cpu",
+  "finished": "2026-12-31T16:12:52.698+01:00",
+  "fit": {
+    "eval": {
+      "bytes": 53305472,
+      "padded": 171580,
+      "rows": 723,
+      "seconds": 81.09476670797449
+    },
+    "first": {
+      "loss": [
+        0.8634305725752678,
+        0.8517033707994479,
+        0.8340579351078163
+      ],
+      "seconds": 1.5932620000094175,
+      "steps": 1125,
+      "weight_bytes": 590080
+    },
+    "second": {
+      "loss": [
+        0.8632172588885231,
+        0.8520218222425958,
+        0.836083642319072
+      ],
+      "seconds": 1.3891053749830462,
+      "steps": 1125,
+      "weight_bytes": 590080
+    },
+    "train": {
+      "bytes": 1765269632,
+      "padded": 4566336,
+      "rows": 23943,
+      "seconds": 1928.3919850420207
+    }
+  },
+  "many": {
+    "by_source": {
+      "aqua_rat": {
+        "control": 12,
+        "first": 10,
+        "mean": 8,
+        "second": 9,
+        "tasks": 31
+      },
+      "arc": {
+        "control": 13,
+        "first": 12,
+        "mean": 12,
+        "second": 11,
+        "tasks": 31
+      },
+      "commonsenseqa": {
+        "control": 5,
+        "first": 4,
+        "mean": 5,
+        "second": 5,
+        "tasks": 31
+      },
+      "cosmos_qa": {
+        "control": 15,
+        "first": 14,
+        "mean": 14,
+        "second": 9,
+        "tasks": 31
+      },
+      "logiqa": {
+        "control": 19,
+        "first": 18,
+        "mean": 17,
+        "second": 18,
+        "tasks": 30
+      },
+      "medqa": {
+        "control": 11,
+        "first": 9,
+        "mean": 9,
+        "second": 9,
+        "tasks": 30
+      },
+      "openbookqa": {
+        "control": 12,
+        "first": 14,
+        "mean": 14,
+        "second": 16,
+        "tasks": 31
+      },
+      "qasc": {
+        "control": 11,
+        "first": 10,
+        "mean": 11,
+        "second": 9,
+        "tasks": 31
+      },
+      "race": {
+        "control": 6,
+        "first": 8,
+        "mean": 7,
+        "second": 7,
+        "tasks": 31
+      }
+    },
+    "changed": {
+      "first": 93,
+      "mean": 83,
+      "second": 89
+    },
+    "correct": {
+      "control": 104,
+      "first": 99,
+      "mean": 97,
+      "second": 93
+    },
+    "paired": {
+      "first": {
+        "baseline": 104,
+        "both_correct": 78,
+        "both_missed": 152,
+        "candidate": 99,
+        "candidate_only": 21,
+        "control_only": 26,
+        "delta_pp": -1.805,
+        "interval_pp": [
+          -6.859,
+          2.888
+        ],
+        "tasks": 277,
+        "unscored": 0
+      },
+      "mean": {
+        "baseline": 104,
+        "both_correct": 79,
+        "both_missed": 155,
+        "candidate": 97,
+        "candidate_only": 18,
+        "control_only": 25,
+        "delta_pp": -2.527,
+        "interval_pp": [
+          -7.22,
+          2.166
+        ],
+        "tasks": 277,
+        "unscored": 0
+      },
+      "second": {
+        "baseline": 104,
+        "both_correct": 73,
+        "both_missed": 153,
+        "candidate": 93,
+        "candidate_only": 20,
+        "control_only": 31,
+        "delta_pp": -3.971,
+        "interval_pp": [
+          -9.025,
+          0.722
+        ],
+        "tasks": 277,
+        "unscored": 0
+      }
+    },
+    "tasks": 277
+  },
+  "phases": {
+    "context": 2014.025
+  },
+  "plan_sha256": "3b93fb51c1d41e62155265975a732f74311d43c09d0d54caa53652f6bb53e5a5",
+  "powerwatch": {
+    "mains": 135,
+    "max_gap_seconds": 15.095,
+    "mean_cpu_percent": 27.43,
+    "mean_gpu_percent": 89.24,
+    "normal": 135,
+    "samples": 135
+  },
+  "previous_changes": 0,
+  "seconds": 2023.979,
+  "small": {
+    "by_source": {
+      "anli": {
+        "control": 11,
+        "first": 10,
+        "mean": 11,
+        "second": 12,
+        "tasks": 31
+      },
+      "boolq": {
+        "control": 23,
+        "first": 22,
+        "mean": 23,
+        "second": 24,
+        "tasks": 31
+      },
+      "cb": {
+        "control": 6,
+        "first": 6,
+        "mean": 6,
+        "second": 6,
+        "tasks": 9
+      },
+      "copa": {
+        "control": 20,
+        "first": 20,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "dream": {
+        "control": 15,
+        "first": 16,
+        "mean": 16,
+        "second": 16,
+        "tasks": 30
+      },
+      "mrpc": {
+        "control": 22,
+        "first": 19,
+        "mean": 18,
+        "second": 19,
+        "tasks": 31
+      },
+      "multinli": {
+        "control": 12,
+        "first": 14,
+        "mean": 14,
+        "second": 14,
+        "tasks": 31
+      },
+      "multirc": {
+        "control": 11,
+        "first": 12,
+        "mean": 11,
+        "second": 10,
+        "tasks": 16
+      },
+      "qqp": {
+        "control": 20,
+        "first": 21,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "quarel": {
+        "control": 15,
+        "first": 18,
+        "mean": 17,
+        "second": 15,
+        "tasks": 31
+      },
+      "quartz": {
+        "control": 1,
+        "first": 2,
+        "mean": 2,
+        "second": 2,
+        "tasks": 3
+      },
+      "scitail": {
+        "control": 29,
+        "first": 29,
+        "mean": 29,
+        "second": 29,
+        "tasks": 31
+      },
+      "snli": {
+        "control": 20,
+        "first": 19,
+        "mean": 17,
+        "second": 17,
+        "tasks": 31
+      },
+      "social_i_qa": {
+        "control": 14,
+        "first": 10,
+        "mean": 10,
+        "second": 11,
+        "tasks": 31
+      },
+      "wic": {
+        "control": 20,
+        "first": 20,
+        "mean": 20,
+        "second": 20,
+        "tasks": 31
+      },
+      "winogrande": {
+        "control": 11,
+        "first": 16,
+        "mean": 15,
+        "second": 17,
+        "tasks": 31
+      },
+      "wiqa": {
+        "control": 2,
+        "first": 3,
+        "mean": 4,
+        "second": 3,
+        "tasks": 4
+      },
+      "wsc": {
+        "control": 7,
+        "first": 7,
+        "mean": 7,
+        "second": 6,
+        "tasks": 12
+      }
+    },
+    "changed": {
+      "first": 73,
+      "mean": 69,
+      "second": 74
+    },
+    "correct": {
+      "control": 259,
+      "first": 264,
+      "mean": 260,
+      "second": 261
+    },
+    "paired": {
+      "first": {
+        "baseline": 259,
+        "both_correct": 227,
+        "both_missed": 150,
+        "candidate": 264,
+        "candidate_only": 37,
+        "control_only": 32,
+        "delta_pp": 1.121,
+        "interval_pp": [
+          -2.466,
+          4.709
+        ],
+        "tasks": 446,
+        "unscored": 0
+      },
+      "mean": {
+        "baseline": 259,
+        "both_correct": 226,
+        "both_missed": 153,
+        "candidate": 260,
+        "candidate_only": 34,
+        "control_only": 33,
+        "delta_pp": 0.224,
+        "interval_pp": [
+          -3.363,
+          3.812
+        ],
+        "tasks": 446,
+        "unscored": 0
+      },
+      "second": {
+        "baseline": 259,
+        "both_correct": 225,
+        "both_missed": 151,
+        "candidate": 261,
+        "candidate_only": 36,
+        "control_only": 34,
+        "delta_pp": 0.448,
+        "interval_pp": [
+          -3.139,
+          4.036
+        ],
+        "tasks": 446,
+        "unscored": 0
+      }
+    },
+    "tasks": 446
+  },
+  "started": "2026-12-31T15:39:08.719+01:00"
+}

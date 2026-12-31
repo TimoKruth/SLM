@@ -1206,20 +1206,22 @@
   },
   {
     "id": "context-choice",
-    "when": "2026-12-31",
+    "when": "2026-12-31 15:39:08–16:12:52",
     "origin": "prospective",
     "scope": "development",
-    "status": "running",
+    "status": "completed",
     "question": "Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?",
     "method": "Encode original training examples in two orders, then fit two small neural corrections to frozen choice logits. Report each seed and their mean on the same 723 development items, including both size groups.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Trained two heads on 23,943 examples. Control, seeds 1 and 2, and mean scored 363, 363, 354 and 357 of 723. Mean gained one on smaller sets and lost seven on larger ones. The CPU control matched all saved decisions.",
+    "decision": "Reject the corrections for advancement. The subgroups are confounded by source, and the intervals all include zero.",
     "evidence": [
       "reports/context-choice-2026-12-31/PROTOCOL.md",
       "fastcycle/context_choice.py",
       "fastcycle/study_context.py",
       "fastcycle/context_worker.py",
-      "fastcycle/context_launch.py"
+      "fastcycle/context_launch.py",
+      "reports/context-choice-2026-12-31/REPORT.md",
+      "reports/context-choice-2026-12-31/aggregate.json"
     ],
     "runs": [
       "context-choice-2026-12-31"

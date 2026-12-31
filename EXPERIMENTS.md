@@ -66,7 +66,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
-| 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | running |
+| 2026-12-31 15:39:08–16:12:52 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | completed |
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
 | 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | planned |
 
@@ -1234,7 +1234,7 @@ Do not advance the persistent path. The efficient local readout merits study on 
 
 **Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?**
 
-2026-12-31 · development · running · prospective
+2026-12-31 15:39:08–16:12:52 · development · completed · prospective
 
 **Method**
 
@@ -1242,13 +1242,13 @@ Encode original training examples in two orders, then fit two small neural corre
 
 **Result**
 
-Pending
+Trained two heads on 23,943 examples. Control, seeds 1 and 2, and mean scored 363, 363, 354 and 357 of 723. Mean gained one on smaller sets and lost seven on larger ones. The CPU control matched all saved decisions.
 
 **Decision and limits**
 
-Pending
+Reject the corrections for advancement. The subgroups are confounded by source, and the intervals all include zero.
 
-[PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md) · [context_choice.py](fastcycle/context_choice.py) · [study_context.py](fastcycle/study_context.py) · [context_worker.py](fastcycle/context_worker.py) · [context_launch.py](fastcycle/context_launch.py)
+[PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md) · [context_choice.py](fastcycle/context_choice.py) · [study_context.py](fastcycle/study_context.py) · [context_worker.py](fastcycle/context_worker.py) · [context_launch.py](fastcycle/context_launch.py) · [REPORT.md](reports/context-choice-2026-12-31/REPORT.md) · [aggregate.json](reports/context-choice-2026-12-31/aggregate.json)
 
 ## fact-capacity
 
