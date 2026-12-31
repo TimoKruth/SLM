@@ -21,6 +21,24 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Second external draw — 31 December 2026
+
+- The [support comparison](reports/support-2026-12-31/PROTOCOL.md)
+  reserved 923 questions across 12 other MMLU subjects. They are
+  permanently retired from training, selection, tuning and further
+  tests. Only the single sealed comparison may grade them. For future
+  exclusions use `fastcycle.retired_external.exclusions()`, which
+  retains the first 768 and adds these 923 from private question text
+  alone. Never inspect key or response files for exclusion planning.
+  Preserve the existing exclusion helpers for historical replay.
+- The [author-pair study](reports/author-pairs-2026-12-31/PROTOCOL.md)
+  uses 192 additional practiced training records. Exclude these and
+  their paired forms from independent testing. The private cohort
+  lives under `runs/author-pairs-2026-12-31/`.
+- [Prompt readouts](reports/readout-2026-12-31/REPORT.md) and
+  [choice residuals](reports/context-choice-2026-12-31/REPORT.md)
+  missed their advancement gates. Retain all original baselines.
+
 ## Daytime experiments — 31 December 2026
 
 - The [capped lexical study](reports/lexical-2026-12-31/REPORT.md)

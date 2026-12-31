@@ -86,3 +86,21 @@ def test_missing_order_fails_before_unlock(tmp_path, monkeypatch):
     (tmp_path / 'results.json').write_text('{}')
     with pytest.raises(KeyError):
         study.report(tmp_path, {}, {})
+
+
+def test_external_retirement_is_additive_and_rejects_repeated_stems():
+    from fastcycle.retired_external import extend
+
+    q = (
+        'Choose the correct answer.\n\nQuestion: '
+        + ' '.join(str(i) for i in range(14))
+        + '\nA. cat\nB. dog\nC. hen\nD. fox'
+    )
+    previous = {('prior',)}
+    result = extend(previous, [q], 1)
+    assert result > previous and len(result) == 4 and previous == {('prior',)}
+    for rows in ([q, q], [None], [q.replace('Question: ', '')]):
+        with pytest.raises(ValueError):
+            extend(previous, rows, len(rows))
+    with pytest.raises(ValueError):
+        extend(result, [q], 1)
