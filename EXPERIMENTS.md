@@ -72,7 +72,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
-| 2026-12-31 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | planned |
+| 2026-12-31 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | running |
 
 ## fresh47
 
@@ -1358,7 +1358,7 @@ Meets the follow-up rule on practiced author questions. Keep the existing defaul
 
 **Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?**
 
-2026-12-31 · development · planned · prospective
+2026-12-31 · development · running · prospective
 
 **Method**
 
