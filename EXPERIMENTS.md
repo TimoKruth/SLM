@@ -69,6 +69,8 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:39:08–16:12:52 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | completed |
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
 | 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | running |
+| 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
+| 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | planned |
 
 ## fresh47
 
@@ -1289,3 +1291,43 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md) · [author_data.py](fastcycle/author_data.py) · [author_head.py](fastcycle/author_head.py) · [study_authors.py](fastcycle/study_authors.py) · [authors_worker.py](fastcycle/authors_worker.py) · [authors_launch.py](fastcycle/authors_launch.py)
+
+## support-capacity
+
+**Can other MMLU subjects support a separate comparison without reusing the historical draw?**
+
+2026-12-31 16:15–16:16 · diagnostic · completed · post-hoc
+
+**Method**
+
+Inspect subject counts, visible options, length and retired stem overlap without reading keys, drawing or running a model.
+
+**Result**
+
+Twelve different subjects had 52–480 eligible rows each before the full exclusion scan.
+
+**Decision and limits**
+
+Require at least 800 total and ten subjects after corpus and within-draw checks. The ceilings alone do not guarantee eligibility.
+
+[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md)
+
+## external-support
+
+**Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?**
+
+2026-12-31 · external · planned · prospective
+
+**Method**
+
+Lock four policies before a screened private draw. Compare the dual-order SLM, prior correction, independent retrieval scorer and evidence correction. Fit weights only on original training records.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md)

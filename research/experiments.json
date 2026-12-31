@@ -1265,5 +1265,37 @@
     "runs": [
       "author-pairs-2026-12-31"
     ]
+  },
+  {
+    "id": "support-capacity",
+    "when": "2026-12-31 16:15–16:16",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Can other MMLU subjects support a separate comparison without reusing the historical draw?",
+    "method": "Inspect subject counts, visible options, length and retired stem overlap without reading keys, drawing or running a model.",
+    "result": "Twelve different subjects had 52–480 eligible rows each before the full exclusion scan.",
+    "decision": "Require at least 800 total and ten subjects after corpus and within-draw checks. The ceilings alone do not guarantee eligibility.",
+    "evidence": [
+      "reports/support-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": []
+  },
+  {
+    "id": "external-support",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "external",
+    "status": "planned",
+    "question": "Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?",
+    "method": "Lock four policies before a screened private draw. Compare the dual-order SLM, prior correction, independent retrieval scorer and evidence correction. Fit weights only on original training records.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/support-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "support-2026-12-31"
+    ]
   }
 ]
