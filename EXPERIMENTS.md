@@ -1456,4 +1456,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md) · [study_packing.py](fastcycle/study_packing.py) · [packed_prefix.py](fastcycle/packed_prefix.py) · [packing_worker.py](fastcycle/packing_worker.py) · [packing_launch.py](fastcycle/packing_launch.py)

@@ -1434,7 +1434,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/packing-2026-12-31/PROTOCOL.md"
+      "reports/packing-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_packing.py",
+      "fastcycle/packed_prefix.py",
+      "fastcycle/packing_worker.py",
+      "fastcycle/packing_launch.py"
     ],
     "runs": [
       "packing-2026-12-31"
