@@ -205,3 +205,23 @@ def test_registered_campaign_times_links_and_coverage():
             completed(records)
     with pytest.raises(ValueError, match='Overlapping'):
         completed(list(reversed(rows())))
+
+
+def test_weighting_secondary_arms_and_seed_level_gate():
+    from tools.day_evidence import check_weighting
+
+    assert_tampering_detected(
+        'weighting',
+        check_weighting,
+        [
+            ('coverage', 'updates'),
+            ('setup', 'b', 'frequencies'),
+            ('training', 'rare-b5', 'init'),
+            ('metrics', 'base-a6', 'omitted', 'new', 'cutoffs'),
+            ('paired', 'double5', 'candidate'),
+            ('scores', 'both3', 'taught', 'changed', 'pairs'),
+            ('routing', 'rare4'),
+            ('sign_probability',),
+            ('promising',),
+        ],
+    )
