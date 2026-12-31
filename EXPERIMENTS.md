@@ -66,7 +66,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
-| 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | planned |
+| 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | running |
 
 ## fresh47
 
@@ -1232,7 +1232,7 @@ Do not advance the persistent path. The efficient local readout merits study on 
 
 **Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?**
 
-2026-12-31 · development · planned · prospective
+2026-12-31 · development · running · prospective
 
 **Method**
 
