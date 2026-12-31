@@ -71,7 +71,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
-| 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | running |
+| 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | planned |
 
 ## fresh47
@@ -1338,7 +1338,7 @@ Neither contrast met the advancement rule. Do not adopt or tune on these 923 ret
 
 **Does scaling learned gate logits prevent routing collapse on six new seeds?**
 
-2026-12-31 · recall · running · prospective
+2026-12-31 16:36:04–16:57:53 · recall · completed · prospective
 
 **Method**
 
@@ -1346,13 +1346,13 @@ Fit ordinary and scaled selectors on the same spent paired questions in 24 match
 
 **Result**
 
-Pending
+Stable routing rose from 1/6 to 6/6 seeds, sign p=0.0625. Median +1.5 fully solved pairs of 96. Omitted accuracy stayed zero. All 2,304 compared outputs matched, shared decoding took 78.89 versus 129.81 seconds.
 
 **Decision and limits**
 
-Pending
+Meets the follow-up rule on practiced author questions. Keep the existing default. The measured cache gain applies to repeated decoding with 24 heads.
 
-[PROTOCOL.md](reports/scale-2026-12-31/PROTOCOL.md) · [scale_head.py](fastcycle/scale_head.py) · [shared_prefix.py](fastcycle/shared_prefix.py) · [study_scale.py](fastcycle/study_scale.py) · [scale_launch.py](fastcycle/scale_launch.py) · [scale_worker.py](fastcycle/scale_worker.py)
+[PROTOCOL.md](reports/scale-2026-12-31/PROTOCOL.md) · [scale_head.py](fastcycle/scale_head.py) · [shared_prefix.py](fastcycle/shared_prefix.py) · [study_scale.py](fastcycle/study_scale.py) · [scale_launch.py](fastcycle/scale_launch.py) · [scale_worker.py](fastcycle/scale_worker.py) · [REPORT.md](reports/scale-2026-12-31/REPORT.md) · [aggregate.json](reports/scale-2026-12-31/aggregate.json)
 
 ## token-interaction
 

@@ -1,0 +1,2509 @@
+{
+  "available_gib": 29.1,
+  "battery": {
+    "digest": "e8293492930698962a1338798aa8cb2da6c2cb2fc3898476df7d0251f200ff42",
+    "end": 82.0,
+    "max_gap": 11.399,
+    "minimum": 76.0,
+    "paced_seconds": 0,
+    "start": 76.0,
+    "states": {
+      "run": 129
+    }
+  },
+  "cache": {
+    "checked": 2304,
+    "comparisons": [
+      {
+        "direct": 11.894828832999337,
+        "direct_first": true,
+        "shared": 7.239645041001495
+      },
+      {
+        "direct": 11.275836166983936,
+        "direct_first": false,
+        "shared": 6.664674374973401
+      },
+      {
+        "direct": 11.030984833021648,
+        "direct_first": true,
+        "shared": 6.933332375017926
+      },
+      {
+        "direct": 9.936013082973659,
+        "direct_first": false,
+        "shared": 5.920949375024065
+      },
+      {
+        "direct": 10.853202958998736,
+        "direct_first": true,
+        "shared": 6.613640083989594
+      },
+      {
+        "direct": 11.345470000000205,
+        "direct_first": false,
+        "shared": 6.927603957999963
+      },
+      {
+        "direct": 10.11828166700434,
+        "direct_first": true,
+        "shared": 6.352632292022463
+      },
+      {
+        "direct": 10.950885083992034,
+        "direct_first": false,
+        "shared": 6.613747249997687
+      },
+      {
+        "direct": 10.069811334018596,
+        "direct_first": true,
+        "shared": 6.406021458969917
+      },
+      {
+        "direct": 11.139499916986097,
+        "direct_first": false,
+        "shared": 6.4401704579941
+      },
+      {
+        "direct": 10.457633166981395,
+        "direct_first": true,
+        "shared": 6.473831749986857
+      },
+      {
+        "direct": 10.733556416991632,
+        "direct_first": false,
+        "shared": 6.303672666021157
+      }
+    ],
+    "seconds": 1102.6038589257514
+  },
+  "coverage": {
+    "checked": 2304,
+    "halves": {
+      "a": {
+        "targets": 2416,
+        "training": 384,
+        "width": 9
+      },
+      "b": {
+        "targets": 2408,
+        "training": 384,
+        "width": 9
+      }
+    },
+    "probes": 1152,
+    "records": 192,
+    "updates": 9216
+  },
+  "device": "cpu",
+  "finished": "2026-12-31T16:57:53.354+01:00",
+  "losses": 0,
+  "median_change": 1.5,
+  "metrics": {
+    "ordinary-a1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 21,
+          "cutoffs": 0,
+          "other": 21,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 25,
+          "cutoffs": 0,
+          "other": 23,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 45,
+          "cutoffs": 0,
+          "other": 47,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-a2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 69,
+          "cutoffs": 0,
+          "other": 10,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 86,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 6,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 107,
+          "cutoffs": 0,
+          "other": 15,
+          "pairs": 11,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-a3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 39,
+          "cutoffs": 0,
+          "other": 14,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 60,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 3,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 74,
+          "cutoffs": 0,
+          "other": 32,
+          "pairs": 4,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-a4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 75,
+          "cutoffs": 0,
+          "other": 5,
+          "pairs": 4,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 104,
+          "cutoffs": 0,
+          "other": 2,
+          "pairs": 9,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 120,
+          "cutoffs": 0,
+          "other": 5,
+          "pairs": 16,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-a5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 19,
+          "cutoffs": 0,
+          "other": 17,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 32,
+          "cutoffs": 0,
+          "other": 36,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 52,
+          "cutoffs": 0,
+          "other": 52,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-a6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 3,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 66,
+          "cutoffs": 4,
+          "other": 7,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 102,
+          "cutoffs": 2,
+          "other": 4,
+          "pairs": 9,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 114,
+          "cutoffs": 0,
+          "other": 4,
+          "pairs": 13,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "ordinary-b1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 22,
+          "cutoffs": 0,
+          "other": 22,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 34,
+          "cutoffs": 0,
+          "other": 35,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 51,
+          "cutoffs": 0,
+          "other": 52,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "ordinary-b2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 22,
+          "cutoffs": 0,
+          "other": 21,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 22,
+          "cutoffs": 0,
+          "other": 25,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 51,
+          "cutoffs": 0,
+          "other": 53,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "ordinary-b3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 19,
+          "cutoffs": 0,
+          "other": 23,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 22,
+          "cutoffs": 0,
+          "other": 25,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 51,
+          "cutoffs": 0,
+          "other": 55,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "ordinary-b4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 23,
+          "cutoffs": 0,
+          "other": 20,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 27,
+          "cutoffs": 0,
+          "other": 29,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 53,
+          "cutoffs": 0,
+          "other": 52,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "ordinary-b5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 75,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 4,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 93,
+          "cutoffs": 0,
+          "other": 6,
+          "pairs": 7,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 111,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 12,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "ordinary-b6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 83,
+          "cutoffs": 0,
+          "other": 5,
+          "pairs": 4,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 104,
+          "cutoffs": 0,
+          "other": 8,
+          "pairs": 10,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 124,
+          "cutoffs": 0,
+          "other": 10,
+          "pairs": 17,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-a1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 61,
+          "cutoffs": 1,
+          "other": 9,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 93,
+          "cutoffs": 0,
+          "other": 4,
+          "pairs": 9,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 107,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 14,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-a2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 69,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 90,
+          "cutoffs": 0,
+          "other": 5,
+          "pairs": 7,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 104,
+          "cutoffs": 0,
+          "other": 17,
+          "pairs": 11,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-a3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 53,
+          "cutoffs": 1,
+          "other": 9,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 89,
+          "cutoffs": 0,
+          "other": 4,
+          "pairs": 5,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 107,
+          "cutoffs": 1,
+          "other": 17,
+          "pairs": 13,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-a4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 61,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 2,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 94,
+          "cutoffs": 0,
+          "other": 3,
+          "pairs": 8,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 109,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 14,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-a5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 62,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 94,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 6,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 108,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 13,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-a6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 64,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 1,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 94,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 7,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 106,
+          "cutoffs": 0,
+          "other": 13,
+          "pairs": 13,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19328,
+        "tokens": 182208
+      }
+    },
+    "scaled-b1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 54,
+          "cutoffs": 0,
+          "other": 6,
+          "pairs": 2,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 82,
+          "cutoffs": 0,
+          "other": 6,
+          "pairs": 4,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 99,
+          "cutoffs": 0,
+          "other": 12,
+          "pairs": 10,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-b2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 60,
+          "cutoffs": 0,
+          "other": 4,
+          "pairs": 3,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 86,
+          "cutoffs": 0,
+          "other": 8,
+          "pairs": 6,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 109,
+          "cutoffs": 0,
+          "other": 10,
+          "pairs": 11,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-b3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 68,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 4,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 92,
+          "cutoffs": 0,
+          "other": 5,
+          "pairs": 8,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 113,
+          "cutoffs": 0,
+          "other": 15,
+          "pairs": 13,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-b4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 60,
+          "cutoffs": 0,
+          "other": 4,
+          "pairs": 2,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 91,
+          "cutoffs": 0,
+          "other": 6,
+          "pairs": 7,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 113,
+          "cutoffs": 0,
+          "other": 10,
+          "pairs": 15,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-b5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 61,
+          "cutoffs": 0,
+          "other": 11,
+          "pairs": 2,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 84,
+          "cutoffs": 0,
+          "other": 8,
+          "pairs": 6,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 107,
+          "cutoffs": 0,
+          "other": 13,
+          "pairs": 11,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    },
+    "scaled-b6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 192
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 73,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 3,
+          "tasks": 192
+        },
+        "new": {
+          "correct": 94,
+          "cutoffs": 0,
+          "other": 7,
+          "pairs": 5,
+          "tasks": 192
+        },
+        "seen": {
+          "correct": 117,
+          "cutoffs": 0,
+          "other": 14,
+          "pairs": 14,
+          "tasks": 192
+        }
+      },
+      "training": {
+        "targets": 19264,
+        "tokens": 179840
+      }
+    }
+  },
+  "paired": {
+    "1": {
+      "baseline": 0,
+      "both_correct": 0,
+      "both_missed": 93,
+      "candidate": 3,
+      "candidate_only": 3,
+      "control_only": 0,
+      "delta_pp": 3.125,
+      "interval_pp": [
+        0.0,
+        7.292
+      ],
+      "tasks": 96,
+      "unscored": 0
+    },
+    "2": {
+      "baseline": 1,
+      "both_correct": 1,
+      "both_missed": 92,
+      "candidate": 4,
+      "candidate_only": 3,
+      "control_only": 0,
+      "delta_pp": 3.125,
+      "interval_pp": [
+        0.0,
+        7.292
+      ],
+      "tasks": 96,
+      "unscored": 0
+    },
+    "3": {
+      "baseline": 1,
+      "both_correct": 1,
+      "both_missed": 91,
+      "candidate": 5,
+      "candidate_only": 4,
+      "control_only": 0,
+      "delta_pp": 4.167,
+      "interval_pp": [
+        1.042,
+        8.333
+      ],
+      "tasks": 96,
+      "unscored": 0
+    },
+    "4": {
+      "baseline": 4,
+      "both_correct": 2,
+      "both_missed": 90,
+      "candidate": 4,
+      "candidate_only": 2,
+      "control_only": 2,
+      "delta_pp": 0.0,
+      "interval_pp": [
+        -4.167,
+        4.167
+      ],
+      "tasks": 96,
+      "unscored": 0
+    },
+    "5": {
+      "baseline": 4,
+      "both_correct": 2,
+      "both_missed": 91,
+      "candidate": 3,
+      "candidate_only": 1,
+      "control_only": 2,
+      "delta_pp": -1.042,
+      "interval_pp": [
+        -4.167,
+        2.083
+      ],
+      "tasks": 96,
+      "unscored": 0
+    },
+    "6": {
+      "baseline": 5,
+      "both_correct": 4,
+      "both_missed": 91,
+      "candidate": 4,
+      "candidate_only": 0,
+      "control_only": 1,
+      "delta_pp": -1.042,
+      "interval_pp": [
+        -3.125,
+        0.0
+      ],
+      "tasks": 96,
+      "unscored": 0
+    }
+  },
+  "phases": {
+    "scale": 1290.999
+  },
+  "plan_sha256": "17ae7d9d6b399ce96c70a16b9d4c881b921071b76a1da76d299025875c677a7a",
+  "powerwatch": {
+    "mains": 87,
+    "max_gap_seconds": 15.047,
+    "mean_cpu_percent": 27.39,
+    "mean_gpu_percent": 87.57,
+    "normal": 87,
+    "samples": 87
+  },
+  "promising": true,
+  "routing": {
+    "1": [
+      false,
+      true
+    ],
+    "2": [
+      false,
+      true
+    ],
+    "3": [
+      false,
+      true
+    ],
+    "4": [
+      false,
+      true
+    ],
+    "5": [
+      false,
+      true
+    ],
+    "6": [
+      true,
+      true
+    ]
+  },
+  "scores": {
+    "ordinary1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 43,
+          "cutoffs": 0,
+          "other": 43,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 59,
+          "cutoffs": 0,
+          "other": 58,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 96,
+          "cutoffs": 0,
+          "other": 99,
+          "pairs": 0,
+          "tasks": 384
+        }
+      }
+    },
+    "ordinary2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 91,
+          "cutoffs": 0,
+          "other": 31,
+          "pairs": 1,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 108,
+          "cutoffs": 0,
+          "other": 32,
+          "pairs": 6,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 158,
+          "cutoffs": 0,
+          "other": 68,
+          "pairs": 11,
+          "tasks": 384
+        }
+      }
+    },
+    "ordinary3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 58,
+          "cutoffs": 0,
+          "other": 37,
+          "pairs": 1,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 82,
+          "cutoffs": 0,
+          "other": 36,
+          "pairs": 3,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 125,
+          "cutoffs": 0,
+          "other": 87,
+          "pairs": 4,
+          "tasks": 384
+        }
+      }
+    },
+    "ordinary4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 98,
+          "cutoffs": 0,
+          "other": 25,
+          "pairs": 4,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 131,
+          "cutoffs": 0,
+          "other": 31,
+          "pairs": 9,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 173,
+          "cutoffs": 0,
+          "other": 57,
+          "pairs": 16,
+          "tasks": 384
+        }
+      }
+    },
+    "ordinary5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 94,
+          "cutoffs": 0,
+          "other": 26,
+          "pairs": 4,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 125,
+          "cutoffs": 0,
+          "other": 42,
+          "pairs": 7,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 163,
+          "cutoffs": 0,
+          "other": 63,
+          "pairs": 12,
+          "tasks": 384
+        }
+      }
+    },
+    "ordinary6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 3,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 149,
+          "cutoffs": 4,
+          "other": 12,
+          "pairs": 5,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 206,
+          "cutoffs": 2,
+          "other": 12,
+          "pairs": 19,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 238,
+          "cutoffs": 0,
+          "other": 14,
+          "pairs": 30,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled1": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 115,
+          "cutoffs": 1,
+          "other": 15,
+          "pairs": 3,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 175,
+          "cutoffs": 0,
+          "other": 10,
+          "pairs": 13,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 206,
+          "cutoffs": 0,
+          "other": 23,
+          "pairs": 24,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled2": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 129,
+          "cutoffs": 0,
+          "other": 15,
+          "pairs": 4,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 176,
+          "cutoffs": 0,
+          "other": 13,
+          "pairs": 13,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 213,
+          "cutoffs": 0,
+          "other": 27,
+          "pairs": 22,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled3": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 121,
+          "cutoffs": 1,
+          "other": 16,
+          "pairs": 5,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 181,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 13,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 220,
+          "cutoffs": 1,
+          "other": 32,
+          "pairs": 26,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled4": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 2,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 121,
+          "cutoffs": 0,
+          "other": 13,
+          "pairs": 4,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 185,
+          "cutoffs": 0,
+          "other": 9,
+          "pairs": 15,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 222,
+          "cutoffs": 0,
+          "other": 19,
+          "pairs": 29,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled5": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 123,
+          "cutoffs": 0,
+          "other": 18,
+          "pairs": 3,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 178,
+          "cutoffs": 0,
+          "other": 17,
+          "pairs": 12,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 215,
+          "cutoffs": 0,
+          "other": 24,
+          "pairs": 24,
+          "tasks": 384
+        }
+      }
+    },
+    "scaled6": {
+      "omitted": {
+        "changed": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 0,
+          "cutoffs": 1,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 0,
+          "cutoffs": 0,
+          "other": 0,
+          "pairs": 0,
+          "tasks": 384
+        }
+      },
+      "taught": {
+        "changed": {
+          "correct": 137,
+          "cutoffs": 0,
+          "other": 16,
+          "pairs": 4,
+          "tasks": 384
+        },
+        "new": {
+          "correct": 188,
+          "cutoffs": 0,
+          "other": 14,
+          "pairs": 12,
+          "tasks": 384
+        },
+        "seen": {
+          "correct": 223,
+          "cutoffs": 0,
+          "other": 27,
+          "pairs": 27,
+          "tasks": 384
+        }
+      }
+    }
+  },
+  "seconds": 1308.546,
+  "setup": {
+    "a": {
+      "bytes": 14183424,
+      "seconds": 22.789301250013523
+    },
+    "b": {
+      "bytes": 14183424,
+      "seconds": 22.324409875029232
+    }
+  },
+  "sign_probability": 0.0625,
+  "started": "2026-12-31T16:36:04.808+01:00",
+  "training": {
+    "ordinary-a1": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.6900548516218805e-08,
+          1.0
+        ],
+        [
+          1.1804768967893509e-11,
+          1.0
+        ]
+      ],
+      "init": "21f1dd889ace75f97f38867ae54d3b0ba9d3ced4b3526cdd982c396105a8577d",
+      "peak_mib": 436.54,
+      "steps": "9a7aa520afc44911cc6712b09a12677975db2827e79486e19dc5386706bee138",
+      "train_seconds": 5.198660374968313,
+      "weights": "64ac385dcad95022e1a6e281b190757218f415fe431aae3eab9092cbfa010d2e"
+    },
+    "ordinary-a2": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          6.566240884353647e-10
+        ],
+        [
+          3.7956166920594114e-07,
+          0.9999996423721313
+        ]
+      ],
+      "init": "a592015cce31f2f215d5cbdfcc9a4d0f34f9efe3943bc419c9463db62d4e100d",
+      "peak_mib": 455.65,
+      "steps": "e329eea2456eb49340be44036c7d51c83ade3abfdb08f0907fcc7529846a5aad",
+      "train_seconds": 6.1841851670178585,
+      "weights": "fee298c509497d1ab2295d290c518308f643ef94b008f596d9ab9e5c3b8b16b7"
+    },
+    "ordinary-a3": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9997637867927551,
+          0.0002362013328820467
+        ],
+        [
+          0.00022400675516109914,
+          0.9997759461402893
+        ]
+      ],
+      "init": "778cf632ff9ea045cecf24b19d8005ec84b6af402ee0eb0cd85c7db47bb93f41",
+      "peak_mib": 458.37,
+      "steps": "7c100d6cd0039f590b4895fa85e697d40751e5e35ae2318da07bbbd0a8073ae4",
+      "train_seconds": 5.879932416020893,
+      "weights": "2e86d3298d877bd413bc928327c07368e66ae47744945de5405822b755931850"
+    },
+    "ordinary-a4": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9999998807907104,
+          1.146513426419915e-07
+        ],
+        [
+          1.1660698362447874e-07,
+          0.9999998807907104
+        ]
+      ],
+      "init": "986770dd1da79b7c897710b861625ec48470de9d56885ceada2702d651da0bf0",
+      "peak_mib": 477.44,
+      "steps": "3f433424a3642504ae843d3c65ecbebb62ed788b94a670ccbf9f1591f93a1077",
+      "train_seconds": 6.004789749975316,
+      "weights": "020b28cbf3b19cca237632c822d0d87527f31aa5ba9bd244cad0621786387bc2"
+    },
+    "ordinary-a5": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          1.1177079227431275e-12
+        ],
+        [
+          1.0,
+          4.848246336461217e-15
+        ]
+      ],
+      "init": "af1fa9576d78faca7021d69d6719f43b29c5d81745067c56edf86356f6eef780",
+      "peak_mib": 480.17,
+      "steps": "80e6499a265c1bd9d2ccdb22bade83d1a9b35d4d192f97121113102a713d1955",
+      "train_seconds": 5.77135083405301,
+      "weights": "e868a852754eef410e84cc2ac0dd11ee686b268db862dcf4e88b891614ef579d"
+    },
+    "ordinary-a6": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          5.040858042093532e-08
+        ],
+        [
+          6.207732639040842e-08,
+          0.9999998807907104
+        ]
+      ],
+      "init": "bd4b1bdb726f7f8c2b1df4385d8704ed8541e5f7b2aaebdd93fce72816e36f8a",
+      "peak_mib": 499.24,
+      "steps": "ceb5befb0bc2c0f61a7d5647ed3daeecf322b07fdaa53964b6954c18ecfff69c",
+      "train_seconds": 5.832949583011214,
+      "weights": "4af3894ef3f4487c4b25b1eefedc8ef72ecac64c4fca0307876f288bb314ec1f"
+    },
+    "ordinary-b1": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0920875315179046e-11,
+          1.0
+        ],
+        [
+          6.05282579613231e-08,
+          0.9999998807907104
+        ]
+      ],
+      "init": "21f1dd889ace75f97f38867ae54d3b0ba9d3ced4b3526cdd982c396105a8577d",
+      "peak_mib": 442.02,
+      "steps": "cedfe932d22422c7bf06041db54f345d268eada2d6025f07c941523b6c22f8c5",
+      "train_seconds": 5.3953935409663245,
+      "weights": "6d3d405f37497f24b3be7279fc8a011a3f2ce00b3b9cd0bc5b7863da09fff748"
+    },
+    "ordinary-b2": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          5.188270772477511e-15
+        ],
+        [
+          1.0,
+          7.78470659432189e-17
+        ]
+      ],
+      "init": "a592015cce31f2f215d5cbdfcc9a4d0f34f9efe3943bc419c9463db62d4e100d",
+      "peak_mib": 450.2,
+      "steps": "af300e1174b0278be1f819a43bf02c7b5bd7330e1bef66cd3c2ee4f9b2027a70",
+      "train_seconds": 6.067630250006914,
+      "weights": "0b18c0d844e77ca18ea226becdc6109b157e2cdbf4539a6e7571568f11d50925"
+    },
+    "ordinary-b3": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          9.084622637489659e-11
+        ],
+        [
+          1.0,
+          1.0593293353622357e-08
+        ]
+      ],
+      "init": "778cf632ff9ea045cecf24b19d8005ec84b6af402ee0eb0cd85c7db47bb93f41",
+      "peak_mib": 463.82,
+      "steps": "556d3e2f100756a07b7c18805f134d6ed76bb0729744af180c9f413f680fa4bf",
+      "train_seconds": 5.99977883300744,
+      "weights": "2f7758e23e48fd64b84e361f0ce40f9b56afb59853d93a13c2345d1e97829cfb"
+    },
+    "ordinary-b4": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          1.2420178817709737e-12
+        ],
+        [
+          1.0,
+          9.637036042222866e-15
+        ]
+      ],
+      "init": "986770dd1da79b7c897710b861625ec48470de9d56885ceada2702d651da0bf0",
+      "peak_mib": 472.0,
+      "steps": "00100809e7c355e0c161c0624c3c54e93ebd1a48b372bdb3dc6dac2485f44b56",
+      "train_seconds": 5.90670183300972,
+      "weights": "07611c239835dc146994d24b9dfa2fe2b833112d9e9c9b050c1e5ac95f180900"
+    },
+    "ordinary-b5": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9999998807907104,
+          1.27500555890947e-07
+        ],
+        [
+          2.0082293605838686e-09,
+          1.0
+        ]
+      ],
+      "init": "af1fa9576d78faca7021d69d6719f43b29c5d81745067c56edf86356f6eef780",
+      "peak_mib": 485.62,
+      "steps": "6430c029b856874d1ec0fd680376debca4dda2b76bc0cb80d9f1454603953cc7",
+      "train_seconds": 5.677336416032631,
+      "weights": "a81d551ccae15bec53bc80fa89403e101097944bc6242eb7f350e12eabc81591"
+    },
+    "ordinary-b6": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          1.0,
+          1.5410682507877027e-08
+        ],
+        [
+          4.1854715249201035e-08,
+          1.0
+        ]
+      ],
+      "init": "bd4b1bdb726f7f8c2b1df4385d8704ed8541e5f7b2aaebdd93fce72816e36f8a",
+      "peak_mib": 493.79,
+      "steps": "1dcf6cbdb81115ac7fe889b20e5edfdfa143835e3fd9f722ed554ec5aac45a4d",
+      "train_seconds": 5.7594712499994785,
+      "weights": "bb9a7014c04b04d92217f6d57bf23e088ee01a012848fe1d12ef5af0acaeea00"
+    },
+    "scaled-a1": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9892613887786865,
+          0.010738606564700603
+        ],
+        [
+          0.012308535166084766,
+          0.9876914620399475
+        ]
+      ],
+      "init": "21f1dd889ace75f97f38867ae54d3b0ba9d3ced4b3526cdd982c396105a8577d",
+      "peak_mib": 439.3,
+      "steps": "59777dcce37f55478c0bd14e5945567363f7e4a6cdf9126721efdc0a215bdf37",
+      "train_seconds": 7.115992041013669,
+      "weights": "b9d7b0f9b6ca6bed3c56206aaf53d07eb9b5f478cca437aba0bcc1a3aafe61bd"
+    },
+    "scaled-a2": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9868664741516113,
+          0.013133539818227291
+        ],
+        [
+          0.014841489493846893,
+          0.9851585030555725
+        ]
+      ],
+      "init": "a592015cce31f2f215d5cbdfcc9a4d0f34f9efe3943bc419c9463db62d4e100d",
+      "peak_mib": 452.92,
+      "steps": "b748274bf01dc3ba6f66082f2673cd7d4bbfc1feb98d280089c5cab1f53ed231",
+      "train_seconds": 6.10596820799401,
+      "weights": "f7a863c5d11ac93564e884471d0cd38eeef782ee649b1e1fb5c61d2657b51932"
+    },
+    "scaled-a3": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9904667735099792,
+          0.009533200412988663
+        ],
+        [
+          0.010746938176453114,
+          0.9892531037330627
+        ]
+      ],
+      "init": "778cf632ff9ea045cecf24b19d8005ec84b6af402ee0eb0cd85c7db47bb93f41",
+      "peak_mib": 461.1,
+      "steps": "a93f9a0a01069d4f97ec9fafe4a9f31769c1b67c6eccb1f792a26eb96df49145",
+      "train_seconds": 5.9021321249892935,
+      "weights": "24cc0410d2baa433118966c94e534ba4401c37af438b4b97edd2827cb9a91e9f"
+    },
+    "scaled-a4": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9901408553123474,
+          0.009859147481620312
+        ],
+        [
+          0.01132548414170742,
+          0.9886745810508728
+        ]
+      ],
+      "init": "986770dd1da79b7c897710b861625ec48470de9d56885ceada2702d651da0bf0",
+      "peak_mib": 474.72,
+      "steps": "f1aeb413f0e8756a9fcadbb297cb99bb0f8413aca7b34fe6ae7a84caddeab489",
+      "train_seconds": 5.868269499973394,
+      "weights": "065efdeae283b12e83db7c0dbd46f8ec733e52623a3a7205d67605cef51363b8"
+    },
+    "scaled-a5": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9862014651298523,
+          0.013798477128148079
+        ],
+        [
+          0.015351278707385063,
+          0.9846486449241638
+        ]
+      ],
+      "init": "af1fa9576d78faca7021d69d6719f43b29c5d81745067c56edf86356f6eef780",
+      "peak_mib": 482.89,
+      "steps": "4b29a8591affbf646356e189bd29e9fb2736df9eeffad2c4e0b0c2520f35ff97",
+      "train_seconds": 6.043366791040171,
+      "weights": "5599909ed9aaafacc49a3adfd9897ee2c94f51acfed1d730d7c1a648f65e298e"
+    },
+    "scaled-a6": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9898498058319092,
+          0.010150178335607052
+        ],
+        [
+          0.011572866700589657,
+          0.9884271025657654
+        ]
+      ],
+      "init": "bd4b1bdb726f7f8c2b1df4385d8704ed8541e5f7b2aaebdd93fce72816e36f8a",
+      "peak_mib": 496.52,
+      "steps": "5db5bb7e5edb830bbbc777498e2e75b1b59c2e7c04879cd199471862f2d7c360",
+      "train_seconds": 5.8668479160405695,
+      "weights": "0983c3d23f5c27b525bc1816adcc81ba688727d733fb498365022c5c3fb5bfd9"
+    },
+    "scaled-b1": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9930543303489685,
+          0.006945722736418247
+        ],
+        [
+          0.007480693981051445,
+          0.9925192594528198
+        ]
+      ],
+      "init": "21f1dd889ace75f97f38867ae54d3b0ba9d3ced4b3526cdd982c396105a8577d",
+      "peak_mib": 444.75,
+      "steps": "4767636e368a7fef413c11ef5acb5cb45a891d507b7b793982629129f3fdf8d8",
+      "train_seconds": 5.929002874996513,
+      "weights": "c0b4c773d3a7e5e94bb2a74732931f547f0f092861da78637f311f17a58dc13d"
+    },
+    "scaled-b2": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9939262270927429,
+          0.0060738022439181805
+        ],
+        [
+          0.006942742969840765,
+          0.9930572509765625
+        ]
+      ],
+      "init": "a592015cce31f2f215d5cbdfcc9a4d0f34f9efe3943bc419c9463db62d4e100d",
+      "peak_mib": 447.47,
+      "steps": "9435571f6eef2dbd06906390ad6240f5078f9183d712a292171b9f3f7ff074c3",
+      "train_seconds": 5.968609375006054,
+      "weights": "74c366f8d40ee819210599b1959b5c48914517040f975325e84849dceb4c1dd8"
+    },
+    "scaled-b3": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9927694797515869,
+          0.007230514660477638
+        ],
+        [
+          0.008131182752549648,
+          0.9918688535690308
+        ]
+      ],
+      "init": "778cf632ff9ea045cecf24b19d8005ec84b6af402ee0eb0cd85c7db47bb93f41",
+      "peak_mib": 466.55,
+      "steps": "c3bfda1f41d4a08c52738cb11390987c84e409415b313c1f68d68bdfa916f8b0",
+      "train_seconds": 5.810047624981962,
+      "weights": "2b1c09688334051fe966d82e531fd4ed158907a6acb61ae80e9a0a4d75650e6a"
+    },
+    "scaled-b4": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9938685297966003,
+          0.006131466012448072
+        ],
+        [
+          0.006818240508437157,
+          0.9931817650794983
+        ]
+      ],
+      "init": "986770dd1da79b7c897710b861625ec48470de9d56885ceada2702d651da0bf0",
+      "peak_mib": 469.27,
+      "steps": "1c7d634f1f92797429697de4a7c50f1c84f1948dec0f3421e770b4dca4aaa9d1",
+      "train_seconds": 6.018559084041044,
+      "weights": "2a6dfb7fcb4ba49c2b09dff612b0cb2fca6f6fba21004fe991fd1e2d53e9b51e"
+    },
+    "scaled-b5": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9938873648643494,
+          0.006112636532634497
+        ],
+        [
+          0.006668283604085445,
+          0.9933317303657532
+        ]
+      ],
+      "init": "af1fa9576d78faca7021d69d6719f43b29c5d81745067c56edf86356f6eef780",
+      "peak_mib": 488.34,
+      "steps": "23b61803b8eadcfd70f8836e7f518f86fcf95636a34a9f8c2b134b5a59ab1d61",
+      "train_seconds": 5.769370874972083,
+      "weights": "53e59a358c45ce701e3e102c16b7aac4d804e40a5beeb150ee4e883cd58ac309"
+    },
+    "scaled-b6": {
+      "adapter_bytes": 2857198,
+      "gates": [
+        [
+          0.9948235750198364,
+          0.005176478065550327
+        ],
+        [
+          0.005869329907000065,
+          0.9941306710243225
+        ]
+      ],
+      "init": "bd4b1bdb726f7f8c2b1df4385d8704ed8541e5f7b2aaebdd93fce72816e36f8a",
+      "peak_mib": 491.07,
+      "steps": "22a19322aef618a9b505500b155c99bf0a9909bb9e462d47b20521060a73f2fa",
+      "train_seconds": 5.976665417023469,
+      "weights": "245bd31a4f79feb4cc851b84472d92ed1ff80b2aeb20a647dea31db07c7271c7"
+    }
+  },
+  "wins": 5
+}

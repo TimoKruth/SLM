@@ -40,6 +40,7 @@ jobs:
           python3 -S -m tools.day_evidence context
           python3 -S -m tools.day_evidence authors
           python3 -S -m tools.day_evidence support
+          python3 -S -m tools.day_evidence scale
           python3 -S -m tools.choice_capacity
           git diff --exit-code
 
