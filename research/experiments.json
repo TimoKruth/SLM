@@ -1384,7 +1384,7 @@
     "when": "2026-12-31",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?",
     "method": "Freeze 96 new pairs from original training. Teach the facts with different partners. Compare two scaled selectors under both display orders and both markers on six new seeds with and without a neutral wrapper.",
     "result": "Pending",
