@@ -1098,21 +1098,23 @@
   },
   {
     "id": "binding-cpu",
-    "when": "2026-12-31",
+    "when": "2026-12-31 14:45:42–15:27:59",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "completed",
     "question": "Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?",
     "method": "Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "All 6,144 CPU updates completed. Extra loss reduced mixed-batch substitutions from 104 to 9 and 103 to 19 but reduced joint recall from 19 to 14 and 18 to 12 of 192. All 16 fits scored 0/30 on separate facts.",
+    "decision": "Reject the added loss for advancement. The grouping effect is inconclusive. No default change.",
     "evidence": [
       "reports/binding-cpu-2026-12-31/PROTOCOL.md",
       "reports/binding-2026-12-30/PROTOCOL.md",
       "fastcycle/study_day.py",
       "fastcycle/day_worker.py",
       "fastcycle/day_launch.py",
-      "fastcycle/cpu_reserve.py"
+      "fastcycle/cpu_reserve.py",
+      "reports/binding-cpu-2026-12-31/REPORT.md",
+      "reports/binding-cpu-2026-12-31/aggregate.json"
     ],
     "runs": [
       "binding-cpu-2026-12-31"
