@@ -196,3 +196,30 @@ also finds campaign markers under `runs/`, excluding system telemetry,
 and checks top-level terminal states. It cannot detect an undocumented
 trial that left no markers. Neither check verifies scientific claims.
 Use the [study audits](OPERATIONS.md) for numerical verification.
+
+## Sharing question computation in choice ranking
+
+The experimental [choice ranker](fastcycle/choice_prefix.py) accepts
+one normal length-bounded batch of encoded options and returns both
+orders in the original option coordinates. It shares only the first
+P tokens of each question, where P is the shortest prefix length in
+the batch. The remaining tokens keep their original positions and
+causal masks. Each of the upper bidirectional blocks still sees the
+entire question separately for each order. No state persists across
+calls. Use the existing two-order vote and the caller's guard.
+
+For B questions padded to width W, each lower block projects
+B × (2W − P) positions instead of 2BW. The upper blocks are unchanged.
+Extra attention calls, concatenation and data movement can outweigh
+that saving. This is a count of positions, not a timing result.
+
+Run `.venv/bin/python -m pytest -q tests/test_choice_prefix.py` for
+the synthetic CPU checks. They use tiny FP32 networks and exercise
+mixed lengths, the context boundary, ties, padding and cancellation.
+They check logits with absolute tolerance 0.000002 and relative
+tolerance 0.00001 and require the same forward, reverse and mean
+choices. Tiny differences near a tie can still change a real decision.
+The existing CLI and all measured scoring paths are unchanged. Before
+any use in a reported run, register a separate comparison of score
+differences, choices, peak memory and elapsed time on the intended
+device and representation.
