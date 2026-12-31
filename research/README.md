@@ -85,6 +85,43 @@ read from generating its answer. Reusing the prompt cache saved
 50.92 seconds across 12 checked batches with 24 different readouts.
 Every checked continuation matched the independent decoder.
 
+### What happened after routing improved?
+
+The [factorial study](../reports/weighting-2026-12-31/REPORT.md)
+changed the representation of the selected question. First, it gave
+more weight to tokens that distinguished one training question from
+others in the same half. Second, it doubled the question signal
+relative to the full causal state. The first change alone tended to
+give the most individual hits. Combining the changes improved the
+number of fully solved pairs on all six seeds.
+
+The [next comparison](../reports/neighbors-2026-12-31/REPORT.md)
+was registered before the first result was scored. It used another
+192 original training questions. The two questions in each evaluation
+pair shared at least 40% of their selected words by Jaccard similarity.
+Each was taught with two less similar partners. The base and combined
+methods both used the scaled selector.
+
+| Cohort and primary condition | Base pairs / 96 | Combined pairs / 96 | Median paired gain | Wrong-partner answers, base → combined |
+|---|---:|---:|---:|---:|
+| Authors, changed wording and partner | 2–6 | 16–21 | +15 | 83 → 12 |
+| Other facts, similar partner and neutral wrapper | 4–10 | 14–19 | +11 | 545 → 293 |
+
+The ranges show six seeds per cohort. Wrong-partner counts sum
+repeated primary observations, 384 per seed. The two-sided sign
+probability was 0.03125 on each cohort. Each study used its own
+seeds but repeated the same questions within the study. Neither the
+individual responses nor the different seeds are independent samples
+of new facts. The wrapper preserved the original question verbatim.
+
+The second study also found a substantial cost. On practiced
+pairings the combined method gave 249–268 correct answers of 384,
+below the base at 307–319. Across all forms and repetitions its
+16-token cutoffs increased from 148 to 837 of 13,824. Both methods
+scored zero on omitted facts. This is evidence for a specific
+improvement in composing taught answers under distraction. It
+provides no basis for promoting a new general assistant.
+
 ### Did the choice interventions transfer?
 
 A [contextual correction](../reports/context-choice-2026-12-31/REPORT.md)
@@ -94,6 +131,14 @@ shared control reproduced all 723 earlier choices. The two
 corrections trained in under three seconds combined, after over
 33 minutes encoding the inputs. The stored scores make it possible
 to evaluate new readouts without repeating that work.
+
+A [token-level comparison](../reports/interaction-2026-12-31/REPORT.md)
+used those cached scores. In 91.77 seconds it fitted four heads
+and checked all decisions, with no change in any correction when
+reversing the options. Attention scored 362, uniform pooling 360
+and the shared model 363 of 723. The new head dropped middle tokens
+on 180 longer question stems. No further test of these heads on
+a fresh group was warranted.
 
 On [a second external sample](../reports/support-2026-12-31/REPORT.md),
 adding evidence from training text gave 259 correct versus 254

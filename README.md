@@ -17,18 +17,33 @@ are mandatory for all new experiments.
 
 ## Latest results
 
+**The model learned to use some practiced facts more reliably.**
+On [rephrased author questions](reports/weighting-2026-12-31/REPORT.md),
+weighting distinctive question tokens and increasing the question
+signal raised fully solved pairs from 2–6 to 16–21 of 96 across six
+seeds. On [other training facts with similar distractors](reports/neighbors-2026-12-31/REPORT.md)
+it raised that count from 4–10 to 14–19. The second test also had
+more length stops and worse recall of the original practice pairings.
+Neither cohort produced any correct answers on the omitted facts.
+The September default stays unchanged.
+
+
 On [923 new questions across 12 MMLU subjects](reports/support-2026-12-31/REPORT.md),
 the shared SLM scored **254/923** and adding retrieved evidence scored
 **259/923**. The gain of 0.54 percentage points had a paired 95% interval
 of −1.08 to +2.28. This local sample is retired. Neither this result
 nor the [contextual correction](reports/context-choice-2026-12-31/REPORT.md)
 on reused development questions justifies changing the default.
+A [token alignment test](reports/interaction-2026-12-31/REPORT.md)
+on the same 723 development choices scored 362 versus 363 for shared.
 
 [Paired author questions](reports/author-pairs-2026-12-31/REPORT.md)
 test whether the model answers the requested item when two questions
 swap places. With new partners and changed wording, one training seed
 solved seven of 96 pairs in all four orders and requests. The second
-solved zero. These questions test practiced facts. A separate
+solved zero. [Scaling the marker scores](reports/scale-2026-12-31/REPORT.md)
+made routing reliable on six of six additional seeds, versus one
+with ordinary training. These questions test practiced facts. A separate
 [word-based memory](reports/memory-2026-12-31/REPORT.md) retrieved
 all 192 practiced answers on rephrased prompts but repeated every
 old answer when the requested relation changed.

@@ -21,6 +21,23 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Practice cohorts and choice alignment — 31 December 2026
+
+- [Field weighting](reports/weighting-2026-12-31/REPORT.md) and
+  [similar distractors](reports/neighbors-2026-12-31/REPORT.md)
+  met the narrow practice criteria on six paired seeds each. Omitted
+  facts scored zero, and length stops increased. Never use these
+  results as an independent benchmark. Preserve the two private
+  192-record cohorts under `runs/author-pairs-2026-12-31/` and
+  `runs/neighbors-2026-12-31/`. Exclude both cohorts, groups, question
+  variants and paired prompts from independent studies.
+- [Token alignment](reports/interaction-2026-12-31/REPORT.md)
+  scored 362 versus 363 of 723 on development. Keep the existing
+  shared choice path and September default. No restart or adoption.
+- Use `make check-evidence` to validate the public aggregates and
+  execution windows. Private paired replay also reconstructs marker
+  probabilities from the two saved embedding rows and each projection.
+
 ## Selector scaling — 31 December 2026
 
 - The [six-seed comparison](reports/scale-2026-12-31/REPORT.md)
