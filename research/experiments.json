@@ -1160,20 +1160,22 @@
   },
   {
     "id": "answer-memory",
-    "when": "2026-12-31",
+    "when": "2026-12-31 15:29:22–15:30:07",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "completed",
     "question": "Can a learned answer memory improve on word matching without returning taught answers indiscriminately?",
     "method": "Fit word, frozen shared encoder and combined ridge classifiers with abstention on complementary halves of 192 spent training facts. Compare changed formulations, omitted questions, edited relations and development coverage.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Words and combined each scored 192/192 on changed wording and header, yet both repeated the original target on 192/192 relation edits. Shared-only accepted zero joint answers, with 22 correct when forced.",
+    "decision": "Reject the combined head. Assisted recall was saturated by word matching. The edits diagnose insensitivity and have no gold labels.",
     "evidence": [
       "reports/memory-2026-12-31/PROTOCOL.md",
       "fastcycle/answer_memory.py",
       "fastcycle/study_memory.py",
       "fastcycle/memory_worker.py",
-      "fastcycle/memory_launch.py"
+      "fastcycle/memory_launch.py",
+      "reports/memory-2026-12-31/REPORT.md",
+      "reports/memory-2026-12-31/aggregate.json"
     ],
     "runs": [
       "memory-2026-12-31"

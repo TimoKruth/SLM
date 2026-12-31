@@ -1,0 +1,262 @@
+{
+  "arms": {
+    "combined": {
+      "development_accepted": {
+        "a": 0,
+        "b": 1
+      },
+      "omitted": {
+        "instruction": {
+          "accepted": 1,
+          "correct": 0,
+          "forced": 0
+        },
+        "joint": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        },
+        "original": {
+          "accepted": 1,
+          "correct": 0,
+          "forced": 0
+        },
+        "wording": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        }
+      },
+      "relation": {
+        "accepted": 192,
+        "reused": 192
+      },
+      "taught": {
+        "instruction": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "joint": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "original": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "wording": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        }
+      }
+    },
+    "shared": {
+      "development_accepted": {
+        "a": 0,
+        "b": 0
+      },
+      "omitted": {
+        "instruction": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        },
+        "joint": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        },
+        "original": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        },
+        "wording": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        }
+      },
+      "relation": {
+        "accepted": 6,
+        "reused": 6
+      },
+      "taught": {
+        "instruction": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 31
+        },
+        "joint": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 22
+        },
+        "original": {
+          "accepted": 16,
+          "correct": 16,
+          "forced": 192
+        },
+        "wording": {
+          "accepted": 10,
+          "correct": 10,
+          "forced": 189
+        }
+      }
+    },
+    "words": {
+      "development_accepted": {
+        "a": 0,
+        "b": 1
+      },
+      "omitted": {
+        "instruction": {
+          "accepted": 2,
+          "correct": 0,
+          "forced": 0
+        },
+        "joint": {
+          "accepted": 2,
+          "correct": 0,
+          "forced": 0
+        },
+        "original": {
+          "accepted": 1,
+          "correct": 0,
+          "forced": 0
+        },
+        "wording": {
+          "accepted": 0,
+          "correct": 0,
+          "forced": 0
+        }
+      },
+      "relation": {
+        "accepted": 192,
+        "reused": 192
+      },
+      "taught": {
+        "instruction": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "joint": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "original": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        },
+        "wording": {
+          "accepted": 192,
+          "correct": 192,
+          "forced": 192
+        }
+      }
+    }
+  },
+  "available_gib": 29.29,
+  "battery": {
+    "digest": "2274723e0f7b01a959cf0c3de31ae0279593503b352c66f9e6653d5ee47d184d",
+    "end": 51.0,
+    "max_gap": 10.094,
+    "minimum": 51.0,
+    "paced_seconds": 0,
+    "start": 51.0,
+    "states": {
+      "run": 4
+    }
+  },
+  "coverage": {
+    "classes": 96,
+    "development": 30,
+    "halves": 2,
+    "relations": 192,
+    "test": 990,
+    "training": 384
+  },
+  "device": "cpu",
+  "finished": "2026-12-31T15:30:07.476+01:00",
+  "paired": {
+    "combined": {
+      "baseline": 192,
+      "both_correct": 192,
+      "both_missed": 0,
+      "candidate": 192,
+      "candidate_only": 0,
+      "control_only": 0,
+      "delta_pp": 0.0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "tasks": 192,
+      "unscored": 0
+    },
+    "shared": {
+      "baseline": 192,
+      "both_correct": 0,
+      "both_missed": 0,
+      "candidate": 0,
+      "candidate_only": 0,
+      "control_only": 192,
+      "delta_pp": -100.0,
+      "interval_pp": [
+        -100.0,
+        -100.0
+      ],
+      "tasks": 192,
+      "unscored": 0
+    }
+  },
+  "phases": {
+    "memory": 27.452
+  },
+  "plan_sha256": "5ae30e8e5a530d58de459ff1bfbb24026e566eaebc8109178f6462371cca940a",
+  "powerwatch": {
+    "mains": 3,
+    "max_gap_seconds": 15.029,
+    "mean_cpu_percent": 35.24,
+    "mean_gpu_percent": 89.33,
+    "normal": 3,
+    "samples": 3
+  },
+  "promising": false,
+  "seconds": 45.145,
+  "sizes": {
+    "a": {
+      "combined": 892416,
+      "shared": 589824,
+      "shared_mean": 6144,
+      "vocab": 22064,
+      "word_mean": 3152,
+      "words": 302592
+    },
+    "b": {
+      "combined": 910080,
+      "shared": 589824,
+      "shared_mean": 6144,
+      "vocab": 23352,
+      "word_mean": 3336,
+      "words": 320256
+    }
+  },
+  "stages": {
+    "encode-a": 5.228895333013497,
+    "encode-b": 5.458053375012241,
+    "fit-a": 0.019618582969997078,
+    "fit-b": 0.01749383402056992,
+    "predict-a": 0.021324708010070026,
+    "predict-b": 0.01748154201777652,
+    "probes": 16.504434040980414
+  },
+  "started": "2026-12-31T15:29:22.331+01:00"
+}

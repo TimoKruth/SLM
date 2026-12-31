@@ -64,7 +64,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:45:42–15:27:59 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | completed |
 | 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
-| 2026-12-31 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | planned |
+| 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
 | 2026-12-31 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | planned |
 | 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | planned |
 
@@ -1192,7 +1192,7 @@ Preflight source capacity before sampling. A passing upper bound still requires 
 
 **Can a learned answer memory improve on word matching without returning taught answers indiscriminately?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 15:29:22–15:30:07 · recall · completed · prospective
 
 **Method**
 
@@ -1200,13 +1200,13 @@ Fit word, frozen shared encoder and combined ridge classifiers with abstention o
 
 **Result**
 
-Pending
+Words and combined each scored 192/192 on changed wording and header, yet both repeated the original target on 192/192 relation edits. Shared-only accepted zero joint answers, with 22 correct when forced.
 
 **Decision and limits**
 
-Pending
+Reject the combined head. Assisted recall was saturated by word matching. The edits diagnose insensitivity and have no gold labels.
 
-[PROTOCOL.md](reports/memory-2026-12-31/PROTOCOL.md) · [answer_memory.py](fastcycle/answer_memory.py) · [study_memory.py](fastcycle/study_memory.py) · [memory_worker.py](fastcycle/memory_worker.py) · [memory_launch.py](fastcycle/memory_launch.py)
+[PROTOCOL.md](reports/memory-2026-12-31/PROTOCOL.md) · [answer_memory.py](fastcycle/answer_memory.py) · [study_memory.py](fastcycle/study_memory.py) · [memory_worker.py](fastcycle/memory_worker.py) · [memory_launch.py](fastcycle/memory_launch.py) · [REPORT.md](reports/memory-2026-12-31/REPORT.md) · [aggregate.json](reports/memory-2026-12-31/aggregate.json)
 
 ## prompt-readout
 
