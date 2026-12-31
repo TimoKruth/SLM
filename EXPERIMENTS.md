@@ -75,7 +75,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
-| 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | planned |
+| 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | running |
 
 ## fresh47
 
@@ -1421,7 +1421,7 @@ Passes on different practice material but omitted accuracy stays zero. Retain th
 
 **Can a fixed relative answer position reduce cutoffs without degrading practiced recall?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 

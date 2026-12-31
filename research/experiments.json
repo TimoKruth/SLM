@@ -1407,7 +1407,7 @@
     "when": "2026-12-31",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Can a fixed relative answer position reduce cutoffs without degrading practiced recall?",
     "method": "Compare the same combined readout with and without a deterministic position signal on two spent cohorts. Use four new matched seeds per cohort, check greedy token equivalence and require separate accuracy safeguards.",
     "result": "Pending",

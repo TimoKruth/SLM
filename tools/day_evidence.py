@@ -12,6 +12,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'position': (
+        'position',
+        'position',
+        'position',
+        3300,
+        '19:25',
+        '2edc6407c92d492375cb54b635804db6f84c522c7eca35bc4de0be723d4cee1a',
+    ),
     'neighbors': (
         'neighbors',
         'neighbors',
@@ -955,6 +963,7 @@ CHECKS = {
     'scale': check_scale,
     'weighting': check_weighting,
     'neighbors': check_neighbors,
+    'position': check_position,
     'support': check_support,
 }
 
