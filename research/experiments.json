@@ -1333,20 +1333,22 @@
   },
   {
     "id": "token-interaction",
-    "when": "2026-12-31",
+    "when": "2026-12-31 17:00:49–17:02:20",
     "origin": "prospective",
     "scope": "development",
-    "status": "running",
+    "status": "completed",
     "question": "Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?",
     "method": "Train four small neural heads over frozen token embeddings with paired batches and seeds. Compare uniform and attention corrections to shared dual-order logits on 723 reused choices. Check permutation equivariance.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Shared 363/723, uniform 365 and 362, mean 360. Attention 360 and 361, mean 362. Primary +3/446 small, −4/277 larger. Reversed corrections matched exactly. Four fits and 4,500 updates took 91.77 seconds with existing logits.",
+    "decision": "Failed the overall, seed and large-set criteria. Keep shared. The screen reused development and clipped 180 question stems for the new head.",
     "evidence": [
       "reports/interaction-2026-12-31/PROTOCOL.md",
       "fastcycle/study_interaction.py",
       "fastcycle/interaction_head.py",
       "fastcycle/interaction_worker.py",
-      "fastcycle/interaction_launch.py"
+      "fastcycle/interaction_launch.py",
+      "reports/interaction-2026-12-31/REPORT.md",
+      "reports/interaction-2026-12-31/aggregate.json"
     ],
     "runs": [
       "interaction-2026-12-31"

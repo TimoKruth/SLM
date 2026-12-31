@@ -72,7 +72,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
-| 2026-12-31 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | running |
+| 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 
 ## fresh47
 
@@ -1358,7 +1358,7 @@ Meets the follow-up rule on practiced author questions. Keep the existing defaul
 
 **Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?**
 
-2026-12-31 · development · running · prospective
+2026-12-31 17:00:49–17:02:20 · development · completed · prospective
 
 **Method**
 
@@ -1366,10 +1366,10 @@ Train four small neural heads over frozen token embeddings with paired batches a
 
 **Result**
 
-Pending
+Shared 363/723, uniform 365 and 362, mean 360. Attention 360 and 361, mean 362. Primary +3/446 small, −4/277 larger. Reversed corrections matched exactly. Four fits and 4,500 updates took 91.77 seconds with existing logits.
 
 **Decision and limits**
 
-Pending
+Failed the overall, seed and large-set criteria. Keep shared. The screen reused development and clipped 180 question stems for the new head.
 
-[PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md) · [study_interaction.py](fastcycle/study_interaction.py) · [interaction_head.py](fastcycle/interaction_head.py) · [interaction_worker.py](fastcycle/interaction_worker.py) · [interaction_launch.py](fastcycle/interaction_launch.py)
+[PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md) · [study_interaction.py](fastcycle/study_interaction.py) · [interaction_head.py](fastcycle/interaction_head.py) · [interaction_worker.py](fastcycle/interaction_worker.py) · [interaction_launch.py](fastcycle/interaction_launch.py) · [REPORT.md](reports/interaction-2026-12-31/REPORT.md) · [aggregate.json](reports/interaction-2026-12-31/aggregate.json)
