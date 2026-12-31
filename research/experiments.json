@@ -1155,5 +1155,22 @@
       "reports/specialists-2026-12-31/capacity.json"
     ],
     "runs": []
+  },
+  {
+    "id": "answer-memory",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Can a learned answer memory improve on word matching without returning taught answers indiscriminately?",
+    "method": "Fit word, frozen shared encoder and combined ridge classifiers with abstention on complementary halves of 192 spent training facts. Compare changed formulations, omitted questions, edited relations and development coverage.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/memory-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "memory-2026-12-31"
+    ]
   }
 ]
