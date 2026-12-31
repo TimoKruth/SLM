@@ -55,6 +55,46 @@ apparent small-set gain. The [reservoir audit](../reports/lexical-2026-12-31/RES
 also found 57 extra records in earlier source pools. The impact on
 previously fitted models is unknown.
 
+### Did rephrasing test the right skill?
+
+The [frozen readout comparison](../reports/readout-2026-12-31/REPORT.md)
+let a small trainable network change the output distribution at every
+generation step. Both methods used the whole vocabulary. With both
+wording changes, a local readout scored 48 and 36 of 192 across two
+seeds. Adding a persistent average of the prompt embeddings scored 40
+and 37. Neither method solved any of the 30 separate factual questions.
+
+The next [paired task](../reports/author-pairs-2026-12-31/REPORT.md)
+used 192 other training questions about authors. Swapping two questions
+while keeping the request for the first item fixed leaves the same
+word counts but changes the answer. Full credit required both requests
+in both orders. With changed wording and a new partner, learning which
+question to use raised the number of fully correct pairs from zero to
+seven of 96 on one seed. On the other seed the model always favored
+the first question and scored zero. The test isolates one routing
+failure while holding the words constant. All omitted conditions scored
+zero, so even successful routing would only demonstrate a way to use
+previously taught information.
+
+### Did the choice interventions transfer?
+
+A [contextual correction](../reports/context-choice-2026-12-31/REPORT.md)
+trained on 23,943 examples gained one correct answer among the 446
+small choice sets and lost seven on the 277 larger ones. The full
+shared control reproduced all 723 earlier choices. The two
+corrections trained in under three seconds combined, after over
+33 minutes encoding the inputs. The stored scores make it possible
+to evaluate new readouts without repeating that work.
+
+On [a second external sample](../reports/support-2026-12-31/REPORT.md),
+adding evidence from training text gave 259 correct versus 254
+for shared, with 34 wins and 29 losses. The paired 95% interval
+ran from −1.08 to +2.28 percentage points. The comparison with a
+control using only option priors was also inconclusive. The 923
+questions came from 12 other MMLU subjects. This comparison concerns
+one retrieval policy. It provides no evidence about a change in
+Qwen performance or the effect of adding layers.
+
 ### Why the controls changed
 
 The [choice review](../reports/choice-audit-2026-12-30/PAIRS.md) shows
@@ -93,8 +133,8 @@ establishes better answers.
   would conflate changes in scoring, sampling and model behavior.
 - Keep the 464, 816, 216 and 997 internal panels separate. They draw
   on familiar source distributions and are retired. Group exclusions
-  cannot establish semantic independence. The external sample covered
-  only 12 MMLU subjects. Never pool repeated seeds as independent tasks.
+  cannot establish semantic independence. The two external draws each covered
+  12 MMLU subjects with different filters and methods. Never pool repeated seeds as independent tasks.
 - Cite linked primary reports and their exact denominators. Intervals
   usually quantify item sampling conditional on the trained models.
   Model selection, multiple comparisons and training variation remain.

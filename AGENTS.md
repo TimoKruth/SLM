@@ -23,16 +23,16 @@
 
 ## Second external draw — 31 December 2026
 
-- The [support comparison](reports/support-2026-12-31/PROTOCOL.md)
-  reserved 923 questions across 12 other MMLU subjects. They are
+- The completed [support comparison](reports/support-2026-12-31/REPORT.md)
+  scored 259 versus 254. Both intervals included zero. It reserved 923 questions across 12 other MMLU subjects. They are
   permanently retired from training, selection, tuning and further
-  tests. Only the single sealed comparison may grade them. For future
+  tests. Do not score these questions again. For future
   exclusions use `fastcycle.retired_external.exclusions()`, which
   retains the first 768 and adds these 923 from private question text
   alone. Never inspect key or response files for exclusion planning.
   Preserve the existing exclusion helpers for historical replay.
-- The [author-pair study](reports/author-pairs-2026-12-31/PROTOCOL.md)
-  uses 192 additional practiced training records. Exclude these and
+- The completed [author-pair study](reports/author-pairs-2026-12-31/REPORT.md)
+  used 192 additional practiced training records. Exclude these and
   their paired forms from independent testing. The private cohort
   lives under `runs/author-pairs-2026-12-31/`.
 - [Prompt readouts](reports/readout-2026-12-31/REPORT.md) and

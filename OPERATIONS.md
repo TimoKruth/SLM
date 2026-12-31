@@ -679,3 +679,37 @@ so the estimate can be optimistic. The warning
 `evaluation_deadline_at_risk` indicates less than a minute of estimated
 margin. `projection` continues to refer only to remaining updates.
 Neither estimate changes the deadline or initiates a run.
+
+### Verify the 31 December studies
+
+The public verifiers use Python's standard library. Run from the
+repository root. Each name selects a single completed CPU campaign.
+The commands check counts, contrasts, the research decision and the
+recorded operating limits. They never start a model.
+
+```sh
+for study in capped day memory readout context authors support; do
+  python3 -S -m tools.day_evidence "$study" || exit 1
+done
+python3 -S -m tools.reservoir_audit
+python3 -S -m tools.choice_capacity
+```
+
+On the original workstation, append `--replay` to an individual
+`tools.day_evidence` command and use `.venv/bin/python`. This checks
+pinned inputs and reconstructs the public aggregate from private
+journals and saved artifacts. For example, use the following command
+to inspect the [external evidence study](reports/support-2026-12-31/REPORT.md).
+
+```sh
+.venv/bin/python -m tools.day_evidence support --replay
+```
+
+Private replay reads labels for the original audited comparison.
+It does not rerun training or neural decoding. For exclusions alone,
+use `.venv/bin/python -m fastcycle.retired_external` and
+`.venv/bin/python -m fastcycle.retired_panels`. These read request
+text without scoring. The first covers both external draws, the
+second covers the four retired internal panels. Also honor the
+[failed specialist draw](reports/specialists-2026-12-31/REPORT.md)
+and the additional spent cohorts in [the project guide](AGENTS.md).

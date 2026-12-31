@@ -17,6 +17,25 @@ are mandatory for all new experiments.
 
 ## Latest results
 
+On [923 new questions across 12 MMLU subjects](reports/support-2026-12-31/REPORT.md),
+the shared SLM scored **254/923** and adding retrieved evidence scored
+**259/923**. The gain of 0.54 percentage points had a paired 95% interval
+of −1.08 to +2.28. This local sample is retired. Neither this result
+nor the [contextual correction](reports/context-choice-2026-12-31/REPORT.md)
+on reused development questions justifies changing the default.
+
+[Paired author questions](reports/author-pairs-2026-12-31/REPORT.md)
+test whether the model answers the requested item when two questions
+swap places. With new partners and changed wording, one training seed
+solved seven of 96 pairs in all four orders and requests. The second
+solved zero. These questions test practiced facts. A separate
+[word-based memory](reports/memory-2026-12-31/REPORT.md) retrieved
+all 192 practiced answers on rephrased prompts but repeated every
+old answer when the requested relation changed.
+[Check the CPU studies](OPERATIONS.md#verify-the-31-december-studies).
+
+## Earlier factual and curriculum comparisons
+
 [Controlled factual practice](reports/acquisition-2026-12-30/REPORT.md)
 tested the same 192 questions with and without training on their answers.
 With both the instruction and question rephrased, spaced practice scored
