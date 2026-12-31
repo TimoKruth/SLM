@@ -6,11 +6,20 @@ import math
 import subprocess
 import sys
 from datetime import datetime
+from statistics import median
 
 from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'scale': (
+        'scale',
+        'scale',
+        'scale',
+        5400,
+        '19:25',
+        '17ae7d9d6b399ce96c70a16b9d4c881b921071b76a1da76d299025875c677a7a',
+    ),
     'support': (
         'support',
         'support',
@@ -473,18 +482,23 @@ def check_context(data):
 
 
 def check_authors(data):
-    check_cpu(data, 'authors')
+    check_selectors(data, 'authors', ('uniform', 'learned'), '12')
+
+
+def check_selectors(data, study, kinds, seeds):
+    check_cpu(data, study)
+    shared = study == 'scale'
     cov = data['coverage']
     require(
         cov['records'] == 192
         and cov['probes'] == 1152
-        and cov['updates'] == 3072
+        and cov['updates'] == 4 * 384 * len(seeds)
         and set(cov['halves']) == set(data['setup']) == {'a', 'b'},
         'Author inventory',
     )
     fits = data['training']
     metrics = data['metrics']
-    names = {f'{kind}-{fold}{i}' for kind in ('uniform', 'learned') for fold in 'ab' for i in '12'}
+    names = {f'{kind}-{fold}{i}' for kind in kinds for fold in 'ab' for i in seeds}
     require(set(fits) == set(metrics) == names, 'Missing selector fit')
     total = 0.0
     for fold, n in [('a', 2416), ('b', 2408)]:
@@ -500,17 +514,16 @@ def check_authors(data):
         fit = fits[name]
         r = metrics[name]
         t = r['training']
-        learned = name.startswith('learned')
+        learned = not name.startswith('uniform')
         require(
             fit['peak_mib'] > 0
             and fit['adapter_bytes'] >= 4 * (712704 + 1536 * learned)
             and fit['train_seconds'] > 0
-            and fit['probe']['count'] == 1152
-            and r['evaluation_seconds'] > 0
+            and (shared or (fit['probe']['count'] == 1152 and r['evaluation_seconds'] > 0))
             and t['tokens'] > t['targets'] == 8 * cov['halves'][name[-2]]['targets'],
             'Selector trace',
         )
-        total += fit['train_seconds'] + r['evaluation_seconds']
+        total += fit['train_seconds'] + (0 if shared else r['evaluation_seconds'])
         require(
             len(fit['gates']) == 2
             and all(
@@ -534,21 +547,35 @@ def check_authors(data):
                     and 4 * c['pairs'] <= c['correct'] <= 144 + c['pairs'],
                     'Impossible swaps',
                 )
-    require(total <= data['seconds'] + 0.002, 'Timing mismatch')
+    if shared:
+        cache = data['cache']
+        rows = cache['comparisons']
+        require(
+            len(rows) == 12
+            and cache['checked'] == cov['checked'] == 12 * 8 * len(names)
+            and all(
+                row['direct_first'] is (j % 2 == 0) and min(row['direct'], row['shared']) > 0
+                for j, row in enumerate(rows)
+            )
+            and sum(row['direct'] + row['shared'] for row in rows) < cache['seconds'],
+            'Invalid decoder check',
+        )
+        total += cache['seconds']
+    require(total <= data['phases'][PLANS[study][2]] + 0.002, 'Timing mismatch')
     scores = data['scores']
     require(
-        set(scores) == {'uniform1', 'learned1', 'uniform2', 'learned2'} and set(data['paired']) == {'1', '2'},
+        set(scores) == {k + i for k in kinds for i in seeds} and set(data['paired']) == set(seeds),
         'Selector contrasts',
     )
     gate = True
-    for i in '12':
+    for i in seeds:
         for fold in 'ab':
-            a, b = [f'{kind}-{fold}{i}' for kind in ('uniform', 'learned')]
+            a, b = [f'{kind}-{fold}{i}' for kind in kinds]
             require(
                 fits[a]['init'] == fits[b]['init'] and metrics[a]['training'] == metrics[b]['training'],
                 'Training mismatch',
             )
-        for kind in ('uniform', 'learned'):
+        for kind in kinds:
             summary = scores[kind + i]
             require(set(summary) == {'taught', 'omitted'}, 'Missing comparison')
             for side in summary:
@@ -556,7 +583,7 @@ def check_authors(data):
                 for form, result in summary[side].items():
                     a, b = [metrics[f'{kind}-{fold}{i}'][side][form] for fold in 'ab']
                     require(result == {k: a[k] + b[k] for k in a}, 'Pair total mismatch')
-        a, b = [scores[k + i]['taught']['changed'] for k in ('uniform', 'learned')]
+        a, b = [scores[k + i]['taught']['changed'] for k in kinds]
         p = data['paired'][i]
         check_pairs(p, 96, a['pairs'], b['pairs'])
         lo, hi = p['interval_pp']
@@ -569,7 +596,42 @@ def check_authors(data):
             'Selector interval',
         )
         gate = gate and b['pairs'] >= a['pairs'] + 5 and lo > 0 and b['other'] < a['other']
-    require(data['promising'] is gate, 'Selector gate')
+    if not shared:
+        require(data['promising'] is gate, 'Selector gate')
+
+
+def check_scale(data):
+    kinds = ('ordinary', 'scaled')
+    seeds = '123456'
+    check_selectors(data, 'scale', kinds, seeds)
+    routing = {}
+    change = []
+    errors = 0
+    for i in seeds:
+        routing[i] = [
+            all(data['training'][f'{k}-{fold}{i}']['gates'][j][j] >= 0.9 for fold in 'ab' for j in (0, 1))
+            for k in kinds
+        ]
+        a, b = [data['scores'][k + i]['taught']['changed'] for k in kinds]
+        change.append(b['pairs'] - a['pairs'])
+        errors += b['other'] - a['other']
+    gains = list(routing.values()).count([False, True])
+    losses = list(routing.values()).count([True, False])
+    n = gains + losses
+    probability = sum(math.comb(n, k) for k in range(n + 1) if abs(2 * k - n) >= abs(gains - losses)) / 2**n
+    require(
+        routing == data['routing']
+        and data['wins'] == gains
+        and data['losses'] == losses
+        and data['sign_probability'] == probability
+        and data['median_change'] == median(change),
+        'Routing summary',
+    )
+    stable = sum(b for _, b in routing.values())
+    require(
+        data['promising'] is (stable >= 5 and gains > losses and median(change) > 0 and errors < 0),
+        'Scale decision',
+    )
 
 
 def check_support(data):
@@ -667,6 +729,7 @@ def main():
         'readout': check_readout,
         'context': check_context,
         'authors': check_authors,
+        'scale': check_scale,
         'support': check_support,
     }[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
