@@ -12,6 +12,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'weighting': (
+        'weighting',
+        'weighting',
+        'weighting',
+        7200,
+        '19:25',
+        '46c956f29ec3312506e60801dc9a891823ed888c5cade8c351bcd094f710391b',
+    ),
     'interaction': (
         'interaction',
         'interaction',
@@ -574,12 +582,13 @@ def check_authors(data):
 
 def check_selectors(data, study, kinds, seeds):
     check_cpu(data, study)
-    shared = study == 'scale'
+    shared = study != 'authors'
+    weighted = study not in ('authors', 'scale')
     cov = data['coverage']
     require(
         cov['records'] == 192
         and cov['probes'] == 1152
-        and cov['updates'] == 4 * 384 * len(seeds)
+        and cov['updates'] == 2 * len(kinds) * 384 * len(seeds)
         and set(cov['halves']) == set(data['setup']) == {'a', 'b'},
         'Author inventory',
     )
@@ -593,7 +602,7 @@ def check_selectors(data, study, kinds, seeds):
         require(
             cov['halves'][fold] == dict(training=384, targets=n, width=9)
             and setup['seconds'] > 0
-            and setup['bytes'] == 4 * 384 * (12 * 768 + 18),
+            and setup['bytes'] == 4 * 384 * ((15 if weighted else 12) * 768 + 18),
             'Selector feature layout',
         )
         total += setup['seconds']
@@ -650,16 +659,21 @@ def check_selectors(data, study, kinds, seeds):
         total += cache['seconds']
     require(total <= data['phases'][PLANS[study][2]] + 0.002, 'Timing mismatch')
     scores = data['scores']
+    contrasts = {k + i for k in kinds[1:] for i in seeds} if weighted else set(seeds)
     require(
-        set(scores) == {k + i for k in kinds for i in seeds} and set(data['paired']) == set(seeds),
+        set(scores) == {k + i for k in kinds for i in seeds} and set(data['paired']) == contrasts,
         'Selector contrasts',
     )
     gate = True
     for i in seeds:
         for fold in 'ab':
-            a, b = [f'{kind}-{fold}{i}' for kind in kinds]
+            first, *others = [f'{kind}-{fold}{i}' for kind in kinds]
             require(
-                fits[a]['init'] == fits[b]['init'] and metrics[a]['training'] == metrics[b]['training'],
+                all(
+                    fits[first]['init'] == fits[n]['init']
+                    and metrics[first]['training'] == metrics[n]['training']
+                    for n in others
+                ),
                 'Training mismatch',
             )
         for kind in kinds:
@@ -670,19 +684,20 @@ def check_selectors(data, study, kinds, seeds):
                 for form, result in summary[side].items():
                     a, b = [metrics[f'{kind}-{fold}{i}'][side][form] for fold in 'ab']
                     require(result == {k: a[k] + b[k] for k in a}, 'Pair total mismatch')
-        a, b = [scores[k + i]['taught']['changed'] for k in kinds]
-        p = data['paired'][i]
-        check_pairs(p, 96, a['pairs'], b['pairs'])
-        lo, hi = p['interval_pp']
-        require(
-            p['baseline'] == a['pairs']
-            and p['candidate'] == b['pairs']
-            and p['tasks'] == 96
-            and -100 <= lo <= hi <= 100
-            and p['delta_pp'] == round(100 * (b['pairs'] - a['pairs']) / 96, 3),
-            'Selector interval',
-        )
-        gate = gate and b['pairs'] >= a['pairs'] + 5 and lo > 0 and b['other'] < a['other']
+        for kind in kinds[1:]:
+            a, b = [scores[k + i]['taught']['changed'] for k in (kinds[0], kind)]
+            p = data['paired'][kind + i if weighted else i]
+            check_pairs(p, 96, a['pairs'], b['pairs'])
+            lo, hi = p['interval_pp']
+            require(
+                p['baseline'] == a['pairs']
+                and p['candidate'] == b['pairs']
+                and p['tasks'] == 96
+                and -100 <= lo <= hi <= 100
+                and p['delta_pp'] == round(100 * (b['pairs'] - a['pairs']) / 96, 3),
+                'Selector interval',
+            )
+            gate = gate and b['pairs'] >= a['pairs'] + 5 and lo > 0 and b['other'] < a['other']
     if not shared:
         require(data['promising'] is gate, 'Selector gate')
 
@@ -719,6 +734,45 @@ def check_scale(data):
         data['promising'] is (stable >= 5 and gains > losses and median(change) > 0 and errors < 0),
         'Scale decision',
     )
+
+
+def check_weighting(data):
+    kinds = ('base', 'rare', 'double', 'both')
+    seeds = '123456'
+    check_selectors(data, 'weighting', kinds, seeds)
+    routing = {
+        k + i: all(data['training'][f'{k}-{fold}{i}']['gates'][j][j] >= 0.90 for fold in 'ab' for j in (0, 1))
+        for k in kinds
+        for i in seeds
+    }
+    require(routing == data['routing'], 'Slot assignment')
+    for f in 'ab':
+        digest = data['setup'][f]['frequencies']
+        require(
+            isinstance(digest, str) and len(digest) == 64 and all(t in '0123456789abcdef' for t in digest),
+            'Frequency digest',
+        )
+
+    def metric(k, i):
+        return data['scores'][k + i]['taught']['changed']
+
+    changes = [metric('both', i)['pairs'] - metric('base', i)['pairs'] for i in seeds]
+    wins = sum(v > 0 for v in changes)
+    losses = sum(v < 0 for v in changes)
+    n = wins + losses
+    probability = sum(math.comb(n, k) for k in range(n + 1) if abs(2 * k - n) >= abs(wins - losses)) / 2**n
+    require(
+        data['wins'] == wins
+        and data['losses'] == losses
+        and data['sign_probability'] == probability
+        and data['median_change'] == median(changes),
+        'Seed differences',
+    )
+    fewer = sum(metric('both', i)['other'] - metric('base', i)['other'] for i in seeds) < 0
+    gate = (
+        min(changes) > 0 and median(changes) >= 5 and fewer and sum(routing['both' + i] for i in seeds) >= 5
+    )
+    require(data['promising'] is gate, 'Field weighting gate')
 
 
 def check_support(data):
@@ -818,6 +872,7 @@ def main():
         'interaction': check_interaction,
         'authors': check_authors,
         'scale': check_scale,
+        'weighting': check_weighting,
         'support': check_support,
     }[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
