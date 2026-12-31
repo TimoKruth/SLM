@@ -43,3 +43,34 @@ def test_replay_can_only_select_fixed_read_only_entry_points():
         evidence.command('blind', dict(plan_sha256='--help'))
     with pytest.raises(KeyError):
         evidence.command('start', {})
+
+
+def test_qwen_weight_and_distinct_draw_checks(capsys):
+    from tools.portable_evidence import check_references
+
+    data = read_aggregates()
+    path = evidence.FOLDER.parent / 'gap-2026-12-30' / 'panel.json'
+
+    def verify(panel):
+        check_references(panel, data['replication'], data['fallback'])
+
+    verify(json.loads(path.read_bytes()))
+    text = capsys.readouterr().out
+    assert '+78 -21, net 57, including 50 on choices' in text
+    assert '+75 -28, net 47, including 48 on choices' in text
+    for target, new in [
+        (('slm', 'coverage', 'short'), 'other'),
+        (('slm', 'coverage', 'base'), 'other'),
+        (('references', 'qwen38', 'model'), 'other'),
+        (('references', 'qwen4', 'journal'), data['replication']['references']['qwen4']['journal']),
+        (('metrics', 'qwen38', 'by_route', 'option', 'cutoffs'), -1),
+        (('paired', 'qwen38_vs_primary', 'candidate_only'), 57),
+        (('paired', 'qwen4_vs_primary', 'delta_pp'), 0),
+    ]:
+        panel = json.loads(path.read_bytes())
+        row = panel
+        for key in target[:-1]:
+            row = row[key]
+        row[target[-1]] = new
+        with pytest.raises(ValueError):
+            verify(panel)

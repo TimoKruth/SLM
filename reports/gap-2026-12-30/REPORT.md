@@ -1,8 +1,8 @@
 # Where the SLM still trails Qwen
 
 **The primary SLM solved 98 of 216 questions. Qwen 3.8 solved 155 and
-Qwen 4 solved 145.** Answer selection accounted for 50 of the 57 missing
-answers relative to Qwen 3.8. The verifier cost extra compute and lost one
+Qwen 4 solved 145.** Answer selection accounted for 50 of the 57 net
+additional hits for Qwen 3.8. The verifier cost extra compute and lost one
 answer overall. The clearest practical benefit of the short-answer adapter
 was eliminating the five length stops seen with the shared model.
 
@@ -34,6 +34,19 @@ none relative to the primary system. This small exploratory gain belongs
 to the combined system. No Qwen answers were used in training.
 
 ### Remaining gaps
+
+The [paired counts](panel.json) show where the net differences come
+from. Each row compares the same short-answer SLM with one reference
+on the same 216 questions. A miss includes any length stop.
+
+| Reference | Both right | Reference only | SLM only | Both missed | Net reference advantage |
+|---|---:|---:|---:|---:|---:|
+| Qwen 4 | 70 | 75 | 28 | 43 | 47 |
+| Qwen 3.8 | 77 | 78 | 21 | 40 | 57 |
+
+For Qwen 3.8 the route totals differ by 50 on choice, two on passages
+and five on free responses. The published totals do not identify
+which of the 78 reference-only wins came from each route.
 
 On science and causality the primary system solved 12/32 versus Qwen
 3.8's 26/32. On commonsense and social questions the comparison was

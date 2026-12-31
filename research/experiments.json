@@ -739,7 +739,7 @@
     "status": "completed",
     "question": "Which tasks accounted for the remaining gap to Qwen?",
     "method": "Compare shared, short, gated, assisted and two local Qwen systems once on 216 additional groups from 27 sources. Lock policies before grading.",
-    "result": "Correct totals were 96, 98, 97, 102, 145 for Qwen 4 and 155 for Qwen 3.8. Short gained three and lost one versus shared, +0.93 points with 95% interval −0.93 to +2.78. Choices accounted for 50 of the 57 missing hits versus Qwen 3.8.",
+    "result": "Correct totals were 96, 98, 97, 102, 145 for Qwen 4 and 155 for Qwen 3.8. Short gained three and lost one versus shared, +0.93 points with 95% interval −0.93 to +2.78. Against the short-answer SLM, Qwen 3.8 gained 78 and lost 21. Choices contributed 50 of the 57 net hits.",
     "decision": "Retire the panel. Keep assistance separate and prioritize choice accuracy. The verifier cost extra time and lost a hit.",
     "evidence": [
       "reports/gap-2026-12-30/PROTOCOL.md",

@@ -791,7 +791,7 @@ Compare shared, short, gated, assisted and two local Qwen systems once on 216 ad
 
 **Result**
 
-Correct totals were 96, 98, 97, 102, 145 for Qwen 4 and 155 for Qwen 3.8. Short gained three and lost one versus shared, +0.93 points with 95% interval −0.93 to +2.78. Choices accounted for 50 of the 57 missing hits versus Qwen 3.8.
+Correct totals were 96, 98, 97, 102, 145 for Qwen 4 and 155 for Qwen 3.8. Short gained three and lost one versus shared, +0.93 points with 95% interval −0.93 to +2.78. Against the short-answer SLM, Qwen 3.8 gained 78 and lost 21. Choices contributed 50 of the 57 net hits.
 
 **Decision and limits**
 

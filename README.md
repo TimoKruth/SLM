@@ -111,7 +111,9 @@ The [six-phase comparison](reports/gap-2026-12-30/REPORT.md) evaluated
 the short-answer system 98, and the separately assisted system 102.
 Qwen 4 answered 145 correctly and Qwen 3.8 answered 155. The short-answer
 system eliminated five length stops. Its accuracy gain remains uncertain.
-Choice questions account for 50 of its 57 missing answers versus Qwen 3.8.
+Qwen 3.8 alone was correct on 78 questions and the short-answer SLM
+alone on 21 in that head-to-head comparison. Multiple choice accounted
+for 50 of the 57 net additional hits for Qwen 3.8.
 
 On development, a [197M continuation](reports/gap-2026-12-30/DEPTH.md)
 reached 443/1,021 on each seed. The 352M continuation lost accuracy.
