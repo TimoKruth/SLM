@@ -1078,4 +1078,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_lexical.py](fastcycle/study_lexical.py) · [lexical.py](fastcycle/lexical.py) · [lexical_worker.py](fastcycle/lexical_worker.py) · [lexical_launch.py](fastcycle/lexical_launch.py)
