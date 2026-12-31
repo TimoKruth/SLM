@@ -75,3 +75,19 @@ def test_memory_rejection_and_storage():
             ('promising',),
         ],
     )
+
+
+def test_readout_layout_and_exposures():
+    from tools.day_evidence import check_readout
+
+    assert_tampering_detected(
+        'readout',
+        check_readout,
+        [
+            ('setup', 'a', 'bytes'),
+            ('metrics', 'local-a1', 'training', 'tokens'),
+            ('scores', 'persistent2', 'taught', 'all_four'),
+            ('paired', '1', 'tasks'),
+            ('promising',),
+        ],
+    )

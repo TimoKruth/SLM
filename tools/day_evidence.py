@@ -11,6 +11,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'authors': (
+        'author-pairs',
+        'author-pairs',
+        'authors',
+        3600,
+        '19:25',
+        '4ad875c6ee2a580edeb88a7a39cf61e128a5b18571d5c8bd5f95cdfaf40a7113',
+    ),
     'capped': (
         'lexical',
         'capped',
@@ -456,6 +464,106 @@ def check_context(data):
     require(data['advance'] is gate, 'Context gate')
 
 
+def check_authors(data):
+    check_cpu(data, 'authors')
+    cov = data['coverage']
+    require(
+        cov['records'] == 192
+        and cov['probes'] == 1152
+        and cov['updates'] == 3072
+        and set(cov['halves']) == set(data['setup']) == {'a', 'b'},
+        'Author inventory',
+    )
+    fits = data['training']
+    metrics = data['metrics']
+    names = {f'{kind}-{fold}{i}' for kind in ('uniform', 'learned') for fold in 'ab' for i in '12'}
+    require(set(fits) == set(metrics) == names, 'Missing selector fit')
+    total = 0.0
+    for fold, n in [('a', 2416), ('b', 2408)]:
+        setup = data['setup'][fold]
+        require(
+            cov['halves'][fold] == dict(training=384, targets=n, width=9)
+            and setup['seconds'] > 0
+            and setup['bytes'] == 4 * 384 * (12 * 768 + 18),
+            'Selector feature layout',
+        )
+        total += setup['seconds']
+    for name in names:
+        fit = fits[name]
+        r = metrics[name]
+        t = r['training']
+        learned = name.startswith('learned')
+        require(
+            fit['peak_mib'] > 0
+            and fit['adapter_bytes'] >= 4 * (712704 + 1536 * learned)
+            and fit['train_seconds'] > 0
+            and fit['probe']['count'] == 1152
+            and r['evaluation_seconds'] > 0
+            and t['tokens'] > t['targets'] == 8 * cov['halves'][name[-2]]['targets'],
+            'Selector trace',
+        )
+        total += fit['train_seconds'] + r['evaluation_seconds']
+        require(
+            len(fit['gates']) == 2
+            and all(
+                len(g) == 2
+                and min(g) >= 0
+                and max(g) <= 1
+                and abs(sum(g) - 1) < 1e-5
+                and (learned or g == [0.5, 0.5])
+                for g in fit['gates']
+            ),
+            'Bad slot weights',
+        )
+        for side in ('taught', 'omitted'):
+            require(set(r[side]) == {'seen', 'new', 'changed'}, 'Missing pair condition')
+            for c in r[side].values():
+                require(
+                    set(c) == {'tasks', 'correct', 'other', 'cutoffs', 'pairs'}
+                    and c['tasks'] == 192
+                    and all(type(n) is int and n >= 0 for n in c.values())
+                    and c['correct'] + c['other'] + c['cutoffs'] <= 192
+                    and 4 * c['pairs'] <= c['correct'] <= 144 + c['pairs'],
+                    'Impossible swaps',
+                )
+    require(total <= data['seconds'] + 0.002, 'Timing mismatch')
+    scores = data['scores']
+    require(
+        set(scores) == {'uniform1', 'learned1', 'uniform2', 'learned2'} and set(data['paired']) == {'1', '2'},
+        'Selector contrasts',
+    )
+    gate = True
+    for i in '12':
+        for fold in 'ab':
+            a, b = [f'{kind}-{fold}{i}' for kind in ('uniform', 'learned')]
+            require(
+                fits[a]['init'] == fits[b]['init'] and metrics[a]['training'] == metrics[b]['training'],
+                'Training mismatch',
+            )
+        for kind in ('uniform', 'learned'):
+            summary = scores[kind + i]
+            require(set(summary) == {'taught', 'omitted'}, 'Missing comparison')
+            for side in summary:
+                require(set(summary[side]) == {'seen', 'new', 'changed'}, 'Unexpected conditions')
+                for form, result in summary[side].items():
+                    a, b = [metrics[f'{kind}-{fold}{i}'][side][form] for fold in 'ab']
+                    require(result == {k: a[k] + b[k] for k in a}, 'Pair total mismatch')
+        a, b = [scores[k + i]['taught']['changed'] for k in ('uniform', 'learned')]
+        p = data['paired'][i]
+        check_pairs(p, 96, a['pairs'], b['pairs'])
+        lo, hi = p['interval_pp']
+        require(
+            p['baseline'] == a['pairs']
+            and p['candidate'] == b['pairs']
+            and p['tasks'] == 96
+            and -100 <= lo <= hi <= 100
+            and p['delta_pp'] == round(100 * (b['pairs'] - a['pairs']) / 96, 3),
+            'Selector interval',
+        )
+        gate = gate and b['pairs'] >= a['pairs'] + 5 and lo > 0 and b['other'] < a['other']
+    require(data['promising'] is gate, 'Selector gate')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', choices=PLANS)
@@ -469,6 +577,7 @@ def main():
         'memory': check_memory,
         'readout': check_readout,
         'context': check_context,
+        'authors': check_authors,
     }[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
     if args.replay:
