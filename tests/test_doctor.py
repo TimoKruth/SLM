@@ -49,3 +49,52 @@ def test_private_artifacts_are_excluded_from_git():
     assert set(ignored.splitlines()) == set(paths)
     tracked = subprocess.check_output(['git', 'ls-files', '-ci', '--exclude-standard'], text=True)
     assert not tracked.strip(), tracked
+
+
+def test_integrity_report_continues_after_missing_changed_or_unreadable_inputs(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(doctor, 'ROOT', tmp_path)
+    monkeypatch.setattr(doctor, 'verify_checkout', lambda: [])
+    folder = tmp_path / 'plans/example'
+    folder.mkdir(parents=True)
+    valid = tmp_path / 'valid'
+    valid.write_bytes(b'original')
+    expected = doctor.digest(valid)
+    (tmp_path / 'changed').write_bytes(b'new')
+    (tmp_path / 'link').symlink_to(valid)
+    (tmp_path / 'unreadable').touch()
+    names = ['missing', 'changed', 'link', 'unreadable', 'plans', 'valid']
+    plan = folder / 'plan.json'
+    plan.write_text(json.dumps(dict(inputs={str(tmp_path / name): expected for name in names})))
+    monkeypatch.setattr(doctor, 'PLANS', {'example': doctor.digest(plan)})
+    digest = doctor.digest
+
+    def read(path):
+        assert not path.is_symlink()
+        if path.name == 'unreadable':
+            raise PermissionError(str(path))
+        return digest(path)
+
+    monkeypatch.setattr(doctor, 'digest', read)
+    assert doctor.main(['--local']) == 1
+    text = capsys.readouterr().out
+    assert str(tmp_path) not in text
+    output = json.loads(text)
+    assert not output['ok'] and len(output['issues']) == 5
+    info = output['frozen_inputs']['example']
+    assert info['matched'] == 1 and info['checked'] == info['total'] == 6 and info['skipped'] == 0
+    assert [r['reason'] for r in info['failures']] == [
+        'missing',
+        'changed',
+        'symlink',
+        'unreadable',
+        'not_regular_file',
+    ]
+    assert info['failures'][1] == dict(
+        file='changed',
+        reason='changed',
+        expected_sha256=expected,
+        observed_sha256=digest(tmp_path / 'changed'),
+    )
+    assert doctor.frozen_inputs(False, [])['example'] == dict(
+        checked=0, matched=0, skipped=6, total=6, failures=[]
+    )

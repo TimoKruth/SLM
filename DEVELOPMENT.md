@@ -33,6 +33,14 @@ checkpoint and both original campaigns, including the separate Qwen worktree
 and installed Ollama executable. An external software update can fail that
 historical check even when every test passes. See [operations](OPERATIONS.md).
 
+Each plan in the doctor output reports checked, matched and skipped
+inputs separately. Skipped files are outside the chosen check. Only
+matched files passed verification. Failures distinguish changed bytes
+(with both SHA256 digests), missing, unreadable, symlink and other
+non-regular files. An individual failure leaves the remaining checks
+running and still produces a nonzero exit. Preserve the published
+plan even if the installed Ollama executable has changed.
+
 For a focused evaluation-runner change:
 
 ```sh

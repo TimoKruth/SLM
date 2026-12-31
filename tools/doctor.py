@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import platform
+import stat
 import sys
 import tomllib
 from importlib import metadata
@@ -25,6 +26,24 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def mismatch(path, expected):
+    """Keep local paths private and distinguish missing evidence from changed bytes."""
+    try:
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            return dict(reason='symlink')
+        if not stat.S_ISREG(mode):
+            return dict(reason='not_regular_file')
+        actual = digest(path)
+    except FileNotFoundError:
+        return dict(reason='missing')
+    except OSError:
+        return dict(reason='unreadable')
+    if actual != expected:
+        return dict(reason='changed', expected_sha256=expected, observed_sha256=actual)
+    return None
+
+
 def frozen_inputs(local, issues):
     counts = {}
     for name, expected in PLANS.items():
@@ -36,6 +55,7 @@ def frozen_inputs(local, issues):
         plan = json.loads(content)
         original = Path(plan['data']).parent.parent if 'data' in plan else None
         checked = 0
+        failures = []
         for filename, pinned in plan['inputs'].items():
             file = Path(filename)
             if not local:
@@ -48,9 +68,16 @@ def frozen_inputs(local, issues):
                     continue
                 file = ROOT / file.relative_to(original)
             checked += 1
-            if not file.is_file() or digest(file) != pinned:
-                issues.append(f'{name} missing or changed input: {file.name}')
-        counts[name] = dict(checked=checked, total=len(plan['inputs']))
+            if detail := mismatch(file, pinned):
+                failures.append(dict(file=file.name, **detail))
+                issues.append(f'{name} {detail["reason"]} input: {file.name}')
+        counts[name] = dict(
+            checked=checked,
+            matched=checked - len(failures),
+            skipped=len(plan['inputs']) - checked,
+            total=len(plan['inputs']),
+            failures=failures,
+        )
     return counts
 
 
