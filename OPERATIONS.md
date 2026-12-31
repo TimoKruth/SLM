@@ -61,14 +61,31 @@ December pilot also changed that pilot's executable digest. The
 checks published journals without loading Ollama. A new live comparison
 needs new metadata, plans and an explicitly budgeted start.
 
+## Ollama executable checks
+
+On the original workstation, `make check-ollama` verifies the installed
+CLI in the Ollama app. It requires a regular executable at the original
+path, the Apple code signature and signing identity, the 0.40.26 bundle
+version and the exact binary hash from **both** 30 December Qwen
+plans. The plans must match their published digests in the
+[comparison evidence](reports/gap-2026-12-30/panel.json). The check
+never executes Ollama or contacts a server. It cannot certify running
+server health, model residency or resource availability.
+
+The full `make check-local` uses that runtime and prints the September
+comparison separately. A verified replacement is marked `verified_against`
+beside both hashes. The historical count stays at 50 of 51 on the December
+build. `make check-historical` still exits nonzero for any September
+difference. For a future update, verify its provenance and prepare new
+plans. Never edit frozen plans or accept an arbitrary installed hash.
+
 ## Before a change
 
 1. Run `make setup` and `make check`. Fix failures before publishing.
-2. On the original workstation, run `make check-local`. This includes the two
+2. On the original workstation, run `make check-local`. This includes private
    corpus tests, dashboard tests, a comparison with the final model evidence
-   and every historical file hash at its original path. It exits nonzero on
-   any drift, including upgrades to external software. The [December record](plans/evaluation-readiness-2026-12-28/README.md)
-   documents the known Ollama change.
+   and every historical file hash at its original path. It applies the
+   [December runtime check](#ollama-executable-checks) only to Ollama.
 3. Preserve frozen files, stopped runs and historical plan hashes. Add new code
    outside frozen modules. For an exact historical reproduction, recover the
    matching environment separately. Never silently replace the recorded hashes.

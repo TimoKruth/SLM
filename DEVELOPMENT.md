@@ -29,9 +29,16 @@ original workstation with the following command.
 ```
 
 For a full workstation check, `make check-local` also verifies the final
-checkpoint and both original campaigns, including the separate Qwen worktree
-and installed Ollama executable. An external software update can fail that
-historical check even when every test passes. See [operations](OPERATIONS.md).
+checkpoint, the separate Qwen worktree and the installed Ollama executable.
+It requires the signed Ollama 0.40.26 binary pinned by both completed
+30 December Qwen runs. It still checks the September plans and reports the
+older executable mismatch under `frozen_inputs`. Only that specific path
+and verified December digest can pass with `historical_inputs_exact: false`.
+All other differences fail. See [operations](OPERATIONS.md#ollama-executable-checks).
+
+Use `make check-ollama` for the December binary check without the private
+corpus scan. Use `make check-historical` or `tools.doctor --local` without
+`--current-ollama` to require every original September hash.
 
 Each plan in the doctor output reports checked, matched and skipped
 inputs separately. Skipped files are outside the chosen check. Only

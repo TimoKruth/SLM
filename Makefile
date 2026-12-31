@@ -1,14 +1,16 @@
 PYTHON := .venv/bin/python
 RUFF := uvx --from ruff==0.11.12 ruff
 
-.PHONY: help setup check lint test doctor check-local check-log check-evidence
+.PHONY: help setup check lint test doctor check-local check-log check-evidence check-ollama check-historical
 
 help:
 	@echo "make setup        Install the locked Python 3.12 environment"
 	@echo "make check-evidence  Verify public research results without private files or MLX"
 	@echo "make check-log    Check experiment records, evidence coverage and generated chronology"
 	@echo "make check        Check frozen code, lint and run CPU and dashboard tests"
-	@echo "make check-local  Include private data, original inputs and checkpoint"
+	@echo "make check-local  Check private data, checkpoint and verified December Ollama"
+	@echo "make check-ollama  Verify the signed December executable without starting it"
+	@echo "make check-historical  Require exact September inputs including Ollama"
 
 setup:
 	uv sync --locked --group dev --python 3.12
@@ -52,4 +54,10 @@ check-local: check-evidence lint
 	$(PYTHON) -m fastcycle.retired_practice
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
+	$(PYTHON) -m tools.doctor --local --current-ollama --model runs/fresh47-97m-2026-09-16
+
+check-ollama:
+	$(PYTHON) -m tools.doctor --current-ollama
+
+check-historical:
 	$(PYTHON) -m tools.doctor --local --model runs/fresh47-97m-2026-09-16

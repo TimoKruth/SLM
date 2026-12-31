@@ -3,8 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
+import plistlib
 import stat
+import subprocess
 import sys
 import tomllib
 from importlib import metadata
@@ -19,6 +22,14 @@ PLANS = {
     'fresh47-2026-09-16': '6b963b91190e9c7b691b60304d5994b46d5465f27c2c4e00c49ab1e4139c8740',
     'qwen-reference-2026-09-16': '857c654f0b41069c87527e8b0179650e83e5c8ab555ce294eb308bcac5e87659',
 }
+OLLAMA = Path('/Applications/Ollama.app/Contents/Resources/ollama')
+REFERENCE_PLANS = {
+    'qwen38': '2bc25d5a7846c2b0cd31d5ce1cf6e80030f6be0a7e832c638bab71ae3490e50f',
+    'qwen4': '60a6c0cb9d6ee8f62298a3e20db5ee5357931d5f3efb1675a4cbdaf9e7a93de1',
+}
+SIGNER = (
+    'anchor apple generic and identifier "ai.ollama.ollama" and certificate leaf[subject.OU] = "3MU9H2V9Y9"'
+)
 
 
 def digest(path):
@@ -44,7 +55,46 @@ def mismatch(path, expected):
     return None
 
 
-def frozen_inputs(local, issues):
+def current_ollama():
+    """Verify the installed CLI against both completed December references, without executing it."""
+    report = json.loads((ROOT / 'reports/gap-2026-12-30/panel.json').read_bytes())
+    hashes = set()
+    for model, expected in REFERENCE_PLANS.items():
+        path = ROOT / 'runs/replication-gap-2026-12-30' / model / 'plan.json'
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f'{model} December plan missing or linked')
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected or report['references'][model]['plan'] != expected:
+            raise ValueError(f'{model} December plan hash mismatch')
+        hashes.add(json.loads(raw)['inputs'][str(OLLAMA)])
+    if len(hashes) != 1:
+        raise ValueError('December reference plans disagree on Ollama')
+    expected = hashes.pop()
+    if OLLAMA.resolve() != OLLAMA or not os.access(OLLAMA, os.X_OK):
+        raise ValueError('Ollama executable missing, linked or not executable')
+    if detail := mismatch(OLLAMA, expected):
+        raise ValueError(f'Ollama {detail["reason"]} relative to both December reference plans')
+    try:
+        result = subprocess.run(
+            ['/usr/bin/codesign', '--verify', '--strict', '-R=' + SIGNER, str(OLLAMA)],
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError('Could not verify the Ollama signature') from exc
+    if result.returncode:
+        raise ValueError('Ollama signature or signing identity mismatch')
+    try:
+        info = plistlib.loads((OLLAMA.parents[1] / 'Info.plist').read_bytes())
+    except (OSError, plistlib.InvalidFileException, ValueError) as exc:
+        raise ValueError('Unreadable Ollama bundle metadata') from exc
+    if not isinstance(info, dict) or info.get('CFBundleShortVersionString') != '0.40.26':
+        raise ValueError('Unexpected Ollama bundle version for the December executable')
+    return dict(version='0.40.26', sha256=expected, signature_verified=True, plans=REFERENCE_PLANS)
+
+
+def frozen_inputs(local, issues, *, runtime=None):
     counts = {}
     for name, expected in PLANS.items():
         path = ROOT / 'plans' / name / 'plan.json'
@@ -70,6 +120,16 @@ def frozen_inputs(local, issues):
             checked += 1
             if detail := mismatch(file, pinned):
                 failures.append(dict(file=file.name, **detail))
+                if (
+                    local
+                    and runtime is not None
+                    and name == 'qwen-reference-2026-09-16'
+                    and file == OLLAMA
+                    and detail['reason'] == 'changed'
+                    and detail['observed_sha256'] == runtime['sha256']
+                ):
+                    failures[-1]['verified_against'] = 'December 30 Qwen plans'
+                    continue
                 issues.append(f'{name} {detail["reason"]} input: {file.name}')
         counts[name] = dict(
             checked=checked,
@@ -123,12 +183,27 @@ def main(argv=None):
     parser.add_argument(
         '--model', type=Path, help='Also validate the latest numbered local checkpoint and tokenizer'
     )
+    parser.add_argument(
+        '--current-ollama',
+        action='store_true',
+        help='Verify signed Ollama against both December 30 plans and report September drift separately',
+    )
     args = parser.parse_args(argv)
     result = dict(local=args.local, runtime_admission_checked=False, inference_started=False)
     issues = []
     try:
         issues.extend(verify_checkout())
-        result['frozen_inputs'] = frozen_inputs(args.local, issues)
+        if args.current_ollama:
+            try:
+                result['ollama'] = current_ollama()
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                issues.append(f'Current Ollama check failed: {exc}')
+        inputs = frozen_inputs(args.local, issues, runtime=result.get('ollama'))
+        result['frozen_inputs'] = inputs
+        if args.local:
+            result['historical_inputs_exact'] = len(inputs) == len(PLANS) and all(
+                row['matched'] == row['total'] for row in inputs.values()
+            )
         if args.model:
             files = resolve_model(args.model)
             result['model'] = dict(

@@ -251,8 +251,11 @@ found the most correct answers with the original training-style prompts.
 The [training design](reports/prompt-study-2026-12-28/TRAINING_DESIGN.md)
 records the proposed interventions and decision criteria before the screen.
 
-Qwen 3.6 stays in the historical record. The Ollama executable has changed
-since September, so exact historical verification still flags that binary.
+Qwen 3.6 stays in the historical record. On the original Mac,
+[`make check-ollama`](OPERATIONS.md#ollama-executable-checks) verifies
+the signed executable used for both 30 December references.
+`make check-local` checks that runtime and reports the historical difference.
+`make check-historical` requires the exact September executable.
 Use fresh plans with matching metadata. Preparation grants no start, retry,
 extension or model adoption.
 
