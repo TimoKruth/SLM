@@ -1186,7 +1186,7 @@
     "when": "2026-12-31",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Does a prompt vector improve free generation when added to a trainable residual output layer?",
     "method": "Compare eight matched causal fits on the spent 192 facts. Freeze the shared model and cache supervised token states. Cross local versus persistent prompt signals, two halves and two seeds with the same 712,704 trainable parameters.",
     "result": "Pending",

@@ -65,7 +65,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
-| 2026-12-31 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | planned |
+| 2026-12-31 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | running |
 | 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | planned |
 
 ## fresh47
@@ -1212,7 +1212,7 @@ Reject the combined head. Assisted recall was saturated by word matching. The ed
 
 **Does a prompt vector improve free generation when added to a trainable residual output layer?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 
