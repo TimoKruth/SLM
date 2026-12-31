@@ -75,7 +75,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
-| 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | running |
+| 2026-12-31 18:19:51–19:14:51 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | interrupted |
 | 2026-12-31 19:05 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | unstarted |
 
 ## fresh47
@@ -1422,7 +1422,7 @@ Passes on different practice material but omitted accuracy stays zero. Retain th
 
 **Can a fixed relative answer position reduce cutoffs without degrading practiced recall?**
 
-2026-12-31 · recall · running · prospective
+2026-12-31 18:19:51–19:14:51 · recall · interrupted · prospective
 
 **Method**
 
@@ -1430,13 +1430,13 @@ Compare the same combined readout with and without a deterministic position sign
 
 **Result**
 
-Pending
+Both methods finished all 32 fits and 12,288 updates. The guard rested on AC until the fixed deadline. The worker saved 18,432 of 18,432 author and 9,216 of 18,432 similar-distractor sequences. No grades.
 
 **Decision and limits**
 
-Pending
+Preserve STOP. No effect estimate for length, quality or speed. No extension, retry or adoption.
 
-[PROTOCOL.md](reports/position-2026-12-31/PROTOCOL.md) · [study_position.py](fastcycle/study_position.py) · [position_head.py](fastcycle/position_head.py) · [position_worker.py](fastcycle/position_worker.py) · [position_launch.py](fastcycle/position_launch.py)
+[PROTOCOL.md](reports/position-2026-12-31/PROTOCOL.md) · [study_position.py](fastcycle/study_position.py) · [position_head.py](fastcycle/position_head.py) · [position_worker.py](fastcycle/position_worker.py) · [position_launch.py](fastcycle/position_launch.py) · [REPORT.md](reports/position-2026-12-31/REPORT.md) · [incomplete.json](reports/position-2026-12-31/incomplete.json)
 
 ## pack-continuations
 

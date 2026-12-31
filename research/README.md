@@ -122,6 +122,13 @@ scored zero on omitted facts. This is evidence for a specific
 improvement in composing taught answers under distraction. It
 provides no basis for promoting a new general assistant.
 
+The [position follow-up](../reports/position-2026-12-31/REPORT.md)
+tested whether marking each generated token's position could reduce
+length stops. Battery discharge on AC forced a rest. The deadline
+arrived with 27,648 of 36,864 sequences saved. Both cohorts remain
+ungraded. The [next decoder measurement](../reports/packing-2026-12-31/REPORT.md)
+could no longer fit and closed before launch.
+
 ### Did the choice interventions transfer?
 
 A [contextual correction](../reports/context-choice-2026-12-31/REPORT.md)

@@ -110,7 +110,9 @@ library. It is included in both Make check targets and in CI. The
 right run and report, the registered times match their aggregates
 to the second, the full budgets were available and execution windows
 do not overlap. It skips studies with no published aggregate. Use
-`python3 -S -m tools.day_evidence all` for this subset. Record the
+`python3 -S -m tools.day_evidence all` for this subset. A separate
+`python3 -S -m tools.position_receipt` check covers the interrupted
+attempt without converting partial progress into a result. Record the
 actual start time when closing an experiment. If preparation order
 differed from execution order, move its complete entry into chronological
 order without removing any prior result.

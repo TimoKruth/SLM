@@ -1404,20 +1404,22 @@
   },
   {
     "id": "answer-position",
-    "when": "2026-12-31",
+    "when": "2026-12-31 18:19:51–19:14:51",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "interrupted",
     "question": "Can a fixed relative answer position reduce cutoffs without degrading practiced recall?",
     "method": "Compare the same combined readout with and without a deterministic position signal on two spent cohorts. Use four new matched seeds per cohort, check greedy token equivalence and require separate accuracy safeguards.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Both methods finished all 32 fits and 12,288 updates. The guard rested on AC until the fixed deadline. The worker saved 18,432 of 18,432 author and 9,216 of 18,432 similar-distractor sequences. No grades.",
+    "decision": "Preserve STOP. No effect estimate for length, quality or speed. No extension, retry or adoption.",
     "evidence": [
       "reports/position-2026-12-31/PROTOCOL.md",
       "fastcycle/study_position.py",
       "fastcycle/position_head.py",
       "fastcycle/position_worker.py",
-      "fastcycle/position_launch.py"
+      "fastcycle/position_launch.py",
+      "reports/position-2026-12-31/REPORT.md",
+      "reports/position-2026-12-31/incomplete.json"
     ],
     "runs": [
       "position-2026-12-31"

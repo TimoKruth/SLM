@@ -25,8 +25,9 @@ seeds. On [other training facts with similar distractors](reports/neighbors-2026
 it raised that count from 4–10 to 14–19. The second test also had
 more length stops and worse recall of the original practice pairings.
 Neither cohort produced any correct answers on the omitted facts.
-The September default stays unchanged.
-
+The [follow-up on length stops](reports/position-2026-12-31/REPORT.md)
+reached its deadline during a battery rest with 75% of outputs saved.
+It remains ungraded. The September default stays unchanged.
 
 On [923 new questions across 12 MMLU subjects](reports/support-2026-12-31/REPORT.md),
 the shared SLM scored **254/923** and adding retrieved evidence scored

@@ -23,6 +23,12 @@
 
 ## Practice cohorts and choice alignment — 31 December 2026
 
+- The [position attempt](reports/position-2026-12-31/REPORT.md)
+  closed at its 19:14:51 deadline during a battery rest on AC.
+  Leave STOP in place. All 32 fits are saved, but only 27,648 of
+  36,864 output sequences. Keep both cohorts ungraded. The separate
+  [packing comparison](reports/packing-2026-12-31/REPORT.md) never
+  started. Neither attempt supports a quality or speed conclusion.
 - [Field weighting](reports/weighting-2026-12-31/REPORT.md) and
   [similar distractors](reports/neighbors-2026-12-31/REPORT.md)
   met the narrow practice criteria on six paired seeds each. Omitted

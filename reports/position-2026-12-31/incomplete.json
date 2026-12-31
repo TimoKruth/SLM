@@ -1,0 +1,27 @@
+{
+  "closed": "2026-12-31T19:14:51.884+01:00",
+  "deadline": "2026-12-31T19:14:51.839+01:00",
+  "fits": 32,
+  "graded": false,
+  "initial_charge": 100.0,
+  "inputs": 292,
+  "inventory_sha256": "15e958128a96d72d9c911506bd9343d1e3b0254d849a00d77c1a3c43ef57bd06",
+  "last_charge": 95.0,
+  "minimum_charge": 95.0,
+  "outputs": 27648,
+  "plan_sha256": "2edc6407c92d492375cb54b635804db6f84c522c7eca35bc4de0be723d4cee1a",
+  "power": {
+    "pace": 5,
+    "rest": 182,
+    "run": 142
+  },
+  "prompts": {
+    "authors": 1152,
+    "neighbors": 576
+  },
+  "reason": "Hard deadline",
+  "started": "2026-12-31T18:19:51.839+01:00",
+  "status": "stopped",
+  "steps": 12288,
+  "stop": true
+}

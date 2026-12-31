@@ -712,6 +712,13 @@ second covers the four retired internal panels. Also honor the
 [failed specialist draw](reports/specialists-2026-12-31/REPORT.md)
 and the additional spent cohorts in [the project guide](AGENTS.md).
 
+The [stopped position attempt](reports/position-2026-12-31/REPORT.md)
+has a progress record instead of a score. Use
+`python3 -S -m tools.position_receipt` for its public checks or
+`.venv/bin/python -m tools.position_receipt --replay` to verify the
+private inventory and guard decisions. Keep both STOP files in place,
+including the [unstarted packing study](reports/packing-2026-12-31/REPORT.md).
+
 ### Reading shared decoder progress
 
 For shared author probes the worker reports completed **prompts**,

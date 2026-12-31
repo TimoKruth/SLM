@@ -12,14 +12,6 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
-    'position': (
-        'position',
-        'position',
-        'position',
-        3300,
-        '19:25',
-        '2edc6407c92d492375cb54b635804db6f84c522c7eca35bc4de0be723d4cee1a',
-    ),
     'neighbors': (
         'neighbors',
         'neighbors',
@@ -809,121 +801,6 @@ def check_field_study(data, study, kinds):
     require(data['promising'] is gate, 'Field weighting gate')
 
 
-def check_position(data):
-    check_cpu(data, 'position')
-    cov = data['coverage']
-    require(
-        cov['updates'] == 12288 and set(cov['sets']) == set(data['sets']) == {'authors', 'neighbors'},
-        'Missing position cohort',
-    )
-    elapsed = 0.0
-    decisions = []
-    kinds = ('base', 'position')
-    for key, ids in [('authors', '1234'), ('neighbors', '5678')]:
-        group = data['sets'][key]
-        elapsed += verify_selector_group(
-            group | {'coverage': cov['sets'][key]}, 'position', kinds, ids, key, data['phases']['position']
-        )
-        counts, passes = {}, {}
-        for i in ids:
-            for k in kinds:
-                passes[k + i] = all(
-                    group['training'][f'{k}-{fold}{i}']['gates'][j][j] >= 0.90
-                    for fold in 'ab'
-                    for j in (0, 1)
-                )
-                counts[k + i] = {
-                    side: sum(c['cutoffs'] for c in forms.values())
-                    for side, forms in group['scores'][k + i].items()
-                }
-        require(counts == group['stops'] and passes == group['routing'], 'Position counts')
-        differences = [sum(counts['position' + i].values()) - sum(counts['base' + i].values()) for i in ids]
-        wins = sum(d < 0 for d in differences)
-        losses = sum(d > 0 for d in differences)
-        n = wins + losses
-        probability = (
-            sum(math.comb(n, k) for k in range(n + 1) if abs(2 * k - n) >= abs(wins - losses)) / 2**n
-        )
-        changes = {
-            field: [
-                group['scores']['position' + i]['taught']['changed'][field]
-                - group['scores']['base' + i]['taught']['changed'][field]
-                for i in ids
-            ]
-            for field in ('pairs', 'correct', 'other')
-        }
-        require(
-            changes == group['changes']
-            and wins == group['wins']
-            and losses == group['losses']
-            and probability == group['sign_probability'],
-            'Position contrast',
-        )
-        decisions.append(
-            wins >= 3
-            and min(median(changes[k]) for k in ('pairs', 'correct')) >= 0
-            and sum(changes['other']) <= 0
-        )
-        require(group['passed'] is decisions[-1], 'Position cohort rule')
-    require(
-        elapsed <= data['phases']['position'] + 0.002 and data['promising'] is all(decisions),
-        'Combined position rule',
-    )
-
-
-def check_packing(data):
-    check_cpu(data, 'packing')
-    c = data['coverage']
-    rows = data['batches']
-    methods = ['current', 'packed']
-    require(
-        c['batches'] == len(rows) == 13
-        and c['group'] == 4
-        and c['steps'] == 16
-        and c['heads'] == 24
-        and c['rows'] == 8
-        and 0 < c['minimum'] < c['maximum'] <= 1008
-        and data['checked'] == 2496
-        and data['measured'] == 2304,
-        'Decoder inventory',
-    )
-    for j, r in enumerate(rows):
-        require(
-            r['index'] == j
-            and r['order'] == (methods if j == 0 or j % 2 else methods[::-1])
-            and all(set(r[k]) == set(methods) for k in ('rows', 'seconds', 'peak_bytes'))
-            and all(
-                0 < r['seconds'][k] < math.inf
-                and type(r['peak_bytes'][k]) is int
-                and r['peak_bytes'][k] > 0
-                and type(r['rows'][k]) is int
-                for k in methods
-            )
-            and 0 <= r['rows']['packed'] <= r['rows']['current'] <= 24 * 8 * 15
-            and r['rows']['current'] % 8 == 0,
-            'Invalid paired measurement',
-        )
-    total = sum(sum(r['seconds'].values()) for r in rows)
-    seconds = {k: sum(r['seconds'][k] for r in rows[1:]) for k in methods}
-    peaks = {k: max(r['peak_bytes'][k] for r in rows) for k in methods}
-    ratios = [r['seconds']['current'] / r['seconds']['packed'] for r in rows[1:]]
-    wins = sum(r > 1 for r in ratios)
-    ratio = seconds['current'] / seconds['packed']
-    require(
-        total <= data['phases']['packing'] + 0.002
-        and seconds == data['seconds_by_method']
-        and peaks == data['peak_bytes']
-        and data['wins'] == wins
-        and data['ratio'] == ratio
-        and data['median_ratio'] == median(ratios),
-        'Timing drift',
-    )
-    require(
-        data['recommend'] is (ratio >= 1.1 and wins >= 9 and peaks['packed'] <= 2**31),
-        'Decoder recommendation',
-    )
-
-
 def check_support(data):
     check_cpu(data, 'support')
     coverage = data['coverage']
@@ -1016,7 +893,6 @@ CHECKS = {
     'scale': check_scale,
     'weighting': check_weighting,
     'neighbors': check_neighbors,
-    'position': check_position,
     'support': check_support,
 }
 
@@ -1085,7 +961,7 @@ def verify(key, raw, replay):
         ]
         require(subprocess.check_output(command, cwd=ROOT, timeout=420) == raw, 'Private replay mismatch')
         print('Reconstructed the aggregate from pinned artifacts and journals')
-        if key in ('authors', 'scale', 'weighting', 'neighbors', 'position'):
+        if key in ('authors', 'scale', 'weighting', 'neighbors'):
             from .slot_evidence import check
 
             check(ROOT / f'runs/{run}-2026-12-31', key, json.loads(raw))
@@ -1093,10 +969,14 @@ def verify(key, raw, replay):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('study', choices=[*PLANS, 'all'])
+    parser.add_argument('study', choices=[*PLANS, 'position', 'all'])
     parser.add_argument('--replay', action='store_true')
     args = parser.parse_args()
-    if args.study == 'all':
+    if args.study == 'position':
+        from .position_receipt import verify as verify_receipt
+
+        verify_receipt(args.replay)
+    elif args.study == 'all':
         rows = json.loads((ROOT / 'research/experiments.json').read_bytes())
         jobs = completed(rows)
         require(jobs, 'No public CPU campaigns')
