@@ -225,3 +225,21 @@ def test_weighting_secondary_arms_and_seed_level_gate():
             ('promising',),
         ],
     )
+
+
+def test_neighbor_pairs_and_counts():
+    from tools.day_evidence import check_neighbors
+
+    assert_tampering_detected(
+        'neighbors',
+        check_neighbors,
+        [
+            ('coverage', 'draw', 'edges'),
+            ('coverage', 'halves', 'b', 'targets'),
+            ('scores', 'both1', 'omitted', 'changed', 'cutoffs'),
+            ('paired', 'both6', 'control_only'),
+            ('routing', 'base2'),
+            ('median_change',),
+            ('promising',),
+        ],
+    )
