@@ -1422,5 +1422,22 @@
     "runs": [
       "position-2026-12-31"
     ]
+  },
+  {
+    "id": "pack-continuations",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "engineering",
+    "status": "planned",
+    "question": "Can active-row packing reduce repeated CPU decoding time without changing any tokens?",
+    "method": "Compare shared prefill to grouped continuation packing over 24 frozen readouts on synthetic prompts. Alternate execution order and audit every output, active row count, timing and peak memory.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/packing-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "packing-2026-12-31"
+    ]
   }
 ]

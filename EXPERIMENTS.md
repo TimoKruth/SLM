@@ -76,6 +76,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 17:54:41–18:17:47 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | completed |
 | 2026-12-31 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | running |
+| 2026-12-31 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | planned |
 
 ## fresh47
 
@@ -1436,3 +1437,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/position-2026-12-31/PROTOCOL.md) · [study_position.py](fastcycle/study_position.py) · [position_head.py](fastcycle/position_head.py) · [position_worker.py](fastcycle/position_worker.py) · [position_launch.py](fastcycle/position_launch.py)
+
+## pack-continuations
+
+**Can active-row packing reduce repeated CPU decoding time without changing any tokens?**
+
+2026-12-31 · engineering · planned · prospective
+
+**Method**
+
+Compare shared prefill to grouped continuation packing over 24 frozen readouts on synthetic prompts. Alternate execution order and audit every output, active row count, timing and peak memory.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/packing-2026-12-31/PROTOCOL.md)
