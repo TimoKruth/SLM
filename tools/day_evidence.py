@@ -12,6 +12,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'neighbors': (
+        'neighbors',
+        'neighbors',
+        'neighbors',
+        3600,
+        '19:25',
+        'e1677f2f0636040314e07ec7c215df944a57a41b9968ed9619c20cdecb49ead3',
+    ),
     'weighting': (
         'weighting',
         'weighting',
@@ -597,7 +605,8 @@ def check_selectors(data, study, kinds, seeds):
     names = {f'{kind}-{fold}{i}' for kind in kinds for fold in 'ab' for i in seeds}
     require(set(fits) == set(metrics) == names, 'Missing selector fit')
     total = 0.0
-    for fold, n in [('a', 2416), ('b', 2408)]:
+    targets = (1720, 1888) if study == 'neighbors' else (2416, 2408)
+    for fold, n in zip('ab', targets, strict=True):
         setup = data['setup'][fold]
         require(
             cov['halves'][fold] == dict(training=384, targets=n, width=9)
@@ -737,9 +746,21 @@ def check_scale(data):
 
 
 def check_weighting(data):
-    kinds = ('base', 'rare', 'double', 'both')
+    check_field_study(data, 'weighting', ('base', 'rare', 'double', 'both'))
+
+
+def check_neighbors(data):
+    check_field_study(data, 'neighbors', ('base', 'both'))
+    draw = data['coverage']['draw']
+    require(
+        draw == dict(eligible=39273, edges=14548, pairs=96, minimum=0.4, median=0.5, maximum=5 / 6),
+        'Lexical draw changed',
+    )
+
+
+def check_field_study(data, study, kinds):
     seeds = '123456'
-    check_selectors(data, 'weighting', kinds, seeds)
+    check_selectors(data, study, kinds, seeds)
     routing = {
         k + i: all(data['training'][f'{k}-{fold}{i}']['gates'][j][j] >= 0.90 for fold in 'ab' for j in (0, 1))
         for k in kinds
@@ -866,6 +887,7 @@ CHECKS = {
     'authors': check_authors,
     'scale': check_scale,
     'weighting': check_weighting,
+    'neighbors': check_neighbors,
     'support': check_support,
 }
 
