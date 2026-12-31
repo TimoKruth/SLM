@@ -973,21 +973,23 @@
   },
   {
     "id": "answer-binding",
-    "when": "2026-12-30",
+    "when": "2026-12-30 22:33–04:30",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "unstarted",
     "question": "Can contrast at branching answer tokens reduce confusion between taught facts?",
     "method": "Cross uniform and same-type batches with ordinary versus prefix discrimination loss. Match per-round exposure on two seeds and both complementary halves of the prior 192 training facts. Compare greedy generation only.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Verified 240 study inputs. Charge stayed at 7–9% from preparation to the latest possible start on 31 December. Zero of 16 fits, zero of 6,144 updates and no evaluations ran.",
+    "decision": "Closed with STOP when the full hour no longer fit. No inference about the methods and no retry. Retain the September default.",
     "evidence": [
       "reports/binding-2026-12-30/PROTOCOL.md",
       "fastcycle/study_binding.py",
       "fastcycle/binding_data.py",
       "fastcycle/binding_worker.py",
       "fastcycle/binding_launch.py",
-      "fastcycle/power_budget.py"
+      "fastcycle/power_budget.py",
+      "reports/binding-2026-12-30/REPORT.md",
+      "reports/binding-2026-12-30/preparation.json"
     ],
     "runs": [
       "binding-2026-12-30"

@@ -2,7 +2,7 @@
 
 [Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
 
-## Findings through 30 December 2026
+## Findings through 31 December 2026
 
 **The strongest evidence is for choosing and extracting answers.** The
 same gains did not appear when the model had to generate the answer freely.
@@ -30,6 +30,18 @@ remains the default.
 | [Did the model acquire facts?](../EXPERIMENTS.md#acquisition) | Spacing identical batches gained 3–8 of 192 under two wording changes. Two of four paired intervals included zero. All 16 adapters scored 0/30 on separate factual development items. | Repeated exposure improved recall of specific questions. Transfer remains unproven. Each total combines two complementary adapters. |
 
 ### Why the controls changed
+
+The [choice review](../reports/choice-audit-2026-12-30/PAIRS.md) shows
+how task mix affects apparent confidence. When comparing a correct
+answer with an incorrect one, the shared model's score margin ordered
+them correctly 66.49% of the time overall and 58.50% within the same
+source and choice count. The latter figure fell to 52.65% on four or
+more choices. Each source used a single choice count, so their effects
+cannot be separated. These comparisons reuse development questions.
+
+The [follow-up to factual acquisition](../reports/binding-2026-12-30/REPORT.md)
+was prepared but could not start within the battery and time limits.
+It adds no evidence for or against the training methods.
 
 On reused development tasks, [filtering and interleaving](../EXPERIMENTS.md#filter-only)
 looked worse than ordinary sampling. Reconstructing the queues showed that

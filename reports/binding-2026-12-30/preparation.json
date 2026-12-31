@@ -1,0 +1,70 @@
+{
+  "coverage": {
+    "development": 30,
+    "draws": 3072,
+    "halves": {
+      "a": {
+        "branch_positions": 138,
+        "types": {
+          "author": 24,
+          "composer": 8,
+          "country": 16,
+          "director": 24,
+          "year": 24
+        }
+      },
+      "b": {
+        "branch_positions": 131,
+        "types": {
+          "author": 24,
+          "composer": 8,
+          "country": 16,
+          "director": 24,
+          "year": 24
+        }
+      }
+    },
+    "probe": 768,
+    "updates": 6144
+  },
+  "inputs": 240,
+  "plan_sha256": "8c65b881bcf226aa699fc18542409df1ebc128df40f38486ad6cbc3878a1b8ab",
+  "recipe": {
+    "arms": [
+      "mixed-a1",
+      "typed-a1",
+      "typed-extra-a1",
+      "mixed-extra-a1",
+      "mixed-b1",
+      "typed-b1",
+      "typed-extra-b1",
+      "mixed-extra-b1",
+      "mixed-extra-b2",
+      "typed-extra-b2",
+      "typed-b2",
+      "mixed-b2",
+      "mixed-extra-a2",
+      "typed-extra-a2",
+      "typed-a2",
+      "mixed-a2"
+    ],
+    "base": "3235473b59b23bb14e010455798c2ef6dfc55aef780cff679169a30bac61cfe1",
+    "cached_frames": 4,
+    "cutoff": 1798691400.0,
+    "depth": 6,
+    "discrimination": 0.5,
+    "facts": "317a4f15da070de50b1bd4ae66c2d3c569c97e4b1a1ea7158b952e7ac04c9ad9",
+    "parameters": 712704,
+    "peak": 0.0003,
+    "phases": [
+      "binding"
+    ],
+    "rank": 16,
+    "seconds": 3600,
+    "seeds": [
+      30127001,
+      30127002
+    ],
+    "updates": 384
+  }
+}

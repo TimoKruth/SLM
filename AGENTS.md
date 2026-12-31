@@ -21,6 +21,21 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Overnight work — 31 December 2026
+
+- The [binding study](reports/binding-2026-12-30/REPORT.md) was closed
+  **unstarted** at 04:30 CET. Preserve the plan and STOP under
+  `runs/binding-2026-12-30/` and its 240 frozen inputs. No adapters or
+  evaluation results exist from this attempt. Any new attempt needs a
+  new registration, directory, cutoff and budget.
+- For the 65 W supply, inspect battery flow and level even on AC.
+  [Battery monitoring](OPERATIONS.md#battery-aware-experiments) describes
+  the minute reader and opt-in pacing. Other workers retain their
+  original controls. No overnight authorization continues after 06:00 CET.
+- The [choice review](reports/choice-audit-2026-12-30/PAIRS.md) is a
+  post-hoc development diagnostic. Keep score gaps out of probability
+  claims and leave default answers unchanged.
+
 ## Factual acquisition — 30 December 2026
 
 - The campaign in `runs/acquisition-2026-12-30/` finished at 22:01 CET.

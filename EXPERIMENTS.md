@@ -55,7 +55,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 20:30–20:45 | [Did filtering or interleaving account for the Clean regression?](#filter-only) | development | completed |
 | 2026-12-30 20:45 | [Would the identical-batch curriculum help on Raw queues?](#raw-curriculum) | development | unstarted |
 | 2026-12-30 21:50–22:01 | [Does spacing help when every training batch is identical across orders?](#acquisition) | recall | completed |
-| 2026-12-30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | planned |
+| 2026-12-30 22:33–04:30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | unstarted |
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
 
@@ -1003,7 +1003,7 @@ Keep the default. Each score combines complementary adapters. In plain spaced se
 
 **Can contrast at branching answer tokens reduce confusion between taught facts?**
 
-2026-12-30 · recall · planned · prospective
+2026-12-30 22:33–04:30 · recall · unstarted · prospective
 
 **Method**
 
@@ -1011,13 +1011,13 @@ Cross uniform and same-type batches with ordinary versus prefix discrimination l
 
 **Result**
 
-Pending
+Verified 240 study inputs. Charge stayed at 7–9% from preparation to the latest possible start on 31 December. Zero of 16 fits, zero of 6,144 updates and no evaluations ran.
 
 **Decision and limits**
 
-Pending
+Closed with STOP when the full hour no longer fit. No inference about the methods and no retry. Retain the September default.
 
-[PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_binding.py](fastcycle/study_binding.py) · [binding_data.py](fastcycle/binding_data.py) · [binding_worker.py](fastcycle/binding_worker.py) · [binding_launch.py](fastcycle/binding_launch.py) · [power_budget.py](fastcycle/power_budget.py)
+[PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_binding.py](fastcycle/study_binding.py) · [binding_data.py](fastcycle/binding_data.py) · [binding_worker.py](fastcycle/binding_worker.py) · [binding_launch.py](fastcycle/binding_launch.py) · [power_budget.py](fastcycle/power_budget.py) · [REPORT.md](reports/binding-2026-12-30/REPORT.md) · [preparation.json](reports/binding-2026-12-30/preparation.json)
 
 ## choice-review
 
