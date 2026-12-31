@@ -62,6 +62,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
 | 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | planned |
+| 2026-12-31 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | planned |
 
 ## fresh47
 
@@ -1142,3 +1143,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/binding-cpu-2026-12-31/PROTOCOL.md) · [PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_day.py](fastcycle/study_day.py) · [day_worker.py](fastcycle/day_worker.py) · [day_launch.py](fastcycle/day_launch.py) · [cpu_reserve.py](fastcycle/cpu_reserve.py)
+
+## specialist-panel
+
+**Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?**
+
+2026-12-31 · internal · planned · prospective
+
+**Method**
+
+Lock two train-only CPU fits and a clipped correction before a private draw. Compare the shared SLM, specialist alone and bounded combination on new two- and three-option groups from familiar sources.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/specialists-2026-12-31/PROTOCOL.md)

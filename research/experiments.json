@@ -1117,5 +1117,22 @@
     "runs": [
       "binding-cpu-2026-12-31"
     ]
+  },
+  {
+    "id": "specialist-panel",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "internal",
+    "status": "planned",
+    "question": "Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?",
+    "method": "Lock two train-only CPU fits and a clipped correction before a private draw. Compare the shared SLM, specialist alone and bounded combination on new two- and three-option groups from familiar sources.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/specialists-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "specialists-2026-12-31"
+    ]
   }
 ]
