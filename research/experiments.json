@@ -1249,7 +1249,7 @@
     "when": "2026-12-31",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Can a learned slot selector answer practiced author questions when the partner, order and wording change?",
     "method": "Select 192 original training facts outside earlier cohorts. Compare uniform and learned pooling in eight matched full-vocabulary causal readouts. Require all four responses on each new pair to be correct.",
     "result": "Pending",

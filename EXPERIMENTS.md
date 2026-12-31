@@ -68,7 +68,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
 | 2026-12-31 15:39:08–16:12:52 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | completed |
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
-| 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | planned |
+| 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | running |
 
 ## fresh47
 
@@ -1274,7 +1274,7 @@ Only authors can support a homogeneous set of 192. Enforce all joint uniqueness 
 
 **Can a learned slot selector answer practiced author questions when the partner, order and wording change?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 
