@@ -1,0 +1,319 @@
+{
+  "advance": false,
+  "available_gib": 29.21,
+  "battery": {
+    "digest": "f011cf119cd77df3f2abd976b25ef0cf620fcce0e3f854b241c4ecdd5c382ac8",
+    "end": 73.0,
+    "max_gap": 11.783,
+    "minimum": 72.0,
+    "paced_seconds": 0,
+    "start": 72.0,
+    "states": {
+      "run": 15
+    }
+  },
+  "by_subject": {
+    "high_school_european_history": {
+      "control": 14,
+      "independent": 6,
+      "prior": 13,
+      "supported": 12,
+      "tasks": 34
+    },
+    "high_school_us_history": {
+      "control": 11,
+      "independent": 13,
+      "prior": 10,
+      "supported": 10,
+      "tasks": 48
+    },
+    "high_school_world_history": {
+      "control": 14,
+      "independent": 16,
+      "prior": 14,
+      "supported": 16,
+      "tasks": 42
+    },
+    "human_aging": {
+      "control": 31,
+      "independent": 24,
+      "prior": 31,
+      "supported": 30,
+      "tasks": 100
+    },
+    "international_law": {
+      "control": 21,
+      "independent": 27,
+      "prior": 25,
+      "supported": 26,
+      "tasks": 52
+    },
+    "marketing": {
+      "control": 26,
+      "independent": 24,
+      "prior": 22,
+      "supported": 21,
+      "tasks": 100
+    },
+    "miscellaneous": {
+      "control": 14,
+      "independent": 35,
+      "prior": 17,
+      "supported": 21,
+      "tasks": 100
+    },
+    "moral_disputes": {
+      "control": 26,
+      "independent": 21,
+      "prior": 29,
+      "supported": 29,
+      "tasks": 100
+    },
+    "nutrition": {
+      "control": 26,
+      "independent": 30,
+      "prior": 28,
+      "supported": 25,
+      "tasks": 100
+    },
+    "professional_psychology": {
+      "control": 26,
+      "independent": 18,
+      "prior": 23,
+      "supported": 26,
+      "tasks": 100
+    },
+    "sociology": {
+      "control": 21,
+      "independent": 19,
+      "prior": 21,
+      "supported": 20,
+      "tasks": 73
+    },
+    "world_religions": {
+      "control": 24,
+      "independent": 23,
+      "prior": 21,
+      "supported": 23,
+      "tasks": 74
+    }
+  },
+  "coefficients": {
+    "independent": [
+      0.031840267673188566,
+      0.06670514066525696,
+      -0.0005188325866103884,
+      0.016042769613852273,
+      -0.004635396934170337,
+      0.00234701815776417,
+      -0.002747462452017403,
+      0.016432834753584622,
+      0.017580615719953292,
+      -0.02272746201615629
+    ],
+    "prior": [
+      -0.05178254115982623,
+      0.07734499412439547,
+      0.01054581018926992,
+      -0.012527713445880353
+    ],
+    "scale": [
+      0.18637337209174717,
+      0.1858260657832948,
+      0.19623016851422673,
+      1.620393535994624,
+      0.09775719341031923,
+      0.048023722471368484,
+      0.046813326569864484,
+      0.049787181582535915,
+      0.004714729510743273,
+      0.02880173010579549
+    ],
+    "supported": [
+      -0.05388129727172207,
+      0.08121890849615583,
+      0.012185546429388064,
+      -0.013532885524630913,
+      0.004286867434293079,
+      -0.004989736933842307,
+      0.0031973349140576013,
+      0.017055718393271642,
+      0.019202593140514188,
+      -0.025800350253755728
+    ]
+  },
+  "correct": {
+    "control": 254,
+    "independent": 256,
+    "prior": 254,
+    "supported": 259
+  },
+  "coverage": {
+    "draw": {
+      "available": {
+        "high_school_european_history": 87,
+        "high_school_us_history": 145,
+        "high_school_world_history": 131,
+        "human_aging": 139,
+        "international_law": 52,
+        "marketing": 200,
+        "miscellaneous": 403,
+        "moral_disputes": 142,
+        "nutrition": 155,
+        "professional_psychology": 480,
+        "sociology": 73,
+        "world_religions": 74
+      },
+      "overlap": 16,
+      "scanned": {
+        "confirmation": 85129,
+        "dev": 87272,
+        "train": 2343583
+      },
+      "sources": {
+        "high_school_european_history": 34,
+        "high_school_us_history": 48,
+        "high_school_world_history": 42,
+        "human_aging": 100,
+        "international_law": 52,
+        "marketing": 100,
+        "miscellaneous": 100,
+        "moral_disputes": 100,
+        "nutrition": 100,
+        "professional_psychology": 100,
+        "sociology": 73,
+        "world_religions": 74
+      },
+      "tasks": 923
+    },
+    "key": "062db6b80f5c295e231cacdbb8712e506f0f7272db5aa88216bd444415a71cfc",
+    "training": {
+      "aqua_rat": 1000,
+      "arc": 999,
+      "commonsenseqa": 1000,
+      "cosmos_qa": 844,
+      "logiqa": 1000,
+      "medqa": 1000,
+      "openbookqa": 1000,
+      "qasc": 1000,
+      "race": 362
+    }
+  },
+  "device": "cpu",
+  "finished": "2026-12-31T16:28:48.800+01:00",
+  "index": {
+    "by_source": {
+      "drop": 68750,
+      "hotpotqa": 5969,
+      "quoref": 18135,
+      "ropes": 10549,
+      "sciq": 11088,
+      "squad": 82630,
+      "triviaqa": 68504,
+      "tydiqa": 33148
+    },
+    "documents": 444384,
+    "terms": 253679
+  },
+  "macro_pp": 0.557532,
+  "models": {
+    "independent": {
+      "gradient": 8.817735922087352e-13,
+      "loss": 1.520176178978034,
+      "steps": 3
+    },
+    "prior": {
+      "gradient": 4.8245725496625895e-08,
+      "loss": 1.3991212868613605,
+      "steps": 2
+    },
+    "supported": {
+      "gradient": 1.1984673957467545e-11,
+      "loss": 1.3987689456573553,
+      "steps": 3
+    }
+  },
+  "paired": {
+    "independent": {
+      "baseline": 254,
+      "both_correct": 95,
+      "both_missed": 508,
+      "candidate": 256,
+      "candidate_only": 161,
+      "control_only": 159,
+      "delta_pp": 0.217,
+      "interval_pp": [
+        -3.575,
+        3.9
+      ],
+      "tasks": 923,
+      "unscored": 0
+    },
+    "prior": {
+      "baseline": 254,
+      "both_correct": 232,
+      "both_missed": 647,
+      "candidate": 254,
+      "candidate_only": 22,
+      "control_only": 22,
+      "delta_pp": 0.0,
+      "interval_pp": [
+        -1.408,
+        1.408
+      ],
+      "tasks": 923,
+      "unscored": 0
+    },
+    "supported": {
+      "baseline": 254,
+      "both_correct": 225,
+      "both_missed": 635,
+      "candidate": 259,
+      "candidate_only": 34,
+      "control_only": 29,
+      "delta_pp": 0.542,
+      "interval_pp": [
+        -1.083,
+        2.275
+      ],
+      "tasks": 923,
+      "unscored": 0
+    },
+    "vs_prior": {
+      "baseline": 254,
+      "both_correct": 244,
+      "both_missed": 654,
+      "candidate": 259,
+      "candidate_only": 15,
+      "control_only": 10,
+      "delta_pp": 0.542,
+      "interval_pp": [
+        -0.433,
+        1.625
+      ],
+      "tasks": 923,
+      "unscored": 0
+    }
+  },
+  "phases": {
+    "support": 152.149
+  },
+  "plan_sha256": "0f65d78339d63ad2bb09b3992c33dfda711bd1e128d2e4de88bae5378b894022",
+  "powerwatch": {
+    "mains": 11,
+    "max_gap_seconds": 15.023,
+    "mean_cpu_percent": 25.91,
+    "mean_gpu_percent": 89.45,
+    "normal": 11,
+    "samples": 11
+  },
+  "seconds": 162.042,
+  "stages": {
+    "external_features": 2.983658333949279,
+    "fit": 0.09306687500793487,
+    "index": 49.44340733299032,
+    "inference": 90.96932320803171,
+    "training_features": 8.593172041000798
+  },
+  "started": "2026-12-31T16:26:06.757+01:00"
+}

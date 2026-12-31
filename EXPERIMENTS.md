@@ -70,7 +70,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
 | 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
-| 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | running |
+| 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | planned |
 
 ## fresh47
@@ -1317,7 +1317,7 @@ Require at least 800 total and ten subjects after corpus and within-draw checks.
 
 **Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?**
 
-2026-12-31 · external · running · prospective
+2026-12-31 16:26:06–16:28:48 · external · completed · prospective
 
 **Method**
 
@@ -1325,13 +1325,13 @@ Lock four policies before a screened private draw. Compare the dual-order SLM, p
 
 **Result**
 
-Pending
+On 923 new MMLU questions in twelve other subjects, shared, prior, independent and supported scored 254, 254, 256 and 259. Primary +0.54 points with interval −1.08 to +2.28. Versus prior the interval was −0.43 to +1.63.
 
 **Decision and limits**
 
-Pending
+Neither contrast met the advancement rule. Do not adopt or tune on these 923 retired questions. This is a local external sample.
 
-[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md) · [support_panel.py](fastcycle/support_panel.py) · [support_rank.py](fastcycle/support_rank.py) · [study_support.py](fastcycle/study_support.py) · [support_worker.py](fastcycle/support_worker.py) · [support_launch.py](fastcycle/support_launch.py)
+[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md) · [support_panel.py](fastcycle/support_panel.py) · [support_rank.py](fastcycle/support_rank.py) · [study_support.py](fastcycle/study_support.py) · [support_worker.py](fastcycle/support_worker.py) · [support_launch.py](fastcycle/support_launch.py) · [REPORT.md](reports/support-2026-12-31/REPORT.md) · [aggregate.json](reports/support-2026-12-31/aggregate.json)
 
 ## selector-scale
 
