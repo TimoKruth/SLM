@@ -1288,4 +1288,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md) · [author_data.py](fastcycle/author_data.py) · [author_head.py](fastcycle/author_head.py) · [study_authors.py](fastcycle/study_authors.py) · [authors_worker.py](fastcycle/authors_worker.py) · [authors_launch.py](fastcycle/authors_launch.py)

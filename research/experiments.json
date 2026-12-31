@@ -1253,7 +1253,12 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/author-pairs-2026-12-31/PROTOCOL.md"
+      "reports/author-pairs-2026-12-31/PROTOCOL.md",
+      "fastcycle/author_data.py",
+      "fastcycle/author_head.py",
+      "fastcycle/study_authors.py",
+      "fastcycle/authors_worker.py",
+      "fastcycle/authors_launch.py"
     ],
     "runs": [
       "author-pairs-2026-12-31"
