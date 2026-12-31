@@ -25,3 +25,53 @@ def test_capped_counts_and_gate():
         row[path[-1]] = True if path == ('advance',) else 0
         with pytest.raises(ValueError):
             check_capped(data)
+
+
+def assert_tampering_detected(folder, verify, paths):
+    raw = (ROOT / f'reports/{folder}-2026-12-31/aggregate.json').read_bytes()
+    verify(json.loads(raw))
+    for path in paths:
+        d = json.loads(raw)
+        row = d
+        for key in path[:-1]:
+            row = row[key]
+        field = path[-1]
+        row[field] = not row[field] if isinstance(row[field], bool) else -1
+        with pytest.raises(ValueError):
+            verify(d)
+
+
+def test_binding_exposures_and_primary_contrast():
+    from tools.day_evidence import check_day
+
+    assert_tampering_detected(
+        'binding-cpu',
+        check_day,
+        [
+            ('metrics', 'mixed-b1', 'training', 'tokens'),
+            ('training', 'typed-a2', 'cache_bytes'),
+            ('scores', 'mixed1', 'taught', 'joint'),
+            ('paired', 'mixed-extra1_vs_mixed1', 'control_only'),
+            ('coverage', 'updates'),
+            ('battery', 'minimum'),
+            ('promising',),
+        ],
+    )
+
+
+def test_memory_rejection_and_storage():
+    from tools.day_evidence import check_memory
+
+    assert_tampering_detected(
+        'memory',
+        check_memory,
+        [
+            ('arms', 'combined', 'relation', 'reused'),
+            ('arms', 'words', 'taught', 'joint', 'forced'),
+            ('arms', 'shared', 'omitted', 'instruction', 'accepted'),
+            ('paired', 'combined', 'candidate_only'),
+            ('sizes', 'a', 'word_mean'),
+            ('stages', 'fit-a'),
+            ('promising',),
+        ],
+    )
