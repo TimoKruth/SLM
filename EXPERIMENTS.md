@@ -73,7 +73,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
-| 2026-12-31 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | running |
+| 2026-12-31 17:08:09–17:52:23 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | completed |
 | 2026-12-31 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | planned |
 
 ## fresh47
@@ -1380,7 +1380,7 @@ Failed the overall, seed and large-set criteria. Keep shared. The screen reused 
 
 **Can weighting distinctive question tokens and increasing the question signal improve paired recall?**
 
-2026-12-31 · recall · running · prospective
+2026-12-31 17:08:09–17:52:23 · recall · completed · prospective
 
 **Method**
 
@@ -1388,13 +1388,13 @@ Compare four scaled selectors in 48 matched fits across six seeds. Count fully s
 
 **Result**
 
-Pending
+Fully solved rephrased pairs out of 96 were 2–6 for the scaled base, 8–16 with frequency weighting, 6–12 with double weight and 16–21 with both. Combined gained on every seed, median +15, sign p=0.03125. All omitted conditions scored zero.
 
 **Decision and limits**
 
-Pending
+Passes the replication rule on spent author questions. More length stops with both changes, 140 vs 28 across all repeated evaluations. Test separate practice material and retain the default.
 
-[PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md) · [study_weighting.py](fastcycle/study_weighting.py) · [field_weights.py](fastcycle/field_weights.py) · [paired_engine.py](fastcycle/paired_engine.py) · [paired_audit.py](fastcycle/paired_audit.py) · [weighting_worker.py](fastcycle/weighting_worker.py) · [weighting_launch.py](fastcycle/weighting_launch.py)
+[PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md) · [study_weighting.py](fastcycle/study_weighting.py) · [field_weights.py](fastcycle/field_weights.py) · [paired_engine.py](fastcycle/paired_engine.py) · [paired_audit.py](fastcycle/paired_audit.py) · [weighting_worker.py](fastcycle/weighting_worker.py) · [weighting_launch.py](fastcycle/weighting_launch.py) · [REPORT.md](reports/weighting-2026-12-31/REPORT.md) · [aggregate.json](reports/weighting-2026-12-31/aggregate.json)
 
 ## similar-distractors
 
