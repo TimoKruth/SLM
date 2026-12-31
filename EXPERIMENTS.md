@@ -61,7 +61,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
 | 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
-| 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | planned |
+| 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | running |
 | 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | planned |
@@ -1130,7 +1130,7 @@ Use the capped sampler for future draws. This comparison cannot quantify the eff
 
 **Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 
