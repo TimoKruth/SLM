@@ -751,3 +751,23 @@ charge level. An empty list means the snapshot sees no remaining
 reserve blocker. Only a fresh worker check can end a rest. Check
 the deadline independently. A full battery can still be supplying
 power while the AC adapter is attached.
+
+### Battery discharge on limited AC power
+
+The minute reader reports both the recent battery flow and a longer
+`ac_trend_15m`, even when no campaign is active. Negative watts mean
+the battery is supplying energy to the whole Mac. A power-source or
+charging indicator alone cannot establish that the adapter is keeping
+up. The `sustained_charge_loss_on_ac` warning means at least two
+percentage points were lost over the window and mean flow was negative.
+It can remain visible during a brief recovery. A resting worker also
+shows its remaining budget and warns during the last minute.
+
+For the requested history window the same fields appear under
+`battery_window.ac_trend`. The reader uses trapezoidal integration
+between actual sample times. It excludes time before the first or
+after the last sample, and withholds the estimate for any invalid
+sample, change away from AC, duplicate time or gap over 45 seconds
+including the edges. This estimates net battery energy in Wh.
+It cannot measure charger output or attribute consumption to the SLM.
+Neither this warning nor the history window changes worker admission.

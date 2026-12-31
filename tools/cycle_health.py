@@ -63,7 +63,9 @@ def battery_window(now, database, minutes):
     valid = [
         (ts, ac, pct, watts)
         for ts, ac, pct, watts in data
-        if ac in ('AC Power', 'Battery Power')
+        if type(ts) in (float, int)
+        and begin <= ts <= now
+        and ac in ('AC Power', 'Battery Power')
         and isinstance(pct, (int, float))
         and 0 <= pct <= 100
         and isinstance(watts, (int, float))
@@ -91,6 +93,22 @@ def battery_window(now, database, minutes):
             on_ac=sum(row[1] == 'AC Power' for row in valid),
             draining_on_ac=sum(row[1] == 'AC Power' and row[3] < -5 for row in valid),
         )
+        # Integrate only observed intervals. No interpolation across an unplug,
+        # a missing observation, duplicate timestamp or discontinuity.
+        if (
+            len(valid) >= 2
+            and result['invalid'] == result['gaps_over_45s'] == 0
+            and result['on_ac'] == len(valid)
+            and min(gaps[1:-1]) > 0
+        ):
+            span = valid[-1][0] - valid[0][0]
+            watt_seconds = math.fsum((b[0] - a[0]) * (a[3] + b[3]) / 2 for a, b in zip(valid, valid[1:]))
+            result['ac_trend'] = dict(
+                observed_seconds=round(span, 1),
+                delta_points=valid[-1][2] - valid[0][2],
+                mean_battery_w=round(watt_seconds / span, 2),
+                net_battery_wh=round(watt_seconds / 3600, 3),
+            )
     return result
 
 
@@ -98,12 +116,14 @@ def resources(now, database):
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=1) as db:
         db.execute('PRAGMA query_only=ON')
         data = db.execute(
-            'SELECT ts,power_source,thermal_state,100-cpu_idle,gpu_device,swapouts FROM samples WHERE ts>=? ORDER BY ts',
+            'SELECT ts,power_source,thermal_state,cpu_idle,gpu_device,swapouts FROM samples WHERE ts>=? ORDER BY ts',
             (now - 120,),
         ).fetchall()
-    if not data or not -5 <= now - data[-1][0] <= 90:
+    if not data or type(data[-1][0]) not in (int, float) or not -5 <= now - data[-1][0] <= 90:
         return {}, ['missing_or_stale_powerwatch']
     latest = data[-1]
+    if not all(isinstance(value, str) for value in latest[1:3]):
+        return {}, ['invalid_powerwatch']
     result = dict(
         age_seconds=round(now - latest[0], 1), power=latest[1], thermal=latest[2], samples=len(data)
     )
@@ -115,16 +135,23 @@ def resources(now, database):
     if any(b[0] - a[0] > 45 for a, b in zip(data, data[1:])):
         alerts.append('sampling_gap')
     swap = [r[5] for r in data]
-    if len(swap) >= 2 and None not in swap and all(b >= a for a, b in zip(swap, swap[1:])):
+    if (
+        len(swap) >= 2
+        and all(type(v) in (float, int) and 0 <= v < 2**64 for v in swap)
+        and all(b >= a for a, b in zip(swap, swap[1:]))
+    ):
         result['swapouts_raw_delta'] = swap[-1] - swap[0]
         if result['swapouts_raw_delta'] > 0:
             alerts.append('swapouts_observed')
     else:
         result['swapouts_raw_delta'] = None
     for i, metric in [(3, 'cpu'), (4, 'gpu')]:
-        values = [r[i] for r in data if r[i] is not None]
+        values = [r[i] for r in data if type(r[i]) in (float, int) and 0 <= r[i] <= 100]
+        if len(values) != sum(r[i] is not None for r in data):
+            alerts.append(f'invalid_{metric}_readings')
         if values:
-            result[metric + '_mean_percent'] = round(sum(values) / len(values), 2)
+            mean = sum(values) / len(values)
+            result[metric + '_mean_percent'] = round(100 - mean if metric == 'cpu' else mean, 2)
     return result, alerts
 
 
@@ -415,6 +442,12 @@ def snapshot(project, status, previous, now, database):
     errors = []
     run, choices = status.discover(project, errors, now)
     result = dict(at=status.iso(now), active=False, warnings=[], battery=battery_status(now, database))
+    try:
+        trend = battery_window(now, database, 15).get('ac_trend')
+        if trend:
+            result['ac_trend_15m'] = trend
+    except (OSError, sqlite3.Error):
+        pass  # The live battery reader reports missing telemetry independently.
     if run is None:
         if choices:
             result['warnings'].append('multiple_active_runs')
@@ -428,6 +461,9 @@ def snapshot(project, status, previous, now, database):
                 active=True, warnings=state['warnings'], heartbeat_age_seconds=state['heartbeat_age_seconds']
             )
             result['power_mode'] = power_mode()
+            remaining = state.get('budget_seconds_remaining_now')
+            if type(remaining) is int and remaining >= 0:
+                result['budget_seconds_remaining_now'] = remaining
             if state.get('reserve_policy') == 'cpu':
                 result['reserve_policy'] = 'cpu'
             fits = fit_projection(run, state, getattr(status, 'BINDING_ORDER', ()), now)
@@ -456,6 +492,8 @@ def snapshot(project, status, previous, now, database):
             if 'battery_rest_age_seconds' in state:
                 result['battery_rest_age_seconds'] = state['battery_rest_age_seconds']
                 result['last_progress_before_rest'] = progress
+                if result.get('budget_seconds_remaining_now', 61) <= 60:
+                    result['warnings'].append('battery_rest_near_deadline')
                 if result.get('reserve_policy') == 'cpu':
                     result['cpu_resume_blockers'] = cpu_resume_blockers(result['battery'])
                 progress = {}  # Never include an intentional wait in the next throughput estimate.
@@ -542,6 +580,9 @@ def snapshot(project, status, previous, now, database):
                 result['warnings'].append('powerwatch_unavailable')
     if result['battery'].get('draining_on_ac'):
         result['warnings'].append('battery_draining_on_ac')
+    trend = result.get('ac_trend_15m')
+    if trend and trend['delta_points'] <= -2 and trend['mean_battery_w'] < 0:
+        result['warnings'].append('sustained_charge_loss_on_ac')
     if result.get('reserve_policy') == 'cpu':
         percent = result['battery'].get('percent')
         if percent is not None and percent <= 25:

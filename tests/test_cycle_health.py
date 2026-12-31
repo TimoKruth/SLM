@@ -688,3 +688,88 @@ def test_wait_keeps_durable_counts_but_suppresses_rate(campaign, tmp_path, monke
     assert result['last_progress_before_rest'] == dict(completed=576, total=1152)
     assert not result['progress'] and 'shared_probe' not in result and 'rates' not in result
     assert result['cpu_resume_blockers'] == ['missing_telemetry']
+    assert result['budget_seconds_remaining_now'] == 1000
+    assert 'battery_rest_near_deadline' not in result['warnings']
+    (campaign / 'battery.jsonl').write_text(json.dumps(dict(state='rest', at=1939)) + '\n')
+    waiting = health.snapshot(tmp_path, status, result, 1940, tmp_path / 'missing')
+    assert waiting['budget_seconds_remaining_now'] == 60
+    assert 'battery_rest_near_deadline' in waiting['warnings']
+
+
+def test_sustained_charge_loss_includes_a_brief_recovery(tmp_path):
+    db = tmp_path / 'telemetry'
+    (tmp_path / 'runs').mkdir()
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            'create table samples(ts,power_source,thermal_state,battery_percent,battery_flow_w,gpu_device)'
+        )
+        conn.executemany(
+            'insert into samples values (?,?,?,?,?,?)',
+            [(i, 'AC Power', 'normal', 100 - i // 450, -10 if i < 780 else 2, 0) for i in range(0, 901, 15)],
+        )
+    result = health.snapshot(tmp_path, status, {}, 900, db)
+    assert result['warnings'] == ['sustained_charge_loss_on_ac']
+    assert result['battery']['flow_w'] == 2
+    assert result['ac_trend_15m'] == dict(
+        observed_seconds=900,
+        delta_points=-2,
+        mean_battery_w=-8.3,
+        net_battery_wh=-2.075,
+    )
+    with sqlite3.connect(db) as conn:
+        conn.execute("update samples set power_source='Battery Power' where ts=30")
+    result = health.snapshot(tmp_path, status, {}, 900, db)
+    assert 'ac_trend_15m' not in result and not result['warnings']
+
+
+def test_ac_integration_weights_time_and_never_fills_gaps(tmp_path):
+    db = tmp_path / 'telemetry'
+    with sqlite3.connect(db) as conn:
+        conn.execute('create table samples(ts,power_source,battery_percent,battery_flow_w)')
+        conn.executemany(
+            "insert into samples values (?, 'AC Power', 85, ?)",
+            [(1, 0), (11, 12), (51, 12), (59, 0)],
+        )
+    result = health.battery_window(60, db, 1)
+    assert result['ac_trend'] == dict(
+        observed_seconds=58,
+        delta_points=0,
+        mean_battery_w=10.14,
+        net_battery_wh=0.163,
+    )
+    for stmt in [
+        'insert into samples select * from samples where ts=11',
+        'update samples set battery_percent=null where ts=11',
+        'update samples set battery_flow_w=301 where ts=11',
+        'delete from samples where ts=11',
+    ]:
+        with sqlite3.connect(db) as conn:
+            conn.execute(stmt)
+            conn.commit()
+        assert 'ac_trend' not in health.battery_window(60, db, 1)
+        with sqlite3.connect(db) as conn:
+            conn.execute('delete from samples where ts=11')
+            conn.execute("insert into samples values (11, 'AC Power', 85, 12)")
+    assert 'ac_trend' not in health.battery_window(110, db, 1)
+
+
+def test_malformed_resource_values_do_not_hide_liveness(tmp_path):
+    path = tmp_path / 'db'
+    with sqlite3.connect(path) as db:
+        db.execute('create table samples(ts,power_source,thermal_state,cpu_idle,gpu_device,swapouts)')
+        db.executemany(
+            'insert into samples values (?,?,?,?,?,?)',
+            [
+                (50, 'AC Power', 'normal', 70, 50, 5),
+                (80, 'AC Power', 'normal', -1, float('inf'), 'bad'),
+                (110, 'AC Power', 'normal', 'bad', 70, 7),
+            ],
+        )
+    result, warnings = health.resources(120, path)
+    assert result['cpu_mean_percent'] == 30 and result['gpu_mean_percent'] == 60
+    assert result['swapouts_raw_delta'] is None
+    assert warnings == ['invalid_cpu_readings', 'invalid_gpu_readings']
+    json.dumps(result, allow_nan=False)
+    with sqlite3.connect(path) as db:
+        db.execute("update samples set ts='bad' where ts=110")
+    assert health.resources(120, path) == ({}, ['missing_or_stale_powerwatch'])
