@@ -1167,7 +1167,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/memory-2026-12-31/PROTOCOL.md"
+      "reports/memory-2026-12-31/PROTOCOL.md",
+      "fastcycle/answer_memory.py",
+      "fastcycle/study_memory.py",
+      "fastcycle/memory_worker.py",
+      "fastcycle/memory_launch.py"
     ],
     "runs": [
       "memory-2026-12-31"
