@@ -1224,5 +1224,22 @@
     "runs": [
       "context-choice-2026-12-31"
     ]
+  },
+  {
+    "id": "fact-capacity",
+    "when": "2026-12-31 15:40:50–15:41:10",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Which acquisition categories still have enough distinct training answers for a new comparison?",
+    "method": "Recheck the original training split, prior exposures, conflicts, excluded groups, short answers and token limits before drawing a cohort.",
+    "result": "Answer ceilings were 270 authors, 76 years, 43 composers, 14 countries and four directors.",
+    "decision": "Only authors can support a homogeneous set of 192. Enforce all joint uniqueness checks during any actual selection.",
+    "evidence": [
+      "fastcycle/fact_pool.py",
+      "reports/author-pairs-2026-12-31/CAPACITY.md",
+      "reports/author-pairs-2026-12-31/capacity.json"
+    ],
+    "runs": []
   }
 ]

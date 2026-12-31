@@ -1,0 +1,32 @@
+{
+  "author": {
+    "answers": 270,
+    "groups": 337,
+    "records": 337,
+    "subjects": 336
+  },
+  "composer": {
+    "answers": 43,
+    "groups": 52,
+    "records": 52,
+    "subjects": 52
+  },
+  "country": {
+    "answers": 14,
+    "groups": 19,
+    "records": 19,
+    "subjects": 19
+  },
+  "director": {
+    "answers": 4,
+    "groups": 4,
+    "records": 4,
+    "subjects": 4
+  },
+  "year": {
+    "answers": 76,
+    "groups": 113,
+    "records": 113,
+    "subjects": 113
+  }
+}

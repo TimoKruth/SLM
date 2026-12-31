@@ -67,6 +67,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
 | 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | running |
+| 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
 
 ## fresh47
 
@@ -1247,3 +1248,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md) · [context_choice.py](fastcycle/context_choice.py) · [study_context.py](fastcycle/study_context.py) · [context_worker.py](fastcycle/context_worker.py) · [context_launch.py](fastcycle/context_launch.py)
+
+## fact-capacity
+
+**Which acquisition categories still have enough distinct training answers for a new comparison?**
+
+2026-12-31 15:40:50–15:41:10 · diagnostic · completed · post-hoc
+
+**Method**
+
+Recheck the original training split, prior exposures, conflicts, excluded groups, short answers and token limits before drawing a cohort.
+
+**Result**
+
+Answer ceilings were 270 authors, 76 years, 43 composers, 14 countries and four directors.
+
+**Decision and limits**
+
+Only authors can support a homogeneous set of 192. Enforce all joint uniqueness checks during any actual selection.
+
+[fact_pool.py](fastcycle/fact_pool.py) · [CAPACITY.md](reports/author-pairs-2026-12-31/CAPACITY.md) · [capacity.json](reports/author-pairs-2026-12-31/capacity.json)
