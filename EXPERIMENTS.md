@@ -1162,4 +1162,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/specialists-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/specialists-2026-12-31/PROTOCOL.md) · [study_specialists.py](fastcycle/study_specialists.py) · [specialist.py](fastcycle/specialist.py) · [specialist_worker.py](fastcycle/specialist_worker.py) · [specialist_launch.py](fastcycle/specialist_launch.py)

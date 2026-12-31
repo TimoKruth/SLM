@@ -1129,7 +1129,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/specialists-2026-12-31/PROTOCOL.md"
+      "reports/specialists-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_specialists.py",
+      "fastcycle/specialist.py",
+      "fastcycle/specialist_worker.py",
+      "fastcycle/specialist_launch.py"
     ],
     "runs": [
       "specialists-2026-12-31"
