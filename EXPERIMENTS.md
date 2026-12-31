@@ -60,6 +60,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
 | 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
 | 2026-12-31 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | planned |
+| 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
 
 ## fresh47
 
@@ -1099,4 +1100,24 @@ Pending
 
 Pending
 
-[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md)
+[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_capped.py](fastcycle/study_capped.py) · [bounded_pool.py](fastcycle/bounded_pool.py) · [capped_worker.py](fastcycle/capped_worker.py) · [capped_launch.py](fastcycle/capped_launch.py) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json)
+
+## reservoir-boundary
+
+**How many extra examples were retained by the December training reservoir?**
+
+2026-12-31 13:59 · diagnostic · completed · post-hoc
+
+**Method**
+
+Rebuild both pools on the same input stream and seed. Compare prompt, answer and group digests in each source after split checks.
+
+**Result**
+
+Across 38 sources the historical pool retained 120,592 versus 120,535. There were 57 trailing records across 23 sources. The remaining records matched exactly in order.
+
+**Decision and limits**
+
+Use the capped sampler for future draws. This comparison cannot quantify the effect on fitted models. Preserve prior evidence and batches.
+
+[RESERVOIR.md](reports/lexical-2026-12-31/RESERVOIR.md) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [long_data.py](fastcycle/long_data.py) · [bounded_pool.py](fastcycle/bounded_pool.py)

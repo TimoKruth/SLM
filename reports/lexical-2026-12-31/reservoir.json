@@ -1,0 +1,276 @@
+{
+  "cap": 3500,
+  "code": {
+    "bounded_pool": "64ded410360634bd70814f1c920cb8ecf25d80f8f98ca6bbe64329d6b8932135",
+    "long_data": "aa5ffd07fcae540b427ed896bfdc531b6c041713c67402417e99e5e37252ebcf"
+  },
+  "seed": 30124000,
+  "source": {
+    "anli": {
+      "available": 155358,
+      "extra": 3,
+      "previous": 3503,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "aqua_rat": {
+      "available": 92558,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "arc": {
+      "available": 3193,
+      "extra": 0,
+      "previous": 3193,
+      "retained": 3193,
+      "sampled": 3193
+    },
+    "boolq": {
+      "available": 8969,
+      "extra": 2,
+      "previous": 3502,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "cb": {
+      "available": 232,
+      "extra": 0,
+      "previous": 232,
+      "retained": 232,
+      "sampled": 232
+    },
+    "commonsenseqa": {
+      "available": 9274,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "copa": {
+      "available": 343,
+      "extra": 0,
+      "previous": 343,
+      "retained": 343,
+      "sampled": 343
+    },
+    "cosmos_qa": {
+      "available": 24014,
+      "extra": 2,
+      "previous": 3502,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "dream": {
+      "available": 5781,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "drop": {
+      "available": 68750,
+      "extra": 4,
+      "previous": 3502,
+      "retained": 3498,
+      "sampled": 3500
+    },
+    "go_emotions": {
+      "available": 38839,
+      "extra": 2,
+      "previous": 3502,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "gsm8k": {
+      "available": 7092,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "logiqa": {
+      "available": 10497,
+      "extra": 3,
+      "previous": 3503,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "math": {
+      "available": 6969,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "medqa": {
+      "available": 9166,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "mrpc": {
+      "available": 3316,
+      "extra": 0,
+      "previous": 3316,
+      "retained": 3316,
+      "sampled": 3316
+    },
+    "multinli": {
+      "available": 353453,
+      "extra": 4,
+      "previous": 3504,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "multirc": {
+      "available": 24166,
+      "extra": 2,
+      "previous": 3502,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "openbookqa": {
+      "available": 4675,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "qasc": {
+      "available": 7718,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "qqp": {
+      "available": 329554,
+      "extra": 4,
+      "previous": 3504,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "quarel": {
+      "available": 1854,
+      "extra": 0,
+      "previous": 1854,
+      "retained": 1854,
+      "sampled": 1854
+    },
+    "quartz": {
+      "available": 2610,
+      "extra": 0,
+      "previous": 2610,
+      "retained": 2610,
+      "sampled": 2610
+    },
+    "quoref": {
+      "available": 18135,
+      "extra": 3,
+      "previous": 3503,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "race": {
+      "available": 82884,
+      "extra": 5,
+      "previous": 3505,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "ropes": {
+      "available": 10549,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "sciq": {
+      "available": 11088,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "scitail": {
+      "available": 21875,
+      "extra": 3,
+      "previous": 3503,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "snli": {
+      "available": 520773,
+      "extra": 7,
+      "previous": 3507,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "social_i_qa": {
+      "available": 31764,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "squad": {
+      "available": 82630,
+      "extra": 3,
+      "previous": 3503,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "tabmwp": {
+      "available": 20655,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "triviaqa": {
+      "available": 68888,
+      "extra": 2,
+      "previous": 3502,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "tydiqa": {
+      "available": 33148,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "wic": {
+      "available": 4921,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "winogrande": {
+      "available": 38471,
+      "extra": 1,
+      "previous": 3501,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "wiqa": {
+      "available": 28387,
+      "extra": 0,
+      "previous": 3500,
+      "retained": 3500,
+      "sampled": 3500
+    },
+    "wsc": {
+      "available": 489,
+      "extra": 0,
+      "previous": 489,
+      "retained": 489,
+      "sampled": 489
+    }
+  }
+}

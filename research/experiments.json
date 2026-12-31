@@ -1065,10 +1065,33 @@
     "decision": "Pending",
     "evidence": [
       "reports/lexical-2026-12-31/CAPPED_PROTOCOL.md",
-      "reports/lexical-2026-12-31/PROTOCOL.md"
+      "reports/lexical-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_capped.py",
+      "fastcycle/bounded_pool.py",
+      "fastcycle/capped_worker.py",
+      "fastcycle/capped_launch.py",
+      "reports/lexical-2026-12-31/reservoir.json"
     ],
     "runs": [
       "capped-2026-12-31"
     ]
+  },
+  {
+    "id": "reservoir-boundary",
+    "when": "2026-12-31 13:59",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "How many extra examples were retained by the December training reservoir?",
+    "method": "Rebuild both pools on the same input stream and seed. Compare prompt, answer and group digests in each source after split checks.",
+    "result": "Across 38 sources the historical pool retained 120,592 versus 120,535. There were 57 trailing records across 23 sources. The remaining records matched exactly in order.",
+    "decision": "Use the capped sampler for future draws. This comparison cannot quantify the effect on fitted models. Preserve prior evidence and batches.",
+    "evidence": [
+      "reports/lexical-2026-12-31/RESERVOIR.md",
+      "reports/lexical-2026-12-31/reservoir.json",
+      "fastcycle/long_data.py",
+      "fastcycle/bounded_pool.py"
+    ],
+    "runs": []
   }
 ]

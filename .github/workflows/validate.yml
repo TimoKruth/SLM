@@ -32,6 +32,7 @@ jobs:
           python3 -S -m tools.acquisition_evidence
           python3 -S -m tools.choice_audit
           python3 -S -m tools.choice_pairs
+          python3 -S -m tools.reservoir_audit
           git diff --exit-code
 
   cpu:

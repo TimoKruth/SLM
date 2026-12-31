@@ -89,3 +89,38 @@ def test_guard_keeps_cpu_admission_and_stop_distinct():
         assert not safe(row | {key: value}, True) and not safe(row | {key: value}, False)
     for key, value in [('percent', 24), ('delta_points', -1), ('flow_w', -3)]:
         assert not safe(row | {key: value}, True)
+
+
+def test_reservoir_discards_exact_boundary_and_matches_uniform_draws():
+    import random
+    from types import SimpleNamespace
+
+    from fastcycle.bounded_pool import offer
+
+    pool = []
+    for i in range(1, 5):
+        offer(pool, i, i, 3, SimpleNamespace(randrange=lambda n: n - 1))
+    assert pool == [1, 2, 3]
+    rng = random.Random(30124000)
+    independent = random.Random(30124000)
+    for n in range(5, 5000):
+        i = independent.randrange(n)
+        old = pool.copy()
+        offer(pool, n, n, 3, rng)
+        if i < 3:
+            old[i] = n
+        assert pool == old and len(pool) == 3
+    with pytest.raises(ValueError, match='state'):
+        offer(pool + [99], 5000, 5000, 3, rng)
+
+
+def test_published_pool_counts_match_frozen_code():
+    import json
+
+    from tools.reservoir_audit import OUT, check
+
+    saved = json.loads(OUT.read_bytes())
+    check(saved)
+    saved['source']['snli']['sampled'] += 1
+    with pytest.raises(ValueError, match='counts'):
+        check(saved)
