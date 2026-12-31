@@ -1241,5 +1241,22 @@
       "reports/author-pairs-2026-12-31/capacity.json"
     ],
     "runs": []
+  },
+  {
+    "id": "author-pairs",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Can a learned slot selector answer practiced author questions when the partner, order and wording change?",
+    "method": "Select 192 original training facts outside earlier cohorts. Compare uniform and learned pooling in eight matched full-vocabulary causal readouts. Require all four responses on each new pair to be correct.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/author-pairs-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "author-pairs-2026-12-31"
+    ]
   }
 ]

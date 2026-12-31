@@ -68,6 +68,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
 | 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | running |
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
+| 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | planned |
 
 ## fresh47
 
@@ -1268,3 +1269,23 @@ Answer ceilings were 270 authors, 76 years, 43 composers, 14 countries and four 
 Only authors can support a homogeneous set of 192. Enforce all joint uniqueness checks during any actual selection.
 
 [fact_pool.py](fastcycle/fact_pool.py) · [CAPACITY.md](reports/author-pairs-2026-12-31/CAPACITY.md) · [capacity.json](reports/author-pairs-2026-12-31/capacity.json)
+
+## author-pairs
+
+**Can a learned slot selector answer practiced author questions when the partner, order and wording change?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Select 192 original training facts outside earlier cohorts. Compare uniform and learned pooling in eight matched full-vocabulary causal readouts. Require all four responses on each new pair to be correct.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md)
