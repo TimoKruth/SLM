@@ -65,6 +65,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | planned |
+| 2026-12-31 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | planned |
 
 ## fresh47
 
@@ -1205,3 +1206,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/memory-2026-12-31/PROTOCOL.md) · [answer_memory.py](fastcycle/answer_memory.py) · [study_memory.py](fastcycle/study_memory.py) · [memory_worker.py](fastcycle/memory_worker.py) · [memory_launch.py](fastcycle/memory_launch.py)
+
+## prompt-readout
+
+**Does a prompt vector improve free generation when added to a trainable residual output layer?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Compare eight matched causal fits on the spent 192 facts. Freeze the shared model and cache supervised token states. Cross local versus persistent prompt signals, two halves and two seeds with the same 712,704 trainable parameters.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/readout-2026-12-31/PROTOCOL.md)
