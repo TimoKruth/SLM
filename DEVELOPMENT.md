@@ -98,6 +98,30 @@ private benchmark content. Publish only curated aggregate evidence. Mocked tests
 and successful plan checks establish software behavior, not model quality or
 official benchmark comparability.
 
+## Check frozen inputs before editing
+
+The [December input index](research/pinned-inputs-2026-12-31.json)
+contains the public portion of the eleven completed CPU studies and
+the interrupted position attempt. Each group lists the studies that
+pin its files. Look up a path before changing code or a protocol.
+
+```sh
+python3 -S -m tools.day_inputs --owners fastcycle/try_joint.py
+python3 -S -m tools.day_inputs
+```
+
+The second command checks 306 files and detects added Python modules
+in the seven directories enumerated by the historical launcher.
+`make check-evidence` includes it. On the original workstation
+`python3 -S -m tools.day_inputs --local` also verifies each private plan
+digest and reconstructs the public index without opening the datasets
+or model files. It runs in `make check-local`. Neither command verifies
+the private weights or outputs. Use the study replays for those.
+
+An unlisted path may be frozen by another campaign. Keep pinned bytes
+intact and implement new behavior separately. Do not regenerate the
+published index to accept changes to historical files.
+
 Use [the audit procedure](OPERATIONS.md#verify-completed-or-partial-evidence)
 to verify terminal results with the original plan digest. Tests use miniature
 checkpoints and a synthetic backend through the actual light monitoring hook.
