@@ -34,6 +34,7 @@ jobs:
           python3 -S -m tools.choice_pairs
           python3 -S -m tools.reservoir_audit
           python3 -S -m tools.day_evidence capped
+          python3 -S -m tools.choice_capacity
           git diff --exit-code
 
   cpu:

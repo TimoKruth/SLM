@@ -62,7 +62,8 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
 | 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | planned |
-| 2026-12-31 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | planned |
+| 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
+| 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 
 ## fresh47
 
@@ -1148,7 +1149,7 @@ Pending
 
 **Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?**
 
-2026-12-31 · internal · planned · prospective
+2026-12-31 14:21–14:22 · internal · failed · prospective
 
 **Method**
 
@@ -1156,10 +1157,30 @@ Lock two train-only CPU fits and a clipped correction before a private draw. Com
 
 **Result**
 
-Pending
+Preparation stopped at the sample and source gate. No seed or requests persisted. No fit, predictions or scores.
 
 **Decision and limits**
 
-Pending
+Preserve STOP. No redraw, relaxed minimum or promotion. Keep the remaining eligible population out of independent tests.
 
-[PROTOCOL.md](reports/specialists-2026-12-31/PROTOCOL.md) · [study_specialists.py](fastcycle/study_specialists.py) · [specialist.py](fastcycle/specialist.py) · [specialist_worker.py](fastcycle/specialist_worker.py) · [specialist_launch.py](fastcycle/specialist_launch.py)
+[PROTOCOL.md](reports/specialists-2026-12-31/PROTOCOL.md) · [study_specialists.py](fastcycle/study_specialists.py) · [specialist.py](fastcycle/specialist.py) · [specialist_worker.py](fastcycle/specialist_worker.py) · [specialist_launch.py](fastcycle/specialist_launch.py) · [REPORT.md](reports/specialists-2026-12-31/REPORT.md)
+
+## specialist-capacity
+
+**Could any draw meet the ten-source specialist requirement?**
+
+2026-12-31 14:23 · diagnostic · completed · post-hoc
+
+**Method**
+
+Count unique development groups after the private exclusion, context and format filters. Apply the 200-group ceiling before key checks or cross-item deduplication.
+
+**Result**
+
+At most 1,447 groups in nine of 19 sources. The tenth source was impossible. Exact draw counts are unknown.
+
+**Decision and limits**
+
+Preflight source capacity before sampling. A passing upper bound still requires a full draw check.
+
+[REPORT.md](reports/specialists-2026-12-31/REPORT.md) · [capacity.json](reports/specialists-2026-12-31/capacity.json)

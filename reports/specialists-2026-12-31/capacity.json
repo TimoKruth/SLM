@@ -1,0 +1,167 @@
+{
+  "by_source": {
+    "anli": {
+      "counts": {
+        "eligible_rows": 1466,
+        "excluded": 2278
+      },
+      "groups": 128,
+      "rows": 3744,
+      "upper": 128
+    },
+    "arc": {
+      "counts": {
+        "excluded": 89
+      },
+      "groups": 0,
+      "rows": 89,
+      "upper": 0
+    },
+    "boolq": {
+      "counts": {
+        "eligible_rows": 76,
+        "excluded": 135
+      },
+      "groups": 74,
+      "rows": 211,
+      "upper": 74
+    },
+    "cb": {
+      "counts": {
+        "excluded": 10
+      },
+      "groups": 0,
+      "rows": 10,
+      "upper": 0
+    },
+    "copa": {
+      "counts": {
+        "excluded": 32
+      },
+      "groups": 0,
+      "rows": 32,
+      "upper": 0
+    },
+    "dream": {
+      "counts": {
+        "excluded": 153
+      },
+      "groups": 0,
+      "rows": 153,
+      "upper": 0
+    },
+    "mrpc": {
+      "counts": {
+        "eligible_rows": 46,
+        "excluded": 123
+      },
+      "groups": 45,
+      "rows": 169,
+      "upper": 45
+    },
+    "multinli": {
+      "counts": {
+        "eligible_rows": 18982,
+        "excluded": 351
+      },
+      "groups": 6177,
+      "rows": 19333,
+      "upper": 200
+    },
+    "multirc": {
+      "counts": {
+        "excluded": 1082
+      },
+      "groups": 0,
+      "rows": 1082,
+      "upper": 0
+    },
+    "qqp": {
+      "counts": {
+        "eligible_rows": 15298,
+        "excluded": 2044
+      },
+      "groups": 9302,
+      "rows": 17342,
+      "upper": 200
+    },
+    "quarel": {
+      "counts": {
+        "excluded": 44
+      },
+      "groups": 0,
+      "rows": 44,
+      "upper": 0
+    },
+    "quartz": {
+      "counts": {
+        "excluded": 36
+      },
+      "groups": 0,
+      "rows": 36,
+      "upper": 0
+    },
+    "scitail": {
+      "counts": {
+        "eligible_rows": 464,
+        "excluded": 122
+      },
+      "groups": 451,
+      "rows": 586,
+      "upper": 200
+    },
+    "snli": {
+      "counts": {
+        "eligible_rows": 13627,
+        "excluded": 518
+      },
+      "groups": 3700,
+      "rows": 14145,
+      "upper": 200
+    },
+    "social_i_qa": {
+      "counts": {
+        "eligible_rows": 697,
+        "excluded": 112
+      },
+      "groups": 686,
+      "rows": 809,
+      "upper": 200
+    },
+    "wic": {
+      "counts": {
+        "excluded": 259
+      },
+      "groups": 0,
+      "rows": 259,
+      "upper": 0
+    },
+    "winogrande": {
+      "counts": {
+        "eligible_rows": 850,
+        "excluded": 112
+      },
+      "groups": 850,
+      "rows": 962,
+      "upper": 200
+    },
+    "wiqa": {
+      "counts": {
+        "excluded": 536
+      },
+      "groups": 0,
+      "rows": 536,
+      "upper": 0
+    },
+    "wsc": {
+      "counts": {
+        "excluded": 25
+      },
+      "groups": 0,
+      "rows": 25,
+      "upper": 0
+    }
+  },
+  "sources": 9,
+  "upper": 1447
+}

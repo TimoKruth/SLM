@@ -1120,23 +1120,40 @@
   },
   {
     "id": "specialist-panel",
-    "when": "2026-12-31",
+    "when": "2026-12-31 14:21–14:22",
     "origin": "prospective",
     "scope": "internal",
-    "status": "planned",
+    "status": "failed",
     "question": "Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?",
     "method": "Lock two train-only CPU fits and a clipped correction before a private draw. Compare the shared SLM, specialist alone and bounded combination on new two- and three-option groups from familiar sources.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Preparation stopped at the sample and source gate. No seed or requests persisted. No fit, predictions or scores.",
+    "decision": "Preserve STOP. No redraw, relaxed minimum or promotion. Keep the remaining eligible population out of independent tests.",
     "evidence": [
       "reports/specialists-2026-12-31/PROTOCOL.md",
       "fastcycle/study_specialists.py",
       "fastcycle/specialist.py",
       "fastcycle/specialist_worker.py",
-      "fastcycle/specialist_launch.py"
+      "fastcycle/specialist_launch.py",
+      "reports/specialists-2026-12-31/REPORT.md"
     ],
     "runs": [
       "specialists-2026-12-31"
     ]
+  },
+  {
+    "id": "specialist-capacity",
+    "when": "2026-12-31 14:23",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "Could any draw meet the ten-source specialist requirement?",
+    "method": "Count unique development groups after the private exclusion, context and format filters. Apply the 200-group ceiling before key checks or cross-item deduplication.",
+    "result": "At most 1,447 groups in nine of 19 sources. The tenth source was impossible. Exact draw counts are unknown.",
+    "decision": "Preflight source capacity before sampling. A passing upper bound still requires a full draw check.",
+    "evidence": [
+      "reports/specialists-2026-12-31/REPORT.md",
+      "reports/specialists-2026-12-31/capacity.json"
+    ],
+    "runs": []
   }
 ]
