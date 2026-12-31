@@ -164,6 +164,13 @@ questions came from 12 other MMLU subjects. This comparison concerns
 one retrieval policy. It provides no evidence about a change in
 Qwen performance or the effect of adding layers.
 
+The [sample size calculation](../reports/panel-planning-2026-12-31/REPORT.md)
+illustrates why small changes are hard to confirm. Under independent
+sampling and a hypothetical two-point gain, 923 groups would give a
+paired test about 59% power if just one method were right on 7% of
+groups. At 15% differing correctness, power would fall to 32%.
+These scenarios are for planning a new comparison.
+
 ### Why the controls changed
 
 The [choice review](../reports/choice-audit-2026-12-30/PAIRS.md) shows

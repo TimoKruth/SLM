@@ -78,6 +78,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 18:19:51–19:14:51 | [Can a fixed relative answer position reduce cutoffs without degrading practiced recall?](#answer-position) | recall | interrupted |
 | 2026-12-31 19:05 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | unstarted |
 | 2026-12-31 19:20 | [Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?](#cutoff-bounds) | diagnostic | completed |
+| 2026-12-31 19:41 | [How often would a future paired test detect a two-point accuracy gain?](#panel-planning) | diagnostic | completed |
 
 ## fresh47
 
@@ -1478,3 +1479,23 @@ Even with all its cutoffs repaired the combined method loses 2–16 and 26–58 
 Require separate safeguards for practiced accuracy and length stops. These are deterministic bounds on reused observations.
 
 [REPORT.md](reports/cutoffs-2026-12-31/REPORT.md) · [bounds.json](reports/cutoffs-2026-12-31/bounds.json) · [REPORT.md](reports/weighting-2026-12-31/REPORT.md) · [REPORT.md](reports/neighbors-2026-12-31/REPORT.md)
+
+## panel-planning
+
+**How often would a future paired test detect a two-point accuracy gain?**
+
+2026-12-31 19:41 · diagnostic · completed · post-hoc
+
+**Method**
+
+Compute the probability of a positive two-sided exact McNemar result at 5% for independent groups. Use 7% differing correctness as one scenario motivated by the support study and 15% as a sensitivity case.
+
+**Result**
+
+For a hypothetical two-point gain, 923 independent groups give 59.35% or 31.82% power and 2,000 give 91.50% or 61.66% under the two scenarios.
+
+**Decision and limits**
+
+Set the target effect and check group capacity before sampling. The calculation does not account for clustering, stratified sampling or model selection. No new draw or model result.
+
+[REPORT.md](reports/panel-planning-2026-12-31/REPORT.md) · [REPORT.md](reports/support-2026-12-31/REPORT.md)
