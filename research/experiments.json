@@ -1106,7 +1106,11 @@
     "decision": "Pending",
     "evidence": [
       "reports/binding-cpu-2026-12-31/PROTOCOL.md",
-      "reports/binding-2026-12-30/PROTOCOL.md"
+      "reports/binding-2026-12-30/PROTOCOL.md",
+      "fastcycle/study_day.py",
+      "fastcycle/day_worker.py",
+      "fastcycle/day_launch.py",
+      "fastcycle/cpu_reserve.py"
     ],
     "runs": [
       "binding-cpu-2026-12-31"

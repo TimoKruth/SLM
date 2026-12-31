@@ -82,3 +82,9 @@ und Zulassungsbedingungen über `.venv/bin/python tools/cycle_health.py
 --project .` prüfen. `battery.jsonl` im Lauf enthält die zuletzt
 beobachteten Pausen. Netzbetrieb allein schließt Entladung nicht aus.
 Eine Pause setzt das Zeitbudget nicht zurück.
+
+Der neue Lauf `binding-cpu-2026-12-31` verwendet dieselben 16 Fits und
+6.144 Schritte auf der MLX-CPU. `battery.admission` im Minutenleser
+bezieht sich auf GPU-Arbeit. Für den CPU-Lauf gelten eigene konservative
+Schwellen aus `fastcycle/cpu_reserve.py` und dem registrierten Protokoll.
+Den älteren, ungestarteten Lauf mit STOP nicht als Fortsetzung verwenden.

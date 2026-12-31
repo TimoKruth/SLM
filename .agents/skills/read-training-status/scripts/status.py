@@ -103,6 +103,7 @@ BINDING_ORDER = tuple(
     for kind in (BINDING_KINDS if seed == "1" else reversed(BINDING_KINDS))
 )
 FIT_PLANS = {
+    "fastcycle.study_day": (BINDING_ORDER, 384, "results.json"),
     "fastcycle.study_binding": (BINDING_ORDER, 384, "results.json"),
     "fastcycle.study_acquisition": (ACQUISITION_ORDER, 384, "results.json"),
     "fastcycle.study_curriculum": (CURRICULUM_ORDER, 3200, "results.json"),
