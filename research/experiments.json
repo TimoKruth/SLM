@@ -1292,7 +1292,12 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/support-2026-12-31/PROTOCOL.md"
+      "reports/support-2026-12-31/PROTOCOL.md",
+      "fastcycle/support_panel.py",
+      "fastcycle/support_rank.py",
+      "fastcycle/study_support.py",
+      "fastcycle/support_worker.py",
+      "fastcycle/support_launch.py"
     ],
     "runs": [
       "support-2026-12-31"

@@ -1330,4 +1330,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md) · [support_panel.py](fastcycle/support_panel.py) · [support_rank.py](fastcycle/support_rank.py) · [study_support.py](fastcycle/study_support.py) · [support_worker.py](fastcycle/support_worker.py) · [support_launch.py](fastcycle/support_launch.py)
