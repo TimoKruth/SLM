@@ -71,7 +71,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
-| 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | planned |
+| 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | running |
 
 ## fresh47
 
@@ -1337,7 +1337,7 @@ Neither contrast met the advancement rule. Do not adopt or tune on these 923 ret
 
 **Does scaling learned gate logits prevent routing collapse on six new seeds?**
 
-2026-12-31 · recall · planned · prospective
+2026-12-31 · recall · running · prospective
 
 **Method**
 
