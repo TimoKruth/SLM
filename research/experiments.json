@@ -1246,21 +1246,23 @@
   },
   {
     "id": "author-pairs",
-    "when": "2026-12-31",
+    "when": "2026-12-31 16:13:47–16:25:03",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "completed",
     "question": "Can a learned slot selector answer practiced author questions when the partner, order and wording change?",
     "method": "Select 192 original training facts outside earlier cohorts. Compare uniform and learned pooling in eight matched full-vocabulary causal readouts. Require all four responses on each new pair to be correct.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "On 96 new author pairs with changed wording, learned versus uniform solved 7 versus 0 pairs on seed one and 0 versus 0 on seed two. The second seed always favored the first slot. Omitted accuracy was zero.",
+    "decision": "Reject advancement. The learned path was sensitive to seed. These are practiced facts in a structured format.",
     "evidence": [
       "reports/author-pairs-2026-12-31/PROTOCOL.md",
       "fastcycle/author_data.py",
       "fastcycle/author_head.py",
       "fastcycle/study_authors.py",
       "fastcycle/authors_worker.py",
-      "fastcycle/authors_launch.py"
+      "fastcycle/authors_launch.py",
+      "reports/author-pairs-2026-12-31/REPORT.md",
+      "reports/author-pairs-2026-12-31/aggregate.json"
     ],
     "runs": [
       "author-pairs-2026-12-31"

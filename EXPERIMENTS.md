@@ -68,7 +68,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
 | 2026-12-31 15:39:08–16:12:52 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | completed |
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
-| 2026-12-31 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | running |
+| 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | planned |
 
@@ -1276,7 +1276,7 @@ Only authors can support a homogeneous set of 192. Enforce all joint uniqueness 
 
 **Can a learned slot selector answer practiced author questions when the partner, order and wording change?**
 
-2026-12-31 · recall · running · prospective
+2026-12-31 16:13:47–16:25:03 · recall · completed · prospective
 
 **Method**
 
@@ -1284,13 +1284,13 @@ Select 192 original training facts outside earlier cohorts. Compare uniform and 
 
 **Result**
 
-Pending
+On 96 new author pairs with changed wording, learned versus uniform solved 7 versus 0 pairs on seed one and 0 versus 0 on seed two. The second seed always favored the first slot. Omitted accuracy was zero.
 
 **Decision and limits**
 
-Pending
+Reject advancement. The learned path was sensitive to seed. These are practiced facts in a structured format.
 
-[PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md) · [author_data.py](fastcycle/author_data.py) · [author_head.py](fastcycle/author_head.py) · [study_authors.py](fastcycle/study_authors.py) · [authors_worker.py](fastcycle/authors_worker.py) · [authors_launch.py](fastcycle/authors_launch.py)
+[PROTOCOL.md](reports/author-pairs-2026-12-31/PROTOCOL.md) · [author_data.py](fastcycle/author_data.py) · [author_head.py](fastcycle/author_head.py) · [study_authors.py](fastcycle/study_authors.py) · [authors_worker.py](fastcycle/authors_worker.py) · [authors_launch.py](fastcycle/authors_launch.py) · [REPORT.md](reports/author-pairs-2026-12-31/REPORT.md) · [aggregate.json](reports/author-pairs-2026-12-31/aggregate.json)
 
 ## support-capacity
 
