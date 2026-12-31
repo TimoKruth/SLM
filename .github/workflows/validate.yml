@@ -36,6 +36,7 @@ jobs:
           python3 -S -m tools.day_evidence capped
           python3 -S -m tools.day_evidence day
           python3 -S -m tools.day_evidence memory
+          python3 -S -m tools.day_evidence readout
           python3 -S -m tools.choice_capacity
           git diff --exit-code
 

@@ -1183,20 +1183,22 @@
   },
   {
     "id": "prompt-readout",
-    "when": "2026-12-31",
+    "when": "2026-12-31 15:30:52–15:38:19",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "completed",
     "question": "Does a prompt vector improve free generation when added to a trainable residual output layer?",
     "method": "Compare eight matched causal fits on the spent 192 facts. Freeze the shared model and cache supervised token states. Cross local versus persistent prompt signals, two halves and two seeds with the same 712,704 trainable parameters.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Across 3,072 CPU updates, persistent versus local scored 40 versus 48 and 37 versus 36 out of 192 taught facts with both changes. All eight fits scored 0/30 on separate development facts.",
+    "decision": "Do not advance the persistent path. The efficient local readout merits study on a different cohort. Recall alone cannot establish transfer.",
     "evidence": [
       "reports/readout-2026-12-31/PROTOCOL.md",
       "fastcycle/prompt_readout.py",
       "fastcycle/study_readout.py",
       "fastcycle/readout_worker.py",
-      "fastcycle/readout_launch.py"
+      "fastcycle/readout_launch.py",
+      "reports/readout-2026-12-31/REPORT.md",
+      "reports/readout-2026-12-31/aggregate.json"
     ],
     "runs": [
       "readout-2026-12-31"
