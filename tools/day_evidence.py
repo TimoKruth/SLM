@@ -871,6 +871,59 @@ def check_position(data):
     )
 
 
+def check_packing(data):
+    check_cpu(data, 'packing')
+    c = data['coverage']
+    rows = data['batches']
+    methods = ['current', 'packed']
+    require(
+        c['batches'] == len(rows) == 13
+        and c['group'] == 4
+        and c['steps'] == 16
+        and c['heads'] == 24
+        and c['rows'] == 8
+        and 0 < c['minimum'] < c['maximum'] <= 1008
+        and data['checked'] == 2496
+        and data['measured'] == 2304,
+        'Decoder inventory',
+    )
+    for j, r in enumerate(rows):
+        require(
+            r['index'] == j
+            and r['order'] == (methods if j == 0 or j % 2 else methods[::-1])
+            and all(set(r[k]) == set(methods) for k in ('rows', 'seconds', 'peak_bytes'))
+            and all(
+                0 < r['seconds'][k] < math.inf
+                and type(r['peak_bytes'][k]) is int
+                and r['peak_bytes'][k] > 0
+                and type(r['rows'][k]) is int
+                for k in methods
+            )
+            and 0 <= r['rows']['packed'] <= r['rows']['current'] <= 24 * 8 * 15
+            and r['rows']['current'] % 8 == 0,
+            'Invalid paired measurement',
+        )
+    total = sum(sum(r['seconds'].values()) for r in rows)
+    seconds = {k: sum(r['seconds'][k] for r in rows[1:]) for k in methods}
+    peaks = {k: max(r['peak_bytes'][k] for r in rows) for k in methods}
+    ratios = [r['seconds']['current'] / r['seconds']['packed'] for r in rows[1:]]
+    wins = sum(r > 1 for r in ratios)
+    ratio = seconds['current'] / seconds['packed']
+    require(
+        total <= data['phases']['packing'] + 0.002
+        and seconds == data['seconds_by_method']
+        and peaks == data['peak_bytes']
+        and data['wins'] == wins
+        and data['ratio'] == ratio
+        and data['median_ratio'] == median(ratios),
+        'Timing drift',
+    )
+    require(
+        data['recommend'] is (ratio >= 1.1 and wins >= 9 and peaks['packed'] <= 2**31),
+        'Decoder recommendation',
+    )
+
+
 def check_support(data):
     check_cpu(data, 'support')
     coverage = data['coverage']
