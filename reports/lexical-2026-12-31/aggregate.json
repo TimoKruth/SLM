@@ -1,0 +1,460 @@
+{
+  "advance": false,
+  "all": {
+    "by_source": {
+      "anli": {
+        "control": 11,
+        "full": 15,
+        "half": 13,
+        "lexical": 13,
+        "tasks": 31
+      },
+      "aqua_rat": {
+        "control": 12,
+        "full": 8,
+        "half": 10,
+        "lexical": 9,
+        "tasks": 31
+      },
+      "arc": {
+        "control": 13,
+        "full": 7,
+        "half": 11,
+        "lexical": 7,
+        "tasks": 31
+      },
+      "boolq": {
+        "control": 23,
+        "full": 22,
+        "half": 23,
+        "lexical": 18,
+        "tasks": 31
+      },
+      "cb": {
+        "control": 6,
+        "full": 6,
+        "half": 6,
+        "lexical": 4,
+        "tasks": 9
+      },
+      "commonsenseqa": {
+        "control": 5,
+        "full": 5,
+        "half": 5,
+        "lexical": 4,
+        "tasks": 31
+      },
+      "copa": {
+        "control": 20,
+        "full": 20,
+        "half": 20,
+        "lexical": 11,
+        "tasks": 31
+      },
+      "cosmos_qa": {
+        "control": 15,
+        "full": 8,
+        "half": 9,
+        "lexical": 9,
+        "tasks": 31
+      },
+      "dream": {
+        "control": 15,
+        "full": 17,
+        "half": 18,
+        "lexical": 15,
+        "tasks": 30
+      },
+      "logiqa": {
+        "control": 19,
+        "full": 11,
+        "half": 14,
+        "lexical": 9,
+        "tasks": 30
+      },
+      "medqa": {
+        "control": 11,
+        "full": 10,
+        "half": 13,
+        "lexical": 9,
+        "tasks": 30
+      },
+      "mrpc": {
+        "control": 22,
+        "full": 24,
+        "half": 23,
+        "lexical": 25,
+        "tasks": 31
+      },
+      "multinli": {
+        "control": 12,
+        "full": 13,
+        "half": 13,
+        "lexical": 15,
+        "tasks": 31
+      },
+      "multirc": {
+        "control": 11,
+        "full": 12,
+        "half": 12,
+        "lexical": 13,
+        "tasks": 16
+      },
+      "openbookqa": {
+        "control": 12,
+        "full": 17,
+        "half": 15,
+        "lexical": 15,
+        "tasks": 31
+      },
+      "qasc": {
+        "control": 11,
+        "full": 9,
+        "half": 9,
+        "lexical": 8,
+        "tasks": 31
+      },
+      "qqp": {
+        "control": 20,
+        "full": 22,
+        "half": 22,
+        "lexical": 19,
+        "tasks": 31
+      },
+      "quarel": {
+        "control": 15,
+        "full": 15,
+        "half": 17,
+        "lexical": 16,
+        "tasks": 31
+      },
+      "quartz": {
+        "control": 1,
+        "full": 1,
+        "half": 1,
+        "lexical": 1,
+        "tasks": 3
+      },
+      "race": {
+        "control": 6,
+        "full": 8,
+        "half": 11,
+        "lexical": 8,
+        "tasks": 31
+      },
+      "scitail": {
+        "control": 29,
+        "full": 27,
+        "half": 28,
+        "lexical": 24,
+        "tasks": 31
+      },
+      "snli": {
+        "control": 20,
+        "full": 23,
+        "half": 22,
+        "lexical": 20,
+        "tasks": 31
+      },
+      "social_i_qa": {
+        "control": 14,
+        "full": 20,
+        "half": 17,
+        "lexical": 20,
+        "tasks": 31
+      },
+      "wic": {
+        "control": 20,
+        "full": 20,
+        "half": 20,
+        "lexical": 16,
+        "tasks": 31
+      },
+      "winogrande": {
+        "control": 11,
+        "full": 14,
+        "half": 14,
+        "lexical": 15,
+        "tasks": 31
+      },
+      "wiqa": {
+        "control": 2,
+        "full": 2,
+        "half": 2,
+        "lexical": 0,
+        "tasks": 4
+      },
+      "wsc": {
+        "control": 7,
+        "full": 4,
+        "half": 4,
+        "lexical": 5,
+        "tasks": 12
+      }
+    },
+    "changed": {
+      "full": 224,
+      "half": 168,
+      "lexical": 362
+    },
+    "correct": {
+      "control": 363,
+      "full": 360,
+      "half": 372,
+      "lexical": 328
+    },
+    "paired": {
+      "full": {
+        "baseline": 363,
+        "both_correct": 283,
+        "both_missed": 283,
+        "candidate": 360,
+        "candidate_only": 77,
+        "control_only": 80,
+        "delta_pp": -0.415,
+        "interval_pp": [
+          -3.734,
+          2.766
+        ],
+        "tasks": 723,
+        "unscored": 0
+      },
+      "half": {
+        "baseline": 363,
+        "both_correct": 310,
+        "both_missed": 298,
+        "candidate": 372,
+        "candidate_only": 62,
+        "control_only": 53,
+        "delta_pp": 1.245,
+        "interval_pp": [
+          -1.521,
+          4.011
+        ],
+        "tasks": 723,
+        "unscored": 0
+      },
+      "lexical": {
+        "baseline": 363,
+        "both_correct": 215,
+        "both_missed": 247,
+        "candidate": 328,
+        "candidate_only": 113,
+        "control_only": 148,
+        "delta_pp": -4.841,
+        "interval_pp": [
+          -9.129,
+          -0.692
+        ],
+        "tasks": 723,
+        "unscored": 0
+      }
+    },
+    "tasks": 723
+  },
+  "available_gib": 30.36,
+  "coverage": {
+    "by_source": {
+      "anli": 3500,
+      "aqua_rat": 3331,
+      "arc": 3190,
+      "boolq": 3500,
+      "cb": 232,
+      "commonsenseqa": 3446,
+      "copa": 343,
+      "cosmos_qa": 846,
+      "dream": 3492,
+      "logiqa": 3459,
+      "medqa": 3485,
+      "mrpc": 3316,
+      "multinli": 3500,
+      "multirc": 3500,
+      "openbookqa": 3481,
+      "qasc": 3322,
+      "qqp": 3500,
+      "quarel": 1851,
+      "quartz": 2610,
+      "race": 3466,
+      "scitail": 3500,
+      "snli": 3500,
+      "social_i_qa": 3493,
+      "wic": 3500,
+      "winogrande": 3500,
+      "wiqa": 3500,
+      "wsc": 489
+    },
+    "development": 723,
+    "rejected": {
+      "duplicates": 20,
+      "unusable": 3165
+    },
+    "training": 78852
+  },
+  "finished": "2026-12-31T14:16:21.388+01:00",
+  "fit": {
+    "battery": {
+      "first": 25.0,
+      "last": 25.0,
+      "minimum": 25.0,
+      "samples": 4
+    },
+    "choice_seconds": 0.190786958031822,
+    "feature_seconds": 15.432924708002247,
+    "hashes": {
+      "battery.jsonl": "ccdc6e1c723a0217d1d5bf5da3c844b1bd0e1070fb1a27af3c9a7d1468e94560",
+      "decisions.json": "8c9670f1d84e6573f44bddbb90d8b28de5d066fa6efdf815cb6e4d4ba00ae9a7",
+      "weights.npy": "eb7bbe87a643151de6d0a9a70dfae894014e70c3f1de6c3e596abbd90a1a0f77"
+    },
+    "nonzero": 1008234,
+    "rows": 78852,
+    "steps": 4932,
+    "train_seconds": 6.643043582967948,
+    "training_loss": [
+      1.0519923922451795,
+      0.6239068460068449,
+      0.48549901861676203,
+      0.4085836205623303
+    ],
+    "weight_bytes": 8388608
+  },
+  "many": {
+    "by_source": {
+      "aqua_rat": {
+        "control": 12,
+        "full": 8,
+        "half": 10,
+        "lexical": 9,
+        "tasks": 31
+      },
+      "arc": {
+        "control": 13,
+        "full": 7,
+        "half": 11,
+        "lexical": 7,
+        "tasks": 31
+      },
+      "commonsenseqa": {
+        "control": 5,
+        "full": 5,
+        "half": 5,
+        "lexical": 4,
+        "tasks": 31
+      },
+      "cosmos_qa": {
+        "control": 15,
+        "full": 8,
+        "half": 9,
+        "lexical": 9,
+        "tasks": 31
+      },
+      "logiqa": {
+        "control": 19,
+        "full": 11,
+        "half": 14,
+        "lexical": 9,
+        "tasks": 30
+      },
+      "medqa": {
+        "control": 11,
+        "full": 10,
+        "half": 13,
+        "lexical": 9,
+        "tasks": 30
+      },
+      "openbookqa": {
+        "control": 12,
+        "full": 17,
+        "half": 15,
+        "lexical": 15,
+        "tasks": 31
+      },
+      "qasc": {
+        "control": 11,
+        "full": 9,
+        "half": 9,
+        "lexical": 8,
+        "tasks": 31
+      },
+      "race": {
+        "control": 6,
+        "full": 8,
+        "half": 11,
+        "lexical": 8,
+        "tasks": 31
+      }
+    },
+    "changed": {
+      "full": 145,
+      "half": 114,
+      "lexical": 182
+    },
+    "correct": {
+      "control": 104,
+      "full": 83,
+      "half": 97,
+      "lexical": 78
+    },
+    "paired": {
+      "full": {
+        "baseline": 104,
+        "both_correct": 51,
+        "both_missed": 141,
+        "candidate": 83,
+        "candidate_only": 32,
+        "control_only": 53,
+        "delta_pp": -7.581,
+        "interval_pp": [
+          -14.079,
+          -1.444
+        ],
+        "tasks": 277,
+        "unscored": 0
+      },
+      "half": {
+        "baseline": 104,
+        "both_correct": 68,
+        "both_missed": 144,
+        "candidate": 97,
+        "candidate_only": 29,
+        "control_only": 36,
+        "delta_pp": -2.527,
+        "interval_pp": [
+          -8.303,
+          2.888
+        ],
+        "tasks": 277,
+        "unscored": 0
+      },
+      "lexical": {
+        "baseline": 104,
+        "both_correct": 43,
+        "both_missed": 138,
+        "candidate": 78,
+        "candidate_only": 35,
+        "control_only": 61,
+        "delta_pp": -9.386,
+        "interval_pp": [
+          -16.245,
+          -2.527
+        ],
+        "tasks": 277,
+        "unscored": 0
+      }
+    },
+    "tasks": 277
+  },
+  "phases": {
+    "lexical": 22.367
+  },
+  "plan_sha256": "987ceaec3b2d3b52790a256821a85326c409fe030a2a31135b41d8c3b4556c0f",
+  "powerwatch": {
+    "mains": 2,
+    "max_gap_seconds": 15.002,
+    "mean_cpu_percent": 31.09,
+    "mean_gpu_percent": 90.0,
+    "normal": 2,
+    "samples": 2
+  },
+  "seconds": 30.779,
+  "started": "2026-12-31T14:15:50.609+01:00"
+}

@@ -59,7 +59,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
 | 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
-| 2026-12-31 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | planned |
+| 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
 | 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | planned |
 
@@ -1087,7 +1087,7 @@ Preserve the original snapshot, fix the reservoir boundary in a new module and r
 
 **Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?**
 
-2026-12-31 · development · planned · prospective
+2026-12-31 14:15:50–14:16:21 · development · completed · prospective
 
 **Method**
 
@@ -1095,13 +1095,13 @@ Repeat the fixed design with a strict reservoir cap before all filters. No previ
 
 **Result**
 
-Pending
+Trained on 78,852 examples. Shared / lexical / half / full scored 363 / 328 / 372 / 360 of 723. Primary +9 (62 wins, 53 losses), but 97 versus 104 of 277 with four or more options.
 
 **Decision and limits**
 
-Pending
+The primary blend failed the large-choice safeguard. No advancement of the all-item blend. No default change. The two-to-three-choice breakdown is exploratory.
 
-[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_capped.py](fastcycle/study_capped.py) · [bounded_pool.py](fastcycle/bounded_pool.py) · [capped_worker.py](fastcycle/capped_worker.py) · [capped_launch.py](fastcycle/capped_launch.py) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json)
+[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_capped.py](fastcycle/study_capped.py) · [bounded_pool.py](fastcycle/bounded_pool.py) · [capped_worker.py](fastcycle/capped_worker.py) · [capped_launch.py](fastcycle/capped_launch.py) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [REPORT.md](reports/lexical-2026-12-31/REPORT.md) · [aggregate.json](reports/lexical-2026-12-31/aggregate.json)
 
 ## reservoir-boundary
 

@@ -1055,14 +1055,14 @@
   },
   {
     "id": "capped-choices",
-    "when": "2026-12-31",
+    "when": "2026-12-31 14:15:50–14:16:21",
     "origin": "prospective",
     "scope": "development",
-    "status": "planned",
+    "status": "completed",
     "question": "Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?",
     "method": "Repeat the fixed design with a strict reservoir cap before all filters. No previous fit or evaluation took place. Keep the two additive weights, original shared score hashes and 723 choices fixed.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Trained on 78,852 examples. Shared / lexical / half / full scored 363 / 328 / 372 / 360 of 723. Primary +9 (62 wins, 53 losses), but 97 versus 104 of 277 with four or more options.",
+    "decision": "The primary blend failed the large-choice safeguard. No advancement of the all-item blend. No default change. The two-to-three-choice breakdown is exploratory.",
     "evidence": [
       "reports/lexical-2026-12-31/CAPPED_PROTOCOL.md",
       "reports/lexical-2026-12-31/PROTOCOL.md",
@@ -1070,7 +1070,9 @@
       "fastcycle/bounded_pool.py",
       "fastcycle/capped_worker.py",
       "fastcycle/capped_launch.py",
-      "reports/lexical-2026-12-31/reservoir.json"
+      "reports/lexical-2026-12-31/reservoir.json",
+      "reports/lexical-2026-12-31/REPORT.md",
+      "reports/lexical-2026-12-31/aggregate.json"
     ],
     "runs": [
       "capped-2026-12-31"
