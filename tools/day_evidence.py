@@ -19,6 +19,22 @@ PLANS = {
         '18:30',
         '987ceaec3b2d3b52790a256821a85326c409fe030a2a31135b41d8c3b4556c0f',
     ),
+    'readout': (
+        'readout',
+        'readout',
+        'readout',
+        2400,
+        '19:25',
+        'bf33faac3b8659a195fee7fb0f692a98fb0059fc715d9f128113e6dd036d2f1f',
+    ),
+    'context': (
+        'context-choice',
+        'context-choice',
+        'context',
+        9000,
+        '19:25',
+        '3b93fb51c1d41e62155265975a732f74311d43c09d0d54caa53652f6bb53e5a5',
+    ),
     'memory': (
         'memory',
         'memory',
@@ -55,8 +71,7 @@ def check_budget(data, study):
     require(watch['samples'] == watch['mains'] > 0 and data['available_gib'] >= 12, 'Admission drift')
 
 
-def check_choices(group, count):
-    arms = {'control', 'lexical', 'half', 'full'}
+def check_choices(group, count, arms=frozenset(('control', 'lexical', 'half', 'full'))):
     totals = group['correct']
     require(
         group['tasks'] == count
@@ -306,6 +321,141 @@ def check_memory(data):
     require(data['promising'] is gate, 'Memory gate')
 
 
+def check_readout(data):
+    check_cpu(data, 'readout')
+    cov = data['coverage']
+    require(
+        cov['probe'] == 768
+        and cov['development'] == 30
+        and cov['updates'] == 3072
+        and set(cov['halves']) == set(data['setup']) == {'a', 'b'},
+        'Readout inventory',
+    )
+    fits = data['training']
+    metrics = data['metrics']
+    names = {f'{kind}-{fold}{i}' for kind in ('local', 'persistent') for fold in 'ab' for i in '12'}
+    require(set(fits) == set(metrics) == names, 'Missing readout fit')
+    total = 0.0
+    for fold, n in [('a', 2032), ('b', 1976)]:
+        setup = data['setup'][fold]
+        require(
+            cov['halves'][fold] == dict(rows=384, targets=n, width=9)
+            and setup['seconds'] > 0
+            and setup['bytes'] == 4 * 384 * (10 * 768 + 18),
+            'Feature layout',
+        )
+        total += setup['seconds']
+    for name in names:
+        fit = fits[name]
+        r = metrics[name]
+        t = r['training']
+        require(
+            fit['peak_mib'] > 0
+            and fit['adapter_bytes'] >= 712704 * 4
+            and fit['train_seconds'] > 0
+            and fit['probe']['count'] == 768
+            and fit['dev']['count'] == 30
+            and 0 <= r['cutoffs'] <= 768
+            and 0 <= r['development_facts'] <= 30
+            and 0 <= r['development_cutoffs'] <= 30
+            and t['tokens'] > t['targets'] == 8 * cov['halves'][name[-2]]['targets'],
+            'Readout trace',
+        )
+        total += fit['train_seconds'] + r['probe_seconds'] + r['development_seconds']
+    require(total <= data['seconds'] + 0.002, 'Timing mismatch')
+    scores = data['scores']
+    require(
+        set(scores) == {'local1', 'persistent1', 'local2', 'persistent2'}
+        and set(data['paired']) == {'1', '2'},
+        'Readout contrasts',
+    )
+    gate = True
+    for i in '12':
+        for fold in 'ab':
+            a, b = [f'{kind}-{fold}{i}' for kind in ('local', 'persistent')]
+            require(
+                fits[a]['init'] == fits[b]['init'] and metrics[a]['training'] == metrics[b]['training'],
+                'Unmatched exposures',
+            )
+        a, b = [scores[k + i] for k in ('local', 'persistent')]
+        for row in (a, b):
+            for side in ('taught', 'omitted'):
+                check_scores(row[side], 192)
+                require(0 <= row['wrong_target'][side] <= 192 - row[side]['joint'], 'Substitutions')
+            require(
+                set(row['by_type']) == set(HALF)
+                and all(0 <= row['by_type'][k] <= 2 * n for k, n in HALF.items())
+                and sum(row['by_type'].values()) == row['taught']['joint'],
+                'Question types',
+            )
+        check_pair(data['paired'][i], a['taught']['joint'], b['taught']['joint'])
+        gate = (
+            gate
+            and b['taught']['joint'] >= a['taught']['joint'] + 5
+            and b['taught']['original'] >= a['taught']['original']
+            and b['omitted']['joint'] >= a['omitted']['joint']
+            and b['wrong_target']['taught'] < a['wrong_target']['taught']
+        )
+    require(data['promising'] is gate, 'Readout gate')
+
+
+def check_context(data):
+    check_cpu(data, 'context')
+    cov = data['coverage']
+    by_source = cov['by_source']
+    fit = data['fit']
+    require(
+        len(by_source) == 27
+        and all(0 < n <= 1000 for n in by_source.values())
+        and sum(by_source.values()) == cov['training'] == fit['train']['rows'] == 23943
+        and cov['development'] == fit['eval']['rows'] == 723
+        and cov['encoded_tokens'] == 4733332
+        and fit['train']['padded'] + fit['eval']['padded'] >= cov['encoded_tokens'],
+        'Context training set',
+    )
+    for section in ('first', 'second'):
+        f = fit[section]
+        require(
+            f['steps'] == 3 * math.ceil(23943 / 64)
+            and f['weight_bytes'] == 4 * 2305 * 64
+            and len(f['loss']) == 3
+            and all(0 <= v < math.inf for v in f['loss']),
+            'Context fit',
+        )
+    require(
+        fit['first']['steps'] + fit['second']['steps'] == cov['steps'] == 2250
+        and all(r['seconds'] > 0 for r in fit.values())
+        and sum(r['seconds'] for r in fit.values()) <= data['seconds'] + 0.001,
+        'Context timing',
+    )
+    arms = {'control', 'first', 'second', 'mean'}
+    for k, n in [('all', 723), ('small', 446), ('many', 277)]:
+        check_choices(data[k], n, arms)
+    all_rows, small, many = [data[k] for k in ('all', 'small', 'many')]
+    a = all_rows['correct']
+    require(
+        set(small['by_source']).isdisjoint(many['by_source'])
+        and (small['by_source'] | many['by_source']) == all_rows['by_source'],
+        'Partition drift',
+    )
+    require(abs(a['control'] - 363) <= data['previous_changes'] <= 723, 'Stored control drift')
+    for k in arms - {'control'}:
+        require(
+            all_rows['changed'][k] == small['changed'][k] + many['changed'][k]
+            and all(
+                all_rows['paired'][k][v] == small['paired'][k][v] + many['paired'][k][v]
+                for v in ('both_correct', 'both_missed', 'candidate_only', 'control_only')
+            ),
+            'Paired partition',
+        )
+    gate = (
+        a['mean'] >= a['control'] + 8
+        and min(a['first'], a['second']) > a['control']
+        and all(group['correct']['mean'] >= group['correct']['control'] for group in (small, many))
+    )
+    require(data['advance'] is gate, 'Context gate')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', choices=PLANS)
@@ -313,7 +463,13 @@ def main():
     args = parser.parse_args()
     folder, run, _, _, _, digest = PLANS[args.study]
     raw = (ROOT / f'reports/{folder}-2026-12-31/aggregate.json').read_bytes()
-    {'capped': check_capped, 'day': check_day, 'memory': check_memory}[args.study](json.loads(raw))
+    {
+        'capped': check_capped,
+        'day': check_day,
+        'memory': check_memory,
+        'readout': check_readout,
+        'context': check_context,
+    }[args.study](json.loads(raw))
     print('Verified counts, comparisons, power, deadlines and decision')
     if args.replay:
         command = [
