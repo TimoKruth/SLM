@@ -58,6 +58,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 22:33–04:30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | unstarted |
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
+| 2026-12-31 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | planned |
 
 ## fresh47
 
@@ -1058,3 +1059,23 @@ Shared margin concordance fell from 66.49% pooled to 58.50% on 4,653 within-sour
 Keep review information optional. Reused pairs are dependent and the margin is uncalibrated. Each source used a single option count.
 
 [PAIRS.md](reports/choice-audit-2026-12-30/PAIRS.md) · [pairs.json](reports/choice-audit-2026-12-30/pairs.json) · [aggregate.json](reports/choice-audit-2026-12-30/aggregate.json)
+
+## lexical-choices
+
+**Can a small text classifier complement the shared SLM on choice questions?**
+
+2026-12-31 · development · planned · prospective
+
+**Method**
+
+Train a position-independent CPU scorer on Fresh47 training examples. Compare it alone and at two fixed additive strengths against the saved two-order shared logits on 723 nonpilot development choices.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md)

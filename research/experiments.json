@@ -1030,5 +1030,22 @@
       "reports/choice-audit-2026-12-30/aggregate.json"
     ],
     "runs": []
+  },
+  {
+    "id": "lexical-choices",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "development",
+    "status": "planned",
+    "question": "Can a small text classifier complement the shared SLM on choice questions?",
+    "method": "Train a position-independent CPU scorer on Fresh47 training examples. Compare it alone and at two fixed additive strengths against the saved two-order shared logits on 723 nonpilot development choices.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/lexical-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "lexical-2026-12-31"
+    ]
   }
 ]
