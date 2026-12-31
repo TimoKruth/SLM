@@ -165,3 +165,21 @@ def test_scale_pairing_routing_and_cache_comparisons():
             ('promising',),
         ],
     )
+
+
+def test_interaction_alignment_counts_and_masks():
+    from tools.day_evidence import check_interaction
+
+    assert_tampering_detected(
+        'interaction',
+        check_interaction,
+        [
+            ('coverage', 'train', 'clipped', 'options'),
+            ('fits', 'uniform1', 'max_error'),
+            ('fits', 'attention2', 'init'),
+            ('many', 'alignment', 'candidate'),
+            ('all', 'alignment', 'candidate_only'),
+            ('small', 'changed', 'attention'),
+            ('advance',),
+        ],
+    )
