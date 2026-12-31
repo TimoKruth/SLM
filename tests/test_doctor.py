@@ -202,3 +202,16 @@ def test_cli_signature_and_version_must_match(tmp_path, monkeypatch, capsys):
     (exe.parents[1] / 'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleShortVersionString='new')))
     assert doctor.main(['--current-ollama']) == 1
     assert 'version' in json.loads(capsys.readouterr().out)['issues'][0]
+
+
+def test_broken_metadata_and_link_loops_still_report_json(tmp_path, monkeypatch, capsys):
+    exe, _ = provision_runtime(tmp_path, monkeypatch)
+    info = exe.parents[1] / 'Info.plist'
+    for broken in (b'<?xml version="1.0"?><plist><dict>', b'<?xml version="1.0" encoding="bogus"?><plist/>'):
+        info.write_bytes(broken)
+        assert doctor.main(['--current-ollama']) == 1
+        assert 'metadata' in json.loads(capsys.readouterr().out)['issues'][0]
+    exe.unlink()
+    exe.symlink_to(exe)
+    assert doctor.main(['--current-ollama']) == 1
+    assert 'inaccessible' in json.loads(capsys.readouterr().out)['issues'][0]

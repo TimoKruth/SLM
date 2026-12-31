@@ -12,6 +12,7 @@ import sys
 import tomllib
 from importlib import metadata
 from pathlib import Path
+from xml.parsers.expat import ExpatError
 
 from packaging.markers import Marker
 
@@ -70,7 +71,11 @@ def current_ollama():
     if len(hashes) != 1:
         raise ValueError('December reference plans disagree on Ollama')
     expected = hashes.pop()
-    if OLLAMA.resolve() != OLLAMA or not os.access(OLLAMA, os.X_OK):
+    try:
+        resolved = OLLAMA.resolve(strict=True)
+    except (OSError, RuntimeError) as exc:
+        raise ValueError('Ollama executable missing or inaccessible') from exc
+    if resolved != OLLAMA or not os.access(OLLAMA, os.X_OK):
         raise ValueError('Ollama executable missing, linked or not executable')
     if detail := mismatch(OLLAMA, expected):
         raise ValueError(f'Ollama {detail["reason"]} relative to both December reference plans')
@@ -87,7 +92,7 @@ def current_ollama():
         raise ValueError('Ollama signature or signing identity mismatch')
     try:
         info = plistlib.loads((OLLAMA.parents[1] / 'Info.plist').read_bytes())
-    except (OSError, plistlib.InvalidFileException, ValueError) as exc:
+    except (OSError, ExpatError, LookupError, ValueError) as exc:
         raise ValueError('Unreadable Ollama bundle metadata') from exc
     if not isinstance(info, dict) or info.get('CFBundleShortVersionString') != '0.40.26':
         raise ValueError('Unexpected Ollama bundle version for the December executable')
