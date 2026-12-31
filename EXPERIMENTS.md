@@ -66,6 +66,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
 | 2026-12-31 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | planned |
 | 2026-12-31 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | planned |
+| 2026-12-31 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | planned |
 
 ## fresh47
 
@@ -1226,3 +1227,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/readout-2026-12-31/PROTOCOL.md) · [prompt_readout.py](fastcycle/prompt_readout.py) · [study_readout.py](fastcycle/study_readout.py) · [readout_worker.py](fastcycle/readout_worker.py) · [readout_launch.py](fastcycle/readout_launch.py)
+
+## context-choice
+
+**Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?**
+
+2026-12-31 · development · planned · prospective
+
+**Method**
+
+Encode original training examples in two orders, then fit two small neural corrections to frozen choice logits. Report each seed and their mean on the same 723 development items, including both size groups.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/context-choice-2026-12-31/PROTOCOL.md)

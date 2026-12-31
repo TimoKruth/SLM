@@ -1197,5 +1197,22 @@
     "runs": [
       "readout-2026-12-31"
     ]
+  },
+  {
+    "id": "context-choice",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "development",
+    "status": "planned",
+    "question": "Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?",
+    "method": "Encode original training examples in two orders, then fit two small neural corrections to frozen choice logits. Report each seed and their mean on the same 723 development items, including both size groups.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/context-choice-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "context-choice-2026-12-31"
+    ]
   }
 ]
