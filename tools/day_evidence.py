@@ -590,6 +590,10 @@ def check_authors(data):
 
 def check_selectors(data, study, kinds, seeds):
     check_cpu(data, study)
+    verify_selector_group(data, study, kinds, seeds, study, data['phases'][PLANS[study][2]])
+
+
+def verify_selector_group(data, study, kinds, seeds, cohort, budget):
     shared = study != 'authors'
     weighted = study not in ('authors', 'scale')
     cov = data['coverage']
@@ -605,13 +609,13 @@ def check_selectors(data, study, kinds, seeds):
     names = {f'{kind}-{fold}{i}' for kind in kinds for fold in 'ab' for i in seeds}
     require(set(fits) == set(metrics) == names, 'Missing selector fit')
     total = 0.0
-    targets = (1720, 1888) if study == 'neighbors' else (2416, 2408)
+    targets = (1720, 1888) if cohort == 'neighbors' else (2416, 2408)
     for fold, n in zip('ab', targets, strict=True):
         setup = data['setup'][fold]
         require(
             cov['halves'][fold] == dict(training=384, targets=n, width=9)
             and setup['seconds'] > 0
-            and setup['bytes'] == 4 * 384 * ((15 if weighted else 12) * 768 + 18),
+            and setup['bytes'] == 4 * 384 * ((15 if study in ('weighting', 'neighbors') else 12) * 768 + 18),
             'Selector feature layout',
         )
         total += setup['seconds']
@@ -666,7 +670,7 @@ def check_selectors(data, study, kinds, seeds):
             'Invalid decoder check',
         )
         total += cache['seconds']
-    require(total <= data['phases'][PLANS[study][2]] + 0.002, 'Timing mismatch')
+    require(total <= budget + 0.002, 'Timing mismatch')
     scores = data['scores']
     contrasts = {k + i for k in kinds[1:] for i in seeds} if weighted else set(seeds)
     require(
@@ -709,6 +713,7 @@ def check_selectors(data, study, kinds, seeds):
             gate = gate and b['pairs'] >= a['pairs'] + 5 and lo > 0 and b['other'] < a['other']
     if not shared:
         require(data['promising'] is gate, 'Selector gate')
+    return total
 
 
 def check_scale(data):
@@ -794,6 +799,68 @@ def check_field_study(data, study, kinds):
         min(changes) > 0 and median(changes) >= 5 and fewer and sum(routing['both' + i] for i in seeds) >= 5
     )
     require(data['promising'] is gate, 'Field weighting gate')
+
+
+def check_position(data):
+    check_cpu(data, 'position')
+    cov = data['coverage']
+    require(
+        cov['updates'] == 12288 and set(cov['sets']) == set(data['sets']) == {'authors', 'neighbors'},
+        'Missing position cohort',
+    )
+    elapsed = 0.0
+    decisions = []
+    kinds = ('base', 'position')
+    for key, ids in [('authors', '1234'), ('neighbors', '5678')]:
+        group = data['sets'][key]
+        elapsed += verify_selector_group(
+            group | {'coverage': cov['sets'][key]}, 'position', kinds, ids, key, data['phases']['position']
+        )
+        counts, passes = {}, {}
+        for i in ids:
+            for k in kinds:
+                passes[k + i] = all(
+                    group['training'][f'{k}-{fold}{i}']['gates'][j][j] >= 0.90
+                    for fold in 'ab'
+                    for j in (0, 1)
+                )
+                counts[k + i] = {
+                    side: sum(c['cutoffs'] for c in forms.values())
+                    for side, forms in group['scores'][k + i].items()
+                }
+        require(counts == group['stops'] and passes == group['routing'], 'Position counts')
+        differences = [sum(counts['position' + i].values()) - sum(counts['base' + i].values()) for i in ids]
+        wins = sum(d < 0 for d in differences)
+        losses = sum(d > 0 for d in differences)
+        n = wins + losses
+        probability = (
+            sum(math.comb(n, k) for k in range(n + 1) if abs(2 * k - n) >= abs(wins - losses)) / 2**n
+        )
+        changes = {
+            field: [
+                group['scores']['position' + i]['taught']['changed'][field]
+                - group['scores']['base' + i]['taught']['changed'][field]
+                for i in ids
+            ]
+            for field in ('pairs', 'correct', 'other')
+        }
+        require(
+            changes == group['changes']
+            and wins == group['wins']
+            and losses == group['losses']
+            and probability == group['sign_probability'],
+            'Position contrast',
+        )
+        decisions.append(
+            wins >= 3
+            and min(median(changes[k]) for k in ('pairs', 'correct')) >= 0
+            and sum(changes['other']) <= 0
+        )
+        require(group['passed'] is decisions[-1], 'Position cohort rule')
+    require(
+        elapsed <= data['phases']['position'] + 0.002 and data['promising'] is all(decisions),
+        'Combined position rule',
+    )
 
 
 def check_support(data):
