@@ -228,6 +228,39 @@ def matching_sample(current, previous):
     return current.get('progress', {}).get('total') == previous.get('progress', {}).get('total')
 
 
+def cpu_resume_blockers(row):
+    """Explain a recorded CPU rest using current telemetry. Only the worker decides."""
+    if row.get('reason') or not all(
+        k in row
+        for k in (
+            'ac',
+            'normal',
+            'thermal',
+            'continuous',
+            'samples',
+            'seconds',
+            'flow_w',
+            'delta_points',
+            'percent',
+        )
+    ):
+        return ['missing_telemetry']
+    reasons = []
+    if not row['ac']:
+        reasons.append('mains_unstable')
+    if not row['continuous'] or row['seconds'] < 180 or row['samples'] < 4:
+        reasons.append('insufficient_coverage')
+    if not row['normal'] or row['thermal'] != 'normal':
+        reasons.append('thermal_recovery')
+    if row['percent'] < 35:
+        reasons.append('charge_below_35')
+    if row['delta_points'] < 0:
+        reasons.append('charge_falling')
+    if row['flow_w'] < -2:
+        reasons.append('discharge_over_2w')
+    return reasons
+
+
 def shared_probe(state, current, trace):
     """Count completed answers and estimate time over at least two direct-check periods."""
     phase = current.get('phase')
@@ -410,9 +443,6 @@ def snapshot(project, status, previous, now, database):
             ):
                 result['warnings'].append('power_mode_changed')
             progress = state.get('progress') or {}
-            if 'battery_rest_age_seconds' in state:
-                result['battery_rest_age_seconds'] = state['battery_rest_age_seconds']
-                progress = {}  # Discard rate history across an intentional wait.
             if not isinstance(progress, dict):
                 progress = {}
             progress = {
@@ -423,6 +453,12 @@ def snapshot(project, status, previous, now, database):
                 and 0 <= v < 1e20
                 and math.isfinite(v)
             }
+            if 'battery_rest_age_seconds' in state:
+                result['battery_rest_age_seconds'] = state['battery_rest_age_seconds']
+                result['last_progress_before_rest'] = progress
+                if result.get('reserve_policy') == 'cpu':
+                    result['cpu_resume_blockers'] = cpu_resume_blockers(result['battery'])
+                progress = {}  # Never include an intentional wait in the next throughput estimate.
             result['progress'] = progress
             if all(k in progress for k in ('step', 'elapsed')):
                 same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))

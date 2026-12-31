@@ -735,3 +735,12 @@ uses NumPy in double precision after checking FP32 tensor bounds and
 weight hashes. It allows up to 0.00001 absolute error and requires
 exact agreement at the 90% routing threshold. A constant control is
 checked against 50% per slot. This does not regenerate responses.
+
+During a CPU rest, `last_progress_before_rest` preserves only the
+last durable numeric counters. The active progress and rate history
+are cleared. `cpu_resume_blockers` explains the current reserve
+conditions, including discharge over 2 W or a falling five-minute
+charge level. An empty list means the snapshot sees no remaining
+reserve blocker. Only a fresh worker check can end a rest. Check
+the deadline independently. A full battery can still be supplying
+power while the AC adapter is attached.

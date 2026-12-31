@@ -626,3 +626,65 @@ def test_multihead_eta_is_based_on_two_check_periods():
         dict(training_counts={}),
     ):
         assert health.shared_probe(state | change, current, trace) is None
+
+
+def test_cpu_rest_explanation_tracks_worker_hysteresis():
+    from fastcycle.cpu_reserve import action
+
+    ok = dict(
+        ac=True,
+        thermal='normal',
+        normal=True,
+        continuous=True,
+        seconds=180,
+        samples=4,
+        percent=35,
+        delta_points=0,
+        flow_w=-2,
+        gpu_percent=100,
+    )
+    for change in (
+        {},
+        dict(ac=False),
+        dict(normal=False, thermal='fair'),
+        dict(continuous=False),
+        dict(seconds=160),
+        dict(samples=3),
+        dict(percent=34),
+        dict(delta_points=-1),
+        dict(flow_w=-2.01),
+        dict(flow_w=-16, percent=100),
+    ):
+        row = ok | change
+        assert bool(health.cpu_resume_blockers(row)) == (action(row, True) != 'run')
+    assert health.cpu_resume_blockers({}) == ['missing_telemetry']
+
+
+def test_wait_keeps_durable_counts_but_suppresses_rate(campaign, tmp_path, monkeypatch):
+    (campaign / 'status.json').write_text(
+        json.dumps(dict(status='running', phase='position', heartbeat=100, deadline=2000))
+    )
+    (campaign / 'plan.json').write_text(
+        json.dumps(dict(module='fastcycle.study_position', recipe=dict(device='cpu')))
+    )
+    (campaign / 'progress.json').write_text(
+        json.dumps(
+            dict(
+                phase='position',
+                stage='probe',
+                arm='neighbors',
+                completed=576,
+                total=1152,
+                heartbeat=850,
+                text='private',
+            )
+        )
+    )
+    (campaign / 'battery.jsonl').write_text(json.dumps(dict(state='rest', at=999)) + '\n')
+    monkeypatch.setattr(health, 'resources', lambda *args: ({}, []))
+    monkeypatch.setattr(health, 'power_mode', lambda: 1)
+    monkeypatch.setattr(health, 'battery_status', lambda *args: dict(percent=100))
+    result = health.snapshot(tmp_path, status, {}, 1000, tmp_path / 'missing')
+    assert result['last_progress_before_rest'] == dict(completed=576, total=1152)
+    assert not result['progress'] and 'shared_probe' not in result and 'rates' not in result
+    assert result['cpu_resume_blockers'] == ['missing_telemetry']
