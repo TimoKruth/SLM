@@ -91,3 +91,57 @@ def test_readout_layout_and_exposures():
             ('promising',),
         ],
     )
+
+
+def test_context_source_partitions_and_repeated_choices():
+    from tools.day_evidence import check_context
+
+    assert_tampering_detected(
+        'context-choice',
+        check_context,
+        [
+            ('coverage', 'training'),
+            ('fit', 'first', 'steps'),
+            ('all', 'correct', 'control'),
+            ('small', 'changed', 'mean'),
+            ('many', 'paired', 'first', 'control_only'),
+            ('previous_changes',),
+            ('advance',),
+        ],
+    )
+
+
+def test_authors_gates_and_paired_counts():
+    from tools.day_evidence import check_authors
+
+    assert_tampering_detected(
+        'author-pairs',
+        check_authors,
+        [
+            ('setup', 'b', 'bytes'),
+            ('training', 'learned-a1', 'gates', 0, 0),
+            ('metrics', 'uniform-b1', 'taught', 'changed', 'pairs'),
+            ('scores', 'learned2', 'omitted', 'new', 'other'),
+            ('paired', '1', 'candidate'),
+            ('promising',),
+        ],
+    )
+
+
+def test_support_draw_and_evidence_contrasts():
+    from tools.day_evidence import check_support
+
+    assert_tampering_detected(
+        'support',
+        check_support,
+        [
+            ('coverage', 'draw', 'scanned', 'train'),
+            ('coefficients', 'scale', 0),
+            ('models', 'prior', 'loss'),
+            ('index', 'documents'),
+            ('correct', 'supported'),
+            ('paired', 'vs_prior', 'candidate_only'),
+            ('macro_pp',),
+            ('advance',),
+        ],
+    )
