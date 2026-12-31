@@ -166,7 +166,7 @@ def update_windows(run, state, plans):
     width = (
         50
         if state['phase']
-        in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting', 'neighbors')
+        in ('acquisition', 'binding', 'readout', 'authors', 'scale', 'weighting', 'neighbors', 'position')
         else 100
     )
     if not 5 * width <= local <= spec[1]:
@@ -232,6 +232,15 @@ def shared_probe(state, current, trace):
     """Count completed answers and estimate time over at least two direct-check periods."""
     phase = current.get('phase')
     heads = {'scale': 24, 'weighting': 48, 'neighbors': 24}.get(phase)
+    tag = 'all'
+    planned = done = heads
+    if phase == 'position':
+        tag = current.get('evaluation_tags', {}).get('arm')
+        if tag not in ('authors', 'neighbors'):
+            return None
+        heads = 16
+        planned = 32
+        done = 16 if tag == 'authors' else 32
     age = state.get('heartbeat_age_seconds')
     budget = state.get('budget_seconds_remaining_now')
 
@@ -256,8 +265,8 @@ def shared_probe(state, current, trace):
         and heads
         and current.get('active')
         and current.get('worker') == phase
-        and current.get('evaluation_tags') == dict(arm='all', stage='probe')
-        and state.get('training_counts') == dict(planned=heads, completed=heads)
+        and current.get('evaluation_tags') == dict(arm=tag, stage='probe')
+        and state.get('training_counts') == dict(planned=planned, completed=done)
         and type(age) in (float, int)
         and 0 <= age <= 180
         and 'battery_rest_age_seconds' not in state
@@ -270,6 +279,8 @@ def shared_probe(state, current, trace):
         answers_planned=1152 * heads,
         direct_checks_completed=((n + 95) // 96) * 8 * heads,
     )
+    if phase == 'position':
+        summary['cohort'] = tag
     if n == 1152 or type(budget) is not int or budget < 0:
         return summary
     prev = last
@@ -292,6 +303,9 @@ def shared_probe(state, current, trace):
                 estimated_spare_seconds=budget - remaining,
             )
             break
+    if tag == 'authors' and 'estimated_remaining_seconds' in summary:
+        summary['estimated_cohort_seconds'] = summary.pop('estimated_remaining_seconds')
+        summary.pop('estimated_spare_seconds')
     return summary
 
 
@@ -444,6 +458,7 @@ def snapshot(project, status, previous, now, database):
                                 'scale',
                                 'weighting',
                                 'neighbors',
+                                'position',
                             )
                             else 100
                         )

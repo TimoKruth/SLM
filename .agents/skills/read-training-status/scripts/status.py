@@ -123,7 +123,12 @@ NEIGHBOR_ORDER = tuple(
     f"{kind}-{fold}{seed}" for seed in range(1, 7) for fold in ("ab" if seed % 2 else "ba")
     for kind in (("base", "both") if seed % 2 else ("both", "base"))
 )
+POSITION_ORDER = tuple(
+    f"{kind}-{fold}{seed}" for seed in range(1, 9) for fold in ("ab" if seed % 2 else "ba")
+    for kind in (("base", "position") if seed % 2 else ("position", "base"))
+)
 FIT_PLANS = {
+    "fastcycle.study_position": (POSITION_ORDER, 384, "results.json"),
     "fastcycle.study_neighbors": (NEIGHBOR_ORDER, 384, "results.json"),
     "fastcycle.study_weighting": (WEIGHTING_ORDER, 384, "results.json"),
     "fastcycle.study_interaction": (INTERACTION_ORDER, 1125, "results.json"),
@@ -154,6 +159,8 @@ def learning_progress(state, row):
     total = row.get("total")
     if phase == "interaction":
         valid = arm in order and stage == "probe" and total == 723
+    elif phase=="position":
+        valid = arm in ("authors","neighbors") and stage=="probe" and total==1152
     elif phase in ("scale", "weighting", "neighbors"):
         valid = arm is None and stage == "probe" and total == 1152
         arm = "all"
@@ -222,7 +229,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout", "authors", "scale", "interaction", "weighting", "neighbors"):
+        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout", "authors", "scale", "interaction", "weighting", "neighbors", "position"):
             learning_progress(state, progress)
         elif phase == "support" and "completed" in progress:
             stage = progress.get("stage")
@@ -364,7 +371,7 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "scale", "interaction", "weighting", "neighbors") else None
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "scale", "interaction", "weighting", "neighbors", "position") else None
         if rest_age is not None:
             result["battery_rest_age_seconds"] = rest_age
         elif freshness is None or freshness > 180:
@@ -379,7 +386,7 @@ def summarize(run, now, errors):
         result["warnings"].append("STOP_file_present")
     plan = read_json(run / "plan.json", errors)
     if isinstance(plan, dict) and isinstance(plan.get("recipe"), dict):
-        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout", "fastcycle.study_context", "fastcycle.study_authors", "fastcycle.study_support", "fastcycle.study_scale", "fastcycle.study_interaction", "fastcycle.study_weighting", "fastcycle.study_neighbors") and plan["recipe"].get("device") == "cpu":
+        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout", "fastcycle.study_context", "fastcycle.study_authors", "fastcycle.study_support", "fastcycle.study_scale", "fastcycle.study_interaction", "fastcycle.study_weighting", "fastcycle.study_neighbors", "fastcycle.study_position") and plan["recipe"].get("device") == "cpu":
             result["reserve_policy"] = "cpu"
     updates = planned_updates(plan)
     if updates is not None:
@@ -404,7 +411,7 @@ def summarize(run, now, errors):
         records = {}
         if journal.exists():
             records = read_json(journal, errors)
-            if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER, READOUT_ORDER, AUTHOR_ORDER, SCALE_ORDER, INTERACTION_ORDER, WEIGHTING_ORDER, NEIGHBOR_ORDER):
+            if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER, READOUT_ORDER, AUTHOR_ORDER, SCALE_ORDER, INTERACTION_ORDER, WEIGHTING_ORDER, NEIGHBOR_ORDER, POSITION_ORDER):
                 records = records.get("fits")
             elif isinstance(records, dict) and order == BINDING_ORDER:
                 fits = records.get("fits")
