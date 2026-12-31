@@ -114,7 +114,9 @@ SCALE_ORDER = tuple(
     f"{kind}-{fold}{seed}" for seed in range(1, 7) for fold in ("ab" if seed % 2 else "ba")
     for kind in (("ordinary", "scaled") if seed % 2 else ("scaled", "ordinary"))
 )
+INTERACTION_ORDER = ("uniform1", "attention1", "attention2", "uniform2")
 FIT_PLANS = {
+    "fastcycle.study_interaction": (INTERACTION_ORDER, 1125, "results.json"),
     "fastcycle.study_scale": (SCALE_ORDER, 384, "results.json"),
     "fastcycle.study_authors": (AUTHOR_ORDER, 384, "results.json"),
     "fastcycle.study_readout": (READOUT_ORDER, 384, "results.json"),
@@ -140,7 +142,9 @@ def learning_progress(state, row):
         return
     stage = row.get("stage")
     total = row.get("total")
-    if phase == "scale":
+    if phase == "interaction":
+        valid = arm in order and stage == "probe" and total == 723
+    elif phase == "scale":
         valid = arm is None and stage == "probe" and total == 1152
         arm = "all"
     elif phase == "authors":
@@ -208,7 +212,7 @@ def live_state(run, data, errors):
             "targets", "elapsed", "loss") if k in progress}
         if phase == "depth":
             depth_progress(state, progress)
-        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout", "authors", "scale"):
+        elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout", "authors", "scale", "interaction"):
             learning_progress(state, progress)
         elif phase == "support" and "completed" in progress:
             stage = progress.get("stage")
@@ -350,7 +354,7 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "scale") else None
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "scale", "interaction") else None
         if rest_age is not None:
             result["battery_rest_age_seconds"] = rest_age
         elif freshness is None or freshness > 180:
@@ -365,7 +369,7 @@ def summarize(run, now, errors):
         result["warnings"].append("STOP_file_present")
     plan = read_json(run / "plan.json", errors)
     if isinstance(plan, dict) and isinstance(plan.get("recipe"), dict):
-        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout", "fastcycle.study_context", "fastcycle.study_authors", "fastcycle.study_support", "fastcycle.study_scale") and plan["recipe"].get("device") == "cpu":
+        if plan.get("module") in ("fastcycle.study_day", "fastcycle.study_memory", "fastcycle.study_readout", "fastcycle.study_context", "fastcycle.study_authors", "fastcycle.study_support", "fastcycle.study_scale", "fastcycle.study_interaction") and plan["recipe"].get("device") == "cpu":
             result["reserve_policy"] = "cpu"
     updates = planned_updates(plan)
     if updates is not None:
@@ -390,7 +394,7 @@ def summarize(run, now, errors):
         records = {}
         if journal.exists():
             records = read_json(journal, errors)
-            if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER, READOUT_ORDER, AUTHOR_ORDER, SCALE_ORDER):
+            if isinstance(records, dict) and order in (LEARNING_ORDER, CURRICULUM_ORDER, READOUT_ORDER, AUTHOR_ORDER, SCALE_ORDER, INTERACTION_ORDER):
                 records = records.get("fits")
             elif isinstance(records, dict) and order == BINDING_ORDER:
                 fits = records.get("fits")

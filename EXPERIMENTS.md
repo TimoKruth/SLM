@@ -1372,4 +1372,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md)
+[PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md) · [study_interaction.py](fastcycle/study_interaction.py) · [interaction_head.py](fastcycle/interaction_head.py) · [interaction_worker.py](fastcycle/interaction_worker.py) · [interaction_launch.py](fastcycle/interaction_launch.py)

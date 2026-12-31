@@ -1340,7 +1340,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/interaction-2026-12-31/PROTOCOL.md"
+      "reports/interaction-2026-12-31/PROTOCOL.md",
+      "fastcycle/study_interaction.py",
+      "fastcycle/interaction_head.py",
+      "fastcycle/interaction_worker.py",
+      "fastcycle/interaction_launch.py"
     ],
     "runs": [
       "interaction-2026-12-31"
