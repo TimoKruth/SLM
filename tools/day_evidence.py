@@ -12,6 +12,14 @@ from .acquisition_evidence import HALF, check_pair, check_scores
 from .overnight_evidence import ROOT, check_pairs, require
 
 PLANS = {
+    'interaction': (
+        'interaction',
+        'interaction',
+        'interaction',
+        5400,
+        '19:25',
+        '66c343313ee14e2943d4c9626965f7337a414aa2b9c8e87a810df6d440404387',
+    ),
     'scale': (
         'scale',
         'scale',
@@ -481,6 +489,85 @@ def check_context(data):
     require(data['advance'] is gate, 'Context gate')
 
 
+def check_interaction(data):
+    check_cpu(data, 'interaction')
+    c = data['coverage']
+    require(
+        c['updates'] == 4500
+        and len(c['by_source']) == 27
+        and sum(c['by_source'].values()) == 23943
+        and all(0 < n <= 1000 for n in c['by_source'].values())
+        and c['train']
+        == dict(rows=23943, choices=76530, tokens=1731313, clipped=dict(stems=6018, options=865))
+        and c['eval'] == dict(rows=723, choices=2353, tokens=52516, clipped=dict(stems=180, options=49)),
+        'Token inventory',
+    )
+    fits = data['fits']
+    require(
+        set(fits) == {'uniform1', 'uniform2', 'attention1', 'attention2'}
+        and all(fits['uniform' + i]['init'] == fits['attention' + i]['init'] for i in '12')
+        and fits['uniform1']['init'] != fits['uniform2']['init'],
+        'Pair mismatch',
+    )
+    total = data['setup']
+    require(total > 0, 'Missing setup')
+    for f in fits.values():
+        require(
+            len(f['loss']) == 3
+            and all(0 <= v < math.inf for v in f['loss'])
+            and 0 <= f['max_error'] <= 1e-5
+            and min(f['peak_mib'], f['seconds'], f['evaluation_seconds']) > 0,
+            'Bad alignment fit',
+        )
+        total += f['seconds'] + f['evaluation_seconds']
+    require(total <= data['phases']['interaction'] + 0.002, 'Timing mismatch')
+    arms = set(fits) | {'uniform', 'attention', 'control'}
+    for name, n in [('all', 723), ('small', 446), ('many', 277)]:
+        group = data[name]
+        check_choices(group, n, arms)
+        a = group['correct']
+        r = group['alignment']
+        check_pairs(r, n, a['uniform'], a['attention'])
+        lo, hi = r['interval_pp']
+        require(
+            r['tasks'] == n
+            and r['baseline'] == a['uniform']
+            and r['candidate'] == a['attention']
+            and r['delta_pp'] == round(100 * (a['attention'] - a['uniform']) / n, 3)
+            and -100 <= lo <= hi <= 100,
+            'Alignment contrast',
+        )
+    all_rows, small, many = [data[k] for k in ('all', 'small', 'many')]
+    require(
+        set(small['by_source']).isdisjoint(many['by_source'])
+        and small['by_source'] | many['by_source'] == all_rows['by_source'],
+        'Source partition',
+    )
+    for k in arms - {'control'}:
+        require(all_rows['changed'][k] == small['changed'][k] + many['changed'][k], 'Changed choices')
+    for k in (arms - {'control'}) | {'alignment'}:
+        a, b, c = [g['alignment'] if k == 'alignment' else g['paired'][k] for g in (all_rows, small, many)]
+        require(
+            all(
+                a[v] == b[v] + c[v] for v in ('both_correct', 'both_missed', 'candidate_only', 'control_only')
+            ),
+            'Paired partition',
+        )
+    a = all_rows['correct']
+    require(
+        a['control'] == 363 and small['correct']['control'] == 259 and many['correct']['control'] == 104,
+        'Prior control',
+    )
+    advance = (
+        a['attention'] >= 371
+        and a['attention'] > a['uniform']
+        and min(a['attention1'], a['attention2']) > 363
+        and small['correct']['attention'] >= 259
+        and many['correct']['attention'] >= 104
+    )
+    require(data['advance'] is advance, 'Attention gate')
+
+
 def check_authors(data):
     check_selectors(data, 'authors', ('uniform', 'learned'), '12')
 
@@ -728,6 +815,7 @@ def main():
         'memory': check_memory,
         'readout': check_readout,
         'context': check_context,
+        'interaction': check_interaction,
         'authors': check_authors,
         'scale': check_scale,
         'support': check_support,
