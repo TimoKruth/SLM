@@ -70,7 +70,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 15:40:50–15:41:10 | [Which acquisition categories still have enough distinct training answers for a new comparison?](#fact-capacity) | diagnostic | completed |
 | 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
-| 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | planned |
+| 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | running |
 
 ## fresh47
 
@@ -1316,7 +1316,7 @@ Require at least 800 total and ten subjects after corpus and within-draw checks.
 
 **Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?**
 
-2026-12-31 · external · planned · prospective
+2026-12-31 · external · running · prospective
 
 **Method**
 
