@@ -58,7 +58,8 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 22:33–04:30 | [Can contrast at branching answer tokens reduce confusion between taught facts?](#answer-binding) | recall | unstarted |
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
-| 2026-12-31 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | planned |
+| 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
+| 2026-12-31 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | planned |
 
 ## fresh47
 
@@ -1064,11 +1065,31 @@ Keep review information optional. Reused pairs are dependent and the margin is u
 
 **Can a small text classifier complement the shared SLM on choice questions?**
 
-2026-12-31 · development · planned · prospective
+2026-12-31 13:52–13:58 · development · unstarted · prospective
 
 **Method**
 
 Train a position-independent CPU scorer on Fresh47 training examples. Compare it alone and at two fixed additive strengths against the saved two-order shared logits on 723 nonpilot development choices.
+
+**Result**
+
+Preparation yielded 78,889 examples across 27 sources. SNLI retained 3,507, above the 3,500 cap. STOP placed before any fit or model evaluation.
+
+**Decision and limits**
+
+Preserve the original snapshot, fix the reservoir boundary in a new module and register a separate capped study. No model result.
+
+[PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_lexical.py](fastcycle/study_lexical.py) · [lexical.py](fastcycle/lexical.py) · [lexical_worker.py](fastcycle/lexical_worker.py) · [lexical_launch.py](fastcycle/lexical_launch.py) · [preparation.json](reports/lexical-2026-12-31/preparation.json)
+
+## capped-choices
+
+**Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?**
+
+2026-12-31 · development · planned · prospective
+
+**Method**
+
+Repeat the fixed design with a strict reservoir cap before all filters. No previous fit or evaluation took place. Keep the two additive weights, original shared score hashes and 723 choices fixed.
 
 **Result**
 
@@ -1078,4 +1099,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_lexical.py](fastcycle/study_lexical.py) · [lexical.py](fastcycle/lexical.py) · [lexical_worker.py](fastcycle/lexical_worker.py) · [lexical_launch.py](fastcycle/lexical_launch.py)
+[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md)

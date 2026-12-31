@@ -1,0 +1,61 @@
+{
+  "coverage": {
+    "by_source": {
+      "anli": 3503,
+      "aqua_rat": 3332,
+      "arc": 3190,
+      "boolq": 3502,
+      "cb": 232,
+      "commonsenseqa": 3446,
+      "copa": 343,
+      "cosmos_qa": 846,
+      "dream": 3492,
+      "logiqa": 3462,
+      "medqa": 3486,
+      "mrpc": 3316,
+      "multinli": 3504,
+      "multirc": 3502,
+      "openbookqa": 3481,
+      "qasc": 3323,
+      "qqp": 3504,
+      "quarel": 1851,
+      "quartz": 2610,
+      "race": 3471,
+      "scitail": 3503,
+      "snli": 3507,
+      "social_i_qa": 3493,
+      "wic": 3500,
+      "winogrande": 3501,
+      "wiqa": 3500,
+      "wsc": 489
+    },
+    "development": 723,
+    "rejected": {
+      "duplicates": 20,
+      "unusable": 3167
+    },
+    "training": 78889
+  },
+  "inputs": 232,
+  "plan_sha256": "ca75bcb78f2f510c22fe1c7ad917db9f83d23e886efcf01b2522e54920da40ca",
+  "recipe": {
+    "arms": [
+      "control",
+      "lexical",
+      "half",
+      "full"
+    ],
+    "batch": 64,
+    "cutoff": 1798738200.0,
+    "epochs": 4,
+    "initial": 0.1,
+    "phases": [
+      "lexical"
+    ],
+    "rate": 0.12,
+    "scores": "6d3b728884ba332467f81b25f478bfa1efa570a3bcb62584a6a60b7336240050",
+    "seconds": 1200,
+    "seed": 311201,
+    "width": 1048576
+  }
+}
