@@ -1304,5 +1304,22 @@
     "runs": [
       "support-2026-12-31"
     ]
+  },
+  {
+    "id": "selector-scale",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Does scaling learned gate logits prevent routing collapse on six new seeds?",
+    "method": "Fit ordinary and scaled selectors on the same spent paired questions in 24 matched fits. Require both halves to weight both requested slots correctly. Compare a shared prompt cache with independent decoding on a fixed subset.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/scale-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "scale-2026-12-31"
+    ]
   }
 ]

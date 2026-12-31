@@ -71,6 +71,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:13:47–16:25:03 | [Can a learned slot selector answer practiced author questions when the partner, order and wording change?](#author-pairs) | recall | completed |
 | 2026-12-31 16:15–16:16 | [Can other MMLU subjects support a separate comparison without reusing the historical draw?](#support-capacity) | diagnostic | completed |
 | 2026-12-31 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | running |
+| 2026-12-31 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | planned |
 
 ## fresh47
 
@@ -1331,3 +1332,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/support-2026-12-31/PROTOCOL.md) · [support_panel.py](fastcycle/support_panel.py) · [support_rank.py](fastcycle/support_rank.py) · [study_support.py](fastcycle/study_support.py) · [support_worker.py](fastcycle/support_worker.py) · [support_launch.py](fastcycle/support_launch.py)
+
+## selector-scale
+
+**Does scaling learned gate logits prevent routing collapse on six new seeds?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Fit ordinary and scaled selectors on the same spent paired questions in 24 matched fits. Require both halves to weight both requested slots correctly. Compare a shared prompt cache with independent decoding on a fixed subset.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/scale-2026-12-31/PROTOCOL.md)
