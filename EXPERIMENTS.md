@@ -79,7 +79,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 19:05 | [Can active-row packing reduce repeated CPU decoding time without changing any tokens?](#pack-continuations) | engineering | unstarted |
 | 2026-12-31 19:20 | [Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?](#cutoff-bounds) | diagnostic | completed |
 | 2026-12-31 19:41 | [How often would a future paired test detect a two-point accuracy gain?](#panel-planning) | diagnostic | completed |
-| 2026-12-31 20:28 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | planned |
+| 2026-12-31 20:28:41 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | running |
 
 ## fresh47
 
@@ -1505,11 +1505,11 @@ Set the target effect and check group capacity before sampling. The calculation 
 
 **Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?**
 
-2026-12-31 20:28 · training · planned · prospective
+2026-12-31 20:28:41 · training · running · prospective
 
 **Method**
 
-Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET.
+Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET. The supervisor started in a waiting state. Only recorded optimizer steps count as training.
 
 **Result**
 
@@ -1519,4 +1519,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/scratch197-2026-12-31/PROTOCOL.md) · [study_scratch.py](fastcycle/study_scratch.py) · [scratch_data.py](fastcycle/scratch_data.py) · [scratch_launch.py](fastcycle/scratch_launch.py) · [scratch_worker.py](fastcycle/scratch_worker.py)
+[PROTOCOL.md](reports/scratch197-2026-12-31/PROTOCOL.md) · [study_scratch.py](fastcycle/study_scratch.py) · [scratch_data.py](fastcycle/scratch_data.py) · [scratch_launch.py](fastcycle/scratch_launch.py) · [scratch_worker.py](fastcycle/scratch_worker.py) · [preparation.json](reports/scratch197-2026-12-31/preparation.json)

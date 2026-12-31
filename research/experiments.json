@@ -1483,12 +1483,12 @@
   },
   {
     "id": "scratch197",
-    "when": "2026-12-31 20:28",
+    "when": "2026-12-31 20:28:41",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?",
-    "method": "Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET.",
+    "method": "Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET. The supervisor started in a waiting state. Only recorded optimizer steps count as training.",
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
@@ -1496,7 +1496,8 @@
       "fastcycle/study_scratch.py",
       "fastcycle/scratch_data.py",
       "fastcycle/scratch_launch.py",
-      "fastcycle/scratch_worker.py"
+      "fastcycle/scratch_worker.py",
+      "reports/scratch197-2026-12-31/preparation.json"
     ],
     "runs": [
       "scratch197-2026-12-31"
