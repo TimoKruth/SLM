@@ -38,7 +38,14 @@ ARMS = [
 ]
 TOTAL = data.STEPS * len(ARMS)
 RECIPE = dict(
-    previous.RECIPE, arms=ARMS, seeds=SEEDS, seconds=3600, phases=['binding'], cutoff=END, discrimination=0.5
+    previous.RECIPE,
+    arms=ARMS,
+    seeds=SEEDS,
+    seconds=3600,
+    phases=['binding'],
+    cutoff=END,
+    discrimination=0.5,
+    cached_frames=batches.FRAMES,
 )
 
 
@@ -76,7 +83,7 @@ def prepare(run):
     distribution = {}
     for fold in 'ab':
         rows = half(facts, fold)
-        packed = data.pack(tok, rows, False)
+        packed = batches.training_frames(data.pack(tok, rows, False))
         table = batches.branches(rows, packed)
         for seed in SEEDS:
             plans = [list(batches.schedule(rows, seed, grouped)) for grouped in (False, True)]
@@ -107,7 +114,7 @@ def trace(folder, item, packed, rows):
     need(
         0 < elapsed < item['train_seconds']
         and item['peak_mib'] > 0
-        and item['cache_bytes'] == 8 * data.SIZE * (data.WIDTH - 1) * 768 * 4,
+        and item['cache_bytes'] == batches.FRAMES * data.SIZE * (data.WIDTH - 1) * 768 * 4,
         'Invalid cache',
     )
     tokens = targets = 0
@@ -248,7 +255,8 @@ def report(run, plan, timings):
                 and normalized(r['generated']) in trained
             ):
                 swaps[k]['taught' if (j < 96) == (fold == 'a') else 'omitted'] += 1
-        logs[k], metrics[k]['training'] = trace(folder, item, data.pack(tok, sample, False), sample)
+        packed = batches.training_frames(data.pack(tok, sample, False))
+        logs[k], metrics[k]['training'] = trace(folder, item, packed, sample)
     for i in '12':
         for fold in 'ab':
             names = [f'{kind}-{fold}{i}' for kind in KINDS]
@@ -260,7 +268,7 @@ def report(run, plan, timings):
                 'Unmatched batches',
             )
             sample = half(rows, fold)
-            batches.validate(sample, data.pack(tok, sample, False), a, b)
+            batches.validate(sample, batches.training_frames(data.pack(tok, sample, False)), a, b)
     scores, paired = analyze(success, [r['kind'] for r in rows], swaps)
     return dict(
         coverage=plan['coverage'],

@@ -89,3 +89,24 @@ def test_rest_keeps_actual_step_age_and_expires(tmp_path):
     assert s['heartbeat_age_seconds'] == 400 and s['battery_rest_age_seconds'] == 8
     assert 'stale_or_missing_liveness_timestamp' not in s['warnings']
     assert 'stale_or_missing_liveness_timestamp' in reader.summarize(tmp_path, 550, [])['warnings']
+
+
+def test_cache_uses_only_verified_identical_frames():
+    rows = [dict(kind=i % 4) for i in range(96)]
+    ids = np.arange(4 * 96 * 64, dtype=np.int32).reshape(4, 96, 64)
+    original = [np.concatenate([a, a]) for a in (ids, ids % 2)]
+    packed = batches.training_frames(original)
+    assert packed[0].shape == (4, 96, 64)
+    for seed in study.SEEDS:
+        for grouped in (False, True):
+            for i, (frame, idx) in enumerate(batches.schedule(rows, seed, grouped)):
+                expected_frame = (i // 12) % 8
+                for a, b in zip(original, packed, strict=True):
+                    assert a[expected_frame, list(idx)].tobytes() == b[frame, list(idx)].tobytes()
+    for array in original:
+        array[-1, -1, -1] ^= 1
+        with pytest.raises(ValueError, match='frames differ'):
+            batches.training_frames(original)
+        array[-1, -1, -1] ^= 1
+    with pytest.raises(ValueError, match='frame layout'):
+        batches.training_frames(packed)

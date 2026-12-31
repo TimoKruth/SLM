@@ -145,7 +145,7 @@ def main():
         else:
             seed, fold, _, _ = study.spec(name)
             subset = study.half(rows, fold)
-            packed = data.pack(tok, subset, False)
+            packed = batches.training_frames(data.pack(tok, subset, False))
             events = train_events(
                 run, 'binding', name, monitor, study.TOTAL, (index - 1) * data.STEPS, elapsed
             )

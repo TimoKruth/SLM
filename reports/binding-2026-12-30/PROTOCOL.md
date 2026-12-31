@@ -74,3 +74,14 @@ with a 45% floor, in addition to the stock supervisor, light monitor,
 memory checks, STOP and exclusive lease. No retries, no extension,
 no Qwen and no system power-setting changes. If admission never becomes
 possible, close as unstarted. Finish all overnight work by 06:00 CET.
+
+### Cache implementation before launch, 31 December 2026
+
+The acquisition packer emits eight frames even when wording augmentation
+is off. For this study, verify that the final four match the first four
+in every int32 token and target mask. Abort if they differ. Cache only the
+four frames used by the registered schedule. The FP32 activation tensor
+then contains 4 × 96 × 63 × 768 elements (70.875 MiB per fit), halving
+its storage and reducing prefix calls from 96 to 48 per fit. These
+are layout calculations. End-to-end speed and peak memory are unmeasured.
+This leaves the acquisition study and its original files unchanged.

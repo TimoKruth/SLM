@@ -7,12 +7,22 @@ import numpy as np
 
 from screening.prepare import need
 
-from .acquisition_data import SIZE, STEPS
+from .acquisition_data import SIZE, STEPS, WIDTH
 from .transfer_worker import targets
 
 BATCH = 8
 ROUND = SIZE // BATCH
 MAX_BRANCHES = 24
+FRAMES = 4
+
+
+def training_frames(packed):
+    """The unaugmented pack repeats its four headers. Reject any changed input or mask."""
+    ids, masks = packed
+    for array in (ids, masks):
+        need(array.shape == (2 * FRAMES, SIZE, WIDTH) and array.dtype == np.int32, 'Wrong frame layout')
+        need(np.array_equal(array[:FRAMES], array[FRAMES:]), 'Training frames differ')
+    return ids[:FRAMES], masks[:FRAMES]
 
 
 def schedule(rows, seed, grouped):
@@ -30,7 +40,7 @@ def schedule(rows, seed, grouped):
             batches.extend(tuple(group[j : j + BATCH]) for j in range(0, len(group), BATCH))
         rng.shuffle(batches)
         for indices in batches:
-            yield r % 4, indices
+            yield r % FRAMES, indices
 
 
 def validate(rows, packed, mixed, grouped):
@@ -42,7 +52,7 @@ def validate(rows, packed, mixed, grouped):
         for plan in (mixed, grouped):
             tally = Counter()
             for f, idx in plan[start : start + ROUND]:
-                need(f == (start // ROUND) % 4 and len(idx) == BATCH, 'Changed frame or size')
+                need(f == (start // ROUND) % FRAMES and len(idx) == BATCH, 'Changed frame or size')
                 if plan is grouped:
                     need(len({rows[j]['kind'] for j in idx}) == 1, 'Mixed type batch')
                 for j in idx:
