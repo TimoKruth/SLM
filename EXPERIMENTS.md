@@ -73,6 +73,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:26:06–16:28:48 | [Does adding lexical evidence from training documents improve the shared SLM on a new set of MMLU subjects?](#external-support) | external | completed |
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
+| 2026-12-31 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | planned |
 
 ## fresh47
 
@@ -1373,3 +1374,23 @@ Shared 363/723, uniform 365 and 362, mean 360. Attention 360 and 361, mean 362. 
 Failed the overall, seed and large-set criteria. Keep shared. The screen reused development and clipped 180 question stems for the new head.
 
 [PROTOCOL.md](reports/interaction-2026-12-31/PROTOCOL.md) · [study_interaction.py](fastcycle/study_interaction.py) · [interaction_head.py](fastcycle/interaction_head.py) · [interaction_worker.py](fastcycle/interaction_worker.py) · [interaction_launch.py](fastcycle/interaction_launch.py) · [REPORT.md](reports/interaction-2026-12-31/REPORT.md) · [aggregate.json](reports/interaction-2026-12-31/aggregate.json)
+
+## field-weighting
+
+**Can weighting distinctive question tokens and increasing the question signal improve paired recall?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Compare four scaled selectors in 48 matched fits across six seeds. Count fully solved swapped pairs, wrong-author substitutions and stability. Check shared decoding against independent calls on fixed batches.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md)

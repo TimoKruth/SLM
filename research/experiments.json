@@ -1353,5 +1353,22 @@
     "runs": [
       "interaction-2026-12-31"
     ]
+  },
+  {
+    "id": "field-weighting",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Can weighting distinctive question tokens and increasing the question signal improve paired recall?",
+    "method": "Compare four scaled selectors in 48 matched fits across six seeds. Count fully solved swapped pairs, wrong-author substitutions and stability. Check shared decoding against independent calls on fixed batches.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/weighting-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "weighting-2026-12-31"
+    ]
   }
 ]
