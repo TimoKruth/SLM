@@ -1023,6 +1023,10 @@ def verify(key, raw, replay):
         ]
         require(subprocess.check_output(command, cwd=ROOT, timeout=420) == raw, 'Private replay mismatch')
         print('Reconstructed the aggregate from pinned artifacts and journals')
+        if key in ('authors', 'scale', 'weighting', 'neighbors', 'position'):
+            from .slot_evidence import check
+
+            check(ROOT / f'runs/{run}-2026-12-31', key, json.loads(raw))
 
 
 def main():

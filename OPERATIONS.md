@@ -727,3 +727,11 @@ audit time. It resets on changes to worker, phase, run or power mode,
 counter regressions, intentional battery rests or gaps over 180 seconds.
 If less than a minute of margin remains the monitor adds
 `evaluation_deadline_at_risk`. The monitor cannot launch or extend a run.
+
+For paired question studies, private replay additionally checks the
+marker probabilities from the frozen embedding rows for A and B and
+the two-column projection in each trained adapter. This calculation
+uses NumPy in double precision after checking FP32 tensor bounds and
+weight hashes. It allows up to 0.00001 absolute error and requires
+exact agreement at the 90% routing threshold. A constant control is
+checked against 50% per slot. This does not regenerate responses.
