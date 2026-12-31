@@ -1,10 +1,11 @@
 PYTHON := .venv/bin/python
 RUFF := uvx --from ruff==0.11.12 ruff
 
-.PHONY: help setup check lint test doctor check-local check-log
+.PHONY: help setup check lint test doctor check-local check-log check-evidence
 
 help:
 	@echo "make setup        Install the locked Python 3.12 environment"
+	@echo "make check-evidence  Verify public research results without private files or MLX"
 	@echo "make check-log    Check experiment records, evidence coverage and generated chronology"
 	@echo "make check        Check frozen code, lint and run CPU and dashboard tests"
 	@echo "make check-local  Include private data, original inputs and checkpoint"
@@ -27,9 +28,22 @@ test:
 check-log:
 	python3 -S -m tools.experiment_log
 
-check: check-log doctor lint test
+check-evidence: check-log
+	python3 -S -m tools.overnight_evidence
+	python3 -S -m tools.portable_evidence
+	python3 -S -m tools.learning_evidence
+	python3 -S -m tools.recall_evidence
+	python3 -S -m tools.evening_evidence
+	python3 -S -m tools.acquisition_evidence
+	python3 -S -m tools.choice_audit
+	python3 -S -m tools.choice_pairs
+	python3 -S -m tools.reservoir_audit
+	python3 -S -m tools.choice_capacity
+	python3 -S -m tools.day_evidence all
 
-check-local: check-log lint
+check: check-evidence doctor lint test
+
+check-local: check-evidence lint
 	python3 -S -m tools.experiment_log --local
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs

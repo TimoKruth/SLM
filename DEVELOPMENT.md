@@ -20,7 +20,7 @@ tiny synthetic models in temporary directories. Backend lifecycle tests use
 mocks and short-lived Python subprocesses. They do not start a training campaign,
 load the saved 97M checkpoint, or start Ollama.
 
-Three checks require private local files, including the paired training batches
+Four checks require private local files, including the paired training batches
 from the December screen. They are skipped by default. Include them on the
 original workstation with the following command.
 
@@ -103,6 +103,17 @@ to verify terminal results with the original plan digest. Tests use miniature
 checkpoints and a synthetic backend through the actual light monitoring hook.
 
 ## Experiment log
+
+`make check-evidence` runs the public verifiers using the Python standard
+library. It is included in both Make check targets and in CI. The
+31 December verifier checks that completed CPU studies point to the
+right run and report, the registered times match their aggregates
+to the second, the full budgets were available and execution windows
+do not overlap. It skips studies with no published aggregate. Use
+`python3 -S -m tools.day_evidence all` for this subset. Record the
+actual start time when closing an experiment. If preparation order
+differed from execution order, move its complete entry into chronological
+order without removing any prior result.
 
 The [chronology](EXPERIMENTS.md) is mandatory for every model, data,
 sampling, scoring, prompt, routing and performance experiment. Record

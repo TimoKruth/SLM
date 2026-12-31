@@ -1054,6 +1054,24 @@
     ]
   },
   {
+    "id": "reservoir-boundary",
+    "when": "2026-12-31 13:59",
+    "origin": "post-hoc",
+    "scope": "diagnostic",
+    "status": "completed",
+    "question": "How many extra examples were retained by the December training reservoir?",
+    "method": "Rebuild both pools on the same input stream and seed. Compare prompt, answer and group digests in each source after split checks.",
+    "result": "Across 38 sources the historical pool retained 120,592 versus 120,535. There were 57 trailing records across 23 sources. The remaining records matched exactly in order.",
+    "decision": "Use the capped sampler for future draws. This comparison cannot quantify the effect on fitted models. Preserve prior evidence and batches.",
+    "evidence": [
+      "reports/lexical-2026-12-31/RESERVOIR.md",
+      "reports/lexical-2026-12-31/reservoir.json",
+      "fastcycle/long_data.py",
+      "fastcycle/bounded_pool.py"
+    ],
+    "runs": []
+  },
+  {
     "id": "capped-choices",
     "when": "2026-12-31 14:15:50–14:16:21",
     "origin": "prospective",
@@ -1076,48 +1094,6 @@
     ],
     "runs": [
       "capped-2026-12-31"
-    ]
-  },
-  {
-    "id": "reservoir-boundary",
-    "when": "2026-12-31 13:59",
-    "origin": "post-hoc",
-    "scope": "diagnostic",
-    "status": "completed",
-    "question": "How many extra examples were retained by the December training reservoir?",
-    "method": "Rebuild both pools on the same input stream and seed. Compare prompt, answer and group digests in each source after split checks.",
-    "result": "Across 38 sources the historical pool retained 120,592 versus 120,535. There were 57 trailing records across 23 sources. The remaining records matched exactly in order.",
-    "decision": "Use the capped sampler for future draws. This comparison cannot quantify the effect on fitted models. Preserve prior evidence and batches.",
-    "evidence": [
-      "reports/lexical-2026-12-31/RESERVOIR.md",
-      "reports/lexical-2026-12-31/reservoir.json",
-      "fastcycle/long_data.py",
-      "fastcycle/bounded_pool.py"
-    ],
-    "runs": []
-  },
-  {
-    "id": "binding-cpu",
-    "when": "2026-12-31 14:45:42–15:27:59",
-    "origin": "prospective",
-    "scope": "recall",
-    "status": "completed",
-    "question": "Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?",
-    "method": "Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.",
-    "result": "All 6,144 CPU updates completed. Extra loss reduced mixed-batch substitutions from 104 to 9 and 103 to 19 but reduced joint recall from 19 to 14 and 18 to 12 of 192. All 16 fits scored 0/30 on separate facts.",
-    "decision": "Reject the added loss for advancement. The grouping effect is inconclusive. No default change.",
-    "evidence": [
-      "reports/binding-cpu-2026-12-31/PROTOCOL.md",
-      "reports/binding-2026-12-30/PROTOCOL.md",
-      "fastcycle/study_day.py",
-      "fastcycle/day_worker.py",
-      "fastcycle/day_launch.py",
-      "fastcycle/cpu_reserve.py",
-      "reports/binding-cpu-2026-12-31/REPORT.md",
-      "reports/binding-cpu-2026-12-31/aggregate.json"
-    ],
-    "runs": [
-      "binding-cpu-2026-12-31"
     ]
   },
   {
@@ -1157,6 +1133,30 @@
       "reports/specialists-2026-12-31/capacity.json"
     ],
     "runs": []
+  },
+  {
+    "id": "binding-cpu",
+    "when": "2026-12-31 14:45:42–15:27:59",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "completed",
+    "question": "Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?",
+    "method": "Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.",
+    "result": "All 6,144 CPU updates completed. Extra loss reduced mixed-batch substitutions from 104 to 9 and 103 to 19 but reduced joint recall from 19 to 14 and 18 to 12 of 192. All 16 fits scored 0/30 on separate facts.",
+    "decision": "Reject the added loss for advancement. The grouping effect is inconclusive. No default change.",
+    "evidence": [
+      "reports/binding-cpu-2026-12-31/PROTOCOL.md",
+      "reports/binding-2026-12-30/PROTOCOL.md",
+      "fastcycle/study_day.py",
+      "fastcycle/day_worker.py",
+      "fastcycle/day_launch.py",
+      "fastcycle/cpu_reserve.py",
+      "reports/binding-cpu-2026-12-31/REPORT.md",
+      "reports/binding-cpu-2026-12-31/aggregate.json"
+    ],
+    "runs": [
+      "binding-cpu-2026-12-31"
+    ]
   },
   {
     "id": "answer-memory",

@@ -24,25 +24,7 @@ jobs:
         run: make check-log
       - name: Check public results without MLX or private model artifacts
         run: |
-          python3 -S -m tools.overnight_evidence
-          python3 -S -m tools.portable_evidence
-          python3 -S -m tools.learning_evidence
-          python3 -S -m tools.recall_evidence
-          python3 -S -m tools.evening_evidence
-          python3 -S -m tools.acquisition_evidence
-          python3 -S -m tools.choice_audit
-          python3 -S -m tools.choice_pairs
-          python3 -S -m tools.reservoir_audit
-          python3 -S -m tools.day_evidence capped
-          python3 -S -m tools.day_evidence day
-          python3 -S -m tools.day_evidence memory
-          python3 -S -m tools.day_evidence readout
-          python3 -S -m tools.day_evidence context
-          python3 -S -m tools.day_evidence authors
-          python3 -S -m tools.day_evidence support
-          python3 -S -m tools.day_evidence scale
-          python3 -S -m tools.day_evidence interaction
-          python3 -S -m tools.choice_capacity
+          make check-evidence
           git diff --exit-code
 
   cpu:

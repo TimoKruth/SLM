@@ -183,3 +183,25 @@ def test_interaction_alignment_counts_and_masks():
             ('advance',),
         ],
     )
+
+
+def test_registered_campaign_times_links_and_coverage():
+    from tools.day_evidence import completed
+
+    def rows():
+        return json.loads((ROOT / 'research/experiments.json').read_bytes())
+
+    assert 'scale' in dict(completed(rows()))
+    for field, value in [
+        ('when', '2026-12-31 16:36:04–16:57:54'),
+        ('runs', ['context-choice-2026-12-31']),
+        ('status', 'planned'),
+        ('evidence', []),
+        ('evidence', ['reports/new-2026-12-31/aggregate.json']),
+    ]:
+        records = rows()
+        next(r for r in records if r['id'] == 'selector-scale')[field] = value
+        with pytest.raises(ValueError):
+            completed(records)
+    with pytest.raises(ValueError, match='Overlapping'):
+        completed(list(reversed(rows())))

@@ -59,11 +59,11 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-30 22:39 | [Can disagreement and score gaps identify choice answers worth reviewing?](#choice-review) | diagnostic | completed |
 | 2026-12-31 00:06–00:07 | [Do score gaps still distinguish mistakes within the same source and option count?](#choice-concordance) | diagnostic | completed |
 | 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
-| 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
-| 2026-12-31 14:45:42–15:27:59 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | completed |
+| 2026-12-31 14:15:50–14:16:21 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | completed |
 | 2026-12-31 14:21–14:22 | [Can separate binary and three-way classifiers with bounded corrections improve the shared SLM on new groups?](#specialist-panel) | internal | failed |
 | 2026-12-31 14:23 | [Could any draw meet the ten-source specialist requirement?](#specialist-capacity) | diagnostic | completed |
+| 2026-12-31 14:45:42–15:27:59 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | completed |
 | 2026-12-31 15:29:22–15:30:07 | [Can a learned answer memory improve on word matching without returning taught answers indiscriminately?](#answer-memory) | recall | completed |
 | 2026-12-31 15:30:52–15:38:19 | [Does a prompt vector improve free generation when added to a trainable residual output layer?](#prompt-readout) | recall | completed |
 | 2026-12-31 15:39:08–16:12:52 | [Do pooled contextual features improve the SLM's choice head while protecting larger answer sets?](#context-choice) | development | completed |
@@ -1095,26 +1095,6 @@ Preserve the original snapshot, fix the reservoir boundary in a new module and r
 
 [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_lexical.py](fastcycle/study_lexical.py) · [lexical.py](fastcycle/lexical.py) · [lexical_worker.py](fastcycle/lexical_worker.py) · [lexical_launch.py](fastcycle/lexical_launch.py) · [preparation.json](reports/lexical-2026-12-31/preparation.json)
 
-## capped-choices
-
-**Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?**
-
-2026-12-31 14:15:50–14:16:21 · development · completed · prospective
-
-**Method**
-
-Repeat the fixed design with a strict reservoir cap before all filters. No previous fit or evaluation took place. Keep the two additive weights, original shared score hashes and 723 choices fixed.
-
-**Result**
-
-Trained on 78,852 examples. Shared / lexical / half / full scored 363 / 328 / 372 / 360 of 723. Primary +9 (62 wins, 53 losses), but 97 versus 104 of 277 with four or more options.
-
-**Decision and limits**
-
-The primary blend failed the large-choice safeguard. No advancement of the all-item blend. No default change. The two-to-three-choice breakdown is exploratory.
-
-[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_capped.py](fastcycle/study_capped.py) · [bounded_pool.py](fastcycle/bounded_pool.py) · [capped_worker.py](fastcycle/capped_worker.py) · [capped_launch.py](fastcycle/capped_launch.py) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [REPORT.md](reports/lexical-2026-12-31/REPORT.md) · [aggregate.json](reports/lexical-2026-12-31/aggregate.json)
-
 ## reservoir-boundary
 
 **How many extra examples were retained by the December training reservoir?**
@@ -1135,25 +1115,25 @@ Use the capped sampler for future draws. This comparison cannot quantify the eff
 
 [RESERVOIR.md](reports/lexical-2026-12-31/RESERVOIR.md) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [long_data.py](fastcycle/long_data.py) · [bounded_pool.py](fastcycle/bounded_pool.py)
 
-## binding-cpu
+## capped-choices
 
-**Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?**
+**Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?**
 
-2026-12-31 14:45:42–15:27:59 · recall · completed · prospective
+2026-12-31 14:15:50–14:16:21 · development · completed · prospective
 
 **Method**
 
-Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.
+Repeat the fixed design with a strict reservoir cap before all filters. No previous fit or evaluation took place. Keep the two additive weights, original shared score hashes and 723 choices fixed.
 
 **Result**
 
-All 6,144 CPU updates completed. Extra loss reduced mixed-batch substitutions from 104 to 9 and 103 to 19 but reduced joint recall from 19 to 14 and 18 to 12 of 192. All 16 fits scored 0/30 on separate facts.
+Trained on 78,852 examples. Shared / lexical / half / full scored 363 / 328 / 372 / 360 of 723. Primary +9 (62 wins, 53 losses), but 97 versus 104 of 277 with four or more options.
 
 **Decision and limits**
 
-Reject the added loss for advancement. The grouping effect is inconclusive. No default change.
+The primary blend failed the large-choice safeguard. No advancement of the all-item blend. No default change. The two-to-three-choice breakdown is exploratory.
 
-[PROTOCOL.md](reports/binding-cpu-2026-12-31/PROTOCOL.md) · [PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_day.py](fastcycle/study_day.py) · [day_worker.py](fastcycle/day_worker.py) · [day_launch.py](fastcycle/day_launch.py) · [cpu_reserve.py](fastcycle/cpu_reserve.py) · [REPORT.md](reports/binding-cpu-2026-12-31/REPORT.md) · [aggregate.json](reports/binding-cpu-2026-12-31/aggregate.json)
+[CAPPED_PROTOCOL.md](reports/lexical-2026-12-31/CAPPED_PROTOCOL.md) · [PROTOCOL.md](reports/lexical-2026-12-31/PROTOCOL.md) · [study_capped.py](fastcycle/study_capped.py) · [bounded_pool.py](fastcycle/bounded_pool.py) · [capped_worker.py](fastcycle/capped_worker.py) · [capped_launch.py](fastcycle/capped_launch.py) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [REPORT.md](reports/lexical-2026-12-31/REPORT.md) · [aggregate.json](reports/lexical-2026-12-31/aggregate.json)
 
 ## specialist-panel
 
@@ -1194,6 +1174,26 @@ At most 1,447 groups in nine of 19 sources. The tenth source was impossible. Exa
 Preflight source capacity before sampling. A passing upper bound still requires a full draw check.
 
 [REPORT.md](reports/specialists-2026-12-31/REPORT.md) · [capacity.json](reports/specialists-2026-12-31/capacity.json)
+
+## binding-cpu
+
+**Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?**
+
+2026-12-31 14:45:42–15:27:59 · recall · completed · prospective
+
+**Method**
+
+Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.
+
+**Result**
+
+All 6,144 CPU updates completed. Extra loss reduced mixed-batch substitutions from 104 to 9 and 103 to 19 but reduced joint recall from 19 to 14 and 18 to 12 of 192. All 16 fits scored 0/30 on separate facts.
+
+**Decision and limits**
+
+Reject the added loss for advancement. The grouping effect is inconclusive. No default change.
+
+[PROTOCOL.md](reports/binding-cpu-2026-12-31/PROTOCOL.md) · [PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md) · [study_day.py](fastcycle/study_day.py) · [day_worker.py](fastcycle/day_worker.py) · [day_launch.py](fastcycle/day_launch.py) · [cpu_reserve.py](fastcycle/cpu_reserve.py) · [REPORT.md](reports/binding-cpu-2026-12-31/REPORT.md) · [aggregate.json](reports/binding-cpu-2026-12-31/aggregate.json)
 
 ## answer-memory
 

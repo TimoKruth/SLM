@@ -56,6 +56,7 @@ def validate(rows, root=ROOT):
     require(isinstance(rows, list) and rows, 'Expected a nonempty experiment register')
     ids, links, owners = set(), set(), {}
     previous = date.min
+    previous_start = ''
     for i, row in enumerate(rows, 1):
         require(isinstance(row, dict) and set(row) == FIELDS, f'Entry {i} has missing or extra fields')
         for field in FIELDS - {'evidence', 'runs'}:
@@ -72,6 +73,12 @@ def validate(rows, root=ROOT):
         day = date.fromisoformat(row['when'][:10])
         require(day >= previous, f'{key}: out of chronological order')
         previous = day
+        if len(row['when']) > 10:
+            start = row['when'].partition('–')[0]
+            if len(start) == 16:
+                start += ':00'
+            require(start >= previous_start, f'{key}: out of chronological start order')
+            previous_start = start
         require(row['scope'] in SCOPES and row['status'] in STATES, f'{key}: invalid scope or status')
         require(row['origin'] in {'backfill', 'prospective', 'post-hoc'}, f'{key}: invalid origin')
         require(

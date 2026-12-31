@@ -856,34 +856,77 @@ def check_support(data):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('study', choices=PLANS)
-    parser.add_argument('--replay', action='store_true')
-    args = parser.parse_args()
-    folder, run, _, _, _, digest = PLANS[args.study]
-    raw = (ROOT / f'reports/{folder}-2026-12-31/aggregate.json').read_bytes()
-    {
-        'capped': check_capped,
-        'day': check_day,
-        'memory': check_memory,
-        'readout': check_readout,
-        'context': check_context,
-        'interaction': check_interaction,
-        'authors': check_authors,
-        'scale': check_scale,
-        'weighting': check_weighting,
-        'support': check_support,
-    }[args.study](json.loads(raw))
-    print('Verified counts, comparisons, power, deadlines and decision')
-    if args.replay:
+CHECKS = {
+    'capped': check_capped,
+    'day': check_day,
+    'memory': check_memory,
+    'readout': check_readout,
+    'context': check_context,
+    'interaction': check_interaction,
+    'authors': check_authors,
+    'scale': check_scale,
+    'weighting': check_weighting,
+    'support': check_support,
+}
+
+
+def completed(rows, root=ROOT):
+    """Match every published CPU aggregate to its registered execution and time window."""
+    require(set(PLANS) == set(CHECKS), 'Missing result verifier')
+    paths = {f'reports/{plan[0]}-2026-12-31/aggregate.json': k for k, plan in PLANS.items()}
+    require(len(paths) == len(PLANS), 'Ambiguous report directory')
+    seen = set()
+    end = None
+    jobs = []
+    for row in rows:
+        for path in row['evidence']:
+            if not path.endswith('-2026-12-31/aggregate.json'):
+                continue
+            require(path in paths and path not in seen, 'Unknown or repeated CPU report')
+            seen.add(path)
+            key = paths[path]
+            folder, run, _, limit, cutoff, _ = PLANS[key]
+            require(
+                row['origin'] == 'prospective'
+                and row['status'] == 'completed'
+                and row['runs'] == [run + '-2026-12-31']
+                and f'reports/{folder}-2026-12-31/REPORT.md' in row['evidence'],
+                'Misassigned CPU report',
+            )
+            raw = (root / path).read_bytes()
+            data = json.loads(raw)
+            start, finish = [datetime.fromisoformat(data[k]) for k in ('started', 'finished')]
+            stop = datetime.fromisoformat('2026-12-31T' + cutoff + ':00+01:00')
+            require(
+                start.utcoffset() == finish.utcoffset() == stop.utcoffset()
+                and start.date() == finish.date() == stop.date()
+                and row['when'] == f'{start:%Y-%m-%d %H:%M:%S}–{finish:%H:%M:%S}',
+                'Registration time mismatch',
+            )
+            require(
+                (end is None or start >= end)
+                and start < finish <= stop
+                and (stop - start).total_seconds() >= limit,
+                'Overlapping or inadmissible CPU run',
+            )
+            end = finish
+            jobs.append((key, raw))
+    require(seen == {p for p in paths if (root / p).is_file()}, 'Missing CPU registration')
+    return jobs
+
+
+def verify(key, raw, replay):
+    _, run, _, _, _, digest = PLANS[key]
+    CHECKS[key](json.loads(raw))
+    print(f'{key}: verified counts, comparisons, power, deadlines and decision')
+    if replay:
         command = [
             sys.executable,
             '-m',
             'fastcycle.supervised',
             'audit',
             '--study',
-            'study_' + args.study,
+            'study_' + key,
             '--run',
             str(ROOT / f'runs/{run}-2026-12-31'),
             '--plan-sha256',
@@ -891,6 +934,22 @@ def main():
         ]
         require(subprocess.check_output(command, cwd=ROOT, timeout=420) == raw, 'Private replay mismatch')
         print('Reconstructed the aggregate from pinned artifacts and journals')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('study', choices=[*PLANS, 'all'])
+    parser.add_argument('--replay', action='store_true')
+    args = parser.parse_args()
+    if args.study == 'all':
+        rows = json.loads((ROOT / 'research/experiments.json').read_bytes())
+        jobs = completed(rows)
+        require(jobs, 'No public CPU campaigns')
+        for k, raw in jobs:
+            verify(k, raw, args.replay)
+    else:
+        folder = PLANS[args.study][0]
+        verify(args.study, (ROOT / f'reports/{folder}-2026-12-31/aggregate.json').read_bytes(), args.replay)
 
 
 if __name__ == '__main__':

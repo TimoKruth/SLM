@@ -683,16 +683,14 @@ Neither estimate changes the deadline or initiates a run.
 ### Verify the 31 December studies
 
 The public verifiers use Python's standard library. Run from the
-repository root. Each name selects a single completed CPU campaign.
+repository root. The Make target includes earlier public studies.
+Use the second command for just the completed 31 December CPU runs.
 The commands check counts, contrasts, the research decision and the
 recorded operating limits. They never start a model.
 
 ```sh
-for study in capped day memory readout context authors support scale; do
-  python3 -S -m tools.day_evidence "$study" || exit 1
-done
-python3 -S -m tools.reservoir_audit
-python3 -S -m tools.choice_capacity
+make check-evidence
+python3 -S -m tools.day_evidence all
 ```
 
 On the original workstation, append `--replay` to an individual

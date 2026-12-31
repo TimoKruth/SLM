@@ -156,3 +156,14 @@ def test_empty_id_and_linked_run_folder_cannot_pass_preflight(tmp_path, entry):
     (tmp_path / 'runs/cache-a').symlink_to(tmp_path / 'missing')
     with pytest.raises(ValueError, match='symlink'):
         log.check(tmp_path, ready='cache-test')
+
+
+def test_same_day_start_order_across_untimed_entries(tmp_path, entry):
+    rows = [
+        entry | dict(id=f'run-{i}', runs=[f'one-{i}'], when=f'2026-12-30{clock}')
+        for i, clock in enumerate((' 20:24:30–21:00:00', '', ' 20:25'))
+    ]
+    log.validate(rows, tmp_path)
+    rows[-1]['when'] = '2026-12-30 20:24:29'
+    with pytest.raises(ValueError, match='start order'):
+        log.validate(rows, tmp_path)
