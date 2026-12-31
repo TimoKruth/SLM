@@ -74,6 +74,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 16:36:04–16:57:53 | [Does scaling learned gate logits prevent routing collapse on six new seeds?](#selector-scale) | recall | completed |
 | 2026-12-31 17:00:49–17:02:20 | [Can matching option tokens to stem tokens improve choice accuracy beyond a uniform average?](#token-interaction) | development | completed |
 | 2026-12-31 | [Can weighting distinctive question tokens and increasing the question signal improve paired recall?](#field-weighting) | recall | running |
+| 2026-12-31 | [Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?](#similar-distractors) | recall | planned |
 
 ## fresh47
 
@@ -1394,3 +1395,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/weighting-2026-12-31/PROTOCOL.md) · [study_weighting.py](fastcycle/study_weighting.py) · [field_weights.py](fastcycle/field_weights.py) · [paired_engine.py](fastcycle/paired_engine.py) · [paired_audit.py](fastcycle/paired_audit.py) · [weighting_worker.py](fastcycle/weighting_worker.py) · [weighting_launch.py](fastcycle/weighting_launch.py)
+
+## similar-distractors
+
+**Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Freeze 96 new pairs from original training. Teach the facts with different partners. Compare two scaled selectors under both display orders and both markers on six new seeds with and without a neutral wrapper.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/neighbors-2026-12-31/PROTOCOL.md)

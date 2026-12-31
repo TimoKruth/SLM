@@ -1376,5 +1376,22 @@
     "runs": [
       "weighting-2026-12-31"
     ]
+  },
+  {
+    "id": "similar-distractors",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Does the combined field weighting method work on other practiced facts when paired with lexically similar questions?",
+    "method": "Freeze 96 new pairs from original training. Teach the facts with different partners. Compare two scaled selectors under both display orders and both markers on six new seeds with and without a neutral wrapper.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/neighbors-2026-12-31/PROTOCOL.md"
+    ],
+    "runs": [
+      "neighbors-2026-12-31"
+    ]
   }
 ]
