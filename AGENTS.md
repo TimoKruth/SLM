@@ -37,6 +37,11 @@
   192-record cohorts under `runs/author-pairs-2026-12-31/` and
   `runs/neighbors-2026-12-31/`. Exclude both cohorts, groups, question
   variants and paired prompts from independent studies.
+- For a new independent draw, apply
+  `fastcycle.retired_practice.exclusions().blocked_groups(rows)`
+  to the complete candidate frame before sampling. The
+  [procedure](OPERATIONS.md#excluding-practiced-facts) also covers
+  acquisition and the relation edits. Retain all other exclusions.
 - [Token alignment](reports/interaction-2026-12-31/REPORT.md)
   scored 362 versus 363 of 723 on development. Keep the existing
   shared choice path and September default. No restart or adoption.

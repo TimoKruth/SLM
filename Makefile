@@ -49,6 +49,7 @@ check: check-evidence doctor lint test
 check-local: check-evidence lint
 	python3 -S -m tools.experiment_log --local
 	python3 -S -m tools.day_inputs --local
+	$(PYTHON) -m fastcycle.retired_practice
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
 	$(PYTHON) -m tools.doctor --local --model runs/fresh47-97m-2026-09-16

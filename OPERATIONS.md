@@ -719,6 +719,34 @@ has a progress record instead of a score. Use
 private inventory and guard decisions. Keep both STOP files in place,
 including the [unstarted packing study](reports/packing-2026-12-31/REPORT.md).
 
+### Excluding practiced facts
+
+For future independent comparisons, screen the complete candidate frame
+before filtering or sampling individual questions. Supply every group
+and visible prompt, including siblings that would otherwise be ineligible.
+Apply the returned group exclusions in a second pass. Also screen any
+newly rendered variants with `practice.matches(text)`.
+
+```python
+from fastcycle.retired_practice import exclusions
+
+practice = exclusions()
+blocked = practice.blocked_groups((row['group'], row['prompt']) for row in candidates)
+```
+
+This filter covers the three 192-record practice cohorts, including the
+changed-relation controls. It matches complete consecutive words inside
+new wrappers or either slot of a paired question. Unicode normalization,
+case folding and punctuation handling can reject some unrelated items.
+A paraphrase with different words can escape detection. Keep prior split,
+panel, external overlap and specialist restrictions in effect.
+
+On the original Mac, `.venv/bin/python -m fastcycle.retired_practice`
+verifies the three private cohort hashes and checks all 3,840 paired
+prompt layouts with placeholder targets. The cohort files themselves
+contain training answers. Only group identifiers, question variants and
+the relation type are used. No response journal or scoring key is needed.
+
 ### Reading shared decoder progress
 
 For shared author probes the worker reports completed **prompts**,
