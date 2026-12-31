@@ -1093,5 +1093,23 @@
       "fastcycle/bounded_pool.py"
     ],
     "runs": []
+  },
+  {
+    "id": "binding-cpu",
+    "when": "2026-12-31",
+    "origin": "prospective",
+    "scope": "recall",
+    "status": "planned",
+    "question": "Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?",
+    "method": "Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/binding-cpu-2026-12-31/PROTOCOL.md",
+      "reports/binding-2026-12-30/PROTOCOL.md"
+    ],
+    "runs": [
+      "binding-cpu-2026-12-31"
+    ]
   }
 ]

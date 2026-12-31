@@ -61,6 +61,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 13:52–13:58 | [Can a small text classifier complement the shared SLM on choice questions?](#lexical-choices) | development | unstarted |
 | 2026-12-31 | [Does the lexical scorer complement shared predictions when the training reservoir obeys the source limit?](#capped-choices) | development | planned |
 | 2026-12-31 13:59 | [How many extra examples were retained by the December training reservoir?](#reservoir-boundary) | diagnostic | completed |
+| 2026-12-31 | [Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?](#binding-cpu) | recall | planned |
 
 ## fresh47
 
@@ -1121,3 +1122,23 @@ Across 38 sources the historical pool retained 120,592 versus 120,535. There wer
 Use the capped sampler for future draws. This comparison cannot quantify the effect on fitted models. Preserve prior evidence and batches.
 
 [RESERVOIR.md](reports/lexical-2026-12-31/RESERVOIR.md) · [reservoir.json](reports/lexical-2026-12-31/reservoir.json) · [long_data.py](fastcycle/long_data.py) · [bounded_pool.py](fastcycle/bounded_pool.py)
+
+## binding-cpu
+
+**Can forcing discrimination between competing next tokens reduce wrong factual bindings on this CPU run?**
+
+2026-12-31 · recall · planned · prospective
+
+**Method**
+
+Train 16 rank-16 adapters on a shared FP32 parent, crossing mixed and same-type grouping with two losses on both halves of 192 spent facts and two seeds. Score all four prompt forms and 30 separate factual questions per model.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/binding-cpu-2026-12-31/PROTOCOL.md) · [PROTOCOL.md](reports/binding-2026-12-30/PROTOCOL.md)
