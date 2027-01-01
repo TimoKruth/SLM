@@ -1542,5 +1542,25 @@
     "runs": [
       "hundred-2027-01-01"
     ]
+  },
+  {
+    "id": "matched",
+    "when": "2027-01-01 09:46",
+    "origin": "prospective",
+    "scope": "external",
+    "status": "planned",
+    "question": "Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?",
+    "method": "One locked MMLU subset from unused subjects. Compare mean answer log probability ranking, greedy generation and identical development loss batches. Grade after both journals are sealed. Paired stratified bootstrap, one-hour execution cap.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/matched-2027-01-01/PROTOCOL.md",
+      "fastcycle/study_matched.py",
+      "fastcycle/matched_panel.py",
+      "fastcycle/matched_worker.py"
+    ],
+    "runs": [
+      "matched-2027-01-01"
+    ]
   }
 ]

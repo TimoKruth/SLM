@@ -82,6 +82,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 20:28:41–06:58:05 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | completed |
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 | 2027-01-01 09:41:54 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | running |
+| 2027-01-01 09:46 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | planned |
 
 ## fresh47
 
@@ -1562,3 +1563,23 @@ Pending
 Pending
 
 [PROTOCOL.md](reports/hundred-2027-01-01/PROTOCOL.md) · [study_hundred.py](fastcycle/study_hundred.py) · [hundred_worker.py](fastcycle/hundred_worker.py) · [preparation.json](reports/hundred-2027-01-01/preparation.json)
+
+## matched
+
+**Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?**
+
+2027-01-01 09:46 · external · planned · prospective
+
+**Method**
+
+One locked MMLU subset from unused subjects. Compare mean answer log probability ranking, greedy generation and identical development loss batches. Grade after both journals are sealed. Paired stratified bootstrap, one-hour execution cap.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/matched-2027-01-01/PROTOCOL.md) · [study_matched.py](fastcycle/study_matched.py) · [matched_panel.py](fastcycle/matched_panel.py) · [matched_worker.py](fastcycle/matched_worker.py)
