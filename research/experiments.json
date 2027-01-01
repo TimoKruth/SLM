@@ -1531,7 +1531,7 @@
     "status": "completed",
     "question": "Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?",
     "method": "Restore the verified step 28,834 with AdamW and sampler state. Stop at the first whole update reaching 100M. Check cumulative exposure against a frozen CPU replay and use the paired benchmark for endpoint loss. One 16-hour maximum window.",
-    "result": "Added 25,857 updates and 47,285,318 tokens. The first crossing was 100,001,612 at step 54,691. CPU replay matched. The last interim development loss was 1.48195 at 96.47M. Charge ended at 61%.",
+    "result": "Added 25,857 updates and 47,285,318 tokens. The first crossing was 100,001,612 at step 54,691. CPU replay matched. The last interim development loss was 1.48195 at 96.47M. Charge ended at 61%. The paired endpoint measured 1.50127, down from 1.63708 in round one.",
     "decision": "Use the verified chronological checkpoint for the paired benchmark. Keep the parent and default unchanged.",
     "evidence": [
       "reports/hundred-2027-01-01/PROTOCOL.md",
@@ -1539,7 +1539,8 @@
       "fastcycle/hundred_worker.py",
       "reports/hundred-2027-01-01/preparation.json",
       "reports/hundred-2027-01-01/REPORT.md",
-      "reports/hundred-2027-01-01/training.json"
+      "reports/hundred-2027-01-01/training.json",
+      "reports/matched-2027-01-01/REPORT.md"
     ],
     "runs": [
       "hundred-2027-01-01"
@@ -1547,20 +1548,23 @@
   },
   {
     "id": "matched",
-    "when": "2027-01-01 15:40:37",
+    "when": "2027-01-01 15:40:37–15:45:16",
     "origin": "prospective",
     "scope": "external",
-    "status": "running",
+    "status": "completed",
     "question": "Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?",
     "method": "One locked MMLU subset from unused subjects. Compare mean answer log probability ranking, greedy generation and identical development loss batches. Grade after both journals are sealed. Paired stratified bootstrap, one-hour execution cap.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "On 1,468 fresh questions, 197M versus 98M ranked 377 versus 374 correctly (+0.20 pp, paired 95% interval −2.38 to +2.73) and generated 186 versus 183 correct (+0.20 pp, −1.84 to +2.18). Mean development answer loss was 1.50127 versus 1.48668 on identical batches.",
+    "decision": "The larger model missed the advantage criterion and took 1.86 times as long for combined prediction. Keep the existing default. Retire the entire panel.",
     "evidence": [
       "reports/matched-2027-01-01/PROTOCOL.md",
       "fastcycle/study_matched.py",
       "fastcycle/matched_panel.py",
       "fastcycle/matched_worker.py",
-      "reports/matched-2027-01-01/preparation.json"
+      "reports/matched-2027-01-01/preparation.json",
+      "reports/matched-2027-01-01/REPORT.md",
+      "reports/matched-2027-01-01/aggregate.json",
+      "fastcycle/retired_matched.py"
     ],
     "runs": [
       "matched-2027-01-01"

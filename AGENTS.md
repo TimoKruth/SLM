@@ -21,6 +21,20 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Matched 100M benchmark — 1 January 2027
+
+- The [197M continuation](reports/hundred-2027-01-01/REPORT.md) and
+  [paired benchmark](reports/matched-2027-01-01/REPORT.md) completed.
+  Preserve the 100M endpoints and first-round checkpoint. Keep the
+  September default. No automatic continuation, adoption or replay of inference.
+- Retire all 1,468 new external questions from future training,
+  selection, tuning and testing. For new draws use
+  `fastcycle.retired_matched.exclusions()` in place of
+  `fastcycle.retired_external.exclusions()`. It covers all three
+  external panels using only request text. Keep the internal, practice
+  and failed specialist exclusions too. Historical frozen helpers stay
+  unchanged for replay.
+
 ## Practice cohorts and choice alignment — 31 December 2026
 
 - The [position attempt](reports/position-2026-12-31/REPORT.md)

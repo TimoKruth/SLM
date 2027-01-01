@@ -722,10 +722,10 @@ to inspect the [external evidence study](reports/support-2026-12-31/REPORT.md).
 
 Private replay reads labels for the original audited comparison.
 It does not rerun training or neural decoding. For exclusions alone,
-use `.venv/bin/python -m fastcycle.retired_external` and
+use `.venv/bin/python -m fastcycle.retired_matched` and
 `.venv/bin/python -m fastcycle.retired_panels`. These read request
-text without scoring. The first covers both external draws, the
-second covers the four retired internal panels. Also honor the
+text without scoring. The first covers all three external draws through
+1 January 2027, the second covers the four retired internal panels. Also honor the
 [failed specialist draw](reports/specialists-2026-12-31/REPORT.md)
 and the additional spent cohorts in [the project guide](AGENTS.md).
 

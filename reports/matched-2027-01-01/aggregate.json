@@ -1,0 +1,598 @@
+{
+  "advantage": false,
+  "battery": {
+    "actions": {
+      "run": 28
+    },
+    "end": 62.0,
+    "journal_sha256": "a336f1d9369026551137675e18be71c9535a66a78b3599868dc5d0ca2fcf6e1a",
+    "maximum_check_gap_seconds": 10.057,
+    "minimum": 62.0,
+    "start": 62.0
+  },
+  "coverage": {
+    "draw": {
+      "by_subject": {
+        "abstract_algebra": 73,
+        "business_ethics": 82,
+        "college_physics": 81,
+        "econometrics": 96,
+        "electrical_engineering": 54,
+        "formal_logic": 36,
+        "global_facts": 71,
+        "high_school_mathematics": 143,
+        "high_school_physics": 139,
+        "jurisprudence": 82,
+        "logical_fallacies": 78,
+        "machine_learning": 74,
+        "management": 44,
+        "moral_scenarios": 1,
+        "professional_accounting": 150,
+        "professional_law": 150,
+        "public_relations": 72,
+        "us_foreign_policy": 42
+      },
+      "eligible_before_overlap": {
+        "abstract_algebra": 84,
+        "business_ethics": 82,
+        "college_physics": 100,
+        "econometrics": 96,
+        "electrical_engineering": 55,
+        "formal_logic": 73,
+        "global_facts": 86,
+        "high_school_mathematics": 216,
+        "high_school_physics": 142,
+        "jurisprudence": 84,
+        "logical_fallacies": 82,
+        "machine_learning": 78,
+        "management": 44,
+        "moral_scenarios": 895,
+        "professional_accounting": 271,
+        "professional_law": 1520,
+        "public_relations": 75,
+        "us_foreign_policy": 42
+      },
+      "overlap": 70,
+      "scanned": {
+        "confirmation": 85129,
+        "dev": 87272,
+        "train": 2343583
+      },
+      "tasks": 1468
+    },
+    "parameters": {
+      "197m": 196648704,
+      "98m": 97536768
+    },
+    "tokens": {
+      "197m": 100001612,
+      "98m": 100000715
+    },
+    "weights": {
+      "197m": "2f6fd91a484ec40ed753155eec7808b7b08bb33b89a1625a67bedf1c4074993b",
+      "98m": "d9a2750af85b4e8e8d37176f5c27db72695b5a963c08f1ec10f83a61a9a3827f"
+    }
+  },
+  "cutoffs": {
+    "197m": 10,
+    "98m": 18
+  },
+  "draw_replayed": true,
+  "finished": "2027-01-01T15:45:16.572+01:00",
+  "generation": {
+    "by_subject": {
+      "abstract_algebra": {
+        "197m": 13,
+        "98m": 9,
+        "tasks": 73
+      },
+      "business_ethics": {
+        "197m": 6,
+        "98m": 5,
+        "tasks": 82
+      },
+      "college_physics": {
+        "197m": 13,
+        "98m": 12,
+        "tasks": 81
+      },
+      "econometrics": {
+        "197m": 4,
+        "98m": 16,
+        "tasks": 96
+      },
+      "electrical_engineering": {
+        "197m": 8,
+        "98m": 8,
+        "tasks": 54
+      },
+      "formal_logic": {
+        "197m": 6,
+        "98m": 5,
+        "tasks": 36
+      },
+      "global_facts": {
+        "197m": 16,
+        "98m": 12,
+        "tasks": 71
+      },
+      "high_school_mathematics": {
+        "197m": 30,
+        "98m": 28,
+        "tasks": 143
+      },
+      "high_school_physics": {
+        "197m": 17,
+        "98m": 17,
+        "tasks": 139
+      },
+      "jurisprudence": {
+        "197m": 9,
+        "98m": 6,
+        "tasks": 82
+      },
+      "logical_fallacies": {
+        "197m": 8,
+        "98m": 7,
+        "tasks": 78
+      },
+      "machine_learning": {
+        "197m": 19,
+        "98m": 13,
+        "tasks": 74
+      },
+      "management": {
+        "197m": 3,
+        "98m": 3,
+        "tasks": 44
+      },
+      "moral_scenarios": {
+        "197m": 0,
+        "98m": 0,
+        "tasks": 1
+      },
+      "professional_accounting": {
+        "197m": 14,
+        "98m": 20,
+        "tasks": 150
+      },
+      "professional_law": {
+        "197m": 10,
+        "98m": 13,
+        "tasks": 150
+      },
+      "public_relations": {
+        "197m": 7,
+        "98m": 7,
+        "tasks": 72
+      },
+      "us_foreign_policy": {
+        "197m": 3,
+        "98m": 2,
+        "tasks": 42
+      }
+    },
+    "invalid": {
+      "197m": 742,
+      "98m": 797
+    },
+    "macro_percent": {
+      "197m": 12.175457119912268,
+      "98m": 11.360270314306199
+    },
+    "paired": {
+      "baseline": 183,
+      "both_correct": 67,
+      "both_missed": 1166,
+      "candidate": 186,
+      "candidate_only": 119,
+      "control_only": 116,
+      "delta_pp": 0.204,
+      "interval_pp": [
+        -1.839,
+        2.18
+      ],
+      "tasks": 1468,
+      "unscored": 0
+    }
+  },
+  "journals": {
+    "197m": "f8d25720d673cd582a0d84ba93111797282c65bad420398f3b1f863bd0ef0f0d",
+    "98m": "0c51d832551d389374b1ab0e8a8dd06bb270ebec522147141ff566f5fc9a5c0c"
+  },
+  "locked": "7e59228d070060b0974b455cc8275ac349cc22adc33037e12519ead38cd69f5c",
+  "losses": {
+    "197m": {
+      "macro_answer_loss": 1.5012709733351468,
+      "sources": {
+        "anli": {
+          "answer_loss": 0.32669658958911896,
+          "answer_tokens": 128
+        },
+        "apps": {
+          "answer_loss": 2.6904855680557223,
+          "answer_tokens": 521
+        },
+        "aqua_rat": {
+          "answer_loss": 3.1939858490566038,
+          "answer_tokens": 1855
+        },
+        "boolq": {
+          "answer_loss": 0.19887198448181154,
+          "answer_tokens": 100
+        },
+        "code_contests": {
+          "answer_loss": 2.7594956835163473,
+          "answer_tokens": 757
+        },
+        "commonsenseqa": {
+          "answer_loss": 1.7930395829050165,
+          "answer_tokens": 380
+        },
+        "cosmos_qa": {
+          "answer_loss": 0.7655613611614893,
+          "answer_tokens": 252
+        },
+        "drop": {
+          "answer_loss": 1.5688409805297852,
+          "answer_tokens": 20
+        },
+        "go_emotions": {
+          "answer_loss": 1.3026060392070749,
+          "answer_tokens": 179
+        },
+        "gsm8k": {
+          "answer_loss": 1.9852127359977048,
+          "answer_tokens": 1661
+        },
+        "hellaswag": {
+          "answer_loss": 3.7528028857800386,
+          "answer_tokens": 1419
+        },
+        "logiqa": {
+          "answer_loss": 0.6750651915065368,
+          "answer_tokens": 297
+        },
+        "math": {
+          "answer_loss": 2.99739387418017,
+          "answer_tokens": 405
+        },
+        "medqa": {
+          "answer_loss": 0.7038170023167387,
+          "answer_tokens": 141
+        },
+        "mrpc": {
+          "answer_loss": 0.15760205621304718,
+          "answer_tokens": 184
+        },
+        "multinli": {
+          "answer_loss": 0.3640098218564634,
+          "answer_tokens": 216
+        },
+        "openbookqa": {
+          "answer_loss": 1.1124467725877638,
+          "answer_tokens": 616
+        },
+        "piqa": {
+          "answer_loss": 3.8043086814143945,
+          "answer_tokens": 2072
+        },
+        "qasc": {
+          "answer_loss": 2.2347009459538247,
+          "answer_tokens": 1340
+        },
+        "qqp": {
+          "answer_loss": 0.15933228984023584,
+          "answer_tokens": 264
+        },
+        "race": {
+          "answer_loss": 1.1971832381354437,
+          "answer_tokens": 72
+        },
+        "samsum": {
+          "answer_loss": 2.7252777909810564,
+          "answer_tokens": 452
+        },
+        "sciq": {
+          "answer_loss": 1.7345786847566302,
+          "answer_tokens": 152
+        },
+        "scitail": {
+          "answer_loss": 0.5745641989786117,
+          "answer_tokens": 244
+        },
+        "snli": {
+          "answer_loss": 0.3031805617899834,
+          "answer_tokens": 316
+        },
+        "social_i_qa": {
+          "answer_loss": 1.1537041268697599,
+          "answer_tokens": 410
+        },
+        "tabmwp": {
+          "answer_loss": 0.7826326564400495,
+          "answer_tokens": 167
+        },
+        "triviaqa": {
+          "answer_loss": 2.8928807385857853,
+          "answer_tokens": 667
+        },
+        "tydiqa": {
+          "answer_loss": 0.584518325537966,
+          "answer_tokens": 285
+        },
+        "wikisql": {
+          "answer_loss": 1.0626056701179565,
+          "answer_tokens": 1016
+        },
+        "winogrande": {
+          "answer_loss": 0.9819982850464166,
+          "answer_tokens": 409
+        }
+      }
+    },
+    "98m": {
+      "macro_answer_loss": 1.4866788402646176,
+      "sources": {
+        "anli": {
+          "answer_loss": 0.3005211800336838,
+          "answer_tokens": 128
+        },
+        "apps": {
+          "answer_loss": 2.591242521143234,
+          "answer_tokens": 521
+        },
+        "aqua_rat": {
+          "answer_loss": 3.20964151469845,
+          "answer_tokens": 1855
+        },
+        "boolq": {
+          "answer_loss": 0.3387840461730957,
+          "answer_tokens": 100
+        },
+        "code_contests": {
+          "answer_loss": 2.702219470488978,
+          "answer_tokens": 757
+        },
+        "commonsenseqa": {
+          "answer_loss": 1.8341502942537007,
+          "answer_tokens": 380
+        },
+        "cosmos_qa": {
+          "answer_loss": 0.7759701562306237,
+          "answer_tokens": 252
+        },
+        "drop": {
+          "answer_loss": 1.3652031898498536,
+          "answer_tokens": 20
+        },
+        "go_emotions": {
+          "answer_loss": 1.1975599747130325,
+          "answer_tokens": 179
+        },
+        "gsm8k": {
+          "answer_loss": 1.9906238094286197,
+          "answer_tokens": 1661
+        },
+        "hellaswag": {
+          "answer_loss": 3.724354567201815,
+          "answer_tokens": 1419
+        },
+        "logiqa": {
+          "answer_loss": 0.667763706810948,
+          "answer_tokens": 297
+        },
+        "math": {
+          "answer_loss": 2.924701605902778,
+          "answer_tokens": 405
+        },
+        "medqa": {
+          "answer_loss": 0.6027491143409242,
+          "answer_tokens": 141
+        },
+        "mrpc": {
+          "answer_loss": 0.1766534888226053,
+          "answer_tokens": 184
+        },
+        "multinli": {
+          "answer_loss": 0.2889333654333044,
+          "answer_tokens": 216
+        },
+        "openbookqa": {
+          "answer_loss": 1.216715973693055,
+          "answer_tokens": 616
+        },
+        "piqa": {
+          "answer_loss": 3.808273963486366,
+          "answer_tokens": 2072
+        },
+        "qasc": {
+          "answer_loss": 2.4694345047224813,
+          "answer_tokens": 1340
+        },
+        "qqp": {
+          "answer_loss": 0.18096600156841855,
+          "answer_tokens": 264
+        },
+        "race": {
+          "answer_loss": 1.1284086969163682,
+          "answer_tokens": 72
+        },
+        "samsum": {
+          "answer_loss": 2.7313202714498064,
+          "answer_tokens": 452
+        },
+        "sciq": {
+          "answer_loss": 1.8644252576326068,
+          "answer_tokens": 152
+        },
+        "scitail": {
+          "answer_loss": 0.19212853322263623,
+          "answer_tokens": 244
+        },
+        "snli": {
+          "answer_loss": 0.26475598540487166,
+          "answer_tokens": 316
+        },
+        "social_i_qa": {
+          "answer_loss": 1.2057563967821074,
+          "answer_tokens": 410
+        },
+        "tabmwp": {
+          "answer_loss": 0.8444034781998503,
+          "answer_tokens": 167
+        },
+        "triviaqa": {
+          "answer_loss": 2.8861374976574212,
+          "answer_tokens": 667
+        },
+        "tydiqa": {
+          "answer_loss": 0.5785417255602385,
+          "answer_tokens": 285
+        },
+        "wikisql": {
+          "answer_loss": 1.0672784640094426,
+          "answer_tokens": 1016
+        },
+        "winogrande": {
+          "answer_loss": 0.9574252923718292,
+          "answer_tokens": 409
+        }
+      }
+    }
+  },
+  "plan_sha256": "5ab4c85e98af000f7e6a63e69bfb3d85190e06c839e2dd62cb5997ac0933bea3",
+  "prediction_seconds": {
+    "197m": 166.39722129201982,
+    "98m": 89.28698504110798
+  },
+  "prior_development_loss": 1.637084121195838,
+  "prompt_sha256": "1375f7cc2feb0d5d94be1b1f1d307321b3d27c6658886ef0841c01940d3eeb7b",
+  "ranking": {
+    "by_subject": {
+      "abstract_algebra": {
+        "197m": 21,
+        "98m": 19,
+        "tasks": 73
+      },
+      "business_ethics": {
+        "197m": 17,
+        "98m": 15,
+        "tasks": 82
+      },
+      "college_physics": {
+        "197m": 16,
+        "98m": 19,
+        "tasks": 81
+      },
+      "econometrics": {
+        "197m": 24,
+        "98m": 29,
+        "tasks": 96
+      },
+      "electrical_engineering": {
+        "197m": 11,
+        "98m": 12,
+        "tasks": 54
+      },
+      "formal_logic": {
+        "197m": 13,
+        "98m": 16,
+        "tasks": 36
+      },
+      "global_facts": {
+        "197m": 25,
+        "98m": 18,
+        "tasks": 71
+      },
+      "high_school_mathematics": {
+        "197m": 37,
+        "98m": 45,
+        "tasks": 143
+      },
+      "high_school_physics": {
+        "197m": 37,
+        "98m": 34,
+        "tasks": 139
+      },
+      "jurisprudence": {
+        "197m": 16,
+        "98m": 17,
+        "tasks": 82
+      },
+      "logical_fallacies": {
+        "197m": 19,
+        "98m": 18,
+        "tasks": 78
+      },
+      "machine_learning": {
+        "197m": 17,
+        "98m": 17,
+        "tasks": 74
+      },
+      "management": {
+        "197m": 9,
+        "98m": 8,
+        "tasks": 44
+      },
+      "moral_scenarios": {
+        "197m": 0,
+        "98m": 1,
+        "tasks": 1
+      },
+      "professional_accounting": {
+        "197m": 41,
+        "98m": 44,
+        "tasks": 150
+      },
+      "professional_law": {
+        "197m": 50,
+        "98m": 37,
+        "tasks": 150
+      },
+      "public_relations": {
+        "197m": 15,
+        "98m": 16,
+        "tasks": 72
+      },
+      "us_foreign_policy": {
+        "197m": 9,
+        "98m": 9,
+        "tasks": 42
+      }
+    },
+    "invalid": {
+      "197m": 0,
+      "98m": 0
+    },
+    "macro_percent": {
+      "197m": 23.81470868659585,
+      "98m": 29.363731183855844
+    },
+    "paired": {
+      "baseline": 374,
+      "both_correct": 196,
+      "both_missed": 913,
+      "candidate": 377,
+      "candidate_only": 181,
+      "control_only": 178,
+      "delta_pp": 0.204,
+      "interval_pp": [
+        -2.384,
+        2.725
+      ],
+      "tasks": 1468,
+      "unscored": 0
+    }
+  },
+  "resources": {
+    "mains": 19,
+    "max_gap_seconds": 15.044,
+    "mean_cpu_percent": 24.94,
+    "mean_gpu_percent": 83.68,
+    "normal": 19,
+    "samples": 19
+  },
+  "seconds": 279.225,
+  "started": "2027-01-01T15:40:37.347+01:00"
+}

@@ -82,7 +82,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 20:28:41–06:58:05 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | completed |
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
-| 2027-01-01 15:40:37 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | running |
+| 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 
 ## fresh47
 
@@ -1556,19 +1556,19 @@ Restore the verified step 28,834 with AdamW and sampler state. Stop at the first
 
 **Result**
 
-Added 25,857 updates and 47,285,318 tokens. The first crossing was 100,001,612 at step 54,691. CPU replay matched. The last interim development loss was 1.48195 at 96.47M. Charge ended at 61%.
+Added 25,857 updates and 47,285,318 tokens. The first crossing was 100,001,612 at step 54,691. CPU replay matched. The last interim development loss was 1.48195 at 96.47M. Charge ended at 61%. The paired endpoint measured 1.50127, down from 1.63708 in round one.
 
 **Decision and limits**
 
 Use the verified chronological checkpoint for the paired benchmark. Keep the parent and default unchanged.
 
-[PROTOCOL.md](reports/hundred-2027-01-01/PROTOCOL.md) · [study_hundred.py](fastcycle/study_hundred.py) · [hundred_worker.py](fastcycle/hundred_worker.py) · [preparation.json](reports/hundred-2027-01-01/preparation.json) · [REPORT.md](reports/hundred-2027-01-01/REPORT.md) · [training.json](reports/hundred-2027-01-01/training.json)
+[PROTOCOL.md](reports/hundred-2027-01-01/PROTOCOL.md) · [study_hundred.py](fastcycle/study_hundred.py) · [hundred_worker.py](fastcycle/hundred_worker.py) · [preparation.json](reports/hundred-2027-01-01/preparation.json) · [REPORT.md](reports/hundred-2027-01-01/REPORT.md) · [training.json](reports/hundred-2027-01-01/training.json) · [REPORT.md](reports/matched-2027-01-01/REPORT.md)
 
 ## matched
 
 **Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?**
 
-2027-01-01 15:40:37 · external · running · prospective
+2027-01-01 15:40:37–15:45:16 · external · completed · prospective
 
 **Method**
 
@@ -1576,10 +1576,10 @@ One locked MMLU subset from unused subjects. Compare mean answer log probability
 
 **Result**
 
-Pending
+On 1,468 fresh questions, 197M versus 98M ranked 377 versus 374 correctly (+0.20 pp, paired 95% interval −2.38 to +2.73) and generated 186 versus 183 correct (+0.20 pp, −1.84 to +2.18). Mean development answer loss was 1.50127 versus 1.48668 on identical batches.
 
 **Decision and limits**
 
-Pending
+The larger model missed the advantage criterion and took 1.86 times as long for combined prediction. Keep the existing default. Retire the entire panel.
 
-[PROTOCOL.md](reports/matched-2027-01-01/PROTOCOL.md) · [study_matched.py](fastcycle/study_matched.py) · [matched_panel.py](fastcycle/matched_panel.py) · [matched_worker.py](fastcycle/matched_worker.py) · [preparation.json](reports/matched-2027-01-01/preparation.json)
+[PROTOCOL.md](reports/matched-2027-01-01/PROTOCOL.md) · [study_matched.py](fastcycle/study_matched.py) · [matched_panel.py](fastcycle/matched_panel.py) · [matched_worker.py](fastcycle/matched_worker.py) · [preparation.json](reports/matched-2027-01-01/preparation.json) · [REPORT.md](reports/matched-2027-01-01/REPORT.md) · [aggregate.json](reports/matched-2027-01-01/aggregate.json) · [retired_matched.py](fastcycle/retired_matched.py)

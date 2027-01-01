@@ -73,3 +73,14 @@ def test_fresh_subjects_and_encoding():
     assert len(pairs) == 4 and bytes(pairs[3][1]) == b'four<eos>'
     assert panel.encode(tok, QUESTION + '<eos>') is None
     assert panel.encode(tok, QUESTION.replace('number', 'x' * 990)) is None
+
+
+def test_third_panel_fails_closed_before_reading_any_question(monkeypatch, tmp_path):
+    from fastcycle import retired_matched
+
+    path = tmp_path / 'requests.json'
+    write(path, [])
+    monkeypatch.setattr(retired_matched, 'REQUESTS', path)
+    monkeypatch.setattr(retired_matched, 'read', lambda path: pytest.fail('opened unverified questions'))
+    with pytest.raises(ValueError, match='Changed matched request'):
+        retired_matched.exclusions()
