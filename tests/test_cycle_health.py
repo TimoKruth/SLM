@@ -773,3 +773,42 @@ def test_malformed_resource_values_do_not_hide_liveness(tmp_path):
     with sqlite3.connect(path) as db:
         db.execute("update samples set ts='bad' where ts=110")
     assert health.resources(120, path) == ({}, ['missing_or_stale_powerwatch'])
+
+
+def test_tandem_monitor(campaign, tmp_path):
+    (campaign / 'status.json').write_text(
+        json.dumps(
+            dict(status='running', phase='tandem', heartbeat=100, deadline=2000, tracks={'private': 'label'})
+        )
+    )
+    tracks = {
+        '98m': dict(step=180, tokens=200000, seconds=60, saved=10, private='label'),
+        '351m': dict(step=50, tokens=70000, seconds=60, saved=10),
+    }
+    row = dict(phase='tandem', stage='training', tracks=tracks, step=230, tokens=270000, heartbeat=990)
+
+    def observe():
+        (campaign / 'progress.json').write_text(json.dumps(row))
+        return status.summarize(campaign, 1000, [])
+
+    state = observe()
+    assert 'private' not in json.dumps(state['tracks'])
+    assert set(state['tracks']) == {'98m', '351m'}
+    first = health.snapshot(tmp_path, status, {}, 1000, tmp_path / 'missing')
+    assert first['tracks']['98m']['share_percent'] == 50
+    tracks['98m'].update(step=210, tokens=226000, seconds=70)
+    row.update(step=260, tokens=296000)
+    assert observe()['tracks']['98m']['step'] == 210
+    second = health.snapshot(tmp_path, status, first, 1001, tmp_path / 'missing')
+    assert second['tracks']['98m']['active_tokens_per_second'] == 2600
+    assert 'uneven_training_time' in second['warnings']
+    assert '98m_progress_regressed' in health.track_rates(state['tracks'], second['tracks'])[1]
+    for k, v in [('step', 0), ('seconds', float('nan')), ('saved', 500), ('tokens', True)]:
+        old = tracks['98m'][k]
+        tracks['98m'][k] = v
+        assert 'tracks' not in observe()
+        tracks['98m'][k] = old
+    row.update(stage='evaluation', arm='351m-end', completed=25, total=712)
+    assert observe()['evaluation_tags'] == {'arm': '351m-end'}
+    row.update(arm='private')
+    assert observe()['evaluation_tags'] == {'arm': 'unknown'}

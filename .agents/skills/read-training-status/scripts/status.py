@@ -201,6 +201,32 @@ def long_progress(state, row):
                                 "update": update if valid else "unknown"}
 
 
+def tandem_progress(state, row):
+    """Expose only the two measured tracks, never arbitrary labels from a worker."""
+    names = ("98m", "351m")
+    if row.get("stage") == "evaluation":
+        allowed = {f"{name}-{when}" for name in names for when in ("start", "end")}
+        arm = row.get("arm")
+        state["evaluation_tags"] = {"arm": arm if isinstance(arm, str) and arm in allowed else "unknown"}
+        return
+    tracks = row.get("tracks")
+    if row.get("stage") != "training" or not isinstance(tracks, dict) or set(tracks) != set(names):
+        return
+    valid = {}
+    for name in names:
+        t = tracks[name]
+        if not isinstance(t, dict):
+            return
+        if not all(type(t.get(k)) is int and 0 <= t[k] < 10**12 for k in ("step", "saved", "tokens")):
+            return
+        seconds = t.get("seconds")
+        if type(seconds) not in (int, float) or not 0 <= seconds <= 7200 or t["saved"] > t["step"]:
+            return
+        valid[name] = {k: t[k] for k in ("step", "saved", "tokens", "seconds")}
+    if all(sum(t[k] for t in valid.values()) == row.get(k) for k in ("step", "tokens")):
+        state["tracks"] = valid
+
+
 def live_state(run, data, errors):
     """Use only the current phase's durable progress, never a previous worker's heartbeat."""
     if "completed_tasks" in data and "total_tasks" in data:
@@ -227,7 +253,9 @@ def live_state(run, data, errors):
         state["heartbeat"] = progress["heartbeat"]
         state["progress"] = {k:progress[k] for k in ("phase", "completed", "total", "step", "tokens",
             "targets", "elapsed", "loss") if k in progress}
-        if phase == "depth":
+        if phase == "tandem":
+            tandem_progress(state, progress)
+        elif phase == "depth":
             depth_progress(state, progress)
         elif phase in ("learning", "recall", "filter", "cache", "curriculum", "acquisition", "binding", "readout", "authors", "scale", "interaction", "weighting", "neighbors", "position"):
             learning_progress(state, progress)
@@ -355,12 +383,13 @@ def summarize(run, now, errors):
     if not isinstance(data, dict):
         return {"run": str(run), "error": "missing_or_invalid_status"}
     # Derive tags from the bounded worker fields only. Ignore raw status tags.
+    data.pop("tracks", None)
     data.pop("evaluation_tags", None)
     data.pop("training_tags", None)
     data = live_state(run, data, errors)
     result = {"run": str(run), "status": data.get("status"), "phase": data.get("phase"),
               "warnings": [], "status_age_seconds": age(run / "status.json", now)}
-    for key in ("progress", "evaluation_tags", "training_tags", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
+    for key in ("progress", "tracks", "evaluation_tags", "training_tags", "completed", "started", "finished", "finished_at", "deadline", "heartbeat", "evonn_current",
                 "total_budget_spent_seconds", "frozen_inputs_unchanged"):
         if key in data:
             result[key] = data[key]
@@ -374,7 +403,7 @@ def summarize(run, now, errors):
         freshness = result["heartbeat_age_seconds"]
         if freshness is None:
             freshness = result["status_age_seconds"]
-        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "packing", "scale", "interaction", "weighting", "neighbors", "position") else None
+        rest_age = battery_pause(run, now, heartbeat) if data.get("phase") in ("binding", "memory", "readout", "context", "authors", "support", "packing", "scale", "interaction", "weighting", "neighbors", "position", "tandem") else None
         if rest_age is not None:
             result["battery_rest_age_seconds"] = rest_age
         elif freshness is None or freshness > 180:

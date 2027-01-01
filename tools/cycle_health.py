@@ -438,6 +438,29 @@ def fit_projection(run, state, order, now):
     )
 
 
+def track_rates(tracks, previous):
+    """Use synchronized training seconds for throughput. Pacing and evaluation are excluded."""
+    active = sum(row['seconds'] for row in tracks.values())
+    result = {}
+    warnings = []
+    for name, row in tracks.items():
+        seconds = row['seconds']
+        out = dict(row, share_percent=round(100 * seconds / active, 2) if active else None)
+        result[name] = out
+        before = previous.get(name)
+        if not before:
+            continue
+        if any(row[k] < before[k] for k in ('tokens', 'saved', 'step', 'seconds')):
+            warnings.append(name + '_progress_regressed')
+            continue
+        delta = seconds - before['seconds']
+        if delta > 0 and row['step'] > before['step']:
+            out['active_tokens_per_second'] = round((row['tokens'] - before['tokens']) / delta, 2)
+    if active >= 120 and max(t['share_percent'] for t in result.values()) > 52:
+        warnings.append('uneven_training_time')
+    return result, warnings
+
+
 def snapshot(project, status, previous, now, database):
     errors = []
     run, choices = status.discover(project, errors, now)
@@ -498,6 +521,12 @@ def snapshot(project, status, previous, now, database):
                     result['cpu_resume_blockers'] = cpu_resume_blockers(result['battery'])
                 progress = {}  # Never include an intentional wait in the next throughput estimate.
             result['progress'] = progress
+            if state.get('tracks') and result['phase'] == 'tandem':
+                same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))
+                result['tracks'], warnings = track_rates(
+                    state['tracks'], previous.get('tracks', {}) if same else {}
+                )
+                result['warnings'].extend(warnings)
             if all(k in progress for k in ('step', 'elapsed')):
                 same = all(result[k] == previous.get(k) for k in ('run', 'phase', 'power_mode'))
                 tags = state.get('training_tags', {})
