@@ -1,0 +1,30 @@
+{
+  "coverage": {
+    "answers": 3168,
+    "background": 3072,
+    "candidates": 72674,
+    "controls": 256,
+    "eligible": 42487,
+    "removed": {
+      "blocked": 16279,
+      "conflict_or_duplicate": 143,
+      "copy": 132,
+      "format": 6622,
+      "target": 5314,
+      "width": 1697
+    },
+    "retired": 3616,
+    "scanned": {
+      "confirmation": 85129,
+      "dev": 87272,
+      "train": 2343583
+    },
+    "targets": 96
+  },
+  "deadline": "2027-01-01T19:16:59.925+01:00",
+  "inputs": 140,
+  "plan_sha256": "bde1401b0075673e7141157598bff597552ea155624edd640f93d7c627039ce2",
+  "registration": "f7f9984",
+  "retire_sha256": "aad1e5d4451fe031501a70576eabf37f9782ae893552f14e9df7cb01a204a50f",
+  "start": "2027-01-01T18:46:59.925+01:00"
+}

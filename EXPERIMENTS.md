@@ -84,7 +84,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
-| 2027-01-01 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | planned |
+| 2027-01-01 18:46:59 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | running |
 
 ## fresh47
 
@@ -1610,7 +1610,7 @@ Missed anchor retention. Keep the September default and retire 768 groups. Test 
 
 **Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?**
 
-2027-01-01 · recall · planned · prospective
+2027-01-01 18:46:59 · recall · running · prospective
 
 **Method**
 
@@ -1624,4 +1624,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py)
+[PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py) · [preparation.json](reports/interleave-2027-01-01/preparation.json) · [retired_interleave.py](fastcycle/retired_interleave.py)

@@ -1596,10 +1596,10 @@
   },
   {
     "id": "interleave",
-    "when": "2027-01-01",
+    "when": "2027-01-01 18:46:59",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?",
     "method": "Compare identical batches with or without supervision on 3,072 unrelated examples. Three paired seeds, 96 practiced answers and 256 separate development groups. One 30-minute window and a paired bootstrap over questions.",
     "result": "Pending",
@@ -1608,7 +1608,9 @@
       "reports/interleave-2027-01-01/PROTOCOL.md",
       "fastcycle/study_interleave.py",
       "fastcycle/interleave_data.py",
-      "fastcycle/interleave_worker.py"
+      "fastcycle/interleave_worker.py",
+      "reports/interleave-2027-01-01/preparation.json",
+      "fastcycle/retired_interleave.py"
     ],
     "runs": [
       "interleave-2027-01-01"
