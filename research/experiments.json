@@ -1617,5 +1617,23 @@
     "runs": [
       "interleave-2027-01-01"
     ]
+  },
+  {
+    "id": "tandem",
+    "when": "2027-01-01",
+    "origin": "prospective",
+    "scope": "training",
+    "status": "planned",
+    "question": "Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?",
+    "method": "One supervised worker alternates synchronized updates, targeting 1,800 active seconds per track within two hours. Compare initial and final development loss and paired dual-order ranking with fresh groups. No Qwen claim.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/tandem-2027-01-01/PROTOCOL.md",
+      "fastcycle/tandem_data.py"
+    ],
+    "runs": [
+      "tandem-2027-01-01"
+    ]
   }
 ]

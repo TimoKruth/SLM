@@ -85,6 +85,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
+| 2027-01-01 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | planned |
 
 ## fresh47
 
@@ -1625,3 +1626,23 @@ In 206 seconds six fits completed 4,608 updates and seven endpoints generated 3,
 Failed all three recall checks and development retention. Keep the September decoder. Retire the 3,616 groups. Separate background and target weighting in any future study.
 
 [PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py) · [preparation.json](reports/interleave-2027-01-01/preparation.json) · [retired_interleave.py](fastcycle/retired_interleave.py) · [REPORT.md](reports/interleave-2027-01-01/REPORT.md) · [aggregate.json](reports/interleave-2027-01-01/aggregate.json)
+
+## tandem
+
+**Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?**
+
+2027-01-01 · training · planned · prospective
+
+**Method**
+
+One supervised worker alternates synchronized updates, targeting 1,800 active seconds per track within two hours. Compare initial and final development loss and paired dual-order ranking with fresh groups. No Qwen claim.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py)
