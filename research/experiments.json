@@ -1632,7 +1632,8 @@
       "reports/tandem-2027-01-01/PROTOCOL.md",
       "fastcycle/tandem_data.py",
       "fastcycle/study_tandem.py",
-      "fastcycle/tandem_worker.py"
+      "fastcycle/tandem_worker.py",
+      "reports/tandem-2027-01-01/preparation.json"
     ],
     "runs": [
       "tandem-2027-01-01"
