@@ -1,0 +1,107 @@
+{
+  "plan_sha256": "5ab4c85e98af000f7e6a63e69bfb3d85190e06c839e2dd62cb5997ac0933bea3",
+  "inputs": 143,
+  "registration": "d6c9a1d",
+  "start": "2027-01-01T15:40:37.347+01:00",
+  "deadline": "2027-01-01T16:40:37.347+01:00",
+  "coverage": {
+    "draw": {
+      "by_subject": {
+        "abstract_algebra": 73,
+        "business_ethics": 82,
+        "college_physics": 81,
+        "econometrics": 96,
+        "electrical_engineering": 54,
+        "formal_logic": 36,
+        "global_facts": 71,
+        "high_school_mathematics": 143,
+        "high_school_physics": 139,
+        "jurisprudence": 82,
+        "logical_fallacies": 78,
+        "machine_learning": 74,
+        "management": 44,
+        "moral_scenarios": 1,
+        "professional_accounting": 150,
+        "professional_law": 150,
+        "public_relations": 72,
+        "us_foreign_policy": 42
+      },
+      "eligible_before_overlap": {
+        "abstract_algebra": 84,
+        "business_ethics": 82,
+        "college_physics": 100,
+        "econometrics": 96,
+        "electrical_engineering": 55,
+        "formal_logic": 73,
+        "global_facts": 86,
+        "high_school_mathematics": 216,
+        "high_school_physics": 142,
+        "jurisprudence": 84,
+        "logical_fallacies": 82,
+        "machine_learning": 78,
+        "management": 44,
+        "moral_scenarios": 895,
+        "professional_accounting": 271,
+        "professional_law": 1520,
+        "public_relations": 75,
+        "us_foreign_policy": 42
+      },
+      "overlap": 70,
+      "scanned": {
+        "confirmation": 85129,
+        "dev": 87272,
+        "train": 2343583
+      },
+      "tasks": 1468
+    },
+    "parameters": {
+      "197m": 196648704,
+      "98m": 97536768
+    },
+    "tokens": {
+      "197m": 100001612,
+      "98m": 100000715
+    },
+    "weights": {
+      "197m": "2f6fd91a484ec40ed753155eec7808b7b08bb33b89a1625a67bedf1c4074993b",
+      "98m": "d9a2750af85b4e8e8d37176f5c27db72695b5a963c08f1ec10f83a61a9a3827f"
+    }
+  },
+  "requests_sha256": "1375f7cc2feb0d5d94be1b1f1d307321b3d27c6658886ef0841c01940d3eeb7b",
+  "recipe": {
+    "arms": [
+      "98m",
+      "197m"
+    ],
+    "bootstrap": 10000,
+    "control": "d9a2750af85b4e8e8d37176f5c27db72695b5a963c08f1ec10f83a61a9a3827f",
+    "external": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+    "limit": 128,
+    "phases": [
+      "matched"
+    ],
+    "primary": "mean_log_probability_with_eos",
+    "seconds": 3600,
+    "subject_quota": 150,
+    "subjects": [
+      "abstract_algebra",
+      "business_ethics",
+      "college_physics",
+      "econometrics",
+      "electrical_engineering",
+      "formal_logic",
+      "global_facts",
+      "high_school_mathematics",
+      "high_school_physics",
+      "jurisprudence",
+      "logical_fallacies",
+      "machine_learning",
+      "management",
+      "moral_scenarios",
+      "professional_accounting",
+      "professional_law",
+      "public_relations",
+      "us_foreign_policy"
+    ]
+  }
+}
