@@ -83,7 +83,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
-| 2027-01-01 18:37:28 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | running |
+| 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 
 ## fresh47
 
@@ -1589,7 +1589,7 @@ The larger model missed the advantage criterion and took 1.86 times as long for 
 
 **Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?**
 
-2027-01-01 18:37:28 · recall · running · prospective
+2027-01-01 18:37:28–18:42:34 · recall · completed · prospective
 
 **Method**
 
@@ -1597,10 +1597,10 @@ Compare repetition, varied questions, complementary clues and first-token plus E
 
 **Result**
 
-Pending
+Twelve fits, 6,144 updates and 6,656 generations in 306 seconds. Mean reserved hits per 128 were 27.7 repeat, 39.3 varied, 38.3 curated and 35.3 balanced. Balanced gained 5.99 pp versus repeat (95% interval +0.26 to +11.98) but lost 8.33 anchor hits. All adapters scored 0/128 on separate TriviaQA versus 2 for the parent.
 
 **Decision and limits**
 
-Pending
+Missed anchor retention. Keep the September default and retire 768 groups. Test mixing unrelated examples to address practiced answers appearing on unrelated questions.
 
-[PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py) · [preparation.json](reports/clues-2027-01-01/preparation.json) · [retired_clues.py](fastcycle/retired_clues.py)
+[PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py) · [preparation.json](reports/clues-2027-01-01/preparation.json) · [retired_clues.py](fastcycle/retired_clues.py) · [REPORT.md](reports/clues-2027-01-01/REPORT.md) · [aggregate.json](reports/clues-2027-01-01/aggregate.json)

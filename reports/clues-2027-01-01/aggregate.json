@@ -1,0 +1,531 @@
+{
+  "advance": false,
+  "battery": {
+    "actions": {
+      "pace": 18,
+      "run": 12
+    },
+    "end": 100.0,
+    "journal_sha256": "0debe0b15603af2f67db0e091a8fdc15595b2abc0c951a7da1d899b1cedc5fc6",
+    "maximum_check_gap_seconds": 11.466,
+    "minimum": 100.0,
+    "start": 100.0
+  },
+  "contrasts": {
+    "balance-curate": {
+      "delta_pp": -2.344,
+      "interval_pp": [
+        -4.948,
+        0.0
+      ],
+      "net_by_seed": [
+        0,
+        -1,
+        -8
+      ],
+      "questions": 128
+    },
+    "balance-repeat": {
+      "delta_pp": 5.99,
+      "interval_pp": [
+        0.26,
+        11.979
+      ],
+      "net_by_seed": [
+        11,
+        7,
+        5
+      ],
+      "questions": 128
+    },
+    "curate-vary": {
+      "delta_pp": -0.781,
+      "interval_pp": [
+        -5.208,
+        3.646
+      ],
+      "net_by_seed": [
+        -2,
+        0,
+        -1
+      ],
+      "questions": 128
+    },
+    "vary-repeat": {
+      "delta_pp": 9.115,
+      "interval_pp": [
+        3.125,
+        15.104
+      ],
+      "net_by_seed": [
+        13,
+        8,
+        14
+      ],
+      "questions": 128
+    }
+  },
+  "costs": {
+    "balance-1": {
+      "adapter": "c38f9231ba1121508b367592954355460f1223d39fedef541e3bd81bd4c078c0",
+      "journal": "653abee790c64cdbe64eb23efa8815dc7e19468d46f692b5d1938fd98ac1b918",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.1086468329885975,
+      "seconds": 14.377217042027041,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "balance-2": {
+      "adapter": "bf2b4022181c070eb412986e2609f5d03e1dd45079f2dd832efff83b5efcc7fb",
+      "journal": "4d114ccdee9053d517d09e9d08d7af7adaa3e6733e8e5fab085673d0d2eea279",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.028034083079547,
+      "seconds": 26.456024707993492,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "balance-3": {
+      "adapter": "fdc556862f240ce16a941c7f0d4ce04a869605b5a9b7e0158639448e4591e7c8",
+      "journal": "df9f113254e6fdfa7c7458f4f9924e442a9c4dc0e1d15d05180107b94870169b",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.050293541047722,
+      "seconds": 26.236794334021397,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "curate-1": {
+      "adapter": "c8b373e572161f41c9f45012810dfc8a134731fdee3dd68f1c694dcca7419f3e",
+      "journal": "c8569a0b112e705813604771f43a0a710d96edf99bf8e3e56d2d0e0e432cdbbb",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.1211046249372885,
+      "seconds": 14.397304833051749,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "curate-2": {
+      "adapter": "c8b8d8fc64c26a414e392047e528e41b1fd2815c982a978ddc70d631eb07a9a9",
+      "journal": "d92e706641f2f95a09df1fb0bc6415293776b76df1e4db9afbdea1c42cbc23f4",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 8.141591291991062,
+      "seconds": 26.51490183302667,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "curate-3": {
+      "adapter": "29d1852c8782f01b59e7ddcbb7884de5aeaea5cd345ce980dde9cd03c1c0b988",
+      "journal": "60014ef3ecf11d65995f1a482ec3b6545c9b2b8ee28ed60a79b857fbbb12b4ec",
+      "peak_mib": 1667.59,
+      "prediction_seconds": 4.018570624990389,
+      "seconds": 26.399662041920237,
+      "targets": 19008,
+      "tokens": 173456,
+      "updates": 512
+    },
+    "parent": {
+      "peak_mib": 1481.66,
+      "prediction_seconds": 4.578288207994774
+    },
+    "repeat-1": {
+      "adapter": "6b22e2a776a4a7e87119fa9945d9b0ec88845f943880ef021bb452c3ad5066de",
+      "journal": "c7870cfb6ff4c0488d9b6733b6e860038f2a3f0162deb9cac697e07142171144",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.166505542001687,
+      "seconds": 14.621786625008099,
+      "targets": 19008,
+      "tokens": 169632,
+      "updates": 512
+    },
+    "repeat-2": {
+      "adapter": "404560a0988be2609d65ae2d6578d01368735ec1ca372433dfdf87117152fce9",
+      "journal": "9cb6aba3eb460cc37c2d319b3b46388d9a85938c7d8f5437404deaf19fbbe179",
+      "peak_mib": 1667.59,
+      "prediction_seconds": 4.071189249982126,
+      "seconds": 18.36897604202386,
+      "targets": 19008,
+      "tokens": 169632,
+      "updates": 512
+    },
+    "repeat-3": {
+      "adapter": "1fe4fdd77fea2beae14a54831acc4df0fadb064326e3ec685b57501d7b5ed4e3",
+      "journal": "ce8d773ec53414a72857f5dd24ca1f5fd6fdbe277add0b61f565e0b9ab860bbf",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.037488457979634,
+      "seconds": 14.16609795903787,
+      "targets": 19008,
+      "tokens": 169632,
+      "updates": 512
+    },
+    "vary-1": {
+      "adapter": "eda1d15fe292920fceb609977926a6afbe63a41da985b5fc74067e0099433320",
+      "journal": "f01a3d1e28dfb14977ce0457f29c5a623ed87b62aefa192bdf816d34e8ee4c3c",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 4.009203041903675,
+      "seconds": 14.327662708004937,
+      "targets": 19008,
+      "tokens": 168496,
+      "updates": 512
+    },
+    "vary-2": {
+      "adapter": "25833d9da1a430d50956b930047fae7b0acfa9d7a309ec9af8243aa7f790d51b",
+      "journal": "e5f9166238b1a2d7181768c4e964791aeae5af6317903ee375b3298f6904941b",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 8.207008500001393,
+      "seconds": 22.437974290922284,
+      "targets": 19008,
+      "tokens": 168496,
+      "updates": 512
+    },
+    "vary-3": {
+      "adapter": "5d4fb58aff62e57403bb4e566e07d8a296dc88cf97837dea980fe099da4e5229",
+      "journal": "f470b549cab152b8ef121b8eb33895880d94d5ee5aa53df7a2665d04faccbf29",
+      "peak_mib": 1667.57,
+      "prediction_seconds": 8.071633834042586,
+      "seconds": 14.126330208033323,
+      "targets": 19008,
+      "tokens": 168496,
+      "updates": 512
+    }
+  },
+  "coverage": {
+    "candidates": 72966,
+    "changed_partners": 51,
+    "counts": {
+      "anchor": 128,
+      "reserved": 128,
+      "sciq": 128,
+      "triviaqa": 128
+    },
+    "eligible": 44115,
+    "removed": {
+      "conflict_or_duplicate": 147,
+      "copy": 133,
+      "format": 6739,
+      "prior_or_blocked": 14754,
+      "target": 5340,
+      "width": 1738
+    },
+    "retired": 768,
+    "scanned": {
+      "confirmation": 85129,
+      "dev": 87272,
+      "train": 2343583
+    },
+    "sets": 128
+  },
+  "finished": "2027-01-01T18:42:34.692+01:00",
+  "gates": {
+    "anchor": false,
+    "consistent": true,
+    "interval": true,
+    "sciq": true,
+    "stops": true,
+    "triviaqa": true
+  },
+  "locked": "97c075df12760fda27938ac05ff5495356735ace92a47348c5c63acdec51dc32",
+  "plan_sha256": "5ca78442ffc668ad1d9c7f9ef3c75d8a3014484452f1c0358a750adf33133155",
+  "resources": {
+    "mains": 20,
+    "max_gap_seconds": 15.017,
+    "mean_cpu_percent": 27.01,
+    "mean_gpu_percent": 89.15,
+    "normal": 20,
+    "samples": 20
+  },
+  "responses": 6656,
+  "scores": {
+    "balance-1": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 111
+      },
+      "reserved": {
+        "correct": 35,
+        "cutoffs": 0,
+        "practiced": 85
+      },
+      "sciq": {
+        "correct": 21,
+        "cutoffs": 0,
+        "practiced": 4
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 58
+      }
+    },
+    "balance-2": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 111
+      },
+      "reserved": {
+        "correct": 38,
+        "cutoffs": 0,
+        "practiced": 84
+      },
+      "sciq": {
+        "correct": 20,
+        "cutoffs": 0,
+        "practiced": 5
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 58
+      }
+    },
+    "balance-3": {
+      "anchor": {
+        "correct": 107,
+        "cutoffs": 0,
+        "practiced": 110
+      },
+      "reserved": {
+        "correct": 33,
+        "cutoffs": 0,
+        "practiced": 85
+      },
+      "sciq": {
+        "correct": 20,
+        "cutoffs": 0,
+        "practiced": 4
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 62
+      }
+    },
+    "curate-1": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 110
+      },
+      "reserved": {
+        "correct": 35,
+        "cutoffs": 0,
+        "practiced": 87
+      },
+      "sciq": {
+        "correct": 20,
+        "cutoffs": 0,
+        "practiced": 5
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 69
+      }
+    },
+    "curate-2": {
+      "anchor": {
+        "correct": 109,
+        "cutoffs": 0,
+        "practiced": 111
+      },
+      "reserved": {
+        "correct": 39,
+        "cutoffs": 0,
+        "practiced": 89
+      },
+      "sciq": {
+        "correct": 20,
+        "cutoffs": 0,
+        "practiced": 5
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 67
+      }
+    },
+    "curate-3": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 110
+      },
+      "reserved": {
+        "correct": 41,
+        "cutoffs": 0,
+        "practiced": 91
+      },
+      "sciq": {
+        "correct": 22,
+        "cutoffs": 0,
+        "practiced": 3
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 72
+      }
+    },
+    "parent": {
+      "anchor": {
+        "correct": 9,
+        "cutoffs": 0,
+        "practiced": 14
+      },
+      "reserved": {
+        "correct": 7,
+        "cutoffs": 1,
+        "practiced": 16
+      },
+      "sciq": {
+        "correct": 21,
+        "cutoffs": 0,
+        "practiced": 3
+      },
+      "triviaqa": {
+        "correct": 2,
+        "cutoffs": 0,
+        "practiced": 3
+      }
+    },
+    "repeat-1": {
+      "anchor": {
+        "correct": 116,
+        "cutoffs": 0,
+        "practiced": 117
+      },
+      "reserved": {
+        "correct": 24,
+        "cutoffs": 0,
+        "practiced": 66
+      },
+      "sciq": {
+        "correct": 21,
+        "cutoffs": 0,
+        "practiced": 2
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 51
+      }
+    },
+    "repeat-2": {
+      "anchor": {
+        "correct": 117,
+        "cutoffs": 0,
+        "practiced": 118
+      },
+      "reserved": {
+        "correct": 31,
+        "cutoffs": 0,
+        "practiced": 74
+      },
+      "sciq": {
+        "correct": 18,
+        "cutoffs": 0,
+        "practiced": 3
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 56
+      }
+    },
+    "repeat-3": {
+      "anchor": {
+        "correct": 115,
+        "cutoffs": 0,
+        "practiced": 116
+      },
+      "reserved": {
+        "correct": 28,
+        "cutoffs": 0,
+        "practiced": 76
+      },
+      "sciq": {
+        "correct": 22,
+        "cutoffs": 0,
+        "practiced": 2
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 51
+      }
+    },
+    "vary-1": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 111
+      },
+      "reserved": {
+        "correct": 37,
+        "cutoffs": 0,
+        "practiced": 88
+      },
+      "sciq": {
+        "correct": 23,
+        "cutoffs": 0,
+        "practiced": 3
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 72
+      }
+    },
+    "vary-2": {
+      "anchor": {
+        "correct": 108,
+        "cutoffs": 0,
+        "practiced": 110
+      },
+      "reserved": {
+        "correct": 39,
+        "cutoffs": 0,
+        "practiced": 90
+      },
+      "sciq": {
+        "correct": 19,
+        "cutoffs": 0,
+        "practiced": 3
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 68
+      }
+    },
+    "vary-3": {
+      "anchor": {
+        "correct": 104,
+        "cutoffs": 0,
+        "practiced": 108
+      },
+      "reserved": {
+        "correct": 42,
+        "cutoffs": 0,
+        "practiced": 92
+      },
+      "sciq": {
+        "correct": 21,
+        "cutoffs": 0,
+        "practiced": 2
+      },
+      "triviaqa": {
+        "correct": 0,
+        "cutoffs": 0,
+        "practiced": 70
+      }
+    }
+  },
+  "seconds": 306.023,
+  "started": "2027-01-01T18:37:28.669+01:00",
+  "updates": 6144
+}
