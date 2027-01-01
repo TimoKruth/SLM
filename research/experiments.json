@@ -1630,7 +1630,9 @@
     "decision": "Pending",
     "evidence": [
       "reports/tandem-2027-01-01/PROTOCOL.md",
-      "fastcycle/tandem_data.py"
+      "fastcycle/tandem_data.py",
+      "fastcycle/study_tandem.py",
+      "fastcycle/tandem_worker.py"
     ],
     "runs": [
       "tandem-2027-01-01"

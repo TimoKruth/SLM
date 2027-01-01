@@ -1645,4 +1645,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py)
+[PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py) · [study_tandem.py](fastcycle/study_tandem.py) · [tandem_worker.py](fastcycle/tandem_worker.py)
