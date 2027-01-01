@@ -40,3 +40,17 @@ def test_exchanging_one_wrong_answer_for_another_cannot_pass(monkeypatch):
     labels[-1] = 'BETA'
     with pytest.raises(ValueError, match='Answer overlap'):
         study.summarize(journals, labels, training)
+
+
+def test_public_receipts_reject_a_changed_decision():
+    import json
+
+    from tools import clues_evidence, interleave_evidence
+
+    for verifier in (clues_evidence, interleave_evidence):
+        receipt = json.loads((verifier.FOLDER / 'preparation.json').read_bytes())
+        aggregate = json.loads((verifier.FOLDER / 'aggregate.json').read_bytes())
+        verifier.check(receipt, aggregate)
+        aggregate['advance'] = not aggregate['advance']
+        with pytest.raises(ValueError, match='Decision drift'):
+            verifier.check(receipt, aggregate)

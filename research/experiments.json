@@ -1596,21 +1596,23 @@
   },
   {
     "id": "interleave",
-    "when": "2027-01-01 18:46:59",
+    "when": "2027-01-01 18:46:59–18:50:25",
     "origin": "prospective",
     "scope": "recall",
-    "status": "running",
+    "status": "completed",
     "question": "Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?",
     "method": "Compare identical batches with or without supervision on 3,072 unrelated examples. Three paired seeds, 96 practiced answers and 256 separate development groups. One 30-minute window and a paired bootstrap over questions.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "In 206 seconds six fits completed 4,608 updates and seven endpoints generated 3,808 answers. Mixed supervision reduced wrong answer reuse on 256 development questions by 26.43 pp (95% interval −32.17 to −20.31). Reserved recall fell from 34 to 16 of 96 on average. Each mixed fit scored 1/256 on development versus 3 for the parent.",
+    "decision": "Failed all three recall checks and development retention. Keep the September decoder. Retire the 3,616 groups. Separate background and target weighting in any future study.",
     "evidence": [
       "reports/interleave-2027-01-01/PROTOCOL.md",
       "fastcycle/study_interleave.py",
       "fastcycle/interleave_data.py",
       "fastcycle/interleave_worker.py",
       "reports/interleave-2027-01-01/preparation.json",
-      "fastcycle/retired_interleave.py"
+      "fastcycle/retired_interleave.py",
+      "reports/interleave-2027-01-01/REPORT.md",
+      "reports/interleave-2027-01-01/aggregate.json"
     ],
     "runs": [
       "interleave-2027-01-01"

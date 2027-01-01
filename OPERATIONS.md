@@ -745,7 +745,7 @@ Apply the returned group exclusions in a second pass. Also screen any
 newly rendered variants with `practice.matches(text)`.
 
 ```python
-from fastcycle.retired_clues import exclusions
+from fastcycle.retired_interleave import exclusions
 from fastcycle.retired_matched import exclusions as external
 from fastcycle.scratch_data import excluded
 
@@ -758,9 +758,10 @@ frames use an empty answer. Keep a second iterator for the sampling pass.
 For new variants, also check normalized prompts and passage bodies in
 `retired` and 12-word sequences against `external()`.
 
-The January inventory protects all 768 groups drawn for the natural-clue
-study, including the unused alternatives and both development controls.
-Run `.venv/bin/python -m fastcycle.retired_clues` to verify it locally.
+The January inventories protect all 768 groups drawn for the natural-clue
+study and the 3,616 groups from mixed supervision, including unused
+alternatives, the extra training examples and development controls.
+Run `.venv/bin/python -m fastcycle.retired_interleave` to verify them locally.
 The practice filter also covers the three 192-record December cohorts,
 including the changed-relation controls. It matches complete consecutive words inside
 new wrappers or either slot of a paired question. Unicode normalization,

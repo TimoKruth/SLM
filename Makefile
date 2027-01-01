@@ -31,6 +31,7 @@ check-log:
 	python3 -S -m tools.experiment_log
 
 check-evidence: check-log
+	python3 -S -m tools.interleave_evidence
 	python3 -S -m tools.clues_evidence
 	python3 -S -m tools.day_inputs
 	python3 -S -m tools.overnight_evidence
@@ -53,7 +54,7 @@ check-local: check-evidence lint
 	python3 -S -m tools.experiment_log --local
 	python3 -S -m tools.day_inputs --local
 	$(PYTHON) -m fastcycle.retired_practice
-	$(PYTHON) -m fastcycle.retired_clues
+	$(PYTHON) -m fastcycle.retired_interleave
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
 	$(PYTHON) -m tools.doctor --local --current-ollama --model runs/fresh47-97m-2026-09-16

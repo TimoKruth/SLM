@@ -21,11 +21,20 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## January training exclusions — 1 January 2027
+
+- The [mixed supervision study](reports/interleave-2027-01-01/PROTOCOL.md)
+  adds 3,616 groups. For new draws use
+  `fastcycle.retired_interleave.exclusions()` in place of
+  `fastcycle.retired_clues.exclusions()`. It covers both January
+  inventories and the December internal and practice exclusions.
+  Apply `retired_matched` separately. Preserve prior helpers and journals.
+
 ## Natural-clue exclusions — 1 January 2027
 
 - Preserve all 768 groups in the [98M natural-clue draw](reports/clues-2027-01-01/PROTOCOL.md).
   They include unused training candidates and separate development controls.
-  For new draws, use `fastcycle.retired_clues.exclusions()` for both
+  The historical `fastcycle.retired_clues.exclusions()` covers both
   internal and practiced questions. This includes the December panels.
   Keep `retired_matched` for external overlap and retain the other split
   and specialist exclusions. Follow the [combined procedure](OPERATIONS.md#excluding-practiced-facts).

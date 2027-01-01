@@ -84,7 +84,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
-| 2027-01-01 18:46:59 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | running |
+| 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 
 ## fresh47
 
@@ -1610,7 +1610,7 @@ Missed anchor retention. Keep the September default and retire 768 groups. Test 
 
 **Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?**
 
-2027-01-01 18:46:59 · recall · running · prospective
+2027-01-01 18:46:59–18:50:25 · recall · completed · prospective
 
 **Method**
 
@@ -1618,10 +1618,10 @@ Compare identical batches with or without supervision on 3,072 unrelated example
 
 **Result**
 
-Pending
+In 206 seconds six fits completed 4,608 updates and seven endpoints generated 3,808 answers. Mixed supervision reduced wrong answer reuse on 256 development questions by 26.43 pp (95% interval −32.17 to −20.31). Reserved recall fell from 34 to 16 of 96 on average. Each mixed fit scored 1/256 on development versus 3 for the parent.
 
 **Decision and limits**
 
-Pending
+Failed all three recall checks and development retention. Keep the September decoder. Retire the 3,616 groups. Separate background and target weighting in any future study.
 
-[PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py) · [preparation.json](reports/interleave-2027-01-01/preparation.json) · [retired_interleave.py](fastcycle/retired_interleave.py)
+[PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py) · [preparation.json](reports/interleave-2027-01-01/preparation.json) · [retired_interleave.py](fastcycle/retired_interleave.py) · [REPORT.md](reports/interleave-2027-01-01/REPORT.md) · [aggregate.json](reports/interleave-2027-01-01/aggregate.json)

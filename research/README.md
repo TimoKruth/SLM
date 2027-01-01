@@ -2,6 +2,22 @@
 
 [Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
 
+## Factual learning on 1 January 2027
+
+[Using two natural questions per answer](../reports/clues-2027-01-01/REPORT.md)
+raised mean recall on a different question about a practiced answer from
+27.7 to 39.3 out of 128 versus repetition. Selecting partners by vocabulary
+and reweighting answer tokens produced no additional gain. All 12 adapters
+scored zero on 128 separate development questions.
+
+[Mixed supervision](../reports/interleave-2027-01-01/REPORT.md) on a fresh
+draw reduced wrong answers matching either training pool by 26.43 percentage
+points. Recall on reserved questions fell from 34 to 16 out of 96. The
+September parent answered 3 of 256 unrelated questions correctly, compared
+with 1 for each mixed fit. Keep the September default. The experiments
+show how training can change which mistakes the decoder makes without
+improving general factual accuracy.
+
 ## Findings through 31 December 2026
 
 **The strongest evidence is for choosing and extracting answers.** The
