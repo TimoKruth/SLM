@@ -88,3 +88,18 @@ def test_retirement_keeps_whole_groups_and_underlying_questions():
     }
     with pytest.raises(ValueError):
         extend(previous, entries * 2, 4)
+
+
+def test_replay_prevents_scoring_a_practiced_partner(monkeypatch):
+    from tools.clues_report import validate_cohort
+
+    monkeypatch.setattr(data, 'SIZE', 1)
+    rows = [dict(prompts=['island', 'tower', 'island castle'], answer='x')]
+    coverage = dict(counts=dict.fromkeys(study.PANELS, 1), changed_partners=0, retired=6)
+    retired = list(enumerate(['island', 'tower', 'island castle', 'other', 'dev', 'science']))
+    labels = ['x', 'x', 'y', 'z']
+    questions = ['island', 'other', 'dev', 'science']
+    validate_cohort(rows, questions, labels, retired, coverage)
+    questions[1] = 'tower'
+    with pytest.raises(ValueError, match='Candidate drift'):
+        validate_cohort(rows, questions, labels, retired, coverage)

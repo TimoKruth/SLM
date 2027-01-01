@@ -21,6 +21,16 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Natural-clue exclusions — 1 January 2027
+
+- Preserve all 768 groups in the [98M natural-clue draw](reports/clues-2027-01-01/PROTOCOL.md).
+  They include unused training candidates and separate development controls.
+  For new draws, use `fastcycle.retired_clues.exclusions()` for both
+  internal and practiced questions. This includes the December panels.
+  Keep `retired_matched` for external overlap and retain the other split
+  and specialist exclusions. Follow the [combined procedure](OPERATIONS.md#excluding-practiced-facts).
+  Keep older helpers unchanged for replay.
+
 ## Matched 100M benchmark — 1 January 2027
 
 - The [197M continuation](reports/hundred-2027-01-01/REPORT.md) and

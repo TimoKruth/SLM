@@ -49,6 +49,35 @@ def validate_fit(folder, stats, packed, rows):
     )
 
 
+def validate_cohort(rows, requests, labels, retired, coverage):
+    n = data.SIZE
+    need(
+        len(retired)
+        == coverage['retired']
+        == len({g for g, _ in retired})
+        == len({data.key(p) for _, p in retired}),
+        'Group or prompt reuse',
+    )
+    need(
+        len(rows) == n and len(requests) == len(labels) == sum(coverage['counts'].values()),
+        'Incomplete cohort',
+    )
+    inventory = [p for _, p in retired]
+    need(len(inventory) == len(requests) + 2 * n, 'Untracked practice')
+    for i, r in enumerate(rows):
+        need(
+            r['prompts'] == inventory[4 * i : 4 * i + 3]
+            and requests[i] == inventory[4 * i]
+            and requests[n + i] == inventory[4 * i + 3],
+            'Candidate drift',
+        )
+        need(labels[i] == labels[n + i] == r['answer'], 'Answer assignment drift')
+    need(requests[2 * n :] == inventory[4 * n :], 'Control drift')
+    keyset = set(map(data.key, labels[:n]))
+    need(len(keyset) == n and keyset.isdisjoint(map(data.key, labels[2 * n :])), 'Answer leakage')
+    need(sum(data.partner(r['prompts']) == 2 for r in rows) == coverage['changed_partners'], 'Partner drift')
+
+
 def report():
     run = study.RUN
     policy = SimpleNamespace(**vars(study), PHASE='clues')
@@ -70,6 +99,14 @@ def report():
     costs = read(run / 'cost.json')
     need(set(costs) == set(study.ARMS) | {'parent'}, 'Missing endpoint')
     rows = read(run / 'training.json')
+    validate_cohort(
+        rows,
+        read(run / 'requests.json'),
+        read(run / 'labels.json'),
+        read(run / 'retire.json'),
+        plan['coverage'],
+    )
+    need(receipt['retire_sha256'] == sha(run / 'retire.json'), 'Wrong retirement inventory')
     packed = data.pack(load_tokenizer(study.parent()), rows)
     for name in study.ARMS:
         validate_fit(run / name, costs[name], packed, rows)
