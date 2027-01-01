@@ -1525,10 +1525,10 @@
   },
   {
     "id": "hundred",
-    "when": "2027-01-01 09:41",
+    "when": "2027-01-01 09:41:54",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?",
     "method": "Restore the verified step 28,834 with AdamW and sampler state. Stop at the first whole update reaching 100M. Check cumulative exposure against a frozen CPU replay and use the paired benchmark for endpoint loss. One 16-hour maximum window.",
     "result": "Pending",
@@ -1536,7 +1536,8 @@
     "evidence": [
       "reports/hundred-2027-01-01/PROTOCOL.md",
       "fastcycle/study_hundred.py",
-      "fastcycle/hundred_worker.py"
+      "fastcycle/hundred_worker.py",
+      "reports/hundred-2027-01-01/preparation.json"
     ],
     "runs": [
       "hundred-2027-01-01"

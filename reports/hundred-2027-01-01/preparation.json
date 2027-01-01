@@ -1,0 +1,39 @@
+{
+  "plan_sha256": "e7a968677cf2d73ae61723fe87bd65c9fecf6f62a56b5e2ede75b0122b149ef4",
+  "inputs": 117,
+  "registration": "175288b",
+  "start": "2027-01-01T09:41:54.298+01:00",
+  "deadline": "2027-01-02T01:41:54.298+01:00",
+  "predicted_step": 54691,
+  "predicted_tokens": 100001612,
+  "recipe": {
+    "batch_size": 2,
+    "checkpoint_seconds": 300,
+    "dtype": "float32",
+    "eval_batches": 2,
+    "eval_seconds": 1800,
+    "eval_seed": 991,
+    "initialization": "resume",
+    "model": {
+      "context": 1024,
+      "dim": 768,
+      "heads": 12,
+      "hidden": 2048,
+      "layers": 26,
+      "vocab_size": 16384
+    },
+    "parameters": 196648704,
+    "parent_step": 28834,
+    "parent_tokens": 52716294,
+    "peak": 0.0003,
+    "phases": [
+      "hundred"
+    ],
+    "reserve": 120,
+    "schedule_tokens": 200000000,
+    "seconds": 57600,
+    "seed": 20260916,
+    "target": 100000000,
+    "warmup": 100
+  }
+}

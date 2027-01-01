@@ -81,7 +81,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 19:41 | [How often would a future paired test detect a two-point accuracy gain?](#panel-planning) | diagnostic | completed |
 | 2026-12-31 20:28:41–06:58:05 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | completed |
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
-| 2027-01-01 09:41 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | planned |
+| 2027-01-01 09:41:54 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | running |
 
 ## fresh47
 
@@ -1547,7 +1547,7 @@ The curves are close. Different examples, sparse measurements and one training s
 
 **Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?**
 
-2027-01-01 09:41 · training · planned · prospective
+2027-01-01 09:41:54 · training · running · prospective
 
 **Method**
 
@@ -1561,4 +1561,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/hundred-2027-01-01/PROTOCOL.md) · [study_hundred.py](fastcycle/study_hundred.py) · [hundred_worker.py](fastcycle/hundred_worker.py)
+[PROTOCOL.md](reports/hundred-2027-01-01/PROTOCOL.md) · [study_hundred.py](fastcycle/study_hundred.py) · [hundred_worker.py](fastcycle/hundred_worker.py) · [preparation.json](reports/hundred-2027-01-01/preparation.json)
