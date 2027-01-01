@@ -1620,10 +1620,10 @@
   },
   {
     "id": "tandem",
-    "when": "2027-01-01",
+    "when": "2027-01-01 20:50:37",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?",
     "method": "One supervised worker alternates synchronized updates, targeting 1,800 active seconds per track within two hours. Compare initial and final development loss and paired dual-order ranking with fresh groups. No Qwen claim.",
     "result": "Pending",

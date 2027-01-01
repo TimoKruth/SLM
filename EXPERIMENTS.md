@@ -85,7 +85,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
-| 2027-01-01 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | planned |
+| 2027-01-01 20:50:37 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | running |
 
 ## fresh47
 
@@ -1631,7 +1631,7 @@ Failed all three recall checks and development retention. Keep the September dec
 
 **Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?**
 
-2027-01-01 · training · planned · prospective
+2027-01-01 20:50:37 · training · running · prospective
 
 **Method**
 
