@@ -83,6 +83,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
+| 2027-01-01 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | planned |
 
 ## fresh47
 
@@ -1583,3 +1584,23 @@ On 1,468 fresh questions, 197M versus 98M ranked 377 versus 374 correctly (+0.20
 The larger model missed the advantage criterion and took 1.86 times as long for combined prediction. Keep the existing default. Retire the entire panel.
 
 [PROTOCOL.md](reports/matched-2027-01-01/PROTOCOL.md) · [study_matched.py](fastcycle/study_matched.py) · [matched_panel.py](fastcycle/matched_panel.py) · [matched_worker.py](fastcycle/matched_worker.py) · [preparation.json](reports/matched-2027-01-01/preparation.json) · [REPORT.md](reports/matched-2027-01-01/REPORT.md) · [aggregate.json](reports/matched-2027-01-01/aggregate.json) · [retired_matched.py](fastcycle/retired_matched.py)
+
+## clues
+
+**Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?**
+
+2027-01-01 · recall · planned · prospective
+
+**Method**
+
+Compare repetition, varied questions, complementary clues and first-token plus EOS weighting over three seeds. Hold answer exposures fixed. Seal 13 journals, check untouched development groups and bootstrap paired answers. One 30-minute cap.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py)
