@@ -110,3 +110,75 @@ def test_quarantine_drops_siblings_and_checks_alignment(monkeypatch):
     for invalid in [rows[:-1], [dict(rows[0], split='train')] + rows]:
         with pytest.raises(ValueError):
             study.quarantine([['a', 'x-1']], {'race.dev': np.ones(5, dtype=bool)}, invalid)
+
+
+def test_time_replay_rejects_reordering_short_runs_and_wrong_exposures():
+    from tools.tandem_report import replay
+
+    class Fake:
+        def batch(self, name, step):
+            return 'language', (), {'test': 6}, 3
+
+    streams = {k: Fake() for k in study.TRACKS}
+    rows = [
+        dict(
+            track=k,
+            step=1,
+            task='language',
+            loss=1,
+            norm=2,
+            lr=study.rate(k, 0, 0),
+            elapsed=1.0,
+            seconds=1.0,
+            targets=3,
+            tokens=6,
+        )
+        for k in study.TRACKS
+    ]
+    assert replay(rows, streams, 1)['98m']['source_tokens'] == {'test': 6}
+    for bad in [
+        rows[::-1],
+        rows[:1],
+        rows + rows[:1],
+        *[
+            [dict(rows[0], **{k: v}), rows[1]]
+            for k, v in [
+                ('lr', 0),
+                ('elapsed', 0),
+                ('loss', float('nan')),
+                ('targets', 2),
+                ('tokens', 7),
+                ('step', 10),
+                ('seconds', 3),
+            ]
+        ],
+    ]:
+        with pytest.raises(ValueError):
+            replay(bad, streams, 1)
+
+
+def test_tandem_gates():
+    from tools.tandem_report import gates
+
+    scores = {'98m': {'paired': {'interval_pp': [0.01, 2]}}}
+    losses = {'98m-start': 1.0, '98m-end': 1.02, '351m-start': 9.0, '351m-end': 6.0}
+    assert all(gates(scores, losses).values())
+    losses['351m-end'] = 9.0
+    losses['98m-end'] = 1.021
+    assert not any(gates(scores, losses).values())
+    scores['98m']['paired']['interval_pp'][0] = 0
+    losses['98m-end'] = 0.99
+    assert not gates(scores, losses)['98m']
+
+
+def test_retire_tandem_blocks_stem_and_group(monkeypatch):
+    from fastcycle.retired_tandem import extend
+
+    monkeypatch.setattr(data, 'identity', lambda p: 'stem')
+    prior = ({'used'}, set(), set())
+    (groups, prompts, _), stems = extend(prior, [['new', 'Question']], 1)
+    assert groups == {'new', 'used'} and prompts == {'question'} and stems == {'stem'}
+    assert prior[0] == {'used'}
+    for rows in [[['used', 'a']], [['new', 'a'], ['new', 'b']], [['new', 'a'], ['b', 'A']]]:
+        with pytest.raises(ValueError):
+            extend(prior, rows, len(rows))

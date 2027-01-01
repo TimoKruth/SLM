@@ -827,3 +827,18 @@ sample, change away from AC, duplicate time or gap over 45 seconds
 including the edges. This estimates net battery energy in Wh.
 It cannot measure charger output or attribute consumption to the SLM.
 Neither this warning nor the history window changes worker admission.
+
+## Shared 98M and 351M training
+
+The [January protocol](reports/tandem-2027-01-01/PROTOCOL.md) assigns synchronized training time to two in-memory models under one GPU lease. Each update goes to the model that has consumed less time. The larger model usually gets fewer updates. Each model samples its own language and choice batches. Routing and random initialization are different across tracks.
+
+The existing minute monitor reports cumulative training seconds, percentage share, last saved step and the recent token rate per active second for each model. It flags a share above 52% once the combined time reaches two minutes. These figures exclude battery pauses, I/O and evaluation. Observe battery flow and level together. The machine can discharge while connected to mains.
+
+```sh
+.venv/bin/python -m tools.cycle_health --project . --battery-minutes 15
+.venv/bin/python .agents/skills/read-training-status/scripts/status.py --project . --run "$PWD/runs/tandem-2027-01-01" --resources
+```
+
+A STOP in the campaign directory applies to both tracks. Never restart this attempt. After completion, run `.venv/bin/python -m tools.tandem_report` for the CPU audit. It checks the original plan, monitoring, power, recorded allocation, sampling streams, final states, optimizer moments, development batches and sealed scores. It cannot independently measure elapsed GPU time or reproduce a training gradient. A stopped or partial attempt gets no advancement decision.
+
+For future independent draws use `fastcycle.retired_tandem.exclusions()`. It returns the internal group, prompt and passage sets, the practice filter and the new normalized choice stems. Apply these to all siblings before sampling and continue applying the separate `fastcycle.retired_matched.exclusions()` external filter. Do not treat the diagnostic loss batches as fresh tests.
