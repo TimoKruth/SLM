@@ -1572,10 +1572,10 @@
   },
   {
     "id": "clues",
-    "when": "2027-01-01",
+    "when": "2027-01-01 18:37:28",
     "origin": "prospective",
     "scope": "recall",
-    "status": "planned",
+    "status": "running",
     "question": "Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?",
     "method": "Compare repetition, varied questions, complementary clues and first-token plus EOS weighting over three seeds. Hold answer exposures fixed. Seal 13 journals, check untouched development groups and bootstrap paired answers. One 30-minute cap.",
     "result": "Pending",
@@ -1584,7 +1584,9 @@
       "reports/clues-2027-01-01/PROTOCOL.md",
       "fastcycle/study_clues.py",
       "fastcycle/clues_data.py",
-      "fastcycle/clues_worker.py"
+      "fastcycle/clues_worker.py",
+      "reports/clues-2027-01-01/preparation.json",
+      "fastcycle/retired_clues.py"
     ],
     "runs": [
       "clues-2027-01-01"

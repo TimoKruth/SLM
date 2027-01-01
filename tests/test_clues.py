@@ -68,3 +68,23 @@ def test_reject_incomplete_journals_and_length_stops(monkeypatch):
     journals['vary-2'].pop()
     with pytest.raises(ValueError, match='Truncated'):
         study.summarize(journals, labels, counts)
+
+
+def test_retirement_keeps_whole_groups_and_underlying_questions():
+    from fastcycle.retired_clues import extend
+    from fastcycle.retired_practice import Exclusions
+
+    entries = [
+        ('g', data.FACT_HEADER + 'Who wrote this book?'),
+        ('h', 'Read.\n\nPassage: Original text.\nQuestion: Which text?'),
+    ]
+    previous = ({'prior'}, set(), set())
+    (groups, _, bodies), practice = extend(previous, entries, 2)
+    assert groups == {'prior', 'g', 'h'} and previous[0] == {'prior'}
+    assert 'original text.' in bodies
+    assert Exclusions(practice).blocked_groups([('sibling', 'New header. Who wrote this book?')]) == {
+        'sibling',
+        'g',
+    }
+    with pytest.raises(ValueError):
+        extend(previous, entries * 2, 4)

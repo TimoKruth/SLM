@@ -1,0 +1,34 @@
+{
+  "coverage": {
+    "candidates": 72966,
+    "changed_partners": 51,
+    "counts": {
+      "anchor": 128,
+      "reserved": 128,
+      "sciq": 128,
+      "triviaqa": 128
+    },
+    "eligible": 44115,
+    "removed": {
+      "conflict_or_duplicate": 147,
+      "copy": 133,
+      "format": 6739,
+      "prior_or_blocked": 14754,
+      "target": 5340,
+      "width": 1738
+    },
+    "retired": 768,
+    "scanned": {
+      "confirmation": 85129,
+      "dev": 87272,
+      "train": 2343583
+    },
+    "sets": 128
+  },
+  "deadline": "2027-01-01T19:07:28.669+01:00",
+  "inputs": 132,
+  "plan_sha256": "5ca78442ffc668ad1d9c7f9ef3c75d8a3014484452f1c0358a750adf33133155",
+  "registration": "497bd37",
+  "retire_sha256": "63ae983b4735200228e2eb7eb8124245e5f7d120740165865192b12476082bb0",
+  "start": "2027-01-01T18:37:28.669+01:00"
+}

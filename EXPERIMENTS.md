@@ -83,7 +83,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
-| 2027-01-01 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | planned |
+| 2027-01-01 18:37:28 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | running |
 
 ## fresh47
 
@@ -1589,7 +1589,7 @@ The larger model missed the advantage criterion and took 1.86 times as long for 
 
 **Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?**
 
-2027-01-01 · recall · planned · prospective
+2027-01-01 18:37:28 · recall · running · prospective
 
 **Method**
 
@@ -1603,4 +1603,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py)
+[PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py) · [preparation.json](reports/clues-2027-01-01/preparation.json) · [retired_clues.py](fastcycle/retired_clues.py)
