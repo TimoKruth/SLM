@@ -182,3 +182,25 @@ def test_retire_tandem_blocks_stem_and_group(monkeypatch):
     for rows in [[['used', 'a']], [['new', 'a'], ['new', 'b']], [['new', 'a'], ['b', 'A']]]:
         with pytest.raises(ValueError):
             extend(prior, rows, len(rows))
+
+
+def test_public_tandem_evidence_rejects_drift():
+    from tools.tandem_evidence import ROOT, check
+
+    receipt = read(ROOT / 'preparation.json')
+    result = read(ROOT / 'aggregate.json')
+    check(receipt, result)
+    for path in [
+        ('tracks', '351m', 'seconds'),
+        ('tracks', '98m', 'tokens'),
+        ('scores', '98m', 'paired', 'control_only'),
+        ('diagnostics', '98m-start', 'anli', 'answer_tokens'),
+        ('advance', '98m'),
+    ]:
+        copy = read(ROOT / 'aggregate.json')
+        table = copy
+        for key in path[:-1]:
+            table = table[key]
+        table[path[-1]] += 1
+        with pytest.raises(ValueError):
+            check(receipt, copy)

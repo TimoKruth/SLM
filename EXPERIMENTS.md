@@ -85,7 +85,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
-| 2027-01-01 20:50:37 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | running |
+| 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 
 ## fresh47
 
@@ -1631,7 +1631,7 @@ Failed all three recall checks and development retention. Keep the September dec
 
 **Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?**
 
-2027-01-01 20:50:37 · training · running · prospective
+2027-01-01 20:50:37–22:17:39 · training · completed · prospective
 
 **Method**
 
@@ -1639,10 +1639,10 @@ One supervised worker alternates synchronized updates, targeting 1,800 active se
 
 **Result**
 
-Pending
+98M moved from 103 to 111 of 356 (+2.25 pp, paired 95% interval −2.53 to +7.30). Random-start 351M moved from 72 to 82 (+2.81 pp, −2.81 to +8.71). Macro answer loss fell from 1.667 to 1.445 and 9.872 to 3.537 respectively. Training shares were 49.9994% and 50.0006%.
 
 **Decision and limits**
 
-Pending
+Keep the default. The 98M gain is inconclusive. The 351M checkpoint qualifies for further training on the loss criterion. No size or Qwen parity claim. Retire the 356 questions.
 
-[PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py) · [study_tandem.py](fastcycle/study_tandem.py) · [tandem_worker.py](fastcycle/tandem_worker.py) · [preparation.json](reports/tandem-2027-01-01/preparation.json)
+[PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py) · [study_tandem.py](fastcycle/study_tandem.py) · [tandem_worker.py](fastcycle/tandem_worker.py) · [preparation.json](reports/tandem-2027-01-01/preparation.json) · [REPORT.md](reports/tandem-2027-01-01/REPORT.md) · [aggregate.json](reports/tandem-2027-01-01/aggregate.json)

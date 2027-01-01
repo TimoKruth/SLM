@@ -2,6 +2,16 @@
 
 [Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
 
+## Equal training time on 1 January 2027
+
+[Continuing 98M and starting 351M from scratch](../reports/tandem-2027-01-01/REPORT.md)
+gave each model 30 active minutes. On 356 unused development questions
+the models went from 103 to 111 and 72 to 82 correct respectively. Both
+paired intervals include zero. The larger model saw 3.52 million tokens
+and improved its language loss enough to justify further training. Its
+choice score remains close to the 78.2 expected under uniform guessing.
+Different starting points and objectives limit comparisons by size.
+
 ## Factual learning on 1 January 2027
 
 [Using two natural questions per answer](../reports/clues-2027-01-01/REPORT.md)

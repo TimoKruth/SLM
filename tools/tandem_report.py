@@ -135,6 +135,7 @@ def diagnostics(run, lock):
     dev = sampler(run, 'dev', 991)
     counts = {s: sum(int(dev.batch(2, s)[3].sum()) for _ in range(2)) for s in dev.names}
     losses = {}
+    details = {}
     for name in study.TRACKS:
         for phase in ('start', 'end'):
             key = name + '-' + phase
@@ -142,12 +143,13 @@ def diagnostics(run, lock):
             need(sha(path) == lock['losses'][key], 'Changed diagnostic')
             diagnostic = read(path)
             table = diagnostic['sources']
+            details[key] = table
             need({s: d['answer_tokens'] for s, d in table.items()} == counts, 'Different loss batches')
             values = [table[s]['answer_loss'] for s in dev.names]
             need(all(math.isfinite(v) and v >= 0 for v in values), 'Invalid loss')
             losses[key] = float(np.mean(values))
             need(diagnostic['macro_answer_loss'] == losses[key], 'Wrong macro loss')
-    return losses
+    return losses, details
 
 
 def gates(scores, losses):
@@ -194,7 +196,7 @@ def report():
     )
     need(sum(x['seconds'] for x in states.values()) <= info['seconds'], 'Impossible ledger')
     tracks = endpoints(run, lock, states, streams, digest, rows)
-    losses = diagnostics(run, lock)
+    losses, details = diagnostics(run, lock)
     scores = study.score(run, digest)
     need(scores == result['scores'] and losses == result['losses'], 'Score drift')
     return dict(
@@ -203,6 +205,8 @@ def report():
         tracks=tracks,
         scores=scores,
         losses=losses,
+        diagnostics=details,
+        option_counts=Counter(str(len(study.parse_options(p).texts)) for p in read(run / 'requests.json')),
         advance=gates(scores, losses),
         steps=len(rows),
         tokens=result['tokens'],

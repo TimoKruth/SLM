@@ -1,0 +1,824 @@
+{
+  "advance": {
+    "351m": true,
+    "98m": false
+  },
+  "battery": {
+    "actions": {
+      "pace": 377,
+      "run": 126
+    },
+    "end": 83.0,
+    "journal_sha256": "5478bba74a0eace8175729bafd20c19361ac084ef9efa6930608927834563ca9",
+    "maximum_check_gap_seconds": 11.191,
+    "minimum": 83.0,
+    "start": 100.0
+  },
+  "deadline": "2027-01-01T22:50:37.721+01:00",
+  "diagnostics": {
+    "351m-end": {
+      "anli": {
+        "answer_loss": 0.3214051276445389,
+        "answer_tokens": 128
+      },
+      "apps": {
+        "answer_loss": 5.355757173329534,
+        "answer_tokens": 521
+      },
+      "aqua_rat": {
+        "answer_loss": 5.287083114932774,
+        "answer_tokens": 1878
+      },
+      "boolq": {
+        "answer_loss": 0.17831021547317505,
+        "answer_tokens": 96
+      },
+      "code_contests": {
+        "answer_loss": 4.505838836185516,
+        "answer_tokens": 315
+      },
+      "commonsenseqa": {
+        "answer_loss": 4.112362694802545,
+        "answer_tokens": 383
+      },
+      "cosmos_qa": {
+        "answer_loss": 4.521683957640209,
+        "answer_tokens": 263
+      },
+      "drop": {
+        "answer_loss": 2.4656724368824676,
+        "answer_tokens": 17
+      },
+      "go_emotions": {
+        "answer_loss": 2.135938720703125,
+        "answer_tokens": 175
+      },
+      "gsm8k": {
+        "answer_loss": 4.436195368558383,
+        "answer_tokens": 1533
+      },
+      "hellaswag": {
+        "answer_loss": 5.475549196224508,
+        "answer_tokens": 1422
+      },
+      "logiqa": {
+        "answer_loss": 5.488192956424454,
+        "answer_tokens": 309
+      },
+      "math": {
+        "answer_loss": 5.5386179229359565,
+        "answer_tokens": 405
+      },
+      "medqa": {
+        "answer_loss": 4.858933021282327,
+        "answer_tokens": 145
+      },
+      "mrpc": {
+        "answer_loss": 0.28060371979423193,
+        "answer_tokens": 184
+      },
+      "multinli": {
+        "answer_loss": 0.271201283843429,
+        "answer_tokens": 216
+      },
+      "openbookqa": {
+        "answer_loss": 5.77900390625,
+        "answer_tokens": 560
+      },
+      "piqa": {
+        "answer_loss": 5.99321176433175,
+        "answer_tokens": 2211
+      },
+      "qasc": {
+        "answer_loss": 5.460088696345015,
+        "answer_tokens": 1309
+      },
+      "qqp": {
+        "answer_loss": 0.17050712500045548,
+        "answer_tokens": 268
+      },
+      "race": {
+        "answer_loss": 4.598632606300148,
+        "answer_tokens": 74
+      },
+      "samsum": {
+        "answer_loss": 5.557415002301555,
+        "answer_tokens": 611
+      },
+      "sciq": {
+        "answer_loss": 4.033180696418486,
+        "answer_tokens": 83
+      },
+      "scitail": {
+        "answer_loss": 0.17637465794881185,
+        "answer_tokens": 240
+      },
+      "snli": {
+        "answer_loss": 0.3051275422301474,
+        "answer_tokens": 316
+      },
+      "social_i_qa": {
+        "answer_loss": 4.321349244017701,
+        "answer_tokens": 429
+      },
+      "tabmwp": {
+        "answer_loss": 2.454106648763021,
+        "answer_tokens": 162
+      },
+      "triviaqa": {
+        "answer_loss": 4.207390799283278,
+        "answer_tokens": 678
+      },
+      "tydiqa": {
+        "answer_loss": 5.068158888658941,
+        "answer_tokens": 151
+      },
+      "wikisql": {
+        "answer_loss": 3.092370988870947,
+        "answer_tokens": 987
+      },
+      "winogrande": {
+        "answer_loss": 3.2120106255830225,
+        "answer_tokens": 402
+      }
+    },
+    "351m-start": {
+      "anli": {
+        "answer_loss": 10.051006317138672,
+        "answer_tokens": 128
+      },
+      "apps": {
+        "answer_loss": 9.970594878388916,
+        "answer_tokens": 521
+      },
+      "aqua_rat": {
+        "answer_loss": 9.852477702342918,
+        "answer_tokens": 1878
+      },
+      "boolq": {
+        "answer_loss": 10.054568608601889,
+        "answer_tokens": 96
+      },
+      "code_contests": {
+        "answer_loss": 9.81873062375992,
+        "answer_tokens": 315
+      },
+      "commonsenseqa": {
+        "answer_loss": 9.999907252060215,
+        "answer_tokens": 383
+      },
+      "cosmos_qa": {
+        "answer_loss": 9.907214030566777,
+        "answer_tokens": 263
+      },
+      "drop": {
+        "answer_loss": 10.08858579747817,
+        "answer_tokens": 17
+      },
+      "go_emotions": {
+        "answer_loss": 9.652976422991072,
+        "answer_tokens": 175
+      },
+      "gsm8k": {
+        "answer_loss": 9.915907648911448,
+        "answer_tokens": 1533
+      },
+      "hellaswag": {
+        "answer_loss": 9.959947202443741,
+        "answer_tokens": 1422
+      },
+      "logiqa": {
+        "answer_loss": 9.842154789896844,
+        "answer_tokens": 309
+      },
+      "math": {
+        "answer_loss": 9.848591820987654,
+        "answer_tokens": 405
+      },
+      "medqa": {
+        "answer_loss": 9.790936489762931,
+        "answer_tokens": 145
+      },
+      "mrpc": {
+        "answer_loss": 9.507593569548234,
+        "answer_tokens": 184
+      },
+      "multinli": {
+        "answer_loss": 9.934311478226274,
+        "answer_tokens": 216
+      },
+      "openbookqa": {
+        "answer_loss": 9.798488071986608,
+        "answer_tokens": 560
+      },
+      "piqa": {
+        "answer_loss": 9.872335764360018,
+        "answer_tokens": 2211
+      },
+      "qasc": {
+        "answer_loss": 9.858614788244843,
+        "answer_tokens": 1309
+      },
+      "qqp": {
+        "answer_loss": 9.692929395988806,
+        "answer_tokens": 268
+      },
+      "race": {
+        "answer_loss": 9.833373611037796,
+        "answer_tokens": 74
+      },
+      "samsum": {
+        "answer_loss": 10.011080228365385,
+        "answer_tokens": 611
+      },
+      "sciq": {
+        "answer_loss": 9.953891983951431,
+        "answer_tokens": 83
+      },
+      "scitail": {
+        "answer_loss": 9.775543212890625,
+        "answer_tokens": 240
+      },
+      "snli": {
+        "answer_loss": 9.938875995104826,
+        "answer_tokens": 316
+      },
+      "social_i_qa": {
+        "answer_loss": 9.90882002112471,
+        "answer_tokens": 429
+      },
+      "tabmwp": {
+        "answer_loss": 9.93415700653453,
+        "answer_tokens": 162
+      },
+      "triviaqa": {
+        "answer_loss": 9.898103697110066,
+        "answer_tokens": 678
+      },
+      "tydiqa": {
+        "answer_loss": 9.926727901231374,
+        "answer_tokens": 151
+      },
+      "wikisql": {
+        "answer_loss": 9.74469965013931,
+        "answer_tokens": 987
+      },
+      "winogrande": {
+        "answer_loss": 9.686051553754664,
+        "answer_tokens": 402
+      }
+    },
+    "98m-end": {
+      "anli": {
+        "answer_loss": 0.25233782827854156,
+        "answer_tokens": 128
+      },
+      "apps": {
+        "answer_loss": 2.4025099272920167,
+        "answer_tokens": 521
+      },
+      "aqua_rat": {
+        "answer_loss": 2.9989753373768635,
+        "answer_tokens": 1878
+      },
+      "boolq": {
+        "answer_loss": 0.20325347781181335,
+        "answer_tokens": 96
+      },
+      "code_contests": {
+        "answer_loss": 2.159335666232639,
+        "answer_tokens": 315
+      },
+      "commonsenseqa": {
+        "answer_loss": 1.7301544906576372,
+        "answer_tokens": 383
+      },
+      "cosmos_qa": {
+        "answer_loss": 0.7135518585321114,
+        "answer_tokens": 263
+      },
+      "drop": {
+        "answer_loss": 1.8526329713709213,
+        "answer_tokens": 17
+      },
+      "go_emotions": {
+        "answer_loss": 1.4581858607700893,
+        "answer_tokens": 175
+      },
+      "gsm8k": {
+        "answer_loss": 1.8949411769202544,
+        "answer_tokens": 1533
+      },
+      "hellaswag": {
+        "answer_loss": 3.6965965560719938,
+        "answer_tokens": 1422
+      },
+      "logiqa": {
+        "answer_loss": 0.7822839187572689,
+        "answer_tokens": 309
+      },
+      "math": {
+        "answer_loss": 3.141375506365741,
+        "answer_tokens": 405
+      },
+      "medqa": {
+        "answer_loss": 0.7557027356377963,
+        "answer_tokens": 145
+      },
+      "mrpc": {
+        "answer_loss": 0.3339731900588326,
+        "answer_tokens": 184
+      },
+      "multinli": {
+        "answer_loss": 0.24853354030185276,
+        "answer_tokens": 216
+      },
+      "openbookqa": {
+        "answer_loss": 0.42022018432617186,
+        "answer_tokens": 560
+      },
+      "piqa": {
+        "answer_loss": 3.9741966216502713,
+        "answer_tokens": 2211
+      },
+      "qasc": {
+        "answer_loss": 1.9336386987323337,
+        "answer_tokens": 1309
+      },
+      "qqp": {
+        "answer_loss": 0.12599278563883767,
+        "answer_tokens": 268
+      },
+      "race": {
+        "answer_loss": 0.7915797104706636,
+        "answer_tokens": 74
+      },
+      "samsum": {
+        "answer_loss": 2.9767506001623874,
+        "answer_tokens": 611
+      },
+      "sciq": {
+        "answer_loss": 1.7521351274237575,
+        "answer_tokens": 83
+      },
+      "scitail": {
+        "answer_loss": 0.10562536716461182,
+        "answer_tokens": 240
+      },
+      "snli": {
+        "answer_loss": 0.1713959536974943,
+        "answer_tokens": 316
+      },
+      "social_i_qa": {
+        "answer_loss": 1.1385683713259396,
+        "answer_tokens": 429
+      },
+      "tabmwp": {
+        "answer_loss": 0.6014873834303868,
+        "answer_tokens": 162
+      },
+      "triviaqa": {
+        "answer_loss": 2.949196244411412,
+        "answer_tokens": 678
+      },
+      "tydiqa": {
+        "answer_loss": 1.2905020808542012,
+        "answer_tokens": 151
+      },
+      "wikisql": {
+        "answer_loss": 0.7516601315143744,
+        "answer_tokens": 987
+      },
+      "winogrande": {
+        "answer_loss": 1.1906898081006103,
+        "answer_tokens": 402
+      }
+    },
+    "98m-start": {
+      "anli": {
+        "answer_loss": 0.2548295259475708,
+        "answer_tokens": 128
+      },
+      "apps": {
+        "answer_loss": 2.8626609406864802,
+        "answer_tokens": 521
+      },
+      "aqua_rat": {
+        "answer_loss": 3.317803883577942,
+        "answer_tokens": 1878
+      },
+      "boolq": {
+        "answer_loss": 0.20138093829154968,
+        "answer_tokens": 96
+      },
+      "code_contests": {
+        "answer_loss": 2.559454636346726,
+        "answer_tokens": 315
+      },
+      "commonsenseqa": {
+        "answer_loss": 2.2501580061551487,
+        "answer_tokens": 383
+      },
+      "cosmos_qa": {
+        "answer_loss": 0.7648380410081986,
+        "answer_tokens": 263
+      },
+      "drop": {
+        "answer_loss": 1.7884676316205192,
+        "answer_tokens": 17
+      },
+      "go_emotions": {
+        "answer_loss": 1.8139518519810267,
+        "answer_tokens": 175
+      },
+      "gsm8k": {
+        "answer_loss": 2.0393001110975213,
+        "answer_tokens": 1533
+      },
+      "hellaswag": {
+        "answer_loss": 4.1638236817093,
+        "answer_tokens": 1422
+      },
+      "logiqa": {
+        "answer_loss": 0.7927234736075294,
+        "answer_tokens": 309
+      },
+      "math": {
+        "answer_loss": 3.8870606975790896,
+        "answer_tokens": 405
+      },
+      "medqa": {
+        "answer_loss": 0.7778039866480334,
+        "answer_tokens": 145
+      },
+      "mrpc": {
+        "answer_loss": 0.18970629443293033,
+        "answer_tokens": 184
+      },
+      "multinli": {
+        "answer_loss": 0.28896813922458225,
+        "answer_tokens": 216
+      },
+      "openbookqa": {
+        "answer_loss": 0.46659861973353794,
+        "answer_tokens": 560
+      },
+      "piqa": {
+        "answer_loss": 4.568709188432836,
+        "answer_tokens": 2211
+      },
+      "qasc": {
+        "answer_loss": 2.3945194066618125,
+        "answer_tokens": 1309
+      },
+      "qqp": {
+        "answer_loss": 0.12916475267552618,
+        "answer_tokens": 268
+      },
+      "race": {
+        "answer_loss": 1.0108448234764305,
+        "answer_tokens": 74
+      },
+      "samsum": {
+        "answer_loss": 3.1850702813331115,
+        "answer_tokens": 611
+      },
+      "sciq": {
+        "answer_loss": 2.2416859362498824,
+        "answer_tokens": 83
+      },
+      "scitail": {
+        "answer_loss": 0.11150247653325399,
+        "answer_tokens": 240
+      },
+      "snli": {
+        "answer_loss": 0.18428001524526863,
+        "answer_tokens": 316
+      },
+      "social_i_qa": {
+        "answer_loss": 1.367205995501894,
+        "answer_tokens": 429
+      },
+      "tabmwp": {
+        "answer_loss": 0.7015677558051215,
+        "answer_tokens": 162
+      },
+      "triviaqa": {
+        "answer_loss": 3.422447722218381,
+        "answer_tokens": 678
+      },
+      "tydiqa": {
+        "answer_loss": 1.4926068640702608,
+        "answer_tokens": 151
+      },
+      "wikisql": {
+        "answer_loss": 1.0271809277442692,
+        "answer_tokens": 987
+      },
+      "winogrande": {
+        "answer_loss": 1.407496438097598,
+        "answer_tokens": 402
+      }
+    }
+  },
+  "finished": "2027-01-01T22:17:39.098+01:00",
+  "ledger": "02a95d0f568a1e8b08a62d68be6f7899ff187542c0c04008fda521a44c65a3a9",
+  "locked": "7b2a5383e2a3734e5d5a1a365ea29d0fdda4ffebf7a8596f6123fa76193d3b7f",
+  "losses": {
+    "351m-end": 3.537492739966466,
+    "351m-start": 9.871909597255828,
+    "98m-end": 1.445096229398059,
+    "98m-start": 1.666574614312688
+  },
+  "option_counts": {
+    "4": 212,
+    "5": 96,
+    "8": 48
+  },
+  "peak_mib": 14821.84,
+  "plan_sha256": "2534f084e5c84bf5a94fe1c42be0efe2261eaed0a9ee3cdbcfa22a38dd50cba4",
+  "resources": {
+    "mains": 348,
+    "max_gap_seconds": 15.066,
+    "mean_cpu_percent": 24.42,
+    "mean_gpu_percent": 75.51,
+    "normal": 348,
+    "samples": 348
+  },
+  "scores": {
+    "351m": {
+      "by_source": {
+        "aqua_rat": {
+          "final": 11,
+          "initial": 10,
+          "tasks": 48
+        },
+        "commonsenseqa": {
+          "final": 11,
+          "initial": 5,
+          "tasks": 48
+        },
+        "cosmos_qa": {
+          "final": 17,
+          "initial": 10,
+          "tasks": 48
+        },
+        "logiqa": {
+          "final": 10,
+          "initial": 8,
+          "tasks": 48
+        },
+        "medqa": {
+          "final": 13,
+          "initial": 12,
+          "tasks": 48
+        },
+        "openbookqa": {
+          "final": 3,
+          "initial": 6,
+          "tasks": 20
+        },
+        "qasc": {
+          "final": 7,
+          "initial": 12,
+          "tasks": 48
+        },
+        "race": {
+          "final": 10,
+          "initial": 9,
+          "tasks": 48
+        }
+      },
+      "paired": {
+        "baseline": 72,
+        "both_correct": 18,
+        "both_missed": 220,
+        "candidate": 82,
+        "candidate_only": 64,
+        "control_only": 54,
+        "delta_pp": 2.809,
+        "interval_pp": [
+          -2.809,
+          8.708
+        ],
+        "tasks": 356,
+        "unscored": 0
+      }
+    },
+    "98m": {
+      "by_source": {
+        "aqua_rat": {
+          "final": 16,
+          "initial": 13,
+          "tasks": 48
+        },
+        "commonsenseqa": {
+          "final": 9,
+          "initial": 14,
+          "tasks": 48
+        },
+        "cosmos_qa": {
+          "final": 16,
+          "initial": 19,
+          "tasks": 48
+        },
+        "logiqa": {
+          "final": 13,
+          "initial": 15,
+          "tasks": 48
+        },
+        "medqa": {
+          "final": 15,
+          "initial": 10,
+          "tasks": 48
+        },
+        "openbookqa": {
+          "final": 11,
+          "initial": 9,
+          "tasks": 20
+        },
+        "qasc": {
+          "final": 13,
+          "initial": 5,
+          "tasks": 48
+        },
+        "race": {
+          "final": 18,
+          "initial": 18,
+          "tasks": 48
+        }
+      },
+      "paired": {
+        "baseline": 103,
+        "both_correct": 66,
+        "both_missed": 208,
+        "candidate": 111,
+        "candidate_only": 45,
+        "control_only": 37,
+        "delta_pp": 2.247,
+        "interval_pp": [
+          -2.528,
+          7.303
+        ],
+        "tasks": 356,
+        "unscored": 0
+      }
+    }
+  },
+  "seconds": 5221.377,
+  "started": "2027-01-01T20:50:37.721+01:00",
+  "steps": 9425,
+  "tokens": 14520769,
+  "tracks": {
+    "351m": {
+      "active_tokens_per_second": 1957.08,
+      "by_task": {
+        "choice": 633658,
+        "language": 2889391
+      },
+      "checkpoint": "checkpoint-0002108",
+      "hashes": {
+        "model.safetensors": "4fb290e2062e061e95c97974ccd517da0c1f56966f2b5632610b230772b185e6",
+        "model_config.json": "049d78b65a3b6c0306dc5bb9bf463d6b7af70ccae4012fdad85fd40aeee1f524",
+        "optimizer.npz": "1fa80535bfa487d595f8e9c6af2ee34d755cef50914ef80d8e19e221daf0d485",
+        "state.json": "36e66a26dfd5f7765c699389fe1dbb54143eb12de7647cc58639ae0e986cc9de"
+      },
+      "seconds": 1800.1584631487494,
+      "share_percent": 50.0006,
+      "source_tokens": {
+        "anli": 61651,
+        "apps": 35318,
+        "aqua_rat": 141800,
+        "arc": 27670,
+        "boolq": 31042,
+        "cb": 41362,
+        "code_contests": 31268,
+        "commonsenseqa": 78946,
+        "copa": 24796,
+        "cosmos_qa": 114444,
+        "dream": 210465,
+        "drop": 25677,
+        "go_emotions": 37797,
+        "gsm8k": 52599,
+        "hellaswag": 32065,
+        "hotpotqa": 22917,
+        "logiqa": 335124,
+        "math": 58011,
+        "mbpp": 57599,
+        "medqa": 301452,
+        "mrpc": 72978,
+        "multinli": 59210,
+        "multirc": 22848,
+        "openbookqa": 72952,
+        "piqa": 18775,
+        "qasc": 83733,
+        "qqp": 92166,
+        "quarel": 26673,
+        "quartz": 27544,
+        "quoref": 20248,
+        "race": 128464,
+        "ropes": 37524,
+        "samsum": 210525,
+        "sciq": 27668,
+        "scitail": 48624,
+        "snli": 42835,
+        "social_i_qa": 38575,
+        "spider": 25683,
+        "squad": 29319,
+        "tabmwp": 70979,
+        "triviaqa": 242858,
+        "tydiqa": 186185,
+        "wic": 81054,
+        "wikisql": 54302,
+        "winogrande": 27962,
+        "wiqa": 25827,
+        "wsc": 25535
+      },
+      "step": 2108,
+      "targets": {
+        "choice": 3012,
+        "language": 391226
+      },
+      "tokens": 3523049,
+      "updates": {
+        "choice": 527,
+        "language": 1581
+      }
+    },
+    "98m": {
+      "active_tokens_per_second": 6109.46,
+      "by_task": {
+        "choice": 4324118,
+        "language": 6673602
+      },
+      "checkpoint": "checkpoint-0007317",
+      "hashes": {
+        "model.safetensors": "059ca8941890806a03461e8868c518c6672d28de50d26ff39034b2cec60c5e35",
+        "model_config.json": "ea2baa484648f2d6ec51b0763fe12263897d21d297b5aa89771695d2a9458ce6",
+        "optimizer.npz": "37fae34b025b3056cd9f897ffff962271b3dc78c048b518221d3aa040a4ac3ea",
+        "state.json": "2c8e5889b35cc016159675af9b33f56bc5bab9df13008dcc0f571051739a7859"
+      },
+      "seconds": 1800.1137121324427,
+      "share_percent": 49.9994,
+      "source_tokens": {
+        "anli": 119274,
+        "apps": 80880,
+        "aqua_rat": 661670,
+        "arc": 66162,
+        "boolq": 71713,
+        "cb": 107631,
+        "code_contests": 82092,
+        "commonsenseqa": 441137,
+        "copa": 64637,
+        "cosmos_qa": 736951,
+        "dream": 510162,
+        "drop": 62217,
+        "go_emotions": 75085,
+        "gsm8k": 125990,
+        "hellaswag": 65922,
+        "hotpotqa": 60281,
+        "logiqa": 1184528,
+        "math": 118031,
+        "mbpp": 136188,
+        "medqa": 1141307,
+        "mrpc": 169232,
+        "multinli": 117120,
+        "multirc": 53587,
+        "openbookqa": 388123,
+        "piqa": 56768,
+        "qasc": 459640,
+        "qqp": 218145,
+        "quarel": 60495,
+        "quartz": 62084,
+        "quoref": 46295,
+        "race": 720329,
+        "ropes": 68549,
+        "samsum": 485592,
+        "sciq": 67773,
+        "scitail": 113149,
+        "snli": 104634,
+        "social_i_qa": 83442,
+        "spider": 78066,
+        "squad": 63328,
+        "tabmwp": 139042,
+        "triviaqa": 552156,
+        "tydiqa": 483681,
+        "wic": 198708,
+        "wikisql": 111288,
+        "winogrande": 55996,
+        "wiqa": 67926,
+        "wsc": 60714
+      },
+      "step": 7317,
+      "targets": {
+        "choice": 21117,
+        "language": 895467
+      },
+      "tokens": 10997720,
+      "updates": {
+        "choice": 3658,
+        "language": 3659
+      }
+    }
+  }
+}
