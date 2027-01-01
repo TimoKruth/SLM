@@ -80,6 +80,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2026-12-31 19:20 | [Could length stops alone explain the loss on original pairings or the improved pair scores after changing the prompts?](#cutoff-bounds) | diagnostic | completed |
 | 2026-12-31 19:41 | [How often would a future paired test detect a two-point accuracy gain?](#panel-planning) | diagnostic | completed |
 | 2026-12-31 20:28:41–06:58:05 | [Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?](#scratch197) | training | completed |
+| 2027-01-01 08:47 | [How close were the two scratch decoders at about 52 million training tokens?](#depth-loss) | diagnostic | completed |
 
 ## fresh47
 
@@ -1520,3 +1521,23 @@ Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Comp
 Preserve the final chronological checkpoint. Learning from scratch is evident on repeated batches. A matched 12-layer control and fresh evaluation are still needed to estimate any size advantage. No adoption or extension.
 
 [PROTOCOL.md](reports/scratch197-2026-12-31/PROTOCOL.md) · [study_scratch.py](fastcycle/study_scratch.py) · [scratch_data.py](fastcycle/scratch_data.py) · [scratch_launch.py](fastcycle/scratch_launch.py) · [scratch_worker.py](fastcycle/scratch_worker.py) · [preparation.json](reports/scratch197-2026-12-31/preparation.json) · [REPORT.md](reports/scratch197-2026-12-31/REPORT.md) · [training.json](reports/scratch197-2026-12-31/training.json)
+
+## depth-loss
+
+**How close were the two scratch decoders at about 52 million training tokens?**
+
+2027-01-01 08:47 · diagnostic · completed · post-hoc
+
+**Method**
+
+Recalculate equal-source development answer loss on 31 shared sources from the original journals. Interpolate the September 98M curve linearly between 44.19M and 55.20M tokens at the last measured 197M point.
+
+**Result**
+
+At 52,037,463 tokens, 197M measured 1.6371 nats and the 98M estimate was 1.6440. The batches contained 16,997 and 19,915 answer tokens respectively. No paired accuracy result.
+
+**Decision and limits**
+
+The curves are close. Different examples, sparse measurements and one training seed preclude a size ranking. Retain the default.
+
+[REPORT.md](reports/depth-loss-2027-01-01/REPORT.md) · [loss.json](reports/depth-loss-2027-01-01/loss.json) · [REPORT.md](reports/scratch197-2026-12-31/REPORT.md) · [REPORT.md](reports/fresh47-2026-09-18/REPORT.md)

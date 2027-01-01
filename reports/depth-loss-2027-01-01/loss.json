@@ -1,0 +1,189 @@
+{
+  "sources": [
+    "anli",
+    "apps",
+    "aqua_rat",
+    "boolq",
+    "code_contests",
+    "commonsenseqa",
+    "cosmos_qa",
+    "drop",
+    "go_emotions",
+    "gsm8k",
+    "hellaswag",
+    "logiqa",
+    "math",
+    "medqa",
+    "mrpc",
+    "multinli",
+    "openbookqa",
+    "piqa",
+    "qasc",
+    "qqp",
+    "race",
+    "samsum",
+    "sciq",
+    "scitail",
+    "snli",
+    "social_i_qa",
+    "tabmwp",
+    "triviaqa",
+    "tydiqa",
+    "wikisql",
+    "winogrande"
+  ],
+  "metrics_sha256": [
+    "a7d4f7225b8135981eb9de4634155859f2d315b304595eda1901d5b98860eef2",
+    "e7f510ae820824e70d11301f0268725fb274f570f28db92142c45f533e20c704"
+  ],
+  "observed_98m": [
+    {
+      "tokens": 0,
+      "step": 0,
+      "loss": 9.825198313461447,
+      "answer_tokens": 19915
+    },
+    {
+      "tokens": 11514296,
+      "step": 6305,
+      "loss": 2.7159049176827246,
+      "answer_tokens": 19915
+    },
+    {
+      "tokens": 22686437,
+      "step": 12403,
+      "loss": 1.9226059949261587,
+      "answer_tokens": 19915
+    },
+    {
+      "tokens": 33556910,
+      "step": 18344,
+      "loss": 1.7592184096466634,
+      "answer_tokens": 19915
+    },
+    {
+      "tokens": 44193852,
+      "step": 24163,
+      "loss": 1.6752695140426606,
+      "answer_tokens": 19915
+    },
+    {
+      "tokens": 55204502,
+      "step": 30192,
+      "loss": 1.6313912772214683,
+      "answer_tokens": 19915
+    }
+  ],
+  "observed_197m": [
+    {
+      "tokens": 0,
+      "step": 0,
+      "loss": 9.810791319248457,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 3614824,
+      "step": 1980,
+      "loss": 3.4151429401739763,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 6749306,
+      "step": 3701,
+      "loss": 3.073006409190855,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 9908496,
+      "step": 5426,
+      "loss": 2.8297238585481206,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 13049339,
+      "step": 7151,
+      "loss": 2.551280347920181,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 16210323,
+      "step": 8881,
+      "loss": 2.2721796225363167,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 19379814,
+      "step": 10610,
+      "loss": 2.037052823671974,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 22546924,
+      "step": 12336,
+      "loss": 1.9838573656224125,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 25708765,
+      "step": 14065,
+      "loss": 1.8675066107022786,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 28870908,
+      "step": 15790,
+      "loss": 1.8278742689299323,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 32029313,
+      "step": 17519,
+      "loss": 1.7762872895262578,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 35197228,
+      "step": 19248,
+      "loss": 1.7543158397692409,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 38354840,
+      "step": 20977,
+      "loss": 1.7004324231091619,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 41513567,
+      "step": 22704,
+      "loss": 1.7043709539033356,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 44679700,
+      "step": 24432,
+      "loss": 1.669662960600875,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 47840423,
+      "step": 26160,
+      "loss": 1.6365368473882929,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 50389243,
+      "step": 27555,
+      "loss": 1.6471836431802733,
+      "answer_tokens": 16997
+    },
+    {
+      "tokens": 52037463,
+      "step": 28460,
+      "loss": 1.637084121195838,
+      "answer_tokens": 16997
+    }
+  ],
+  "interpolated_98m_at_last_197m_observation": 1.6440121567575494,
+  "difference_197m_minus_estimate": -0.006928035561711399
+}
