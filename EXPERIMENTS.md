@@ -84,6 +84,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 09:41:54–15:37:58 | [Does continuing the scratch 197M decoder to 100 million tokens improve its fixed development answer loss?](#hundred) | training | completed |
 | 2027-01-01 15:40:37–15:45:16 | [Does the 197M decoder answer more fresh four-choice questions than the 98M decoder at 100 million training tokens?](#matched) | external | completed |
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
+| 2027-01-01 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | planned |
 
 ## fresh47
 
@@ -1604,3 +1605,23 @@ Twelve fits, 6,144 updates and 6,656 generations in 306 seconds. Mean reserved h
 Missed anchor retention. Keep the September default and retire 768 groups. Test mixing unrelated examples to address practiced answers appearing on unrelated questions.
 
 [PROTOCOL.md](reports/clues-2027-01-01/PROTOCOL.md) · [study_clues.py](fastcycle/study_clues.py) · [clues_data.py](fastcycle/clues_data.py) · [clues_worker.py](fastcycle/clues_worker.py) · [preparation.json](reports/clues-2027-01-01/preparation.json) · [retired_clues.py](fastcycle/retired_clues.py) · [REPORT.md](reports/clues-2027-01-01/REPORT.md) · [aggregate.json](reports/clues-2027-01-01/aggregate.json)
+
+## interleave
+
+**Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?**
+
+2027-01-01 · recall · planned · prospective
+
+**Method**
+
+Compare identical batches with or without supervision on 3,072 unrelated examples. Three paired seeds, 96 practiced answers and 256 separate development groups. One 30-minute window and a paired bootstrap over questions.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/interleave-2027-01-01/PROTOCOL.md) · [study_interleave.py](fastcycle/study_interleave.py) · [interleave_data.py](fastcycle/interleave_data.py) · [interleave_worker.py](fastcycle/interleave_worker.py)
