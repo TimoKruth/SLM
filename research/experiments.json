@@ -1483,21 +1483,23 @@
   },
   {
     "id": "scratch197",
-    "when": "2026-12-31 20:28:41",
+    "when": "2026-12-31 20:28:41–06:58:05",
     "origin": "prospective",
     "scope": "training",
-    "status": "running",
+    "status": "completed",
     "question": "Can a 197M causal decoder learn the mixed task distribution from random initialization in the first overnight window?",
     "method": "Train all 26 layers on filtered Fresh47 with a fresh optimizer and sampler. Compare fixed development answer loss with step zero. Single seed, battery-aware admission and pacing, absolute stop 1 January at 07:00 CET. Supervisor queued at 20:28:41. Training began at 22:09:50 CET after charge recovered to 60%. Verified 196,648,704 parameters and a step-ten checkpoint with optimizer and sampler state.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "28,834 updates and 52,716,294 tokens in 8 h 48 min after admission. Mean fixed development answer loss fell from 9.81079 to 1.63708 across 31 sources at update 28,460. Battery stayed at or above 60% during training and ended at 100%. Final sampler replay and checkpoint audit passed.",
+    "decision": "Preserve the final chronological checkpoint. Learning from scratch is evident on repeated batches. A matched 12-layer control and fresh evaluation are still needed to estimate any size advantage. No adoption or extension.",
     "evidence": [
       "reports/scratch197-2026-12-31/PROTOCOL.md",
       "fastcycle/study_scratch.py",
       "fastcycle/scratch_data.py",
       "fastcycle/scratch_launch.py",
       "fastcycle/scratch_worker.py",
-      "reports/scratch197-2026-12-31/preparation.json"
+      "reports/scratch197-2026-12-31/preparation.json",
+      "reports/scratch197-2026-12-31/REPORT.md",
+      "reports/scratch197-2026-12-31/training.json"
     ],
     "runs": [
       "scratch197-2026-12-31"
