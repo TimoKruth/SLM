@@ -275,3 +275,21 @@ The calculation uses aggregate counts only. It assumes no previously
 ineligible group is reintroduced. It can rule out a quota immediately.
 The full sibling, stem, practice, diagnostic, external and body scans still
 decide actual eligibility. Never relax those exclusions to fill a quota.
+
+### Optional mixed precision for a future throughput trial
+
+`fastcycle.mixed_step.make_mixed_step` supports the joint model's causal
+language loss and natural or matched choice losses. It casts the backbone
+inside differentiation and returns FP32 logits. The original FP32 tensors
+are restored before clipping and AdamW. Construct the steps after restoring
+the optimizer. Keep evaluation and checkpoint files in FP32. The wrapper
+only supports objectives that call `backbone(x)` or `rank(x, ends)`.
+
+The passage study and all existing plans retain their original precision.
+Tiny synthetic CPU tests cover gradients, optimizer updates, compiled
+shapes and restoration on error. No GPU speedup or quality equivalence
+has been measured. Before enabling this on a research track, register
+a paired throughput trial on both sizes with fixed inputs, warmup,
+synchronized steps, power readings and fresh quality checks. Count casts
+and optimizer updates in the timing. Compare wall throughput as well as
+active throughput, since pacing can offset faster individual updates.
