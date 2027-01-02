@@ -1,0 +1,198 @@
+{
+  "coverage": {
+    "capacity": {
+      "aqua_rat": {
+        "counts": {
+          "eligible_rows": 1490,
+          "excluded": 795,
+          "format_or_overlap": 125
+        },
+        "groups": 1407,
+        "rows": 2410,
+        "upper": 48
+      },
+      "race": {
+        "counts": {
+          "eligible_rows": 528,
+          "excluded": 1730,
+          "format_or_overlap": 3
+        },
+        "groups": 172,
+        "rows": 2261,
+        "upper": 48
+      }
+    },
+    "choice_dev": {
+      "aqua_rat": 48,
+      "race": 48
+    },
+    "choice_train": {
+      "aqua_rat": 6000,
+      "commonsenseqa": 6000,
+      "cosmos_qa": 5854,
+      "logiqa": 6000,
+      "medqa": 6000,
+      "openbookqa": 4636,
+      "qasc": 6000,
+      "race": 6000
+    },
+    "dev": {
+      "by_source": {
+        "anli": 1466,
+        "apps": 550,
+        "aqua_rat": 2138,
+        "arc": 0,
+        "boolq": 76,
+        "cb": 0,
+        "code_contests": 843,
+        "commonsenseqa": 74,
+        "copa": 0,
+        "cosmos_qa": 300,
+        "dream": 0,
+        "drop": 11,
+        "go_emotions": 1968,
+        "gsm8k": 2,
+        "hellaswag": 974,
+        "logiqa": 407,
+        "math": 2,
+        "mbpp": 0,
+        "medqa": 369,
+        "mrpc": 46,
+        "multinli": 18982,
+        "multirc": 0,
+        "openbookqa": 1,
+        "piqa": 345,
+        "qasc": 21,
+        "qqp": 15298,
+        "quarel": 0,
+        "quartz": 0,
+        "quoref": 0,
+        "race": 1657,
+        "ropes": 0,
+        "samsum": 630,
+        "sciq": 52,
+        "scitail": 464,
+        "snli": 13627,
+        "social_i_qa": 697,
+        "spider": 0,
+        "squad": 0,
+        "tabmwp": 980,
+        "triviaqa": 3207,
+        "tydiqa": 1318,
+        "wic": 0,
+        "wikisql": 1274,
+        "winogrande": 850,
+        "wiqa": 0,
+        "wsc": 0
+      },
+      "records": 68629,
+      "sources": 31
+    },
+    "items": 96,
+    "option_counts": {
+      "4": 48,
+      "5": 48
+    },
+    "train": {
+      "by_source": {
+        "anli": 155358,
+        "apps": 30654,
+        "aqua_rat": 92558,
+        "arc": 3193,
+        "boolq": 8969,
+        "cb": 232,
+        "code_contests": 39520,
+        "commonsenseqa": 9274,
+        "copa": 343,
+        "cosmos_qa": 24014,
+        "dream": 5781,
+        "drop": 68722,
+        "go_emotions": 38839,
+        "gsm8k": 7092,
+        "hellaswag": 37777,
+        "hotpotqa": 5969,
+        "logiqa": 10497,
+        "math": 6969,
+        "mbpp": 359,
+        "medqa": 9166,
+        "mrpc": 3316,
+        "multinli": 353453,
+        "multirc": 24166,
+        "openbookqa": 4671,
+        "piqa": 14069,
+        "qasc": 7716,
+        "qqp": 329554,
+        "quarel": 1854,
+        "quartz": 2610,
+        "quoref": 18135,
+        "race": 82884,
+        "ropes": 10549,
+        "samsum": 12407,
+        "sciq": 11087,
+        "scitail": 21875,
+        "snli": 520773,
+        "social_i_qa": 31764,
+        "spider": 6400,
+        "squad": 82630,
+        "tabmwp": 20655,
+        "triviaqa": 64409,
+        "tydiqa": 33147,
+        "wic": 4921,
+        "wikisql": 53390,
+        "winogrande": 38471,
+        "wiqa": 28387,
+        "wsc": 489
+      },
+      "records": 2339068,
+      "sources": 47
+    }
+  },
+  "implementation": "0133b7ceb01999c7a4f01ad3be91070ee7821337",
+  "inputs": 290,
+  "plan_sha256": "f5ce6aba6a000e09c6168723b0434479fca330129b708e38b8b93d829bd460d5",
+  "recipe": {
+    "active_seconds": 60,
+    "batch": 2,
+    "bootstrap_seed": 27010292,
+    "consistency": 0.25,
+    "context": 1024,
+    "order_seed": 27010302,
+    "panel_seed": 27010291,
+    "parent_plan": "5cba7b87644f124032b3804711fa0202a0903f8b884150526422a2eb6e059eee",
+    "parent_step": 6778,
+    "parent_tokens": 11284788,
+    "phases": [
+      "tandem"
+    ],
+    "restore": "351m/checkpoint-0006778",
+    "save_seconds": 300,
+    "seconds": 900,
+    "seed": 27010301,
+    "shutdown_reserve": 90,
+    "snapshot": 32,
+    "tracks": {
+      "351m": {
+        "dim": 1024,
+        "heads": 16,
+        "hidden": 2816,
+        "initial": "random",
+        "layers": 26,
+        "parameters": 350806016,
+        "peak": 0.00025,
+        "period": 4
+      },
+      "98m": {
+        "dim": 768,
+        "heads": 12,
+        "hidden": 2048,
+        "initial": "3235473b59b23bb14e010455798c2ef6dfc55aef780cff679169a30bac61cfe1",
+        "layers": 12,
+        "parameters": 97539072,
+        "peak": 1e-05,
+        "period": 2
+      }
+    },
+    "warmup": 8
+  },
+  "retire_sha256": "77aafa9868814e5ca1a475cc5fb1e24318b35a29d287b352ec7075e82c345052"
+}

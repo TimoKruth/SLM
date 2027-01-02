@@ -1752,7 +1752,8 @@
       "fastcycle/study_precision.py",
       "fastcycle/precision_worker.py",
       "fastcycle/mixed_step.py",
-      "fastcycle/retired_precision.py"
+      "fastcycle/retired_precision.py",
+      "reports/precision-2027-01-02/preparation.json"
     ],
     "runs": [
       "precision-2027-01-02"
