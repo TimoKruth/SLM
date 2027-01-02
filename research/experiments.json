@@ -1713,10 +1713,10 @@
   },
   {
     "id": "passage",
-    "when": "2027-01-02",
+    "when": "2027-01-02 08:17:06",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can matching four answers within one passage improve natural ranking as training increases?",
     "method": "Give the original 98M joint parent and continued 351M 1,850 synchronized seconds each within two hours. Train 98M on same-passage matches. Seal predictions at 600, 1,200 and 1,850 seconds on one fresh 256-group panel.",
     "result": "Pending",
