@@ -1643,10 +1643,10 @@
   },
   {
     "id": "rival",
-    "when": "2027-01-02",
+    "when": "2027-01-02 01:27:32",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?",
     "method": "Give each track 900 synchronized training seconds within 4,200 seconds. Restart from the original joint parent for 98M, restore the 351M optimizer and both RNGs, and score a fresh paired panel after sealing.",
     "result": "Pending",
