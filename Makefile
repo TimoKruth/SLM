@@ -62,14 +62,8 @@ check-local: check-evidence lint
 	python3 -S -m tools.experiment_log --local
 	python3 -S -m tools.day_inputs --local
 	$(PYTHON) -m fastcycle.retired_practice
-	$(PYTHON) -m fastcycle.retired_interleave
-	$(PYTHON) -m fastcycle.retired_tandem
-	$(PYTHON) -m fastcycle.retired_rival
-	$(PYTHON) -m fastcycle.retired_blank
-	$(PYTHON) -m fastcycle.retired_switch
-	$(PYTHON) -m fastcycle.retired_passage
-	$(PYTHON) -m fastcycle.retired_precision
-	$(PYTHON) -m fastcycle.retired_retention
+	$(PYTHON) -m fastcycle.retired_matched
+	# test_retired_chain checks interleave through retention in one recursive pass.
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
 	$(PYTHON) -m tools.doctor --local --current-ollama --model runs/fresh47-97m-2026-09-16

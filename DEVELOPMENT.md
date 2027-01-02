@@ -20,13 +20,19 @@ tiny synthetic models in temporary directories. Backend lifecycle tests use
 mocks and short-lived Python subprocesses. They do not start a training campaign,
 load the saved 97M checkpoint, or start Ollama.
 
-Four checks require private local files, including the paired training batches
+Some checks require private local files, including the paired training batches
 from the December screen. They are skipped by default. Include them on the
 original workstation with the following command.
 
 ```sh
 .venv/bin/python -m pytest -q --with-local-data
 ```
+
+The local inventory test calls the latest retirement chain once and verifies
+each earlier inventory as it returns. Keep the order and expected counts in
+`tests/test_retired_chain.py` current when extending the chain. Practice
+pairing and external matched questions are separate checks. No inventory
+is cached between runs.
 
 For a full workstation check, `make check-local` also verifies the final
 checkpoint, the separate Qwen worktree and the installed Ollama executable.
