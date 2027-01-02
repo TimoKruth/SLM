@@ -31,6 +31,7 @@ check-log:
 	python3 -S -m tools.experiment_log
 
 check-evidence: check-log
+	python3 -S -m tools.passage_evidence
 	python3 -S -m tools.switch_evidence
 	python3 -S -m tools.blank_evidence
 	python3 -S -m tools.rival_evidence
@@ -64,6 +65,7 @@ check-local: check-evidence lint
 	$(PYTHON) -m fastcycle.retired_rival
 	$(PYTHON) -m fastcycle.retired_blank
 	$(PYTHON) -m fastcycle.retired_switch
+	$(PYTHON) -m fastcycle.retired_passage
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
 	$(PYTHON) -m tools.doctor --local --current-ollama --model runs/fresh47-97m-2026-09-16

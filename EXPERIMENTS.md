@@ -89,7 +89,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
-| 2027-01-02 08:17:06 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | running |
+| 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
 
 ## fresh47
 
@@ -1715,7 +1715,7 @@ Keep the 98M joint parent. Neither accuracy change is conclusive. The 351M diagn
 
 **Can matching four answers within one passage improve natural ranking as training increases?**
 
-2027-01-02 08:17:06 · training · running · prospective
+2027-01-02 08:17:06–09:46:02 · training · completed · prospective
 
 **Method**
 
@@ -1723,10 +1723,10 @@ Give the original 98M joint parent and continued 351M 1,850 synchronized seconds
 
 **Result**
 
-Pending
+98M scored 89, 72, 72 and 70 of 256 (final change −7.42 pp, paired 95% interval −13.67 to −1.17). 351M scored 61, 55, 70 and 58 (−1.17 pp, −7.81 to +5.47). Training covered 16,214,274 counted tokens with 49.9936% and 50.0064% of active time.
 
 **Decision and limits**
 
-Pending
+Reject 98M passage matching. Its lower language loss concealed a ranking regression. The 351M loss fell 8.07%, qualifying step 6,778 for further research. Retire the 256 groups. Preserve the default. No Qwen comparison.
 
-[PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md) · [study_passage.py](fastcycle/study_passage.py) · [passage_data.py](fastcycle/passage_data.py) · [horizons.py](fastcycle/horizons.py) · [horizon_data.py](fastcycle/horizon_data.py) · [passage_worker.py](fastcycle/passage_worker.py) · [retired_passage.py](fastcycle/retired_passage.py) · [preparation.json](reports/passage-2027-01-02/preparation.json)
+[PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md) · [study_passage.py](fastcycle/study_passage.py) · [passage_data.py](fastcycle/passage_data.py) · [horizons.py](fastcycle/horizons.py) · [horizon_data.py](fastcycle/horizon_data.py) · [passage_worker.py](fastcycle/passage_worker.py) · [retired_passage.py](fastcycle/retired_passage.py) · [preparation.json](reports/passage-2027-01-02/preparation.json) · [REPORT.md](reports/passage-2027-01-02/REPORT.md) · [aggregate.json](reports/passage-2027-01-02/aggregate.json)

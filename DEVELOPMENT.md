@@ -293,3 +293,10 @@ a paired throughput trial on both sizes with fixed inputs, warmup,
 synchronized steps, power readings and fresh quality checks. Count casts
 and optimizer updates in the timing. Compare wall throughput as well as
 active throughput, since pacing can offset faster individual updates.
+
+For the [passage study](reports/passage-2027-01-02/REPORT.md), run
+`python3 -S -m tools.passage_evidence` to verify public totals and
+`.venv/bin/python -m tools.passage_report` to replay the frozen local data,
+intermediate snapshots, scheduling and terminal states. Use
+`fastcycle.retired_passage` alongside `fastcycle.retired_matched` for later
+studies. The original 64-per-source draw is exhausted.

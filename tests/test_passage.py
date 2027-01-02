@@ -105,3 +105,27 @@ def test_probe_once_after_step(monkeypatch):
     track.update(None)
     track.update(None)
     assert seen == [600]
+
+
+def test_public_passage_audit():
+    from tools.passage_evidence import PRIOR, ROOT, check
+    from tools.screen_report import read
+
+    receipt = read(ROOT / 'preparation.json')
+    prior = read(PRIOR / 'aggregate.json')
+    check(receipt, read(ROOT / 'aggregate.json'), prior)
+    for path in [
+        ('horizons', '351m', '600', 'step'),
+        ('horizons', '98m', '1200', 'seconds'),
+        ('scores', '98m', 'curve', '600'),
+        ('matching', 'questions'),
+        ('tracks', '351m', 'cumulative_tokens'),
+        ('scores', '98m', 'empty', 'start', 'correct'),
+    ]:
+        result = read(ROOT / 'aggregate.json')
+        table = result
+        for key in path[:-1]:
+            table = table[key]
+        table[path[-1]] = -1
+        with pytest.raises(ValueError):
+            check(receipt, result, prior)

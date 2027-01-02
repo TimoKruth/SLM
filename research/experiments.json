@@ -1713,14 +1713,14 @@
   },
   {
     "id": "passage",
-    "when": "2027-01-02 08:17:06",
+    "when": "2027-01-02 08:17:06–09:46:02",
     "origin": "prospective",
     "scope": "training",
-    "status": "running",
+    "status": "completed",
     "question": "Can matching four answers within one passage improve natural ranking as training increases?",
     "method": "Give the original 98M joint parent and continued 351M 1,850 synchronized seconds each within two hours. Train 98M on same-passage matches. Seal predictions at 600, 1,200 and 1,850 seconds on one fresh 256-group panel.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "98M scored 89, 72, 72 and 70 of 256 (final change −7.42 pp, paired 95% interval −13.67 to −1.17). 351M scored 61, 55, 70 and 58 (−1.17 pp, −7.81 to +5.47). Training covered 16,214,274 counted tokens with 49.9936% and 50.0064% of active time.",
+    "decision": "Reject 98M passage matching. Its lower language loss concealed a ranking regression. The 351M loss fell 8.07%, qualifying step 6,778 for further research. Retire the 256 groups. Preserve the default. No Qwen comparison.",
     "evidence": [
       "reports/passage-2027-01-02/PROTOCOL.md",
       "fastcycle/study_passage.py",
@@ -1729,7 +1729,9 @@
       "fastcycle/horizon_data.py",
       "fastcycle/passage_worker.py",
       "fastcycle/retired_passage.py",
-      "reports/passage-2027-01-02/preparation.json"
+      "reports/passage-2027-01-02/preparation.json",
+      "reports/passage-2027-01-02/REPORT.md",
+      "reports/passage-2027-01-02/aggregate.json"
     ],
     "runs": [
       "passage-2027-01-02"
