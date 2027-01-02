@@ -1666,4 +1666,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md) · [study_rival.py](fastcycle/study_rival.py) · [rival_worker.py](fastcycle/rival_worker.py)
+[PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md) · [study_rival.py](fastcycle/study_rival.py) · [rival_worker.py](fastcycle/rival_worker.py) · [PREFLIGHT.md](reports/rival-2027-01-02/PREFLIGHT.md) · [preparation.json](reports/rival-2027-01-02/preparation.json)
