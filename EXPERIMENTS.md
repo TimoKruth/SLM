@@ -1687,4 +1687,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md) · [study_blank.py](fastcycle/study_blank.py) · [paired_stage.py](fastcycle/paired_stage.py) · [blank_worker.py](fastcycle/blank_worker.py)
+[PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md) · [study_blank.py](fastcycle/study_blank.py) · [paired_stage.py](fastcycle/paired_stage.py) · [blank_worker.py](fastcycle/blank_worker.py) · [preparation.json](reports/blank-2027-01-02/preparation.json)

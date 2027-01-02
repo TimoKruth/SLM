@@ -1678,7 +1678,8 @@
       "reports/blank-2027-01-02/PROTOCOL.md",
       "fastcycle/study_blank.py",
       "fastcycle/paired_stage.py",
-      "fastcycle/blank_worker.py"
+      "fastcycle/blank_worker.py",
+      "reports/blank-2027-01-02/preparation.json"
     ],
     "runs": [
       "blank-2027-01-02"
