@@ -87,7 +87,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
-| 2027-01-02 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | planned |
+| 2027-01-02 04:28:44 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | running |
 
 ## fresh47
 
@@ -1673,7 +1673,7 @@ Do not advance the 98M update. The 351M endpoint at 5,265,894 cumulative tokens 
 
 **Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?**
 
-2027-01-02 · training · planned · prospective
+2027-01-02 04:28:44 · training · running · prospective
 
 **Method**
 

@@ -1666,10 +1666,10 @@
   },
   {
     "id": "blank",
-    "when": "2027-01-02",
+    "when": "2027-01-02 04:28:44",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?",
     "method": "Give each track 600 synchronized training seconds inside 3,000 seconds. Pair full and empty stems on the original 98M joint parent. Restore 351M from rival and measure both views on fresh groups.",
     "result": "Pending",
