@@ -1784,5 +1784,22 @@
     "runs": [
       "retention-2027-01-02"
     ]
+  },
+  {
+    "id": "conditional",
+    "when": "2027-01-02",
+    "origin": "prospective",
+    "scope": "training",
+    "status": "planned",
+    "question": "Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?",
+    "method": "Alternate language updates and math choice supervision on the original joint parent. Compare full and empty inputs on 320 fresh groups. Continue 351M from passage. Give each 600 synchronized seconds within 2,700 seconds.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/conditional-2027-01-02/PROTOCOL.md"
+    ],
+    "runs": [
+      "conditional-2027-01-02"
+    ]
   }
 ]

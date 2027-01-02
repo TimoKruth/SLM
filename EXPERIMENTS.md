@@ -92,6 +92,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
 | 2027-01-02 09:54:37–10:00:36 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | completed |
 | 2027-01-02 10:20:17–10:57:10 | [Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?](#retention) | training | interrupted |
+| 2027-01-02 | [Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?](#conditional) | training | planned |
 
 ## fresh47
 
@@ -1772,3 +1773,23 @@ Sleep left PowerWatch 137.77 seconds stale at shutdown. CPU replay verified 2,66
 Close permanently. Leave blind probes ungraded and retire all 224 groups. Preserve the joint and passage parents. No endpoint, adoption or Qwen comparison.
 
 [PROTOCOL.md](reports/retention-2027-01-02/PROTOCOL.md) · [study_retention.py](fastcycle/study_retention.py) · [retention_worker.py](fastcycle/retention_worker.py) · [quota_panel.py](fastcycle/quota_panel.py) · [retired_retention.py](fastcycle/retired_retention.py) · [preparation.json](reports/retention-2027-01-02/preparation.json) · [REPORT.md](reports/retention-2027-01-02/REPORT.md) · [aggregate.json](reports/retention-2027-01-02/aggregate.json)
+
+## conditional
+
+**Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Alternate language updates and math choice supervision on the original joint parent. Compare full and empty inputs on 320 fresh groups. Continue 351M from passage. Give each 600 synchronized seconds within 2,700 seconds.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/conditional-2027-01-02/PROTOCOL.md)
