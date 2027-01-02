@@ -1698,7 +1698,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/switch-2027-01-02/PROTOCOL.md"
+      "reports/switch-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_switch.py",
+      "fastcycle/quartets.py",
+      "fastcycle/switch_worker.py",
+      "fastcycle/retired_switch.py"
     ],
     "runs": [
       "switch-2027-01-02"

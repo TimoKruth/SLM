@@ -1708,4 +1708,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/switch-2027-01-02/PROTOCOL.md)
+[PROTOCOL.md](reports/switch-2027-01-02/PROTOCOL.md) · [study_switch.py](fastcycle/study_switch.py) · [quartets.py](fastcycle/quartets.py) · [switch_worker.py](fastcycle/switch_worker.py) · [retired_switch.py](fastcycle/retired_switch.py)
