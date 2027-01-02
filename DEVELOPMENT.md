@@ -264,6 +264,15 @@ advancement criteria. On the original workstation, use
 inputs. The local check also verifies the protected panel inventory with
 `fastcycle.retired_switch`. Later inventories include this draw.
 
+### Interrupted retention audit
+
+Run `python3 -S -m tools.retention_evidence` to validate the
+[interrupted study](reports/retention-2027-01-02/REPORT.md). With private
+files, `.venv/bin/python -m tools.retention_report` checks the frozen
+inventory, step journal, surviving saves and blind hashes on CPU. Keep
+STOP in place. The interrupted path never loads prediction arrays, draws
+a replacement cohort or grades an endpoint.
+
 ### Preflight for the next independent panel
 
 Before preparing another study from the same natural choice frame, run

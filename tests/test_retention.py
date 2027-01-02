@@ -69,3 +69,60 @@ def test_quota_block_before_shuffle_and_sibling_conflicts():
     rows[0] = (*rows[0][:-1], rows[1][-1])
     with pytest.raises(ValueError, match='independent panel'):
         quota_panel.select(rows, table, 5, quotas)
+
+
+def test_prefix_cannot_pass_as_a_full_replay():
+    from fastcycle.study_tandem import TRACKS, rate
+    from tools.rival_report import replay, replay_prefix
+
+    class Stream:
+        def batch(self, name, step):
+            return 'language', None, {'example': 20}, 3
+
+    streams = {k: Stream() for k in TRACKS}
+    first = next(iter(TRACKS))
+    row = dict(
+        track=first,
+        step=1,
+        tokens=20,
+        task='language',
+        targets=3,
+        lr=rate(first, 0, 0),
+        loss=1,
+        norm=0.1,
+        elapsed=0.2,
+        seconds=0.2,
+    )
+    assert replay_prefix([row], streams, {}, 1850)[first]['step'] == 1
+    with pytest.raises(ValueError, match='Incomplete time allocation'):
+        replay([row], streams, {}, 1850)
+    with pytest.raises(ValueError, match='Incorrect time allocation'):
+        replay_prefix([row, row], streams, {}, 1850)
+
+
+@pytest.mark.parametrize('bad', ['decision', 'time', 'optimizer', 'probe', 'monitor', 'exposure'])
+def test_interrupted_receipt_rejects_partial_claims(bad):
+    import json
+
+    from tools.retention_evidence import PRIOR, ROOT, check
+
+    receipt, result, prior = [
+        json.loads(p.read_bytes())
+        for p in [ROOT / 'preparation.json', ROOT / 'aggregate.json', PRIOR / 'aggregate.json']
+    ]
+    check(receipt, result, prior)
+    track = result['tracks']['351m']
+    if bad == 'decision':
+        result['advance'] = {'351m': True}
+    elif bad == 'time':
+        track['share_percent'] = 75
+    elif bad == 'optimizer':
+        del track['saved'][0]['hashes']['optimizer.npz']
+    elif bad == 'probe':
+        track['blind']['step'] = track['cumulative_step']
+    elif bad == 'monitor':
+        result['monitor_steps'] = result['steps'] + 1
+    else:
+        track['tokens'] += 1
+    with pytest.raises(ValueError):
+        check(receipt, result, prior)

@@ -16,7 +16,8 @@ from tools.tandem_report import diagnostics, endpoints
 COUNTERS = ('updates', 'targets', 'source_tokens', 'by_task')
 
 
-def replay(rows, streams, initial, limit):
+def replay_prefix(rows, streams, initial, limit, observe=None):
+    """Check each dispatch against the original budget, including an interrupted prefix."""
     times = dict.fromkeys(streams, 0.0)
     states = {}
     for name, stream in streams.items():
@@ -51,7 +52,14 @@ def replay(rows, streams, initial, limit):
         state['source_tokens'].update(sources)
         state['by_task'][task] += sum(sources.values())
         need(all(state[k] == row[k] for k in ('step', 'tokens', 'seconds')), 'Cumulative exposure drift')
-    need(min(times.values()) >= limit, 'Incomplete time allocation')
+        if observe is not None:
+            observe(row, state, streams[name])
+    return states
+
+
+def replay(rows, streams, initial, limit):
+    states = replay_prefix(rows, streams, initial, limit)
+    need(min(s['seconds'] for s in states.values()) >= limit, 'Incomplete time allocation')
     return states
 
 

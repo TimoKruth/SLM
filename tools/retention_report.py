@@ -14,14 +14,7 @@ from tools.screen_report import read, timestamp
 from tools.tandem_report import diagnostics, endpoints
 
 
-def report():
-    run = study.RUN
-    plan, timing, info = campaign(study)
-    receipt = read(study.REPORT / 'preparation.json')
-    auth = read(run / 'authorization.json')
-    lock = read(run / 'locked.json')
-    result = read(run / 'results.json')
-    digest = info['plan_sha256']
+def reconstruct(run, receipt, plan):
     need(
         receipt['coverage'] == plan['coverage'] == read(run / 'coverage.json')
         and receipt['recipe'] == plan['recipe']
@@ -29,6 +22,26 @@ def report():
         and receipt['retire_sha256'] == sha(run / 'retire.json'),
         'Invalid receipt',
     )
+    tok = load_tokenizer(study.parent())
+    initial = {'351m': study.validate_parent()}
+    buckets = study.data.pool(read(run / 'training.json'), tok)
+    streams = {name: Natural(run, buckets) for name in study.prior.TRACKS}
+    rows = [json.loads(line) for line in (run / 'steps.jsonl').read_bytes().splitlines()]
+    return tok, initial, streams, rows
+
+
+def report():
+    run = study.RUN
+    if read(run / 'status.json')['status'] == 'stopped':
+        from tools.retention_stop import interrupted
+
+        return interrupted(reconstruct)
+    plan, timing, info = campaign(study)
+    receipt = read(study.REPORT / 'preparation.json')
+    auth = read(run / 'authorization.json')
+    lock = read(run / 'locked.json')
+    result = read(run / 'results.json')
+    digest = info['plan_sha256']
     need(
         auth['budget_seconds'] == study.RECIPE['seconds']
         and auth['start'] < lock['at'] <= read(run / 'status.json')['heartbeat']
@@ -36,7 +49,7 @@ def report():
         and sha(run / 'steps.jsonl') == lock['ledger'],
         'Invalid seal',
     )
-    tok = load_tokenizer(study.parent())
+    tok, initial, streams, rows = reconstruct(run, receipt, plan)
     panel, capacity = study.draw(run, tok)
     need(
         capacity == plan['coverage']['capacity']
@@ -45,10 +58,6 @@ def report():
         and [[s, y] for s, _, _, y in panel] == read(run / 'labels.json'),
         'Selection drift',
     )
-    initial = {'351m': study.validate_parent()}
-    buckets = study.data.pool(read(run / 'training.json'), tok)
-    streams = {name: Natural(run, buckets) for name in study.prior.TRACKS}
-    rows = [json.loads(line) for line in (run / 'steps.jsonl').read_bytes().splitlines()]
     need(len(rows) == timing['observed_training_steps'] == result['steps'], 'Monitor count differs')
     states = replay(rows, streams, initial, study.RECIPE['active_seconds'])
     stage = incremental(states, initial)

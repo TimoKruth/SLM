@@ -1763,21 +1763,23 @@
   },
   {
     "id": "retention",
-    "when": "2027-01-02 10:20:17",
+    "when": "2027-01-02 10:20:17–10:57:10",
     "origin": "prospective",
     "scope": "training",
-    "status": "running",
+    "status": "interrupted",
     "question": "Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?",
     "method": "Train on natural questions with stronger teacher weight on correct training predictions. Continue 351M from passage. Give each size 1,850 synchronized seconds within two hours and seal three training horizons on 224 fresh groups.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Sleep left PowerWatch 137.77 seconds stale at shutdown. CPU replay verified 2,668 new 98M steps and 821 new 351M steps, 5,384,468 counted tokens in total, with 773.40 and 773.11 active seconds respectively. Neither reached 1,850 seconds. No grading on the 224 groups.",
+    "decision": "Close permanently. Leave blind probes ungraded and retire all 224 groups. Preserve the joint and passage parents. No endpoint, adoption or Qwen comparison.",
     "evidence": [
       "reports/retention-2027-01-02/PROTOCOL.md",
       "fastcycle/study_retention.py",
       "fastcycle/retention_worker.py",
       "fastcycle/quota_panel.py",
       "fastcycle/retired_retention.py",
-      "reports/retention-2027-01-02/preparation.json"
+      "reports/retention-2027-01-02/preparation.json",
+      "reports/retention-2027-01-02/REPORT.md",
+      "reports/retention-2027-01-02/aggregate.json"
     ],
     "runs": [
       "retention-2027-01-02"

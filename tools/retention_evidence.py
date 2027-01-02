@@ -1,6 +1,8 @@
 """Validate the public capacity ledger, decision rules and paired empty-stem controls."""
 
 import json
+import re
+from datetime import datetime
 from pathlib import Path
 
 from tools.choice_capacity import preflight
@@ -9,6 +11,78 @@ from tools.tandem_evidence import check_stage
 
 ROOT = Path(__file__).resolve().parents[1] / 'reports/retention-2027-01-02'
 PRIOR = ROOT.parent / 'passage-2027-01-02'
+
+
+def check_interruption(receipt, result, parent):
+    start, end, deadline = [datetime.fromisoformat(result[k]) for k in ('started', 'finished', 'deadline')]
+    recipe = receipt['recipe']
+    tracks = result['tracks']
+    require(
+        result['plan_sha256'] == receipt['plan_sha256']
+        and result['status'] == 'interrupted'
+        and result['reason'] == 'Fresh AC PowerWatch sample required'
+        and start < end < deadline
+        and (deadline - start).total_seconds() == recipe['seconds'] == 7200
+        and abs((end - start).total_seconds() - result['seconds']) <= 0.0011,
+        'Invalid stop',
+    )
+    require(
+        result['graded'] == 0
+        and result['retired'] == receipt['coverage']['items'] == 224
+        and not {'advance', 'teacher', 'scores', 'losses', 'locked'}.intersection(result),
+        'Partial decision',
+    )
+    r = result['resources']
+    require(
+        r['samples'] == r['normal'] == r['mains'] > 0
+        and r['max_gap_seconds'] > 90
+        and result['battery']['last_sample_age_seconds'] > 90,
+        'Missing telemetry gap',
+    )
+    require(
+        set(tracks) == {'98m', '351m'}
+        and sum(t['step'] for t in tracks.values()) == result['steps']
+        and sum(t['tokens'] for t in tracks.values()) == result['tokens']
+        and 0 < result['monitor_last_event'] <= result['monitor_steps'] <= result['steps']
+        and re.fullmatch('[a-f0-9]{64}', result['ledger']),
+        'Invalid journal',
+    )
+    total = sum(t['seconds'] for t in tracks.values())
+    require(
+        total <= result['seconds'] and recipe['active_seconds'] == 1850 and recipe['horizons'] == [600, 1200],
+        'Bad time allocation',
+    )
+    for name, t in tracks.items():
+        offset = parent['cumulative_step'] if name == '351m' else 0
+        base = parent['cumulative_tokens'] if name == '351m' else 0
+        period = recipe['tracks'][name]['period']
+        require(
+            t['step'] == sum(t['updates'].values()) == t['cumulative_step'] - offset
+            and t['updates']['choice'] == t['cumulative_step'] // period - offset // period
+            and sum(t['source_tokens'].values())
+            == t['tokens']
+            == sum(t['by_task'].values())
+            == t['cumulative_tokens'] - base
+            and t['share_percent'] == round(100 * t['seconds'] / total, 4)
+            and abs(t['share_percent'] - 50) < 0.1,
+            'Wrong exposure',
+        )
+        probe = t['blind']
+        first, last = t['saved']
+        require(
+            probe['plan'] == result['plan_sha256']
+            and re.fullmatch('[a-f0-9]{64}', probe['sha256'])
+            and offset < first['step'] < probe['step'] <= last['step'] < t['cumulative_step']
+            and 0 < first['seconds'] < 600 <= probe['seconds'] <= last['seconds'] < t['seconds'] < 1200
+            and base < first['tokens'] < last['tokens'] < t['cumulative_tokens'],
+            'Wrong interrupted chronology',
+        )
+        for c in t['saved']:
+            require(
+                set(c['hashes']) == {'model.safetensors', 'optimizer.npz', 'state.json', 'model_config.json'}
+                and all(re.fullmatch('[a-f0-9]{64}', h) for h in c['hashes'].values()),
+                'Incomplete save',
+            )
 
 
 def check(receipt, result, prior):
@@ -30,6 +104,8 @@ def check(receipt, result, prior):
     )
     options = coverage['option_counts']
     require(options == {'4': 128, '5': 96}, 'Unexpected choice inventory')
+    if result.get('status') == 'interrupted':
+        return check_interruption(receipt, result, parent)
     check_stage(receipt, result, window=7200, target=1850, options=options, parents={'351m': parent})
     require(
         recipe['teacher_correct'] == 0.75
@@ -95,4 +171,4 @@ if __name__ == '__main__':
         json.loads((ROOT / 'aggregate.json').read_bytes()),
         json.loads((PRIOR / 'aggregate.json').read_bytes()),
     )
-    print('Retention teacher, controls, counts, time shares and decisions verified')
+    print('Retention interruption, counts and saved progress verified')

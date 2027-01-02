@@ -21,6 +21,18 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Retention interruption — 2 January 2027
+
+- [Retention](reports/retention-2027-01-02/REPORT.md) closed after sleep
+  interrupted PowerWatch. Preserve STOP. Never restart, grade the blind
+  probes or use these partial saves as parents. All 224 groups are retired.
+  Keep the original joint 98M and passage 351M step 6,778 with both RNGs
+  and AdamW for independent work.
+- Use `fastcycle.retired_retention.exclusions()` plus
+  `fastcycle.retired_matched.exclusions()` on every sibling. This supersedes
+  the earlier inventory references below and includes precision and tandem.
+  Keep diagnostic and practice cohorts protected.
+
 ## Passage and training precision — 2 January 2027
 
 - The [passage study](reports/passage-2027-01-02/REPORT.md) rejected

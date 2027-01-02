@@ -1,0 +1,236 @@
+{
+  "battery": {
+    "actions": {
+      "pace": 108,
+      "run": 90
+    },
+    "last": 94.0,
+    "last_sample_age_seconds": 137.767,
+    "minimum": 94.0,
+    "start": 95.0
+  },
+  "deadline": "2027-01-02T12:20:17.643+01:00",
+  "finished": "2027-01-02T10:57:10.460+01:00",
+  "graded": 0,
+  "ledger": "0f2ca26a38cfc1dda1b1dd0707a233e745f3a846be435cfae1713ebd7502a037",
+  "monitor_last_event": 3435,
+  "monitor_steps": 3436,
+  "plan_sha256": "574fa4a59e0be4df6cb2f843241eb601db5e91bcea01b97cc277ca3654b970b6",
+  "reason": "Fresh AC PowerWatch sample required",
+  "resources": {
+    "mains": 139,
+    "max_gap_seconds": 137.767,
+    "mean_cpu_percent": 35.84,
+    "mean_gpu_percent": 81.52,
+    "normal": 139,
+    "samples": 139
+  },
+  "retired": 224,
+  "seconds": 2212.817,
+  "started": "2027-01-02T10:20:17.643+01:00",
+  "status": "interrupted",
+  "steps": 3489,
+  "tokens": 5384468,
+  "tracks": {
+    "351m": {
+      "blind": {
+        "at": 1798883340.1468859,
+        "plan": "574fa4a59e0be4df6cb2f843241eb601db5e91bcea01b97cc277ca3654b970b6",
+        "seconds": 600.9286407888867,
+        "sha256": "9b03477f2ae6c066e85b3693f510cd96630a063ac7438b5ba474c2d8ac2acc09",
+        "step": 7458
+      },
+      "by_task": {
+        "choice": 236842,
+        "language": 1125823
+      },
+      "cumulative_step": 7599,
+      "cumulative_tokens": 12647453,
+      "saved": [
+        {
+          "hashes": {
+            "model.safetensors": "4f5405b5b6efe930b374d301be10a11b0a3b01a77eed373291321bebd691003d",
+            "model_config.json": "049d78b65a3b6c0306dc5bb9bf463d6b7af70ccae4012fdad85fd40aeee1f524",
+            "optimizer.npz": "2221177dd8367c433d3865e2a65190462ec0e24bc4b294f8d0e9efb2dc57dc9c",
+            "state.json": "79ffdea22e013bb95c72d32dcf62d65f8a7c9b4cd258450e511f98ad1d30fbc9"
+          },
+          "seconds": 308.6016183322063,
+          "step": 7142,
+          "tokens": 11885206
+        },
+        {
+          "hashes": {
+            "model.safetensors": "65c868273b29d9a9de3f90d38a617aa941683dddef3edd0965fbb09ff7c25af9",
+            "model_config.json": "049d78b65a3b6c0306dc5bb9bf463d6b7af70ccae4012fdad85fd40aeee1f524",
+            "optimizer.npz": "0dac7228d8d42db3676f46f584653f4c3e8bf922ed809c7fb9da6514d7086001",
+            "state.json": "162e226cb99ed62ea2cb8690b2d099aac21ef25a32d4210d2b319cd41841c9e1"
+          },
+          "seconds": 609.8790335387457,
+          "step": 7467,
+          "tokens": 12435692
+        }
+      ],
+      "seconds": 773.1144842414651,
+      "share_percent": 49.9907,
+      "source_tokens": {
+        "anli": 22797,
+        "apps": 18718,
+        "aqua_rat": 63263,
+        "arc": 13729,
+        "boolq": 8229,
+        "cb": 21281,
+        "code_contests": 11003,
+        "commonsenseqa": 27557,
+        "copa": 6923,
+        "cosmos_qa": 51193,
+        "dream": 69456,
+        "drop": 9171,
+        "go_emotions": 17368,
+        "gsm8k": 15788,
+        "hellaswag": 7625,
+        "hotpotqa": 12219,
+        "logiqa": 107743,
+        "math": 18815,
+        "mbpp": 15754,
+        "medqa": 104034,
+        "mrpc": 33212,
+        "multinli": 17559,
+        "multirc": 10628,
+        "openbookqa": 34071,
+        "piqa": 12776,
+        "qasc": 42284,
+        "qqp": 16737,
+        "quarel": 5986,
+        "quartz": 9779,
+        "quoref": 10781,
+        "race": 39627,
+        "ropes": 7761,
+        "samsum": 81125,
+        "sciq": 12581,
+        "scitail": 22807,
+        "snli": 10981,
+        "social_i_qa": 13962,
+        "spider": 11899,
+        "squad": 14210,
+        "tabmwp": 31438,
+        "triviaqa": 116115,
+        "tydiqa": 85838,
+        "wic": 37640,
+        "wikisql": 17447,
+        "winogrande": 12044,
+        "wiqa": 13101,
+        "wsc": 17610
+      },
+      "step": 821,
+      "targets": {
+        "choice": 1247,
+        "language": 148013
+      },
+      "tokens": 1362665,
+      "updates": {
+        "choice": 205,
+        "language": 616
+      }
+    },
+    "98m": {
+      "blind": {
+        "at": 1798883345.506743,
+        "plan": "574fa4a59e0be4df6cb2f843241eb601db5e91bcea01b97cc277ca3654b970b6",
+        "seconds": 600.276805036352,
+        "sha256": "759d08d9262c9d36334eb16466149237c0548705c8c81d3ab4be91c24756bfd2",
+        "step": 2189
+      },
+      "by_task": {
+        "choice": 1582002,
+        "language": 2439801
+      },
+      "cumulative_step": 2668,
+      "cumulative_tokens": 4021803,
+      "saved": [
+        {
+          "hashes": {
+            "model.safetensors": "785afb5f0dacc8f59248d03a8550830c5b7fde294708e32f86540889d739b47c",
+            "model_config.json": "ea2baa484648f2d6ec51b0763fe12263897d21d297b5aa89771695d2a9458ce6",
+            "optimizer.npz": "61433d8ebbc32fb7d67e75b6a616cd019db3a0a1427de230de7ee3eb68875ffd",
+            "state.json": "cc9226f0aaa4e2173cd421dad1efae0954b1584e39dd68a4f06c64e3c670e730"
+          },
+          "seconds": 303.63683800492436,
+          "step": 1140,
+          "tokens": 1725721
+        },
+        {
+          "hashes": {
+            "model.safetensors": "a026e9632b123bbaf83fdd77a040c0222147eebc2bffb05d14137a8ae5bf729c",
+            "model_config.json": "ea2baa484648f2d6ec51b0763fe12263897d21d297b5aa89771695d2a9458ce6",
+            "optimizer.npz": "9aa336a2ae0df2ac45410b6e4b88e3cfc7122ab02364d00ac292b73a24588941",
+            "state.json": "d34f678f8fe8a82b01b07772cb866a2c877455e9183b2bcea7a6d484e2be72fe"
+          },
+          "seconds": 603.7321892033797,
+          "step": 2201,
+          "tokens": 3320411
+        }
+      ],
+      "seconds": 773.4007153342245,
+      "share_percent": 50.0093,
+      "source_tokens": {
+        "anli": 50072,
+        "apps": 29974,
+        "aqua_rat": 234491,
+        "arc": 24748,
+        "boolq": 29354,
+        "cb": 36639,
+        "code_contests": 25510,
+        "commonsenseqa": 166699,
+        "copa": 20838,
+        "cosmos_qa": 256485,
+        "dream": 168712,
+        "drop": 20289,
+        "go_emotions": 31931,
+        "gsm8k": 41298,
+        "hellaswag": 27061,
+        "hotpotqa": 21232,
+        "logiqa": 446325,
+        "math": 49313,
+        "mbpp": 47977,
+        "medqa": 411655,
+        "mrpc": 61069,
+        "multinli": 51278,
+        "multirc": 20094,
+        "openbookqa": 136441,
+        "piqa": 12744,
+        "qasc": 169435,
+        "qqp": 75279,
+        "quarel": 21778,
+        "quartz": 19646,
+        "quoref": 17268,
+        "race": 275982,
+        "ropes": 27806,
+        "samsum": 182591,
+        "sciq": 25844,
+        "scitail": 37807,
+        "snli": 37837,
+        "social_i_qa": 35583,
+        "spider": 22286,
+        "squad": 22944,
+        "tabmwp": 64068,
+        "triviaqa": 213870,
+        "tydiqa": 166241,
+        "wic": 74164,
+        "wikisql": 44689,
+        "winogrande": 21962,
+        "wiqa": 21923,
+        "wsc": 20571
+      },
+      "step": 2668,
+      "targets": {
+        "choice": 7650,
+        "language": 328565
+      },
+      "tokens": 4021803,
+      "updates": {
+        "choice": 1334,
+        "language": 1334
+      }
+    }
+  }
+}
