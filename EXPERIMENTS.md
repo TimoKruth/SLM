@@ -89,6 +89,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
+| 2027-01-02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | planned |
 
 ## fresh47
 
@@ -1709,3 +1710,23 @@ Alternate language, natural choice and bidirectional matching on the original jo
 Keep the 98M joint parent. Neither accuracy change is conclusive. The 351M diagnostic loss fell 2.0156%, qualifying step 4,572 for more research. Retire the 256 groups. Test dependence on supplied evidence next. No Qwen comparison or adoption.
 
 [PROTOCOL.md](reports/switch-2027-01-02/PROTOCOL.md) · [study_switch.py](fastcycle/study_switch.py) · [quartets.py](fastcycle/quartets.py) · [switch_worker.py](fastcycle/switch_worker.py) · [retired_switch.py](fastcycle/retired_switch.py) · [preparation.json](reports/switch-2027-01-02/preparation.json) · [REPORT.md](reports/switch-2027-01-02/REPORT.md) · [aggregate.json](reports/switch-2027-01-02/aggregate.json)
+
+## passage
+
+**Can matching four answers within one passage improve natural ranking as training increases?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Give the original 98M joint parent and continued 351M 1,850 synchronized seconds each within two hours. Train 98M on same-passage matches. Seal predictions at 600, 1,200 and 1,850 seconds on one fresh 256-group panel.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md)
