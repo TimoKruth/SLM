@@ -1796,7 +1796,10 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/conditional-2027-01-02/PROTOCOL.md"
+      "reports/conditional-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_conditional.py",
+      "fastcycle/conditional_worker.py",
+      "fastcycle/retired_conditional.py"
     ],
     "runs": [
       "conditional-2027-01-02"
