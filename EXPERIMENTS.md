@@ -90,7 +90,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
-| 2027-01-02 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | planned |
+| 2027-01-02 09:54:37 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | running |
 
 ## fresh47
 
@@ -1736,7 +1736,7 @@ Reject 98M passage matching. Its lower language loss concealed a ranking regress
 
 **Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?**
 
-2027-01-02 · engineering · planned · prospective
+2027-01-02 09:54:37 · engineering · running · prospective
 
 **Method**
 
