@@ -276,7 +276,7 @@ ineligible group is reintroduced. It can rule out a quota immediately.
 The full sibling, stem, practice, diagnostic, external and body scans still
 decide actual eligibility. Never relax those exclusions to fill a quota.
 
-### Optional mixed precision for a future throughput trial
+### Mixed precision throughput trial
 
 `fastcycle.mixed_step.make_mixed_step` supports the joint model's causal
 language loss and natural or matched choice losses. It casts the backbone
@@ -287,12 +287,14 @@ only supports objectives that call `backbone(x)` or `rank(x, ends)`.
 
 The passage study and all existing plans retain their original precision.
 Tiny synthetic CPU tests cover gradients, optimizer updates, compiled
-shapes and restoration on error. No GPU speedup or quality equivalence
-has been measured. Before enabling this on a research track, register
-a paired throughput trial on both sizes with fixed inputs, warmup,
-synchronized steps, power readings and fresh quality checks. Count casts
-and optimizer updates in the timing. Compare wall throughput as well as
-active throughput, since pacing can offset faster individual updates.
+shapes and restoration on error. The [GPU trial](reports/precision-2027-01-02/REPORT.md)
+missed its 10% threshold for both sizes. Keep FP32. Run
+`python3 -S -m tools.train_precision_evidence` for public verification or
+`.venv/bin/python -m tools.train_precision_report` locally to reconstruct
+the panels, timings, input hashes, sampler states and decisions. For new
+draws use `fastcycle.retired_precision` and `fastcycle.retired_matched`.
+The capacity check combines the passage and precision inventories. Repeat
+`--receipt PATH` in chronological order for a different sequence.
 
 For the [passage study](reports/passage-2027-01-02/REPORT.md), run
 `python3 -S -m tools.passage_evidence` to verify public totals and

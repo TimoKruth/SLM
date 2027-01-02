@@ -21,6 +21,21 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Passage and training precision — 2 January 2027
+
+- The [passage study](reports/passage-2027-01-02/REPORT.md) rejected
+  the 98M update. Preserve the joint parent and the default. The 351M
+  endpoint at step 6,778 qualified for further planned research with
+  both RNGs and AdamW. Never substitute an intermediate measurement.
+- The [precision trial](reports/precision-2027-01-02/REPORT.md) missed
+  its speed threshold. Keep FP32. The replicas are disposable.
+- For new panels combine `fastcycle.retired_precision.exclusions()`
+  (including passage, switch and older inventories) with
+  `fastcycle.retired_matched.exclusions()`. Retain all sibling, diagnostic,
+  practice and specialist exclusions. Run `python3 -S -m tools.remaining_groups`
+  before attempting a new draw from the same natural question frame.
+  There are too few groups left for another 64 per source.
+
 ## Empty-stem experiment — 2 January 2027
 
 - The [empty-stem experiment](reports/blank-2027-01-02/REPORT.md)

@@ -90,7 +90,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
-| 2027-01-02 09:54:37 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | running |
+| 2027-01-02 09:54:37–10:00:36 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | completed |
 
 ## fresh47
 
@@ -1736,7 +1736,7 @@ Reject 98M passage matching. Its lower language loss concealed a ranking regress
 
 **Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?**
 
-2027-01-02 09:54:37 · engineering · running · prospective
+2027-01-02 09:54:37–10:00:36 · engineering · completed · prospective
 
 **Method**
 
@@ -1744,10 +1744,10 @@ Allocate 60 synchronized seconds to each precision and model size within 900 sec
 
 **Result**
 
-Pending
+BF16 gained 7.30% matched training throughput on 98M and 4.56% on 351M over FP32. After 32 updates both 98M replicas scored 23/96. The 351M scores were 20/96 FP32 and 18/96 BF16, with 20 disagreements. CPU replay verified 671 batch hashes.
 
 **Decision and limits**
 
-Pending
+Neither size reached 10% speedup. Keep FP32, retain no replicas and retire all 96 fresh groups. The short comparison cannot establish equivalent quality.
 
-[PROTOCOL.md](reports/precision-2027-01-02/PROTOCOL.md) · [study_precision.py](fastcycle/study_precision.py) · [precision_worker.py](fastcycle/precision_worker.py) · [mixed_step.py](fastcycle/mixed_step.py) · [retired_precision.py](fastcycle/retired_precision.py) · [preparation.json](reports/precision-2027-01-02/preparation.json)
+[PROTOCOL.md](reports/precision-2027-01-02/PROTOCOL.md) · [study_precision.py](fastcycle/study_precision.py) · [precision_worker.py](fastcycle/precision_worker.py) · [mixed_step.py](fastcycle/mixed_step.py) · [retired_precision.py](fastcycle/retired_precision.py) · [preparation.json](reports/precision-2027-01-02/preparation.json) · [REPORT.md](reports/precision-2027-01-02/REPORT.md) · [aggregate.json](reports/precision-2027-01-02/aggregate.json)

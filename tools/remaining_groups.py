@@ -6,7 +6,10 @@ from pathlib import Path
 
 from tools.choice_capacity import bounds
 
-LATEST = Path(__file__).resolve().parents[1] / 'reports/passage-2027-01-02/preparation.json'
+PASSAGE = Path(__file__).resolve().parents[1] / 'reports/passage-2027-01-02/preparation.json'
+
+
+LATEST = PASSAGE.parents[1] / 'precision-2027-01-02/preparation.json'
 
 
 def remaining(receipt):
@@ -28,8 +31,18 @@ def remaining(receipt):
     return limits
 
 
-def deficits(receipt, quotas):
-    limits = remaining(receipt)
+def combined(paths):
+    limits = {}
+    for path in paths:
+        receipt = json.loads(path.read_bytes())
+        for name, n in remaining(receipt).items():
+            if name in limits and receipt['coverage']['capacity'][name]['groups'] > limits[name]:
+                raise ValueError('Frame expanded or receipts out of order')
+            limits[name] = n
+    return limits
+
+
+def deficits(limits, quotas):
     if not quotas or any(type(n) is not int or n < 1 for n in quotas.values()):
         raise ValueError('Expected positive source quotas')
     return {name: n - limits.get(name, 0) for name, n in quotas.items() if n > limits.get(name, 0)}
@@ -37,15 +50,14 @@ def deficits(receipt, quotas):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--receipt', type=Path, default=LATEST)
+    parser.add_argument('--receipt', type=Path, action='append')
     parser.add_argument('--per-source', type=int)
     args = parser.parse_args()
-    receipt = json.loads(args.receipt.read_bytes())
-    limits = remaining(receipt)
+    limits = combined(args.receipt or [PASSAGE, LATEST])
     print('Upper bounds within the prior eligible frame:', json.dumps(limits, sort_keys=True))
     print('Balanced maximum per source:', min(limits.values()))
     if args.per_source is not None:
-        short = deficits(receipt, dict.fromkeys(limits, args.per_source))
+        short = deficits(limits, dict.fromkeys(limits, args.per_source))
         if short:
             parser.error('Insufficient groups. Deficits ' + json.dumps(short, sort_keys=True))
     print('Recheck all exclusions, collisions and eligibility before drawing.')

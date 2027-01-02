@@ -1739,21 +1739,23 @@
   },
   {
     "id": "train-precision",
-    "when": "2027-01-02 09:54:37",
+    "when": "2027-01-02 09:54:37–10:00:36",
     "origin": "prospective",
     "scope": "engineering",
-    "status": "running",
+    "status": "completed",
     "question": "Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?",
     "method": "Allocate 60 synchronized seconds to each precision and model size within 900 seconds. Compare identical batch prefixes after warmup and seal FP32 evaluation on 96 fresh groups after 32 updates.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "BF16 gained 7.30% matched training throughput on 98M and 4.56% on 351M over FP32. After 32 updates both 98M replicas scored 23/96. The 351M scores were 20/96 FP32 and 18/96 BF16, with 20 disagreements. CPU replay verified 671 batch hashes.",
+    "decision": "Neither size reached 10% speedup. Keep FP32, retain no replicas and retire all 96 fresh groups. The short comparison cannot establish equivalent quality.",
     "evidence": [
       "reports/precision-2027-01-02/PROTOCOL.md",
       "fastcycle/study_precision.py",
       "fastcycle/precision_worker.py",
       "fastcycle/mixed_step.py",
       "fastcycle/retired_precision.py",
-      "reports/precision-2027-01-02/preparation.json"
+      "reports/precision-2027-01-02/preparation.json",
+      "reports/precision-2027-01-02/REPORT.md",
+      "reports/precision-2027-01-02/aggregate.json"
     ],
     "runs": [
       "precision-2027-01-02"
