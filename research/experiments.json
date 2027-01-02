@@ -1763,10 +1763,10 @@
   },
   {
     "id": "retention",
-    "when": "2027-01-02",
+    "when": "2027-01-02 10:20:17",
     "origin": "prospective",
     "scope": "training",
-    "status": "planned",
+    "status": "running",
     "question": "Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?",
     "method": "Train on natural questions with stronger teacher weight on correct training predictions. Continue 351M from passage. Give each size 1,850 synchronized seconds within two hours and seal three training horizons on 224 fresh groups.",
     "result": "Pending",

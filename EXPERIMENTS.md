@@ -91,7 +91,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
 | 2027-01-02 09:54:37–10:00:36 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | completed |
-| 2027-01-02 | [Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?](#retention) | training | planned |
+| 2027-01-02 10:20:17 | [Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?](#retention) | training | running |
 
 ## fresh47
 
@@ -1757,7 +1757,7 @@ Neither size reached 10% speedup. Keep FP32, retain no replicas and retire all 9
 
 **Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?**
 
-2027-01-02 · training · planned · prospective
+2027-01-02 10:20:17 · training · running · prospective
 
 **Method**
 
