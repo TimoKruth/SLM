@@ -1728,7 +1728,8 @@
       "fastcycle/horizons.py",
       "fastcycle/horizon_data.py",
       "fastcycle/passage_worker.py",
-      "fastcycle/retired_passage.py"
+      "fastcycle/retired_passage.py",
+      "reports/passage-2027-01-02/preparation.json"
     ],
     "runs": [
       "passage-2027-01-02"

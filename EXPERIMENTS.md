@@ -1729,4 +1729,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md) · [study_passage.py](fastcycle/study_passage.py) · [passage_data.py](fastcycle/passage_data.py) · [horizons.py](fastcycle/horizons.py) · [horizon_data.py](fastcycle/horizon_data.py) · [passage_worker.py](fastcycle/passage_worker.py) · [retired_passage.py](fastcycle/retired_passage.py)
+[PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md) · [study_passage.py](fastcycle/study_passage.py) · [passage_data.py](fastcycle/passage_data.py) · [horizons.py](fastcycle/horizons.py) · [horizon_data.py](fastcycle/horizon_data.py) · [passage_worker.py](fastcycle/passage_worker.py) · [retired_passage.py](fastcycle/retired_passage.py) · [preparation.json](reports/passage-2027-01-02/preparation.json)
