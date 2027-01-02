@@ -1643,20 +1643,22 @@
   },
   {
     "id": "rival",
-    "when": "2027-01-02 01:27:32",
+    "when": "2027-01-02 01:27:32–02:11:13",
     "origin": "prospective",
     "scope": "training",
-    "status": "running",
+    "status": "completed",
     "question": "Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?",
     "method": "Give each track 900 synchronized training seconds within 4,200 seconds. Restart from the original joint parent for 98M, restore the 351M optimizer and both RNGs, and score a fresh paired panel after sealing.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "98M moved from 99 to 94 of 302 (−1.66 pp, paired 95% interval −6.62 to +3.31). The 351M continuation moved from 63 to 79 (+5.30 pp, −0.99 to +11.59). Macro answer losses fell from 1.667 to 1.468 and 3.537 to 3.347. Shares were 50.0026% and 49.9974%.",
+    "decision": "Do not advance the 98M update. The 351M endpoint at 5,265,894 cumulative tokens qualifies for further training under the loss rule. Neither accuracy change is conclusive. Retire the 302 groups. No Qwen comparison.",
     "evidence": [
       "reports/rival-2027-01-02/PROTOCOL.md",
       "fastcycle/study_rival.py",
       "fastcycle/rival_worker.py",
       "reports/rival-2027-01-02/PREFLIGHT.md",
-      "reports/rival-2027-01-02/preparation.json"
+      "reports/rival-2027-01-02/preparation.json",
+      "reports/rival-2027-01-02/REPORT.md",
+      "reports/rival-2027-01-02/aggregate.json"
     ],
     "runs": [
       "rival-2027-01-02"

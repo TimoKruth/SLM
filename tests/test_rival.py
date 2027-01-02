@@ -192,3 +192,25 @@ def test_decision_requires_matching_parent_and_two_percent():
     losses['351m-end'] = 0.981
     scores['98m']['paired']['interval_pp'][0] = 0
     assert not any(gates(scores, losses, 1.0).values())
+
+
+def test_public_rival_rejects_offset_or_decision_drift():
+    from tools.rival_evidence import PRIOR, ROOT, check
+
+    receipt = read(ROOT / 'preparation.json')
+    prior = read(PRIOR / 'aggregate.json')
+    check(receipt, read(ROOT / 'aggregate.json'), prior)
+    for path in [
+        ('tracks', '351m', 'cumulative_step'),
+        ('tracks', '351m', 'cumulative_tokens'),
+        ('tracks', '98m', 'seconds'),
+        ('advance', '351m'),
+        ('scores', '98m', 'paired', 'candidate_only'),
+    ]:
+        result = read(ROOT / 'aggregate.json')
+        table = result
+        for key in path[:-1]:
+            table = table[key]
+        table[path[-1]] += 1
+        with pytest.raises(ValueError):
+            check(receipt, result, prior)

@@ -21,6 +21,18 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Ranking and diagnostic exclusions — 2 January 2027
+
+- The [rival study](reports/rival-2027-01-02/REPORT.md) completed. Keep
+  the default. Only 351M qualified for additional planned training.
+  Its cumulative step is 3,162. Preserve both prior runs.
+- For independent draws use `fastcycle.retired_rival.exclusions()` plus
+  `fastcycle.retired_matched.exclusions()`. Apply the internal, practice,
+  passage and choice-stem protections across siblings. These include both
+  ranking panels and three seed-991 diagnostic cohorts. See
+  [operations](OPERATIONS.md#pooled-choice-ranking-and-continuation).
+  Keep older helpers and plans unchanged for replay.
+
 ## January training exclusions — 1 January 2027
 
 - The [mixed supervision study](reports/interleave-2027-01-01/PROTOCOL.md)

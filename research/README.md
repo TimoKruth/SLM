@@ -2,6 +2,15 @@
 
 [Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
 
+## Choice learning on 2 January 2027
+
+[Training against the strongest wrong choice](../reports/rival-2027-01-02/REPORT.md)
+moved the 98M parent from 99 to 94 correct on 302 new development questions.
+With the same 15 active minutes, the 351M continuation moved from 63 to 79.
+Both paired intervals include zero. The larger model reduced its diagnostic
+answer loss by 5.38% and qualified for further training. Neither model was
+promoted.
+
 ## Equal training time on 1 January 2027
 
 [Continuing 98M and starting 351M from scratch](../reports/tandem-2027-01-01/REPORT.md)

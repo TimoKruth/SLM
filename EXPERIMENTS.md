@@ -86,7 +86,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
-| 2027-01-02 01:27:32 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | running |
+| 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
 
 ## fresh47
 
@@ -1652,7 +1652,7 @@ Keep the default. The 98M gain is inconclusive. The 351M checkpoint qualifies fo
 
 **Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?**
 
-2027-01-02 01:27:32 · training · running · prospective
+2027-01-02 01:27:32–02:11:13 · training · completed · prospective
 
 **Method**
 
@@ -1660,10 +1660,10 @@ Give each track 900 synchronized training seconds within 4,200 seconds. Restart 
 
 **Result**
 
-Pending
+98M moved from 99 to 94 of 302 (−1.66 pp, paired 95% interval −6.62 to +3.31). The 351M continuation moved from 63 to 79 (+5.30 pp, −0.99 to +11.59). Macro answer losses fell from 1.667 to 1.468 and 3.537 to 3.347. Shares were 50.0026% and 49.9974%.
 
 **Decision and limits**
 
-Pending
+Do not advance the 98M update. The 351M endpoint at 5,265,894 cumulative tokens qualifies for further training under the loss rule. Neither accuracy change is conclusive. Retire the 302 groups. No Qwen comparison.
 
-[PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md) · [study_rival.py](fastcycle/study_rival.py) · [rival_worker.py](fastcycle/rival_worker.py) · [PREFLIGHT.md](reports/rival-2027-01-02/PREFLIGHT.md) · [preparation.json](reports/rival-2027-01-02/preparation.json)
+[PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md) · [study_rival.py](fastcycle/study_rival.py) · [rival_worker.py](fastcycle/rival_worker.py) · [PREFLIGHT.md](reports/rival-2027-01-02/PREFLIGHT.md) · [preparation.json](reports/rival-2027-01-02/preparation.json) · [REPORT.md](reports/rival-2027-01-02/REPORT.md) · [aggregate.json](reports/rival-2027-01-02/aggregate.json)

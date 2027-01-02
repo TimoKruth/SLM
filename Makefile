@@ -31,6 +31,7 @@ check-log:
 	python3 -S -m tools.experiment_log
 
 check-evidence: check-log
+	python3 -S -m tools.rival_evidence
 	python3 -S -m tools.tandem_evidence
 	python3 -S -m tools.interleave_evidence
 	python3 -S -m tools.clues_evidence
