@@ -21,6 +21,17 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Empty-stem experiment — 2 January 2027
+
+- The [empty-stem experiment](reports/blank-2027-01-02/REPORT.md)
+  completed. Preserve all prior runs and the default. Only 351M qualified
+  for further planned training, at cumulative step 3,866.
+- Use `fastcycle.retired_blank.exclusions()` plus
+  `fastcycle.retired_matched.exclusions()` for new independent draws.
+  This includes rival, tandem and the earlier internal, practice and
+  diagnostic exclusions. Block all siblings before sampling and retain
+  the failed specialist exclusions. See [operations](OPERATIONS.md#empty-stem-controls).
+
 ## Ranking and diagnostic exclusions — 2 January 2027
 
 - The [rival study](reports/rival-2027-01-02/REPORT.md) completed. Keep

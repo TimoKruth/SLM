@@ -87,7 +87,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
-| 2027-01-02 04:28:44 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | running |
+| 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 
 ## fresh47
 
@@ -1673,7 +1673,7 @@ Do not advance the 98M update. The 351M endpoint at 5,265,894 cumulative tokens 
 
 **Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?**
 
-2027-01-02 04:28:44 · training · running · prospective
+2027-01-02 04:28:44–05:00:56 · training · completed · prospective
 
 **Method**
 
@@ -1681,10 +1681,10 @@ Give each track 600 synchronized training seconds inside 3,000 seconds. Pair ful
 
 **Result**
 
-Pending
+98M moved from 138 to 127 of 384 (−2.86 pp, paired 95% interval −7.55 to +1.82). Its empty-view maximum probability fell from 30.85% to 24.72% while empty hits rose from 97 to 119. 351M moved from 85 to 94 (+2.34 pp, −3.65 to +8.33) versus 112 final empty hits. Training shares were 49.9919% and 50.0081%.
 
 **Decision and limits**
 
-Pending
+Do not advance the 98M update. The 351M diagnostic loss fell 2.496%, qualifying checkpoint 3,866 for further training. Neither accuracy change is conclusive. Retire the 384 groups. No Qwen comparison.
 
-[PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md) · [study_blank.py](fastcycle/study_blank.py) · [paired_stage.py](fastcycle/paired_stage.py) · [blank_worker.py](fastcycle/blank_worker.py) · [preparation.json](reports/blank-2027-01-02/preparation.json)
+[PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md) · [study_blank.py](fastcycle/study_blank.py) · [paired_stage.py](fastcycle/paired_stage.py) · [blank_worker.py](fastcycle/blank_worker.py) · [preparation.json](reports/blank-2027-01-02/preparation.json) · [REPORT.md](reports/blank-2027-01-02/REPORT.md) · [aggregate.json](reports/blank-2027-01-02/aggregate.json)

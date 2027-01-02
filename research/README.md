@@ -2,6 +2,16 @@
 
 [Chronological experiment log](../EXPERIMENTS.md) · [Machine-readable register](experiments.json) · [Registration rules](../DEVELOPMENT.md#experiment-log)
 
+## Testing question use on 2 January 2027
+
+[Training against confident guesses from options alone](../reports/blank-2027-01-02/REPORT.md)
+reduced 98M confidence on empty inputs from 30.85% to 24.72%. The model
+still answered more questions correctly from the options alone after training
+(119 versus 97), and fewer with the question present (127 versus 138).
+The 351M continuation scored 94 with the question and 112 without it on
+the same 384 groups. Its diagnostic loss fell 2.496%. Neither ranking
+change supports a promotion.
+
 ## Choice learning on 2 January 2027
 
 [Training against the strongest wrong choice](../reports/rival-2027-01-02/REPORT.md)

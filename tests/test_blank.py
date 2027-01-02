@@ -89,3 +89,26 @@ def test_control_masks_question_and_seals_both_orders(tmp_path):
     (tmp_path / '351m-end-empty.npy').write_bytes(b'changed')
     with pytest.raises(ValueError, match='Changed control'):
         study.score(tmp_path, 'abc')
+
+
+def test_public_controls_and_parent_counters():
+    from tools.blank_evidence import PRIOR, ROOT, check
+    from tools.screen_report import read
+
+    receipt = read(ROOT / 'preparation.json')
+    prior = read(PRIOR / 'aggregate.json')
+    check(receipt, read(ROOT / 'aggregate.json'), prior)
+    for path in [
+        ('tracks', '351m', 'cumulative_step'),
+        ('tracks', '351m', 'cumulative_tokens'),
+        ('scores', '98m', 'empty', 'start', 'confidence'),
+        ('scores', '351m', 'empty', 'end', 'correct'),
+        ('advance', '98m'),
+    ]:
+        result = read(ROOT / 'aggregate.json')
+        table = result
+        for key in path[:-1]:
+            table = table[key]
+        table[path[-1]] += 1
+        with pytest.raises(ValueError):
+            check(receipt, result, prior)
