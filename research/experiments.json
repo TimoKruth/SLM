@@ -1652,7 +1652,9 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/rival-2027-01-02/PROTOCOL.md"
+      "reports/rival-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_rival.py",
+      "fastcycle/rival_worker.py"
     ],
     "runs": [
       "rival-2027-01-02"
