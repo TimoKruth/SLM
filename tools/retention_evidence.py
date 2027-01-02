@@ -39,6 +39,25 @@ def check_interruption(receipt, result, parent):
         and result['battery']['last_sample_age_seconds'] > 90,
         'Missing telemetry gap',
     )
+    require(recipe['active_seconds'] == 1850 and recipe['horizons'] == [600, 1200], 'Wrong horizons')
+    check_progress(recipe, result, parent, tolerance=0.1)
+    for name, t in tracks.items():
+        offset = parent['cumulative_step'] if name == '351m' else 0
+        base = parent['cumulative_tokens'] if name == '351m' else 0
+        probe = t['blind']
+        first, last = t['saved']
+        require(
+            probe['plan'] == result['plan_sha256']
+            and re.fullmatch('[a-f0-9]{64}', probe['sha256'])
+            and offset < first['step'] < probe['step'] <= last['step'] < t['cumulative_step']
+            and 0 < first['seconds'] < 600 <= probe['seconds'] <= last['seconds'] < t['seconds'] < 1200
+            and base < first['tokens'] < last['tokens'] < t['cumulative_tokens'],
+            'Wrong interrupted chronology',
+        )
+
+
+def check_progress(recipe, result, parent, *, tolerance):
+    tracks = result['tracks']
     require(
         set(tracks) == {'98m', '351m'}
         and sum(t['step'] for t in tracks.values()) == result['steps']
@@ -49,7 +68,7 @@ def check_interruption(receipt, result, parent):
     )
     total = sum(t['seconds'] for t in tracks.values())
     require(
-        total <= result['seconds'] and recipe['active_seconds'] == 1850 and recipe['horizons'] == [600, 1200],
+        0 < total <= result['seconds'],
         'Bad time allocation',
     )
     for name, t in tracks.items():
@@ -64,18 +83,8 @@ def check_interruption(receipt, result, parent):
             == sum(t['by_task'].values())
             == t['cumulative_tokens'] - base
             and t['share_percent'] == round(100 * t['seconds'] / total, 4)
-            and abs(t['share_percent'] - 50) < 0.1,
+            and abs(t['share_percent'] - 50) < tolerance,
             'Wrong exposure',
-        )
-        probe = t['blind']
-        first, last = t['saved']
-        require(
-            probe['plan'] == result['plan_sha256']
-            and re.fullmatch('[a-f0-9]{64}', probe['sha256'])
-            and offset < first['step'] < probe['step'] <= last['step'] < t['cumulative_step']
-            and 0 < first['seconds'] < 600 <= probe['seconds'] <= last['seconds'] < t['seconds'] < 1200
-            and base < first['tokens'] < last['tokens'] < t['cumulative_tokens'],
-            'Wrong interrupted chronology',
         )
         for c in t['saved']:
             require(

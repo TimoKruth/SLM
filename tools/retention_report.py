@@ -15,6 +15,12 @@ from tools.tandem_report import diagnostics, endpoints
 
 
 def reconstruct(run, receipt, plan):
+    return reconstruct_streams(
+        study, lambda name, run, buckets, tok: Natural(run, buckets), run, receipt, plan
+    )
+
+
+def reconstruct_streams(study, stream, run, receipt, plan):
     need(
         receipt['coverage'] == plan['coverage'] == read(run / 'coverage.json')
         and receipt['recipe'] == plan['recipe']
@@ -25,7 +31,7 @@ def reconstruct(run, receipt, plan):
     tok = load_tokenizer(study.parent())
     initial = {'351m': study.validate_parent()}
     buckets = study.data.pool(read(run / 'training.json'), tok)
-    streams = {name: Natural(run, buckets) for name in study.prior.TRACKS}
+    streams = {name: stream(name, run, buckets, tok) for name in study.prior.TRACKS}
     rows = [json.loads(line) for line in (run / 'steps.jsonl').read_bytes().splitlines()]
     return tok, initial, streams, rows
 

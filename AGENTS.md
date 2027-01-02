@@ -21,6 +21,19 @@
   log and safe aggregate evidence together. Never publish private records
   or unpack retired results into the tree.
 
+## Conditional math interruption — 2 January 2027
+
+- [Conditional](reports/conditional-2027-01-02/REPORT.md) stopped on loss
+  of mains power. Keep STOP, leave all answers ungraded and never resume
+  either partial save. Retain the joint 98M and passage 351M step 6,778
+  with AdamW and both random states as research parents.
+- For future independent panels use `fastcycle.retired_conditional.exclusions()`
+  and `fastcycle.retired_matched.exclusions()` on every sibling. This
+  supersedes earlier inventory references and includes retention, tandem,
+  practice and the three diagnostic cohorts. Keep specialist exclusions.
+  All 320 additional math groups are retired. Recheck AC, battery trend,
+  thermal and memory conditions and the lease before new work.
+
 ## Retention interruption — 2 January 2027
 
 - [Retention](reports/retention-2027-01-02/REPORT.md) closed after sleep

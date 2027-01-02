@@ -279,15 +279,21 @@ inventory, step journal, surviving saves and blind hashes on CPU. Keep
 STOP in place. The interrupted path never loads prediction arrays, draws
 a replacement cohort or grades an endpoint.
 
+The [conditional study](reports/conditional-2027-01-02/REPORT.md) stopped
+on loss of mains power before the first periodic save. Use
+`python3 -S -m tools.conditional_evidence` for the public check and
+`.venv/bin/python -m tools.conditional_report` for local CPU reconstruction
+without grading. Neither command starts a campaign.
+
 ### Preflight for the next independent panel
 
 Before preparing another study from the same natural choice frame, run
 `python3 -S -m tools.remaining_groups`. The default combines the passage,
-precision and retention inventories. Check a balanced quota with
+precision, retention and conditional inventories. Check a balanced quota with
 `--per-source N` or unequal quotas with repeated flags such as
 `--quota race=32 --quota medqa=8`. Supply `--receipt PATH` in chronological
 order to check another sequence with the same one-question-per-group
-contract. For fresh draws combine `fastcycle.retired_retention.exclusions()`
+contract. For fresh draws combine `fastcycle.retired_conditional.exclusions()`
 and `fastcycle.retired_matched.exclusions()` on every sibling before sampling.
 The calculation uses aggregate counts only. It assumes no previously
 ineligible group is reintroduced. It can rule out a quota immediately.

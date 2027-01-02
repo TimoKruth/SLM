@@ -6,7 +6,7 @@ import pytest
 
 
 @pytest.mark.local_data
-def test_retention_inventory_chain(monkeypatch):
+def test_conditional_inventory_chain(monkeypatch):
     # Counts recorded at each boundary before consolidating the workstation checks.
     expected = {
         'interleave': (8370, 8594, 775, 0),
@@ -17,6 +17,7 @@ def test_retention_inventory_chain(monkeypatch):
         'passage': (12286, 12866, 915, 3564),
         'precision': (12382, 12962, 915, 3660),
         'retention': (12606, 13186, 915, 3884),
+        'conditional': (12926, 13506, 915, 4204),
     }
     visits = []
 
@@ -36,7 +37,7 @@ def test_retention_inventory_chain(monkeypatch):
         module = import_module('fastcycle.retired_' + name)
         monkeypatch.setattr(module, 'exclusions', checked(name, module.exclusions))
 
-    from fastcycle import retired_retention
+    from fastcycle import retired_conditional
 
-    retired_retention.exclusions()
+    retired_conditional.exclusions()
     assert visits == list(expected)

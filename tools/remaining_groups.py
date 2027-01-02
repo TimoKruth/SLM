@@ -8,8 +8,9 @@ from tools.choice_capacity import bounds
 
 PASSAGE = Path(__file__).resolve().parents[1] / 'reports/passage-2027-01-02/preparation.json'
 PRECISION = PASSAGE.parents[1] / 'precision-2027-01-02/preparation.json'
-LATEST = PASSAGE.parents[1] / 'retention-2027-01-02/preparation.json'
-INVENTORIES = (PASSAGE, PRECISION, LATEST)
+RETENTION = PASSAGE.parents[1] / 'retention-2027-01-02/preparation.json'
+LATEST = PASSAGE.parents[1] / 'conditional-2027-01-02/preparation.json'
+INVENTORIES = (PASSAGE, PRECISION, RETENTION, LATEST)
 
 
 def remaining(receipt):

@@ -1,12 +1,12 @@
 """Check the math inventory, time split, controls and endpoint decisions."""
 
 import json
+from datetime import datetime
 from pathlib import Path
 
-from tools.blank_evidence import check_controls
 from tools.choice_capacity import preflight
 from tools.experiment_log import require
-from tools.tandem_evidence import check_stage
+from tools.retention_evidence import check_progress
 
 ROOT = Path(__file__).resolve().parents[1] / 'reports/conditional-2027-01-02'
 PRIOR = ROOT.parent / 'passage-2027-01-02'
@@ -32,20 +32,38 @@ def check(receipt, result, prior):
         and recipe['panel_seed'] == 27010331,
         'Invalid math design',
     )
-    check_stage(receipt, result, window=2700, target=600, options={'5': 320}, parents={'351m': parent})
-    check_controls(coverage, result, prior)
-    t = result['tracks']['98m']
-    require(t['source_tokens']['aqua_rat'] >= t['by_task']['choice'] > 0, 'Missing math exposure')
-    losses = result['losses']
-    small = result['scores']['98m']
-    empty = small['empty']
-    expected = {
-        '98m': small['paired']['interval_pp'][0] > 0
-        and empty['end']['full_minus_empty'] > empty['start']['full_minus_empty']
-        and losses['98m-end'] <= 1.02 * losses['98m-start'],
-        '351m': losses['351m-end'] <= 0.98 * losses['351m-start'],
-    }
-    require(result['advance'] == expected, 'Inconsistent decision')
+    start, end, deadline = [datetime.fromisoformat(result[k]) for k in ('started', 'finished', 'deadline')]
+    require(
+        result['status'] == 'interrupted'
+        and result['reason'] == 'Mains required'
+        and start < end < deadline
+        and (deadline - start).total_seconds() == recipe['seconds'] == 2700
+        and abs((end - start).total_seconds() - result['seconds']) <= 0.002
+        and result['plan_sha256'] == receipt['plan_sha256']
+        and recipe['active_seconds'] == 600,
+        'Invalid stop',
+    )
+    require(
+        result['graded'] == 0
+        and result['retired'] == coverage['items'] == 320
+        and coverage['option_counts'] == {'5': 320}
+        and not {'advance', 'teacher', 'scores', 'losses', 'locked'}.intersection(result),
+        'Partial decision',
+    )
+    check_progress(recipe, result, parent, tolerance=0.2)
+    for name, t in result['tracks'].items():
+        offset = parent['cumulative_step'] if name == '351m' else 0
+        base = parent['cumulative_tokens'] if name == '351m' else 0
+        require('blind' not in t and len(t['saved']) == 1, 'Unexpected endpoint')
+        save = t['saved'][0]
+        require(
+            save['step'] == offset + 10 < t['cumulative_step']
+            and base < save['tokens'] < t['cumulative_tokens']
+            and 0 < save['seconds'] < t['seconds'] < recipe['save_seconds'] == 300,
+            'Invalid interrupted save',
+        )
+    small = result['tracks']['98m']
+    require(small['source_tokens']['aqua_rat'] >= small['by_task']['choice'] > 0, 'Missing math exposure')
 
 
 if __name__ == '__main__':
@@ -54,4 +72,4 @@ if __name__ == '__main__':
         json.loads((ROOT / 'aggregate.json').read_bytes()),
         json.loads((PRIOR / 'aggregate.json').read_bytes()),
     )
-    print('Conditional math panel, time shares, controls and decisions verified')
+    print('Conditional math interruption, exposure and early saves verified')

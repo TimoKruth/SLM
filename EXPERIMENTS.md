@@ -92,7 +92,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
 | 2027-01-02 09:54:37–10:00:36 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | completed |
 | 2027-01-02 10:20:17–10:57:10 | [Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?](#retention) | training | interrupted |
-| 2027-01-02 12:19:33 | [Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?](#conditional) | training | running |
+| 2027-01-02 12:19:33–12:28:08 | [Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?](#conditional) | training | interrupted |
 
 ## fresh47
 
@@ -1778,7 +1778,7 @@ Close permanently. Leave blind probes ungraded and retire all 224 groups. Preser
 
 **Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?**
 
-2027-01-02 12:19:33 · training · running · prospective
+2027-01-02 12:19:33–12:28:08 · training · interrupted · prospective
 
 **Method**
 
@@ -1786,10 +1786,10 @@ Alternate language updates and math choice supervision on the original joint par
 
 **Result**
 
-Pending
+Mains power was lost after 515.233 seconds. CPU replay verified 615 new 98M and 171 new 351M steps, 1,078,230 counted tokens and 141.10 and 142.01 active seconds respectively. Only the first ten updates per track were saved. Zero of 320 questions graded.
 
 **Decision and limits**
 
-Pending
+Preserve STOP. No retry, extension, adoption or partial scoring. Retire all 320 groups. Keep the original joint and passage parents. The math objective remains unassessed.
 
-[PROTOCOL.md](reports/conditional-2027-01-02/PROTOCOL.md) · [study_conditional.py](fastcycle/study_conditional.py) · [conditional_worker.py](fastcycle/conditional_worker.py) · [retired_conditional.py](fastcycle/retired_conditional.py) · [preparation.json](reports/conditional-2027-01-02/preparation.json)
+[PROTOCOL.md](reports/conditional-2027-01-02/PROTOCOL.md) · [study_conditional.py](fastcycle/study_conditional.py) · [conditional_worker.py](fastcycle/conditional_worker.py) · [retired_conditional.py](fastcycle/retired_conditional.py) · [preparation.json](reports/conditional-2027-01-02/preparation.json) · [REPORT.md](reports/conditional-2027-01-02/REPORT.md) · [aggregate.json](reports/conditional-2027-01-02/aggregate.json)

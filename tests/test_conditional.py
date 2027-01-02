@@ -66,3 +66,31 @@ def test_gain_requires_improved_control_gap(lower, gap, loss, accept):
     }
     losses = {'98m-start': 1, '98m-end': loss, '351m-start': 1, '351m-end': 0.98}
     assert decision(scores, losses, 1) == {'98m': accept, '351m': True}
+
+
+@pytest.mark.parametrize('bad', ['graded', 'save', 'grant', 'probe', 'power', 'wrong_track'])
+def test_stop_receipt_is_not_an_endpoint(bad):
+    import json
+
+    from tools.conditional_evidence import PRIOR, ROOT, check
+
+    receipt, result, prior = [
+        json.loads(p.read_bytes())
+        for p in [ROOT / 'preparation.json', ROOT / 'aggregate.json', PRIOR / 'aggregate.json']
+    ]
+    check(receipt, result, prior)
+    track = result['tracks']['351m']
+    if bad == 'graded':
+        result['graded'] = 1
+    elif bad == 'save':
+        track['saved'][0]['step'] = track['cumulative_step']
+    elif bad == 'grant':
+        result['deadline'] = result['finished']
+    elif bad == 'probe':
+        track['blind'] = {}
+    elif bad == 'power':
+        result['reason'] = 'Fresh AC PowerWatch sample required'
+    else:
+        track['cumulative_tokens'] -= 1
+    with pytest.raises(ValueError):
+        check(receipt, result, prior)

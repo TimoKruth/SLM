@@ -38,6 +38,12 @@ def saved_state(folder, row, state, stream, digest):
 
 
 def interrupted(reconstruct):
+    return audit_prefix(
+        study, reconstruct, reason='Fresh AC PowerWatch sample required', saves=2, probe600=True
+    )
+
+
+def audit_prefix(study, reconstruct, *, reason, saves, probe600):
     run = study.RUN
     receipt = read(study.REPORT / 'preparation.json')
     digest = receipt['plan_sha256']
@@ -56,7 +62,7 @@ def interrupted(reconstruct):
         status['status'] == 'stopped'
         and status['phase'] == study.PHASE
         and status['completed'] == []
-        and status['error'] == 'Fresh AC PowerWatch sample required'
+        and status['error'] == reason
         and (run / 'STOP').read_text().strip() == 'Closed attempt. No retries.'
         and not any((run / p).exists() for p in ('results.json', 'locked.json', 'teacher.json')),
         'Not a closed interruption',
@@ -92,7 +98,7 @@ def interrupted(reconstruct):
         )
         rest = sample['state'] == 'rest'
     levels = [x['percent'] for x in power]
-    first = first_crossings(rows, [600])
+    first = first_crossings(rows, [600]) if probe600 else {}
     saved = {k: [] for k in streams}
 
     def observe(row, state, stream):
@@ -110,22 +116,31 @@ def interrupted(reconstruct):
         folder = run / name
         expected = [f'checkpoint-{x["step"]:07d}' for x in saved[name]]
         need(
-            len(expected) == 2
+            len(expected) == saves
             and sorted(x.name for x in folder.glob('checkpoint-*')) == expected
             and read(folder / 'latest.json') == {'checkpoint': expected[-1]}
             and sha(folder / 'tokenizer.json') == sha(DATA / 'tokenizer.json'),
             'Checkpoint inventory drift',
         )
-        probe = read(folder / 'blind-600.json')
-        need(
-            600 <= t['seconds'] < 1200
-            and probe['plan'] == digest
-            and start < probe['at'] <= end
-            and all(probe[k] == first[name, 600][k] for k in ('seconds', 'step'))
-            and probe['sha256'] == sha(folder / 'blind-600.npy')
-            and sorted(p.name for p in folder.glob('blind-*')) == ['blind-600.json', 'blind-600.npy'],
-            'Blind journal drift',
-        )
+        if probe600:
+            probe = read(folder / 'blind-600.json')
+            need(
+                600 <= t['seconds'] < 1200
+                and probe['plan'] == digest
+                and start < probe['at'] <= end
+                and all(probe[k] == first[name, 600][k] for k in ('seconds', 'step'))
+                and probe['sha256'] == sha(folder / 'blind-600.npy')
+                and sorted(p.name for p in folder.glob('blind-*')) == ['blind-600.json', 'blind-600.npy'],
+                'Blind journal drift',
+            )
+            t['blind'] = probe
+        else:
+            need(
+                not any(folder.glob('blind-*'))
+                and t['seconds'] < study.RECIPE['save_seconds']
+                and saved[name][0]['step'] == initial.get(name, {}).get('step', 0) + 10,
+                'Unexpected early save or probe',
+            )
         key = '98m-start' if name == '98m' else '351m-end'
         need(
             abs(read(run / f'{name}-start-loss.json')['macro_answer_loss'] - prior['losses'][key]) <= 1e-5,
@@ -136,7 +151,6 @@ def interrupted(reconstruct):
             cumulative_tokens=states[name]['tokens'],
             share_percent=round(100 * t['seconds'] / total, 4),
             saved=saved[name],
-            blind=probe,
         )
     return dict(
         status='interrupted',

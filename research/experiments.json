@@ -1787,20 +1787,22 @@
   },
   {
     "id": "conditional",
-    "when": "2027-01-02 12:19:33",
+    "when": "2027-01-02 12:19:33–12:28:08",
     "origin": "prospective",
     "scope": "training",
-    "status": "running",
+    "status": "interrupted",
     "question": "Can training on the gain over answer-only logits improve full-question AQuA-RAT ranking?",
     "method": "Alternate language updates and math choice supervision on the original joint parent. Compare full and empty inputs on 320 fresh groups. Continue 351M from passage. Give each 600 synchronized seconds within 2,700 seconds.",
-    "result": "Pending",
-    "decision": "Pending",
+    "result": "Mains power was lost after 515.233 seconds. CPU replay verified 615 new 98M and 171 new 351M steps, 1,078,230 counted tokens and 141.10 and 142.01 active seconds respectively. Only the first ten updates per track were saved. Zero of 320 questions graded.",
+    "decision": "Preserve STOP. No retry, extension, adoption or partial scoring. Retire all 320 groups. Keep the original joint and passage parents. The math objective remains unassessed.",
     "evidence": [
       "reports/conditional-2027-01-02/PROTOCOL.md",
       "fastcycle/study_conditional.py",
       "fastcycle/conditional_worker.py",
       "fastcycle/retired_conditional.py",
-      "reports/conditional-2027-01-02/preparation.json"
+      "reports/conditional-2027-01-02/preparation.json",
+      "reports/conditional-2027-01-02/REPORT.md",
+      "reports/conditional-2027-01-02/aggregate.json"
     ],
     "runs": [
       "conditional-2027-01-02"

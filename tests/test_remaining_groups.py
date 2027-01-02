@@ -37,7 +37,7 @@ def test_merged_limits_preserve_sources_omitted_from_new_draw():
 
 
 def test_current_unequal_caps():
-    assert combined(INVENTORIES) == {'aqua_rat': 1263, 'logiqa': 34, 'medqa': 12, 'race': 44}
+    assert combined(INVENTORIES) == {'aqua_rat': 943, 'logiqa': 34, 'medqa': 12, 'race': 44}
 
 
 @pytest.mark.parametrize('bad', ['medqa=13', 'medqa=0', 'medqa=2.2', 'race=1', 'unknown=1'])
