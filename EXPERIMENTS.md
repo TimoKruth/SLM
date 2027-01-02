@@ -91,6 +91,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
 | 2027-01-02 09:54:37–10:00:36 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | completed |
+| 2027-01-02 | [Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?](#retention) | training | planned |
 
 ## fresh47
 
@@ -1751,3 +1752,23 @@ BF16 gained 7.30% matched training throughput on 98M and 4.56% on 351M over FP32
 Neither size reached 10% speedup. Keep FP32, retain no replicas and retire all 96 fresh groups. The short comparison cannot establish equivalent quality.
 
 [PROTOCOL.md](reports/precision-2027-01-02/PROTOCOL.md) · [study_precision.py](fastcycle/study_precision.py) · [precision_worker.py](fastcycle/precision_worker.py) · [mixed_step.py](fastcycle/mixed_step.py) · [retired_precision.py](fastcycle/retired_precision.py) · [preparation.json](reports/precision-2027-01-02/preparation.json) · [REPORT.md](reports/precision-2027-01-02/REPORT.md) · [aggregate.json](reports/precision-2027-01-02/aggregate.json)
+
+## retention
+
+**Can a frozen joint teacher preserve natural answer selection while 98M learns from mistakes?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Train on natural questions with stronger teacher weight on correct training predictions. Continue 351M from passage. Give each size 1,850 synchronized seconds within two hours and seal three training horizons on 224 fresh groups.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/retention-2027-01-02/PROTOCOL.md)
