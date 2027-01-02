@@ -1772,7 +1772,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/retention-2027-01-02/PROTOCOL.md"
+      "reports/retention-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_retention.py",
+      "fastcycle/retention_worker.py",
+      "fastcycle/quota_panel.py",
+      "fastcycle/retired_retention.py"
     ],
     "runs": [
       "retention-2027-01-02"
