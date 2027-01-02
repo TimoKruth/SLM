@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from tools.remaining_groups import LATEST, PASSAGE, combined, deficits, remaining
+from tools.remaining_groups import INVENTORIES, PASSAGE, PRECISION, combined, deficits, main, remaining
 
 
 def test_preflight_has_no_private_dependency():
@@ -31,6 +31,18 @@ def test_reject_broken_inventory():
 
 
 def test_merged_limits_preserve_sources_omitted_from_new_draw():
-    assert combined([PASSAGE, LATEST]) == {'aqua_rat': 1359, 'medqa': 36, 'logiqa': 58, 'race': 124}
+    assert combined([PASSAGE, PRECISION]) == {'aqua_rat': 1359, 'medqa': 36, 'logiqa': 58, 'race': 124}
     with pytest.raises(ValueError, match='out of order'):
-        combined([LATEST, PASSAGE])
+        combined([PRECISION, PASSAGE])
+
+
+def test_current_unequal_caps():
+    assert combined(INVENTORIES) == {'aqua_rat': 1263, 'logiqa': 34, 'medqa': 12, 'race': 44}
+
+
+@pytest.mark.parametrize('bad', ['medqa=13', 'medqa=0', 'medqa=2.2', 'race=1', 'unknown=1'])
+def test_invalid_or_short_quota(monkeypatch, bad):
+    monkeypatch.setattr('sys.argv', ['remaining_groups', '--quota', 'race=2', '--quota', bad])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2

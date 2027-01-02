@@ -7,9 +7,9 @@ from pathlib import Path
 from tools.choice_capacity import bounds
 
 PASSAGE = Path(__file__).resolve().parents[1] / 'reports/passage-2027-01-02/preparation.json'
-
-
-LATEST = PASSAGE.parents[1] / 'precision-2027-01-02/preparation.json'
+PRECISION = PASSAGE.parents[1] / 'precision-2027-01-02/preparation.json'
+LATEST = PASSAGE.parents[1] / 'retention-2027-01-02/preparation.json'
+INVENTORIES = (PASSAGE, PRECISION, LATEST)
 
 
 def remaining(receipt):
@@ -51,13 +51,26 @@ def deficits(limits, quotas):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--receipt', type=Path, action='append')
-    parser.add_argument('--per-source', type=int)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--per-source', type=int)
+    group.add_argument(
+        '--quota', action='append', metavar='SOURCE=COUNT', help='Repeat for unequal source quotas'
+    )
     args = parser.parse_args()
-    limits = combined(args.receipt or [PASSAGE, LATEST])
+    limits = combined(args.receipt or INVENTORIES)
     print('Upper bounds within the prior eligible frame:', json.dumps(limits, sort_keys=True))
     print('Balanced maximum per source:', min(limits.values()))
-    if args.per_source is not None:
-        short = deficits(limits, dict.fromkeys(limits, args.per_source))
+    if args.per_source is not None or args.quota:
+        quotas = dict.fromkeys(limits, args.per_source) if args.per_source is not None else {}
+        for entry in args.quota or ():
+            name, _, count = entry.partition('=')
+            if not name or name in quotas or not count.isdecimal():
+                parser.error('Expected unique SOURCE=COUNT entries')
+            quotas[name] = int(count)
+        try:
+            short = deficits(limits, quotas)
+        except ValueError as exc:
+            parser.error(str(exc))
         if short:
             parser.error('Insufficient groups. Deficits ' + json.dumps(short, sort_keys=True))
     print('Recheck all exclusions, collisions and eligibility before drawing.')

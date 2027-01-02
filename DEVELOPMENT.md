@@ -262,15 +262,18 @@ For the [switch study](reports/switch-2027-01-02/REPORT.md), run
 advancement criteria. On the original workstation, use
 `.venv/bin/python -m tools.switch_report` for CPU reconstruction from frozen
 inputs. The local check also verifies the protected panel inventory with
-`fastcycle.retired_switch`. Use that inventory alongside
-`fastcycle.retired_matched` when preparing subsequent studies.
+`fastcycle.retired_switch`. Later inventories include this draw.
 
 ### Preflight for the next independent panel
 
 Before preparing another study from the same natural choice frame, run
-`python3 -S -m tools.remaining_groups --per-source 64`. This intentionally
-rejects the previous quota after the passage draw. Use `--receipt PATH` for
-a later preparation receipt with the same one-question-per-group contract.
+`python3 -S -m tools.remaining_groups`. The default combines the passage,
+precision and retention inventories. Check a balanced quota with
+`--per-source N` or unequal quotas with repeated flags such as
+`--quota race=32 --quota medqa=8`. Supply `--receipt PATH` in chronological
+order to check another sequence with the same one-question-per-group
+contract. For fresh draws combine `fastcycle.retired_retention.exclusions()`
+and `fastcycle.retired_matched.exclusions()` on every sibling before sampling.
 The calculation uses aggregate counts only. It assumes no previously
 ineligible group is reintroduced. It can rule out a quota immediately.
 The full sibling, stem, practice, diagnostic, external and body scans still
@@ -291,14 +294,10 @@ shapes and restoration on error. The [GPU trial](reports/precision-2027-01-02/RE
 missed its 10% threshold for both sizes. Keep FP32. Run
 `python3 -S -m tools.train_precision_evidence` for public verification or
 `.venv/bin/python -m tools.train_precision_report` locally to reconstruct
-the panels, timings, input hashes, sampler states and decisions. For new
-draws use `fastcycle.retired_precision` and `fastcycle.retired_matched`.
-The capacity check combines the passage and precision inventories. Repeat
-`--receipt PATH` in chronological order for a different sequence.
+the panels, timings, input hashes, sampler states and decisions.
 
 For the [passage study](reports/passage-2027-01-02/REPORT.md), run
 `python3 -S -m tools.passage_evidence` to verify public totals and
 `.venv/bin/python -m tools.passage_report` to replay the frozen local data,
-intermediate snapshots, scheduling and terminal states. Use
-`fastcycle.retired_passage` alongside `fastcycle.retired_matched` for later
-studies. The original 64-per-source draw is exhausted.
+intermediate snapshots, scheduling and terminal states. The original
+64-per-source draw is exhausted.
