@@ -264,3 +264,14 @@ advancement criteria. On the original workstation, use
 inputs. The local check also verifies the protected panel inventory with
 `fastcycle.retired_switch`. Use that inventory alongside
 `fastcycle.retired_matched` when preparing subsequent studies.
+
+### Preflight for the next independent panel
+
+Before preparing another study from the same natural choice frame, run
+`python3 -S -m tools.remaining_groups --per-source 64`. This intentionally
+rejects the previous quota after the passage draw. Use `--receipt PATH` for
+a later preparation receipt with the same one-question-per-group contract.
+The calculation uses aggregate counts only. It assumes no previously
+ineligible group is reintroduced. It can rule out a quota immediately.
+The full sibling, stem, practice, diagnostic, external and body scans still
+decide actual eligibility. Never relax those exclusions to fill a quota.

@@ -47,6 +47,7 @@ check-evidence: check-log
 	python3 -S -m tools.choice_audit
 	python3 -S -m tools.choice_pairs
 	python3 -S -m tools.reservoir_audit
+	python3 -S -m tools.remaining_groups
 	python3 -S -m tools.choice_capacity
 	python3 -S -m tools.day_evidence all
 	python3 -S -m tools.position_receipt
