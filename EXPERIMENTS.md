@@ -86,6 +86,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 18:37:28–18:42:34 | [Can complementary natural questions and balanced answer loss improve new-clue recall on the September 98M decoder?](#clues) | recall | completed |
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
+| 2027-01-02 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | planned |
 
 ## fresh47
 
@@ -1646,3 +1647,23 @@ One supervised worker alternates synchronized updates, targeting 1,800 active se
 Keep the default. The 98M gain is inconclusive. The 351M checkpoint qualifies for further training on the loss criterion. No size or Qwen parity claim. Retire the 356 questions.
 
 [PROTOCOL.md](reports/tandem-2027-01-01/PROTOCOL.md) · [tandem_data.py](fastcycle/tandem_data.py) · [study_tandem.py](fastcycle/study_tandem.py) · [tandem_worker.py](fastcycle/tandem_worker.py) · [preparation.json](reports/tandem-2027-01-01/preparation.json) · [REPORT.md](reports/tandem-2027-01-01/REPORT.md) · [aggregate.json](reports/tandem-2027-01-01/aggregate.json)
+
+## rival
+
+**Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Give each track 900 synchronized training seconds within 4,200 seconds. Restart from the original joint parent for 98M, restore the 351M optimizer and both RNGs, and score a fresh paired panel after sealing.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md)
