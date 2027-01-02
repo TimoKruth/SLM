@@ -1722,7 +1722,13 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/passage-2027-01-02/PROTOCOL.md"
+      "reports/passage-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_passage.py",
+      "fastcycle/passage_data.py",
+      "fastcycle/horizons.py",
+      "fastcycle/horizon_data.py",
+      "fastcycle/passage_worker.py",
+      "fastcycle/retired_passage.py"
     ],
     "runs": [
       "passage-2027-01-02"
