@@ -87,6 +87,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 18:46:59–18:50:25 | [Can unrelated training questions reduce misplaced answers while preserving recall on the 98M decoder?](#interleave) | recall | completed |
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
+| 2027-01-02 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | planned |
 
 ## fresh47
 
@@ -1667,3 +1668,23 @@ Give each track 900 synchronized training seconds within 4,200 seconds. Restart 
 Do not advance the 98M update. The 351M endpoint at 5,265,894 cumulative tokens qualifies for further training under the loss rule. Neither accuracy change is conclusive. Retire the 302 groups. No Qwen comparison.
 
 [PROTOCOL.md](reports/rival-2027-01-02/PROTOCOL.md) · [study_rival.py](fastcycle/study_rival.py) · [rival_worker.py](fastcycle/rival_worker.py) · [PREFLIGHT.md](reports/rival-2027-01-02/PREFLIGHT.md) · [preparation.json](reports/rival-2027-01-02/preparation.json) · [REPORT.md](reports/rival-2027-01-02/REPORT.md) · [aggregate.json](reports/rival-2027-01-02/aggregate.json)
+
+## blank
+
+**Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Give each track 600 synchronized training seconds inside 3,000 seconds. Pair full and empty stems on the original 98M joint parent. Restore 351M from rival and measure both views on fresh groups.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md)
