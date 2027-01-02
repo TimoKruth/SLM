@@ -130,3 +130,65 @@ def test_order_gradients_against_independent_numpy(fn, size):
     assert fn(x, y).item() == pytest.approx(ref(values), abs=1e-6)
     for grad in (mx.grad(fn), mx.compile(mx.grad(fn))):
         np.testing.assert_allclose(np.array(grad(x, y)), diff, atol=2e-6)
+
+
+def test_replay_preserves_cumulative_exposure_but_resets_time():
+    from types import SimpleNamespace
+
+    from tools.rival_report import incremental, replay
+
+    class Fake:
+        def __init__(self):
+            self.rng, self.order = [
+                SimpleNamespace(bit_generator=SimpleNamespace(state=None)) for _ in range(2)
+            ]
+
+        def batch(self, name, step):
+            return 'language', (), {'race': 5}, 2
+
+    streams = {k: Fake() for k in study.prior.TRACKS}
+    initial = {
+        '351m': dict(
+            step=4, tokens=20, seconds=33, sampler_state=123, order_state=321, source_tokens={'race': 20}
+        )
+    }
+    rows = [
+        dict(
+            track=k,
+            step=i + 1,
+            tokens=(i + 1) * 5,
+            lr=study.prior.rate(k, i, i * 5),
+            seconds=1.0,
+            elapsed=1.0,
+            targets=2,
+            loss=2.0,
+            norm=4.0,
+            task='language',
+        )
+        for k, i in [('98m', 0), ('351m', 4)]
+    ]
+    states = replay(rows, streams, initial, 1)
+    assert states['351m']['step'] == 5 and states['351m']['seconds'] == 1.0
+    assert streams['351m'].order.bit_generator.state == 321 and streams['351m'].rng.bit_generator.state == 123
+    stage = incremental(states, initial)
+    assert stage['351m'] == stage['98m']
+    for bad in [
+        rows[::-1],
+        rows[:1],
+        [rows[0], dict(rows[1], step=1)],
+        [rows[0], dict(rows[1], lr=study.prior.rate('351m', 0, 0))],
+    ]:
+        with pytest.raises(ValueError):
+            replay(bad, streams, initial, 1)
+
+
+def test_decision_requires_matching_parent_and_two_percent():
+    from tools.rival_report import gates
+
+    scores = {'98m': {'paired': {'interval_pp': [0.001, 4]}}}
+    losses = {'351m-start': 1.0, '351m-end': 0.98, '98m-start': 1.0, '98m-end': 1.02}
+    assert all(gates(scores, losses, 1.0).values())
+    assert not gates(scores, losses, 1.00002)['351m']
+    losses['351m-end'] = 0.981
+    scores['98m']['paired']['interval_pp'][0] = 0
+    assert not any(gates(scores, losses, 1.0).values())

@@ -11,7 +11,7 @@ from tools.experiment_log import require
 ROOT = Path(__file__).resolve().parents[1] / 'reports/tandem-2027-01-01'
 
 
-def check(receipt, result):
+def check_stage(receipt, result, *, window, target, options, parents):
     budget = receipt['recipe']
     coverage = receipt['coverage']
     tracks = result['tracks']
@@ -22,7 +22,7 @@ def check(receipt, result):
         datetime.fromisoformat(result[key]) for key in ('started', 'finished', 'deadline')
     ]
     require(
-        start < end <= deadline and (deadline - start).total_seconds() == budget['seconds'] == 7200,
+        start < end <= deadline and (deadline - start).total_seconds() == budget['seconds'] == window,
         'Invalid window',
     )
     require(abs((end - start).total_seconds() - result['seconds']) <= 0.002, 'Invalid duration')
@@ -33,17 +33,29 @@ def check(receipt, result):
         and sum(t['tokens'] for t in tracks.values()) == result['tokens'],
         'Wrong totals',
     )
-    require(coverage['items'] == sum(coverage['choice_dev'].values()) == 356, 'Changed panel')
+    require(
+        coverage['items'] == sum(coverage['choice_dev'].values()) == sum(options.values()), 'Changed panel'
+    )
     for name, row in tracks.items():
         seconds = row['seconds']
+        previous = parents.get(name, {})
+        offset = previous.get('cumulative_step', previous.get('step', 0))
+        total = offset + row['step']
+        period = budget['tracks'][name]['period']
+        if parents:
+            base = previous.get('cumulative_tokens', previous.get('tokens', 0))
+            require(
+                row['cumulative_step'] == total and row['cumulative_tokens'] == base + row['tokens'],
+                'Wrong cumulative exposure',
+            )
         require(
-            seconds >= budget['active_seconds'] == 1800
+            seconds >= budget['active_seconds'] == target
             and row['share_percent'] == round(100 * seconds / active, 4)
             and row['active_tokens_per_second'] == round(row['tokens'] / seconds, 2),
             'Wrong allocation',
         )
         require(
-            row['checkpoint'] == f'checkpoint-{row["step"]:07d}'
+            row['checkpoint'] == f'checkpoint-{total:07d}'
             and set(row['hashes'])
             == {'model.safetensors', 'optimizer.npz', 'state.json', 'model_config.json'}
             and all(re.fullmatch('[a-f0-9]{64}', v) for v in row['hashes'].values()),
@@ -51,7 +63,7 @@ def check(receipt, result):
         )
         require(
             sum(row['updates'].values()) == row['step']
-            and row['updates']['choice'] == row['step'] // budget['tracks'][name]['period'],
+            and row['updates']['choice'] == total // period - offset // period,
             'Invalid objective schedule',
         )
         require(
@@ -101,7 +113,7 @@ def check(receipt, result):
         and all(math.isfinite(v) and v > 0 for v in losses.values()),
         'Wrong losses',
     )
-    require(result['option_counts'] == {'4': 212, '5': 96, '8': 48}, 'Choice count drift')
+    require(result['option_counts'] == options, 'Choice count drift')
     counts = None
     for key, loss in losses.items():
         table = result['diagnostics'][key]
@@ -119,6 +131,11 @@ def check(receipt, result):
             ),
             'Wrong macro loss',
         )
+
+
+def check(receipt, result):
+    check_stage(receipt, result, window=7200, target=1800, options={'4': 212, '5': 96, '8': 48}, parents={})
+    losses = result['losses']
     advance = {
         '98m': result['scores']['98m']['paired']['interval_pp'][0] > 0
         and losses['98m-end'] <= 1.02 * losses['98m-start'],

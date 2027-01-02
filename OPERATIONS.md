@@ -842,3 +842,25 @@ The existing minute monitor reports cumulative training seconds, percentage shar
 A STOP in the campaign directory applies to both tracks. Never restart this attempt. After completion, run `.venv/bin/python -m tools.tandem_report` for the CPU audit. It checks the original plan, monitoring, power, recorded allocation, sampling streams, final states, optimizer moments, development batches and sealed scores. It cannot independently measure elapsed GPU time or reproduce a training gradient. A stopped or partial attempt gets no advancement decision.
 
 For future independent draws use `fastcycle.retired_tandem.exclusions()`. It returns the internal group, prompt and passage sets, the practice filter and the new normalized choice stems. Apply these to all siblings before sampling and continue applying the separate `fastcycle.retired_matched.exclusions()` external filter. Do not treat the diagnostic loss batches as fresh tests.
+
+## Pooled choice ranking and continuation
+
+The [2 January study](reports/rival-2027-01-02/PROTOCOL.md) keeps the
+tandem phase name for the existing per-track monitor. Select
+`runs/rival-2027-01-02` explicitly. Progress and timing shares count new
+work only. The 351M checkpoint numbers, optimizer steps, schedule and
+private training ledger include the preceding 2,108 steps and 3,523,049
+counted tokens. The 98M parent is the original joint checkpoint.
+
+Use `.venv/bin/python -m tools.rival_report` for CPU replay only after
+successful closure. The replay verifies the frozen inputs, reconstructs the
+protected draws and schedules and checks the final states and sealed scores.
+Never score an incomplete attempt. Preserve all earlier selection helpers.
+
+For subsequent independent draws, use `fastcycle.retired_rival.exclusions()`
+in place of `retired_tandem.exclusions()` and keep `retired_matched` for
+external overlaps. Exclude groups, normalized prompts, passages, choice
+stems and practice matches across all siblings. The combined inventory
+includes the three seed-991 diagnostic draws, even records sampled but too
+long to fit the remaining packed space. Reuse those fixed diagnostics only
+as a monitoring signal.
