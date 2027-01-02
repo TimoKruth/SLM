@@ -1748,7 +1748,11 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/precision-2027-01-02/PROTOCOL.md"
+      "reports/precision-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_precision.py",
+      "fastcycle/precision_worker.py",
+      "fastcycle/mixed_step.py",
+      "fastcycle/retired_precision.py"
     ],
     "runs": [
       "precision-2027-01-02"
