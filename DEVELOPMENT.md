@@ -254,3 +254,13 @@ The existing CLI and all measured scoring paths are unchanged. Before
 any use in a reported run, register a separate comparison of score
 differences, choices, peak memory and elapsed time on the intended
 device and representation.
+
+### Shared-answer matching audit
+
+For the [switch study](reports/switch-2027-01-02/REPORT.md), run
+`python3 -S -m tools.switch_evidence` to check the published totals and
+advancement criteria. On the original workstation, use
+`.venv/bin/python -m tools.switch_report` for CPU reconstruction from frozen
+inputs. The local check also verifies the protected panel inventory with
+`fastcycle.retired_switch`. Use that inventory alongside
+`fastcycle.retired_matched` when preparing subsequent studies.

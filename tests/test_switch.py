@@ -92,3 +92,29 @@ def test_quota_and_stem_uniqueness():
         study.select(rows, table, quota=2, minimum=2, min_sources=1)
     with pytest.raises(ValueError, match='Insufficient matching pool'):
         quartets.inventory({('race', 128): [None] * 500})
+
+
+def test_public_switch_evidence_detects_drift():
+    from tools.screen_report import read
+    from tools.switch_evidence import PRIOR, ROOT, check
+
+    receipt = read(ROOT / 'preparation.json')
+    prior = read(PRIOR / 'aggregate.json')
+    check(receipt, read(ROOT / 'aggregate.json'), prior)
+    for path in [
+        ('matching', 'updates'),
+        ('matching', 'questions'),
+        ('tracks', '351m', 'cumulative_step'),
+        ('scores', '98m', 'empty', 'start', 'correct'),
+        ('advance', '351m'),
+    ]:
+        result = read(ROOT / 'aggregate.json')
+        table = result
+        for key in path[:-1]:
+            table = table[key]
+        table[path[-1]] += 1
+        with pytest.raises(ValueError):
+            check(receipt, result, prior)
+    receipt['coverage']['quartets']['race'] = 9999
+    with pytest.raises(ValueError, match='Impossible quartet inventory'):
+        check(receipt, read(ROOT / 'aggregate.json'), prior)
