@@ -88,7 +88,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
-| 2027-01-02 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | planned |
+| 2027-01-02 07:27:15 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | running |
 
 ## fresh47
 
@@ -1694,7 +1694,7 @@ Do not advance the 98M update. The 351M diagnostic loss fell 2.496%, qualifying 
 
 **Can matching four questions to four shared answers improve natural choice accuracy for 98M?**
 
-2027-01-02 · training · planned · prospective
+2027-01-02 07:27:15 · training · running · prospective
 
 **Method**
 
