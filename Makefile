@@ -59,6 +59,7 @@ check-local: check-evidence lint
 	$(PYTHON) -m fastcycle.retired_interleave
 	$(PYTHON) -m fastcycle.retired_tandem
 	$(PYTHON) -m fastcycle.retired_rival
+	$(PYTHON) -m fastcycle.retired_blank
 	$(PYTHON) -m pytest -q --strict-markers --with-local-data
 	node --test tests/*.cjs
 	$(PYTHON) -m tools.doctor --local --current-ollama --model runs/fresh47-97m-2026-09-16

@@ -864,3 +864,20 @@ stems and practice matches across all siblings. The combined inventory
 includes the three seed-991 diagnostic draws, even records sampled but too
 long to fit the remaining packed space. Reuse those fixed diagnostics only
 as a monitoring signal.
+
+## Empty-stem controls
+
+The [2 January empty-stem experiment](reports/blank-2027-01-02/PROTOCOL.md)
+uses the tandem phase monitor. Select `runs/blank-2027-01-02` explicitly.
+The 351M checkpoint numbers include 3,162 previous updates. Training time
+and reported throughput refer to this stage alone. The 98M model receives
+a uniform target only on rows without the question. Primary predictions
+always come from the full question.
+
+After successful closure, `.venv/bin/python -m tools.blank_report`
+reconstructs the draw, control scores, sampling streams and final optimizer
+states on CPU. The empty controls are paired diagnostics, never extra
+independent tasks. For subsequent draws use `fastcycle.retired_blank.exclusions()`
+and `fastcycle.retired_matched.exclusions()`. The former includes the earlier
+internal, practice and diagnostic exclusions. Block all siblings before
+sampling and keep the two- and three-option specialist population excluded.
