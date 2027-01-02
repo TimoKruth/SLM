@@ -1702,7 +1702,8 @@
       "fastcycle/study_switch.py",
       "fastcycle/quartets.py",
       "fastcycle/switch_worker.py",
-      "fastcycle/retired_switch.py"
+      "fastcycle/retired_switch.py",
+      "reports/switch-2027-01-02/preparation.json"
     ],
     "runs": [
       "switch-2027-01-02"
