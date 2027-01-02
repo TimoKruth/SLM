@@ -1686,5 +1686,22 @@
     "runs": [
       "blank-2027-01-02"
     ]
+  },
+  {
+    "id": "switch",
+    "when": "2027-01-02",
+    "origin": "prospective",
+    "scope": "training",
+    "status": "planned",
+    "question": "Can matching four questions to four shared answers improve natural choice accuracy for 98M?",
+    "method": "Alternate language, natural choice and bidirectional matching on the original joint parent. Continue 351M from blank. Allocate 600 synchronized seconds each within 3,000 seconds and seal both views of 256 fresh items.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/switch-2027-01-02/PROTOCOL.md"
+    ],
+    "runs": [
+      "switch-2027-01-02"
+    ]
   }
 ]

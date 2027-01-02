@@ -88,6 +88,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-01 20:50:37–22:17:39 | [Can equal GPU time improve the 98M shared ranker while a 351M model learns from scratch?](#tandem) | training | completed |
 | 2027-01-02 01:27:32–02:11:13 | [Can training on the strongest rival improve 98M pooled ranking while 351M continues learning?](#rival) | training | completed |
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
+| 2027-01-02 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | planned |
 
 ## fresh47
 
@@ -1688,3 +1689,23 @@ Give each track 600 synchronized training seconds inside 3,000 seconds. Pair ful
 Do not advance the 98M update. The 351M diagnostic loss fell 2.496%, qualifying checkpoint 3,866 for further training. Neither accuracy change is conclusive. Retire the 384 groups. No Qwen comparison.
 
 [PROTOCOL.md](reports/blank-2027-01-02/PROTOCOL.md) · [study_blank.py](fastcycle/study_blank.py) · [paired_stage.py](fastcycle/paired_stage.py) · [blank_worker.py](fastcycle/blank_worker.py) · [preparation.json](reports/blank-2027-01-02/preparation.json) · [REPORT.md](reports/blank-2027-01-02/REPORT.md) · [aggregate.json](reports/blank-2027-01-02/aggregate.json)
+
+## switch
+
+**Can matching four questions to four shared answers improve natural choice accuracy for 98M?**
+
+2027-01-02 · training · planned · prospective
+
+**Method**
+
+Alternate language, natural choice and bidirectional matching on the original joint parent. Continue 351M from blank. Allocate 600 synchronized seconds each within 3,000 seconds and seal both views of 256 fresh items.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/switch-2027-01-02/PROTOCOL.md)
