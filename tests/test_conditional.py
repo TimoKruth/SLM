@@ -50,3 +50,19 @@ def test_math_filter_keeps_large_track_intact(monkeypatch):
     assert stream('351m', None, buckets, None) is buckets
     with pytest.raises(ValueError, match='math pool'):
         stream('98m', None, {}, None)
+
+
+@pytest.mark.parametrize(
+    'lower,gap,loss,accept', [(0.01, 1, 1.02, True), (0, 1, 1, False), (1, 0, 1, False), (1, 1, 1.021, False)]
+)
+def test_gain_requires_improved_control_gap(lower, gap, loss, accept):
+    from tools.conditional_report import decision
+
+    scores = {
+        '98m': dict(
+            paired=dict(interval_pp=[lower, 5]),
+            empty=dict(start=dict(full_minus_empty=2), end=dict(full_minus_empty=2 + gap)),
+        )
+    }
+    losses = {'98m-start': 1, '98m-end': loss, '351m-start': 1, '351m-end': 0.98}
+    assert decision(scores, losses, 1) == {'98m': accept, '351m': True}

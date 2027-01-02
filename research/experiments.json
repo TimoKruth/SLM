@@ -1799,7 +1799,8 @@
       "reports/conditional-2027-01-02/PROTOCOL.md",
       "fastcycle/study_conditional.py",
       "fastcycle/conditional_worker.py",
-      "fastcycle/retired_conditional.py"
+      "fastcycle/retired_conditional.py",
+      "reports/conditional-2027-01-02/preparation.json"
     ],
     "runs": [
       "conditional-2027-01-02"

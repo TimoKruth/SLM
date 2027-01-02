@@ -1792,4 +1792,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/conditional-2027-01-02/PROTOCOL.md) · [study_conditional.py](fastcycle/study_conditional.py) · [conditional_worker.py](fastcycle/conditional_worker.py) · [retired_conditional.py](fastcycle/retired_conditional.py)
+[PROTOCOL.md](reports/conditional-2027-01-02/PROTOCOL.md) · [study_conditional.py](fastcycle/study_conditional.py) · [conditional_worker.py](fastcycle/conditional_worker.py) · [retired_conditional.py](fastcycle/retired_conditional.py) · [preparation.json](reports/conditional-2027-01-02/preparation.json)

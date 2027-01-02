@@ -15,6 +15,10 @@ from tools.tandem_report import diagnostics, endpoints
 
 
 def report():
+    return paired_report(study, lambda name, run, buckets, tok: Stream(run, buckets, tok), gates)
+
+
+def paired_report(study, stream, decision):
     run = study.RUN
     plan, timing, info = campaign(study)
     receipt = read(study.REPORT / 'preparation.json')
@@ -47,7 +51,7 @@ def report():
     )
     initial = {'351m': study.validate_parent()}
     buckets = study.data.pool(read(run / 'training.json'), tok)
-    streams = {k: Stream(run, buckets, tok) for k in study.prior.TRACKS}
+    streams = {k: stream(k, run, buckets, tok) for k in study.prior.TRACKS}
     rows = [json.loads(line) for line in (run / 'steps.jsonl').read_bytes().splitlines()]
     need(len(rows) == timing['observed_training_steps'] == result['steps'], 'Monitor count differs')
     states = replay(rows, streams, initial, study.RECIPE['active_seconds'])
@@ -89,7 +93,7 @@ def report():
         scores=scores,
         losses=losses,
         diagnostics=details,
-        advance=gates(scores, losses, previous['losses']['351m-end']),
+        advance=decision(scores, losses, previous['losses']['351m-end']),
         option_counts=Counter(str(len(study.data.parse_options(p).texts)) for _, _, p, _ in panel),
         steps=len(rows),
         tokens=result['tokens'],

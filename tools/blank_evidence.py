@@ -31,6 +31,18 @@ def check(receipt, result, prior):
     options = coverage['option_counts']
     require(options == {'4': 288, '5': 96}, 'Unexpected choice inventory')
     check_stage(receipt, result, window=3000, target=600, options=options, parents={'351m': parent})
+    check_controls(coverage, result, prior)
+    losses = result['losses']
+    expected = {
+        '98m': result['scores']['98m']['paired']['interval_pp'][0] > 0
+        and losses['98m-end'] <= 1.02 * losses['98m-start'],
+        '351m': losses['351m-end'] <= 0.98 * losses['351m-start'],
+    }
+    require(result['advance'] == expected, 'Inconsistent decision')
+
+
+def check_controls(coverage, result, prior):
+    options = coverage['option_counts']
     losses = result['losses']
     minimum = sum(n / int(k) for k, n in options.items()) / coverage['items']
     for name, key in [('351m', '351m-end'), ('98m', '98m-start')]:
@@ -50,12 +62,6 @@ def check(receipt, result, prior):
                 and minimum - 1e-10 <= blank['confidence'] <= 1,
                 'Invalid empty control',
             )
-    expected = {
-        '98m': result['scores']['98m']['paired']['interval_pp'][0] > 0
-        and losses['98m-end'] <= 1.02 * losses['98m-start'],
-        '351m': losses['351m-end'] <= 0.98 * losses['351m-start'],
-    }
-    require(result['advance'] == expected, 'Inconsistent decision')
 
 
 if __name__ == '__main__':
