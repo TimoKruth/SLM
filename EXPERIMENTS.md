@@ -1771,4 +1771,4 @@ Pending
 
 Pending
 
-[PROTOCOL.md](reports/retention-2027-01-02/PROTOCOL.md) · [study_retention.py](fastcycle/study_retention.py) · [retention_worker.py](fastcycle/retention_worker.py) · [quota_panel.py](fastcycle/quota_panel.py) · [retired_retention.py](fastcycle/retired_retention.py)
+[PROTOCOL.md](reports/retention-2027-01-02/PROTOCOL.md) · [study_retention.py](fastcycle/study_retention.py) · [retention_worker.py](fastcycle/retention_worker.py) · [quota_panel.py](fastcycle/quota_panel.py) · [retired_retention.py](fastcycle/retired_retention.py) · [preparation.json](reports/retention-2027-01-02/preparation.json)

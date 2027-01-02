@@ -1776,7 +1776,8 @@
       "fastcycle/study_retention.py",
       "fastcycle/retention_worker.py",
       "fastcycle/quota_panel.py",
-      "fastcycle/retired_retention.py"
+      "fastcycle/retired_retention.py",
+      "reports/retention-2027-01-02/preparation.json"
     ],
     "runs": [
       "retention-2027-01-02"
