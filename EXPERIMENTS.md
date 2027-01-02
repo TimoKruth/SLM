@@ -90,6 +90,7 @@ Dates use local Central European time. A range ending earlier on the clock cross
 | 2027-01-02 04:28:44–05:00:56 | [Can penalizing confident guesses from options alone improve 98M question use while 351M continues learning?](#blank) | training | completed |
 | 2027-01-02 07:27:15–08:00:54 | [Can matching four questions to four shared answers improve natural choice accuracy for 98M?](#switch) | training | completed |
 | 2027-01-02 08:17:06–09:46:02 | [Can matching four answers within one passage improve natural ranking as training increases?](#passage) | training | completed |
+| 2027-01-02 | [Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?](#train-precision) | engineering | planned |
 
 ## fresh47
 
@@ -1730,3 +1731,23 @@ Give the original 98M joint parent and continued 351M 1,850 synchronized seconds
 Reject 98M passage matching. Its lower language loss concealed a ranking regression. The 351M loss fell 8.07%, qualifying step 6,778 for further research. Retire the 256 groups. Preserve the default. No Qwen comparison.
 
 [PROTOCOL.md](reports/passage-2027-01-02/PROTOCOL.md) · [study_passage.py](fastcycle/study_passage.py) · [passage_data.py](fastcycle/passage_data.py) · [horizons.py](fastcycle/horizons.py) · [horizon_data.py](fastcycle/horizon_data.py) · [passage_worker.py](fastcycle/passage_worker.py) · [retired_passage.py](fastcycle/retired_passage.py) · [preparation.json](reports/passage-2027-01-02/preparation.json) · [REPORT.md](reports/passage-2027-01-02/REPORT.md) · [aggregate.json](reports/passage-2027-01-02/aggregate.json)
+
+## train-precision
+
+**Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?**
+
+2027-01-02 · engineering · planned · prospective
+
+**Method**
+
+Allocate 60 synchronized seconds to each precision and model size within 900 seconds. Compare identical batch prefixes after warmup and seal FP32 evaluation on 96 fresh groups after 32 updates.
+
+**Result**
+
+Pending
+
+**Decision and limits**
+
+Pending
+
+[PROTOCOL.md](reports/precision-2027-01-02/PROTOCOL.md)

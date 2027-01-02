@@ -1736,5 +1736,22 @@
     "runs": [
       "passage-2027-01-02"
     ]
+  },
+  {
+    "id": "train-precision",
+    "when": "2027-01-02",
+    "origin": "prospective",
+    "scope": "engineering",
+    "status": "planned",
+    "question": "Can a BF16 backbone improve synchronized throughput for both sizes without a short-run ranking collapse?",
+    "method": "Allocate 60 synchronized seconds to each precision and model size within 900 seconds. Compare identical batch prefixes after warmup and seal FP32 evaluation on 96 fresh groups after 32 updates.",
+    "result": "Pending",
+    "decision": "Pending",
+    "evidence": [
+      "reports/precision-2027-01-02/PROTOCOL.md"
+    ],
+    "runs": [
+      "precision-2027-01-02"
+    ]
   }
 ]
