@@ -1675,7 +1675,10 @@
     "result": "Pending",
     "decision": "Pending",
     "evidence": [
-      "reports/blank-2027-01-02/PROTOCOL.md"
+      "reports/blank-2027-01-02/PROTOCOL.md",
+      "fastcycle/study_blank.py",
+      "fastcycle/paired_stage.py",
+      "fastcycle/blank_worker.py"
     ],
     "runs": [
       "blank-2027-01-02"
